@@ -1,0 +1,20 @@
+title: Tube wall that grows with every heating cycle (Bree)
+area: Metals and cracks
+fields: [solids, heat]
+topics: [plasticity, cyclic loading, thermal stress]
+about: The wall of a steel tube is under steady pull from the pressure inside. A temperature difference across the wall goes on and off. Depending on the two loads, the wall settles, yields back and forth without growing, or gets longer by the same amount in every cycle (ratcheting).
+compared_with: exact
+references: [bree1967]
+runs:
+  fenicsx: {steps: [python bree_fx.py 20], results: [bree_20.json], cost: "410 unknowns, 660 steps, 1 min"}
+  code_aster: {steps: [{fenicsx: python mesh.py 20}, N=20 run_aster bree_ca.py], results: [bree_20.json], cost: "330 unknowns, 660 steps, 20 s"}
+checks:
+  - {quantity: "Growth per cycle, pull 0.8, heat 2", tool: fenicsx, value: "r('bree_20')['cases']['grows']['growth']", reference: "r('bree_20')['cases']['grows']['exact']", source: "Bree 1967, formula checked with a stack of 4000 bars (bree.py)"}
+  - {quantity: "Growth per cycle, pull 0.5, heat 3", tool: fenicsx, value: "r('bree_20')['cases']['grows_fast']['growth']", reference: "r('bree_20')['cases']['grows_fast']['exact']", source: "Bree 1967, formula checked with a stack of 4000 bars (bree.py)"}
+  - {quantity: "Growth in the two cases where it should be zero", tool: fenicsx, value: "max(abs(r('bree_20')['cases'][k]['growth']) for k in ('settles', 'cycles'))", error: true, source: "Bree 1967, formula checked with a stack of 4000 bars (bree.py)"}
+  - {quantity: "Growth per cycle, pull 0.8, heat 2", tool: code_aster, value: "r('bree_20')['cases']['grows']['growth']", reference: "r('bree_20')['cases']['grows']['exact']", source: "Bree 1967, formula checked with a stack of 4000 bars (bree.py)"}
+  - {quantity: "Growth per cycle, pull 0.5, heat 3", tool: code_aster, value: "r('bree_20')['cases']['grows_fast']['growth']", reference: "r('bree_20')['cases']['grows_fast']['exact']", source: "Bree 1967, formula checked with a stack of 4000 bars (bree.py)"}
+  - {quantity: "Growth in the two cases where it should be zero", tool: code_aster, value: "max(abs(r('bree_20')['cases'][k]['growth']) for k in ('settles', 'cycles'))", error: true, source: "Bree 1967, formula checked with a stack of 4000 bars (bree.py)"}
+notes:
+  - Pull and heat are given as multiples of the yield stress (heat as the thermal stress at the surface if the steel stayed elastic). Growth is in units of the strain at first yield.
+  - The formulas were derived here from Bree's assumptions (pull in one direction, no hardening, yield stress independent of temperature) and not yet compared with the paper line by line.

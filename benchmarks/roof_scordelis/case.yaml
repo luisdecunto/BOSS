@@ -7,8 +7,13 @@ compared_with: published calculation
 references: [scordelis1964, casquero2023]
 runs:
   code_aster: {steps: [python mesh.py, N=12 run_aster shells.py, N=24 run_aster shells.py, N=48 run_aster shells.py], results: ["shells_*.json"], cost: "14k unknowns, 3 s, 0.4 GB"}
+  fenicsx: {steps: [python roof_fx.py 1 12 24 48, python roof_fx.py 2 12 24 48, python roof_fx.py 4 6 12 24], results: ["roof_*.json"], cost: "47k unknowns, 15 s"}
 checks:
   - {quantity: "Sag of the free edge, 48 cells", tool: code_aster, value: "r('shells_48')['roof']", reference: 0.30059, source: "Casquero and Mathews, text, R/t = 100"}
+  - {quantity: "Sag of the free edge, 48 quadratic cells", tool: fenicsx, value: "r('roof_2')['sag']", reference: 0.30059, source: "Casquero and Mathews, text, R/t = 100"}
+failures:
+  - {tool: fenicsx, what: "Linear cells are far too stiff: 32 % too little sag with 48 cells, 83 % with 12 (locking)."}
 notes:
+  - FEniCSx has no shell elements. The equations of a shell with shear are written in the script (about 10 lines).
   - With 12 and 24 cells the difference is -6.0 % and -1.6 %.
-  - The often quoted value 0.3024 belongs to thick-shell theory. The element used here (DKT) follows thin-shell theory.
+  - The often quoted value 0.3024 belongs to thick-shell theory. The element used here (DKT) follows thin-shell theory; the shell written for FEniCSx follows the thick one and gives 0.3018 to 0.3020.
