@@ -1,4 +1,4 @@
-name: osss-coupling-fenicsx
+name: boss-coupling-fenicsx
 channels: [conda-forge]
 dependencies:
   - fenics-dolfinx=0.9.0

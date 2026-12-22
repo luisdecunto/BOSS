@@ -1,6 +1,6 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="logo/osss-logo-dark.svg"><img src="logo/osss-logo.svg" alt="OSSS" height="90"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="logo/boss-logo-dark.svg"><img src="logo/boss-logo.svg" alt="BOSS" height="90"></picture>
 
-# Open Source Simulation Suite
+# BOSS: Benchmarks for Open Source Simulation
 
 How far can free simulation tools be pushed before they fail? This repository runs the same kind of problems in FEniCSx, GetFEM, code_aster, OpenFOAM, MFEM and preCICE, and compares the results with exact solutions, published calculations and published experiments.
 
@@ -9,9 +9,9 @@ How far can free simulation tools be pushed before they fail? This repository ru
 **All pictures and videos: [gallery](media/README.md).** **Report: [`report/report.pdf`](report/report.pdf)**. It is built from the stored results, so the tables always match the data.
 
 ## Goal
-A harness for open simulation tools: it runs them, checks them against references, and records what each one can do, how accurate it is, what it costs and where it fails. The harness is not tied to one AI model: any agent should be able to use it to choose and run the right tool for a problem.
+A reference set for open simulation tools: what each one can do, how accurate it is, what it costs and where it fails. Every number is checked against a published reference, and failures are reported as openly as successes.
 
-Today the benchmarks, the runner and the checks exist. The part that lets an agent work with it is not built yet.
+Later, a separate harness should let any AI agent choose and run the right tool for a problem, with these benchmarks as its test. That part is not built yet.
 
 ## Layout
 | Place | Content |
@@ -20,7 +20,7 @@ Today the benchmarks, the runner and the checks exist. The part that lets an age
 | `benchmarks/<name>/<tool>/` | input for one tool; `results/` holds its stored results |
 | `benchmarks/<name>/data/` | measurements from a paper, with source and table or figure number |
 | `envs/`, `tools.yaml` | versions of the tools, and how each one is started |
-| `lib/` | shared code (put on the path by `osss.py`) |
+| `lib/` | shared code (put on the path by `boss.py`) |
 | `report/` | the PDF and what builds it |
 | `media/` | gallery, and the script that draws the pictures and videos; the files are in `benchmarks/<name>/media/` |
 | `logo/` | logo files (SVG, PNG) and the script that draws them |
@@ -28,31 +28,31 @@ Today the benchmarks, the runner and the checks exist. The part that lets an age
 ## Use
 ```
 micromamba create -f envs/fenicsx.yml          # one environment per tool you want to use
-python osss.py list                            # all benchmarks
-python osss.py run cavity_resonance fenicsx    # runs in work/, the stored results stay as they are
-python osss.py check cavity_resonance --work   # compare this run with the reference
-python osss.py check                           # compare all stored results
-python osss.py media cavity_resonance          # pictures and videos of the last run
-python osss.py report                          # tables, figures and PDF (needs Matplotlib and LaTeX)
+python boss.py list                            # all benchmarks
+python boss.py run cavity_resonance fenicsx    # runs in work/, the stored results stay as they are
+python boss.py check cavity_resonance --work   # compare this run with the reference
+python boss.py check                           # compare all stored results
+python boss.py media cavity_resonance          # pictures and videos of the last run
+python boss.py report                          # tables, figures and PDF (needs Matplotlib and LaTeX)
 ```
-`osss.py` needs Python 3.10 or newer with PyYAML and NumPy.
+`boss.py` needs Python 3.10 or newer with PyYAML and NumPy.
 
 Some benchmarks borrow a second environment, for example to make a mesh or to read results: the OpenFOAM ones also need `fenicsx`, `soft_contact_friction` and `beam_bending` also need `getfem`, and `coupled_heat` needs the two `coupling-*` ones. No micromamba? Set your own start commands in `tools.local.yaml`, see `tools.yaml`.
 
 ## Rules
 1. Reference data comes from exact solutions or peer-reviewed papers, with the DOI in `report/references.bib` and the table or figure in `case.yaml`.
-2. One limit for all benchmarks of a kind: 1 % (exact, other tool), 5 % (published calculation), 10 % (experiment). It is set in `osss.py`, not per case.
+2. One limit for all benchmarks of a kind: 1 % (exact, other tool), 5 % (published calculation), 10 % (experiment). It is set in `boss.py`, not per case.
 3. Every benchmark has a picture, and a video if something moves. Draw the experiment or the exact solution on top where possible.
 4. Failures stay in: list them under `failures` in `case.yaml`.
 5. No PDFs of papers and no copied figures.
 
 ## Adding a benchmark
-Copy a folder, change `case.yaml`, run `python osss.py run <name> --keep`, then `python osss.py check <name>`. Add a drawing function to `media/draw.py` and run `python osss.py media <name>`. The keys of `case.yaml`:
+Copy a folder, change `case.yaml`, run `python boss.py run <name> --keep`, then `python boss.py check <name>`. Add a drawing function to `media/draw.py` and run `python boss.py media <name>`. The keys of `case.yaml`:
 `title`, `area`, `about`, `compared_with` (exact, published calculation, experiment, other tool), `references`, `input_from` (sources of material data, optional), `runs` (per tool: `steps`, `results`, `cost`), `checks` (`quantity`, `tool`, `value`, `reference` or `error: true`, `source`), `failures`, `notes`.
 `value` and `reference` are numbers or short expressions on the result files, for example `r('tube_20')['collapse']`. A step runs in the tool's own environment, or in another one with `{fenicsx: command}`.
 
 ## Licence
-- Code (scripts, `osss.py`, `lib/`, `envs/`, `case.yaml`): MIT, see `LICENSE`.
+- Code (scripts, `boss.py`, `lib/`, `envs/`, `case.yaml`): MIT, see `LICENSE`.
 - Report, figures, stored results and our data tables: CC BY 4.0, see `LICENSE-CC-BY-4.0.txt`.
 - The measurements in `benchmarks/*/data/` come from the papers named in each file; please cite those papers. The simulation tools have their own licences and are not included.
 

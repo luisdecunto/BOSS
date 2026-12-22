@@ -1,0 +1,17 @@
+"""Write media/README.md, one preview per benchmark. Run by boss.py media."""
+import os
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ORDER = "dambreak_martin1952 bubble_bhaga1981 impact_wilkins1973 flag_flapping melting_wax cylinder_vortices soft_contact_friction thread_anna2001 viscoelastic_cylinder eddy_current_bar strip_elastica sloshing_tank copper_bar_impact crack_centre plate_vibration_buckling roof_scordelis bubble_hysing2009 beam_bending convection_cavity pores_sangani1982 flag_steady cavity_resonance coupled_heat tube_plastic_thermal".split()
+REMARK = dict(eddy_current_bar=" The video shows a coil and bar without a reference; the check against the exact solution uses a simpler case.", flag_steady=" The bending is drawn 20 times larger.")
+
+
+def gallery():                                              # media/README.md, one preview per benchmark
+    import glob, yaml
+    has = lambda c: glob.glob(f"{R}/benchmarks/{c}/media/*.png"); C = [c for c in sorted(os.listdir(R+"/benchmarks"), key=lambda c: ORDER.index(c) if c in ORDER else 99) if has(c)]; g = ["# Gallery", "", "One picture or video per benchmark, drawn from the simulation results by `media/draw.py`. Click a preview for the video. Where an experiment or an exact solution exists, it is drawn on top where possible.", "", "<table>"]
+    def cell(c):
+        y = yaml.safe_load(open(f"{R}/benchmarks/{c}/case.yaml")); f = os.path.relpath(has(c)[0], R)[:-4]; v = os.path.exists(f"{R}/{f}.mp4"); return f'<td width="50%" valign="top"><a href="../{f}.{"mp4" if v else "png"}"><img src="../{f}.{"gif" if v else "png"}" width="100%" alt="{y["title"]}"></a><br><b>{y["title"]}</b> ({y["compared_with"]}).{REMARK.get(c, "")}</td>'
+    for i in range(0, len(C), 2): g.append("<tr>"+"".join(cell(c) for c in C[i:i+2])+"</tr>")
+    open(R+"/media/README.md", "w").write("\n".join(g+["</table>"])+"\n")
+
+
+gallery()

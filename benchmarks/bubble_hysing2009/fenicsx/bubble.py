@@ -4,7 +4,7 @@ Half domain by symmetry. The interface has a finite width eps, so this is an app
 to the sharp-interface benchmark. Reference: centre 1.081 at t=3, peak rise speed 0.2417 at t=0.921.
 Usage: python bubble.py [cells_across_half] [eps] [dt] [tag]
 """
-import os, sys; sys.path.insert(0, os.environ["OSSS_LIB"])
+import os, sys; sys.path.insert(0, os.environ["BOSS_LIB"])
 import sys, time
 import basix.ufl, numpy as np, ufl
 from dolfinx import fem, mesh

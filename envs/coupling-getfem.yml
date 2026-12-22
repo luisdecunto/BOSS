@@ -1,4 +1,4 @@
-name: osss-coupling-getfem
+name: boss-coupling-getfem
 channels: [conda-forge]
 dependencies:
   - getfem=5.4.2

@@ -1,6 +1,6 @@
 """code_aster: metal cylinder against a rigid wall, to be compared with Wilkins and Guinan (1973). MAT, L0 (mm), U (m/s), N (cells across the radius) through the environment.
 Strength laws from the paper (fitted there to one shot per metal). The paper gives no elastic constants; their sources are in case.yaml."""
-import os, sys; sys.path.insert(0, os.environ["OSSS_LIB"])
+import os, sys; sys.path.insert(0, os.environ["BOSS_LIB"])
 from aster_common import *
 import math
 P = os.environ; mt, L0, U = P["MAT"], float(P["L0"])*1e-3, float(P["U"]); E, nu, rho, Y = dict(steel1090=(2.07e11, .29, 7850., lambda e: 1.2e9), tantalum=(1.86e11, .34, 16660., lambda e: .9e9), aluminium6061T6=(6.9e10, .33, 2700., lambda e: 3e8+1.5e8*e/(.035+e)), copperOFHC=(1.235e11, .35, 8900., lambda e: 1.2e8+5e8*e/(.14+e)))[mt]

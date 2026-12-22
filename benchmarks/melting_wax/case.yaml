@@ -1,0 +1,24 @@
+title: Melting wax
+area: Against experiments
+about: Solid octadecane, a wax, in a box of 1.5 cm is heated from the left. The liquid rises along the hot wall and melts the top faster than the bottom. The position of the melt front was measured at two times.
+compared_with: experiment
+references: [okada1984, zimmerman2021]
+runs:
+  fenicsx:
+    steps:
+      - together: [python melt.py exact 320 .125, python melt.py flow 56 1, python melt.py flow 56 1 .00875 1e-8]
+      - together: [python melt.py exact 320 .125 .00875 1e-8, python melt.py flow 56 1 .00875 1e-8 -.0219, python melt.py flow 112 .5 .002 1e-14]
+      - python compare.py
+    results: ["melt_*.json", compare.json]
+    cost: "32k unknowns, 1 min; finest run 126k unknowns, 7 min"
+checks:
+  - {quantity: "Melt front without flow", tool: fenicsx, compared_with: exact, value: "r('melt_exact_320_0.125_0.004_1e-12_0.01')['front_top']", reference: "r('melt_exact_320_0.125_0.004_1e-12_0.01')['front_exact']", source: "Exact solution (Neumann) for a half space"}
+  - {quantity: "Front, strict setting, against the paper", tool: fenicsx, compared_with: published calculation, value: "r('compare')['56_1_0.004_1e-12_0.01']['paper_a_79']", error: true, source: "Zimmerman and Kowalski, Fig. 4 and 5 (read by us)"}
+  - {quantity: "Front, loose setting, against the paper", tool: fenicsx, compared_with: published calculation, value: "r('compare')['56_1_0.00875_1e-08_0.01']['paper_b_79']", error: true, source: "Zimmerman and Kowalski, Fig. 4 and 5 (read by us)"}
+  - {quantity: "Front against experiment, time 40, finest run", tool: fenicsx, value: "r('compare')['112_0.5_0.002_1e-14_0.01']['experiment_40']", error: true, source: "Okada, points as shown in Fig. 4 of Zimmerman and Kowalski (read by us)"}
+  - {quantity: "Front against experiment, time 79, finest run", tool: fenicsx, value: "r('compare')['112_0.5_0.002_1e-14_0.01']['experiment_79']", error: true, source: "Okada, points as shown in Fig. 4 of Zimmerman and Kowalski (read by us)"}
+notes:
+  - The model needs two numbers that are not physical, the width of the melting band and the drag that stops the flow in the solid. The published result depends on them, and so does ours.
+  - "A good fit for the wrong reason: the loose setting (band 0.00875) is closest to the measured front, 3 to 4 % off. But with it 13 % of the solid counts as liquid before the heating starts. Without flow, its front is 7 % ahead of the exact solution. Started a little colder, so that only 0.6 % is liquid, the same setting is 9 % behind the measured front, like the strict one."
+  - The strict calculations melt less than the experiment, mostly in the upper part. The paper sees the same and names the insulation of the top and bottom walls in the experiment as a possible reason. Two-dimensional.
+  - Strict means band 0.004 and drag time 1e-12, loose means 0.00875 and 1e-8, both as in the paper. The finest run uses 0.002 and 1e-14.

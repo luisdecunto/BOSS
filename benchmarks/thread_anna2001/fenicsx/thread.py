@@ -9,7 +9,7 @@ Tests: anna_oil (styrene oil), anna_sm1, anna_sm2, anna_sm3 (the three polymer s
 Settings through the environment: LMAX largest polymer stretch, GMOD modulus (Pa), PRE polymer stretch A_zz before the plates move, GRADE finer mesh at the ends of the thread.
 Usage: python thread.py <test> [cells_along] [cells_across] [tag] [time_limit_s]
 """
-import os, sys; sys.path.insert(0, os.environ["OSSS_LIB"])
+import os, sys; sys.path.insert(0, os.environ["BOSS_LIB"])
 import sys, time
 import basix.ufl, numpy as np, ufl
 from dolfinx import fem, mesh

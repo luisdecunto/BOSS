@@ -3,7 +3,7 @@
 Steady monolithic Newton, raising Ra until it fails. Average Nusselt numbers:
 de Vahl Davis 1983 (Ra<=1e6), Le Quere 1991 (Ra>=1e7).
 """
-import os, sys; sys.path.insert(0, os.environ["OSSS_LIB"])
+import os, sys; sys.path.insert(0, os.environ["BOSS_LIB"])
 import time
 import basix.ufl, numpy as np, ufl
 from dolfinx import fem, mesh

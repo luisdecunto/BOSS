@@ -1,6 +1,6 @@
 """Pictures and videos of the benchmarks, drawn from the fields of the last run in work/.
 python media/draw.py [case ...]     writes benchmarks/<case>/media/: <name>.mp4 (video), <name>.png (picture), <name>.gif (small preview for the README)
-Run the benchmark first: python osss.py run CASE. Needs numpy, scipy, matplotlib and ffmpeg (all in envs/fenicsx.yml). Where an experiment exists, the measurement is drawn on top."""
+Run the benchmark first: python boss.py run CASE. Needs numpy, scipy, matplotlib and ffmpeg (all in envs/fenicsx.yml). Where an experiment exists, the measurement is drawn on top."""
 import csv, json, os, re, subprocess, sys
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt, numpy as np
@@ -221,6 +221,22 @@ def soft_contact_friction():
     film.add(fig, 15); film.close()
 
 
+def melting_wax():
+    import glob
+    from matplotlib.tri import Triangulation as Tr
+    d = np.load(f"{W}melting_wax/fenicsx/fields_melt_112_0.5_0.002_1e-14_0.01.npz"); M = [(float(q["time"]), float(q["y"]), float(q["x"])) for q in table("melting_wax/data/front_okada1984.csv")]; fig, ax = plt.subplots(1, 2, figsize=(9, 4.6), constrained_layout=True, sharey=True); film = Film("melting_wax", "melting"); X, xy, y = d["x"], d["xy"], d["y"]; tri = Tr(xy[:, 0], xy[:, 1]); top = d["s"].max(); N = len(d["t"]); mm = 15
+    for j in range(N):
+        t, T, f = d["t"][j], d["T"][j], np.r_[d["f"][j]]; s = np.array(d["s"][j]); solid = xy[:, 0] > np.interp(xy[:, 1], y, f)
+        for k, x in enumerate(ax):
+            x.clear(); im = x.pcolormesh(X*mm, y*mm, T, cmap=HEAT, vmin=0, vmax=1, shading="gouraud") if k == 0 else x.tripcolor(Tr(xy[:, 0]*mm, xy[:, 1]*mm, tri.triangles), np.where(solid, 0, s), cmap=FLOW, vmin=0, vmax=top, shading="gouraud"); x.fill_betweenx(y*mm, f*mm, mm, color="#E7ECEE"); x.plot(f*mm, y*mm, color=INK, lw=1.8)
+            for q in (40, 79):
+                if t >= q-1e-6: P = np.array([(a[2], a[1]) for a in M if a[0] == q])*mm; x.plot(P[:, 0], P[:, 1], "o", mfc="none", mec=ACC if k else MAIN, ms=5, alpha=1 if q == 79 or t < 60 else .45); k == 0 and x.text(P[-1, 0], 15.25, f"measured, {q*22.5/60:.0f} min", ha="center", color=MAIN, fontsize=9)
+            x.set_xlim(0, mm); x.set_ylim(0, mm); x.set_aspect("equal"); x.set_xlabel("mm"); x.set_xticks([0, 5, 10, 15]); x.set_yticks([0, 5, 10, 15]); x.text(14.5, .8, "solid wax", ha="right", color=MUTED)
+            if j == 0: fig.colorbar(im, ax=x, shrink=.75, label=("Temperature, 0 = melting point", "Flow speed of the melt")[k])
+        fig.suptitle(f"Wax melts from the hot left wall, FEniCSx against the experiment of Okada (1984)          {t*22.5/60:4.1f} min", x=.01, ha="left", fontsize=11.5); film.add(fig, 2)
+    film.add(fig, 25); film.close(fig)
+
+
 def own(case, tool, src, name):                             # videos that the script of the benchmark draws itself
     def go():
         import shutil
@@ -231,7 +247,7 @@ def own(case, tool, src, name):                             # videos that the sc
     return go
 
 
-ALL = {f.__name__: f for f in (dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction)}
+ALL = {f.__name__: f for f in (dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax)}
 ALL.update(cylinder_vortices=own("cylinder_vortices", "fenicsx", "cylinder_cylinder", "vortices"), flag_flapping=own("flag_flapping", "fenicsx", "flag_fsi2_neo", "flag"), bubble_hysing2009=own("bubble_hysing2009", "fenicsx", "bubble_bubble", "bubble"), convection_cavity=own("convection_cavity", "fenicsx", "cavity_cavity", "convection"), thread_anna2001=own("thread_anna2001", "fenicsx", "thread_anna_pre8", "thread"))
 if __name__ == "__main__":
     bad = False

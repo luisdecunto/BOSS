@@ -1,5 +1,5 @@
 """code_aster, shell with very large rotation: a flat strip bent into a full circle by an end moment. Exact: M = 2 pi E I / L closes the circle."""
-import os, sys; sys.path.insert(0, os.environ["OSSS_LIB"])
+import os, sys; sys.path.insert(0, os.environ["BOSS_LIB"])
 from aster_common import *
 import math
 E, L, h = 1.2e6, 10., .1; M = 2*math.pi*E*h**3/12/L; m0 = groups(mesh("strip"+N), "W", "E", "P10"); m = CREA_MAILLAGE(MAILLAGE=m0, MODI_MAILLE=_F(TOUT="OUI", OPTION="QUAD8_9")); mo = AFFE_MODELE(MAILLAGE=m, AFFE=_F(TOUT="OUI", PHENOMENE="MECANIQUE", MODELISATION="COQUE_3D"))

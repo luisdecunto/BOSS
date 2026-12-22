@@ -1,6 +1,6 @@
 """Write generated.tex (tables, numbers, one section per benchmark) from the case files and stored results, then build report.pdf."""
 import os, re, subprocess, sys
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [R, R+"/report"]; import osss, figures
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [R, R+"/report"]; import boss, figures
 NAME = dict(fenicsx="FEniCSx", getfem="GetFEM", code_aster=r"code\_aster", openfoam="OpenFOAM", mfem="MFEM", precice="preCICE"); AREAS = ["Flow and heat", "Free surfaces", "Complex liquids", "Fluid and structure together", "Structures", "Metals and cracks", "Contact", "Electromagnetics", "Coupling of tools", "Performance", "Against experiments"]
 KIND = {"exact": "exact solution", "published calculation": "published calculation", "experiment": "experiment", "other tool": "another tool"}; FIG = {"impact_wilkins1973", "dambreak_martin1952", "bubble_bhaga1981", "thread_anna2001", "beam_bending"}
 def tex(s):
@@ -16,9 +16,9 @@ def pct(d, signed=True):
     if a == 0: return "inside" if signed else r"0\,\%"
     if a < 1e-3: return rf"$<$0.001\,\%"
     s = f"{a:.2g}" if a < 9.95 else f"{a:.0f}"; return (("$+$" if d > 0 else "$-$") if signed else "")+s+r"\,\%"
-figures.all_figures(); C = sorted((osss.load(x) for x in osss.cases()), key=lambda c: (AREAS.index(c["area"]), c["id"])); out, tot, summ, per = [], dict(ok=0, no=0, miss=0), [], {}
+figures.all_figures(); C = sorted((boss.load(x) for x in boss.cases()), key=lambda c: (AREAS.index(c["area"]), c["id"])); out, tot, summ, per = [], dict(ok=0, no=0, miss=0), [], {}
 for c in C:
-    E = [(k, osss.evaluate(c, k)) for k in c["checks"]]
+    E = [(k, boss.evaluate(c, k)) for k in c["checks"]]
     for k, e in E:
         tot["ok" if e["ok"] else "miss" if e["ok"] is None else "no"] += 1; p = per.setdefault(k["tool"], dict(cases=set(), ok=0, n=0, fail=0)); p["cases"].add(c["id"])
         if e["ok"] is not None: p["n"] += 1; p["ok"] += e["ok"]
@@ -37,7 +37,7 @@ for c in C:
     if c.get("failures"): s.append(r"\textbf{What failed}\begin{itemize}"+"".join(rf"\item {NAME[f['tool']]}: {tex(f['what'])}" for f in c["failures"])+r"\end{itemize}")
     if c.get("notes"): s.append(r"\textbf{Keep in mind}\begin{itemize}"+"".join(rf"\item {tex(n)}" for n in c["notes"])+r"\end{itemize}")
     out.append((c["area"], "\n".join(s)))
-assert all(e["ok"] for c in C if c["compared_with"] in ("exact", "published calculation") for k in c["checks"] for e in [osss.evaluate(c, k)] if e["ok"] is not None), "report.tex says that every number against exact and published values agrees: change that sentence"
+assert all(e["ok"] for c in C if c["compared_with"] in ("exact", "published calculation") for k in c["checks"] for e in [boss.evaluate(c, k)] if e["ok"] is not None), "report.tex says that every number against exact and published values agrees: change that sentence"
 g = open(R+"/report/generated.tex", "w"); nf = sum(len(c.get("failures", [])) for c in C); kinds = {k: sum(c["compared_with"] == k for c in C) for k in KIND}
 for k, v in dict(nCases=len(C), nTools=len(per), nOk=tot["ok"], nOut=tot["no"], nChecks=tot["ok"]+tot["no"], nFail=nf, nExact=kinds["exact"], nPub=kinds["published calculation"], nExp=kinds["experiment"], nOther=kinds["other tool"]).items(): g.write(rf"\newcommand{{\{k}}}{{{v}}}"+"\n")
 g.write("\\newcommand{\\summaryrows}{"+"\n".join(summ)+"}\n\\newcommand{\\toolrows}{"+"\n".join(rf"{NAME[t]} & {len(p['cases'])} & {p['ok']} of {p['n']} & {p['fail']} \\" for t, p in sorted(per.items(), key=lambda q: -len(q[1]["cases"])))+"}\n\\newcommand{\\benchmarks}{\n")

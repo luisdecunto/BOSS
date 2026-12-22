@@ -1,5 +1,5 @@
 """code_aster, thick tube (radii 1, 2). a) Collapse pressure of a perfectly plastic tube, exact 2/sqrt(3) sy ln 2. b) Thermal stress of a tube hot inside, exact."""
-import os, sys; sys.path.insert(0, os.environ["OSSS_LIB"])
+import os, sys; sys.path.insert(0, os.environ["BOSS_LIB"])
 from aster_common import *
 import math
 E, nu, sy, al, dT = 2.1e11, .3, 2.5e8, 1.2e-5, 100.; m = groups(mesh("tube"+N), "W", "E", "S", "N", "P00", "P10"); mo = AFFE_MODELE(MAILLAGE=m, AFFE=_F(TOUT="OUI", PHENOMENE="MECANIQUE", MODELISATION="AXIS_SI")); mat = DEFI_MATERIAU(ELAS=_F(E=E, NU=nu, ALPHA=al), ECRO_LINE=_F(D_SIGM_EPSI=0., SY=sy), THER=_F(LAMBDA=50., RHO_CP=3.6e6)); cm = AFFE_MATERIAU(MAILLAGE=m, AFFE=_F(TOUT="OUI", MATER=mat))

@@ -1,4 +1,4 @@
-name: osss-openfoam
+name: boss-openfoam
 channels: [conda-forge]
 dependencies:
   - openfoam=2412

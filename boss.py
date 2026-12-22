@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""OSSS: run and check the benchmarks.
+"""BOSS: run and check the benchmarks.
 
-python osss.py list                       all benchmarks and their state
-python osss.py run CASE [TOOL] [--keep]   run a benchmark in work/CASE/TOOL (--keep: copy the results into the repository)
-python osss.py check [CASE] [--work]      compare the stored results (or the last run in work/) with the reference values
-python osss.py media [CASE]               draw the pictures and videos of the last run in work/
-python osss.py report                     write the tables and figures of the PDF, then build it
+python boss.py list                       all benchmarks and their state
+python boss.py run CASE [TOOL] [--keep]   run a benchmark in work/CASE/TOOL (--keep: copy the results into the repository)
+python boss.py check [CASE] [--work]      compare the stored results (or the last run in work/) with the reference values
+python boss.py media [CASE]               draw the pictures and videos of the last run in work/
+python boss.py report                     write the tables and figures of the PDF, then build it
 
 Needs Python 3.10+, PyYAML, NumPy; the report also needs Matplotlib and LaTeX. Tools are started as set in tools.yaml (tools.local.yaml overrides it).
 """
@@ -46,7 +46,7 @@ def run(case, only=None, keep=False):
         w = f"{ROOT}/work/{case}/{tool}"; shutil.rmtree(w, ignore_errors=True); shutil.copytree(f"{B}/{case}/{tool}", w, ignore=shutil.ignore_patterns("results"))
         for f in os.listdir(f"{B}/{case}"):
             if f.endswith(".py"): shutil.copy(f"{B}/{case}/{f}", w)
-        env = dict(os.environ, OSSS_LIB=f"{ROOT}/lib", OSSS_DATA=f"{B}/{case}/data", OSSS_OUT=w, HERE=w, OMP_NUM_THREADS="1", MPLBACKEND="Agg"); start = time.time(); log = open(w+"/run.log", "w")
+        env = dict(os.environ, BOSS_LIB=f"{ROOT}/lib", BOSS_DATA=f"{B}/{case}/data", BOSS_OUT=w, HERE=w, OMP_NUM_THREADS="1", MPLBACKEND="Agg"); start = time.time(); log = open(w+"/run.log", "w")
         def go(step):
             t, cmd = next(iter(step.items())) if isinstance(step, dict) else (tool, step); print(f"[{case}/{tool}] {t}: {cmd}", flush=True)
             return subprocess.Popen(T[t].split()+["bash", "-c", cmd], cwd=w, env=env, stdout=log, stderr=subprocess.STDOUT)
@@ -83,6 +83,6 @@ if __name__ == "__main__":
         for x in cases(): c = load(x); print(f"{x:<28} {c['title']:<58} {', '.join(c['runs'])}")
     elif cmd == "run" and len(a) > 1: sys.exit(0 if run(a[1], a[2] if len(a) > 2 else None, "--keep" in o) else 1)
     elif cmd == "check": n = check(a[1:] or cases(), "--work" in o); sys.exit(0)
-    elif cmd == "media": sys.exit(subprocess.call(tools()["fenicsx"].split()+["python", f"{ROOT}/media/draw.py"]+a[1:]))
+    elif cmd == "media": q = subprocess.call(tools()["fenicsx"].split()+["python", f"{ROOT}/media/draw.py"]+a[1:]); subprocess.call([sys.executable, f"{ROOT}/media/gallery.py"]); sys.exit(q)
     elif cmd == "report": sys.exit(subprocess.call([sys.executable, f"{ROOT}/report/build.py"]))
     else: print(__doc__)

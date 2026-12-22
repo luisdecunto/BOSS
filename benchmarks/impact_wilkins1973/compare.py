@@ -1,7 +1,7 @@
 """Collect the shots of this folder and compare the length after the impact with the measurement. Writes summary.json."""
 import csv, glob, json, os
 shots, metals = [], {}
-for q in csv.DictReader(l for l in open(os.path.join(os.environ["OSSS_DATA"], "impact.csv")) if l[0] != "#"):
+for q in csv.DictReader(l for l in open(os.path.join(os.environ["BOSS_DATA"], "impact.csv")) if l[0] != "#"):
     k = list(q.values()); f = glob.glob(f"impact*_{k[0]}_{k[1]}_{k[2]}_*.json"); d = json.load(open(f[0])) if f else {}; v = d.get("ratio"); m = float(k[3])
     if v is None and not f and not os.path.exists(f"log_{k[0]}_{k[2]}.txt") and not os.path.exists(f"log_{k[0]}_{k[1]}_{k[2]}.txt"): continue      # not attempted
     good = v is not None and .1 < v < 1.02 and d.get("status", "completed") == "completed" and v < 1.02*d.get("ratio_min", v)      # a real bar springs back by less than 1 %; a sudden jump means that the mesh folded

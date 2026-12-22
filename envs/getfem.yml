@@ -1,4 +1,4 @@
-name: osss-getfem
+name: boss-getfem
 channels: [conda-forge]
 dependencies:
   - python=3.14

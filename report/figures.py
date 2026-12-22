@@ -2,8 +2,8 @@
 import csv, json, os, sys
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt, numpy as np
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, R); import osss
-B = osss.B; BLUE, ORANGE, AQUA, VIOLET, INK, MUTED = "#257de0", "#f47230", "#00b894", "#8a5cc9", "#191919", "#666666"
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, R); import boss
+B = boss.B; BLUE, ORANGE, AQUA, VIOLET, INK, MUTED = "#257de0", "#f47230", "#00b894", "#8a5cc9", "#191919", "#666666"
 plt.rcParams.update({"font.family": "sans-serif", "font.size": 9, "axes.edgecolor": "#cccccc", "axes.labelcolor": MUTED, "xtick.color": MUTED, "ytick.color": MUTED, "text.color": INK, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": "#eeeeee", "axes.axisbelow": True, "axes.titlesize": 10, "axes.titlelocation": "left", "legend.frameon": False, "legend.fontsize": 8, "pdf.fonttype": 42})
 rd = lambda f: list(csv.DictReader(l for l in open(f"{B}/{f}") if l[0] != "#")); J = lambda c, t, f: json.load(open(f"{B}/{c}/{t}/results/{f}.json")); has = lambda c, t, f: os.path.exists(f"{B}/{c}/{t}/results/{f}.json")
 def out(fig, name): os.makedirs(f"{R}/report/figures", exist_ok=True); fig.savefig(f"{R}/report/figures/{name}.pdf"); plt.close(fig)
@@ -12,15 +12,15 @@ def out(fig, name): os.makedirs(f"{R}/report/figures", exist_ok=True); fig.savef
 def overview():
     """Largest difference of every benchmark and tool, against the limit of its kind."""
     rows = {}
-    for x in osss.cases():
-        c = osss.load(x)
+    for x in boss.cases():
+        c = boss.load(x)
         for k in c["checks"]:
-            e = osss.evaluate(c, k)
+            e = boss.evaluate(c, k)
             if e["value"] is not None: rows.setdefault((c["compared_with"], c["title"]), {}).setdefault(k["tool"], []).append(abs(e["diff"]))
     kinds = ["exact", "published calculation", "other tool", "experiment"]; mk = dict(fenicsx=("o", BLUE, "FEniCSx"), code_aster=("s", ORANGE, "code_aster"), openfoam=("^", AQUA, "OpenFOAM"), getfem=("D", VIOLET, "GetFEM"), mfem=("v", INK, "MFEM"), precice=("P", MUTED, "preCICE"))
     G = [[k for k in rows if k[0] == q] for q in kinds]; fig, ax = plt.subplots(4, 1, figsize=(6.5, 5.75), sharex=True, constrained_layout=True, gridspec_kw=dict(height_ratios=[len(g)+.6 for g in G]))
     for a, q, g in zip(ax, kinds, G):
-        a.axvspan(100*osss.LIMIT[q], 200, color="#f6f6f6", lw=0); a.axvline(100*osss.LIMIT[q], color=MUTED, lw=1)
+        a.axvspan(100*boss.LIMIT[q], 200, color="#f6f6f6", lw=0); a.axvline(100*boss.LIMIT[q], color=MUTED, lw=1)
         for i, k in enumerate(g):
             for t, d in rows[k].items(): m, col, _ = mk[t]; a.plot(max(100*max(d), 1.2e-3), i, m, color=col, ms=7, mec="white", mew=.8)
         a.set_yticks(range(len(g)), [k[1] for k in g], color=INK, fontsize=8); a.set_ylim(len(g)-.4, -.6); a.set_xscale("log"); a.set_xlim(1e-3, 150); a.set_title(dict(exact="Exact solution (limit 1 %)", experiment="Experiment (limit 10 %)").get(q, "Published calculation (limit 5 %)" if q[0] == "p" else "Another tool (limit 1 %)"), fontsize=9)
