@@ -1,10 +1,7 @@
 # Status
 
 ## Run again from this repository (22 December 2026)
-All benchmarks except those in the next list. The results in `results/` come from these runs.
-
-## Stored results from the earlier work, not yet run again from here
-- `thread_anna2001`: the polymer runs (20 to 40 min each). The oil thread was run again.
+All benchmarks, including the long polymer runs (100 min in total). They gave the same numbers as before; the results in `results/` come from these runs.
 
 ## Install test (22 December 2026)
 Fresh copy of the repository, all seven environments created from `envs/`, one or more benchmarks run in each: `cavity_resonance` (MFEM), `pores_sangani1982` and `viscoelastic_cylinder` (FEniCSx), `crack_centre` and `plate_vibration_buckling` (code_aster), `sloshing_tank` (OpenFOAM), `soft_contact_friction` (GetFEM), `coupled_heat` (preCICE). All give the stored results.
