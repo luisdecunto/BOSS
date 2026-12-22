@@ -1,0 +1,18 @@
+title: Liquid draining through foam
+area: Complex liquids
+about: Liquid runs down between the bubbles of a foam, driven by gravity and held back by suction. First a wet front moves down into dry foam, then a column comes to rest on its liquid.
+compared_with: exact
+references: [verbist1996]
+runs:
+  fenicsx: {steps: [python foam.py 100 .04, python foam.py 400 .01], results: ["foam_*.json"], cost: "801 unknowns in 1D, 3 s"}
+  getfem: {steps: [python foam.py 100 .04, python foam.py 400 .01], results: ["foam_*.json"], cost: "801 unknowns in 1D, 18 s"}
+checks:
+  - {quantity: "Distance covered by the wet front", tool: fenicsx, value: "r('foam_400')['front_error']", error: true, source: "Exact travelling front"}
+  - {quantity: "Largest error in the front", tool: fenicsx, value: "r('foam_400')['front_profile_error']", error: true, source: "Exact travelling front"}
+  - {quantity: "Largest error at rest", tool: fenicsx, value: "r('foam_400')['rest_profile_error']", error: true, source: "Exact balance of gravity and suction"}
+  - {quantity: "Distance covered by the wet front", tool: getfem, value: "r('foam_400')['front_error']", error: true, source: "Exact travelling front"}
+  - {quantity: "Largest error in the front", tool: getfem, value: "r('foam_400')['front_profile_error']", error: true, source: "Exact travelling front"}
+  - {quantity: "Largest error at rest", tool: getfem, value: "r('foam_400')['rest_profile_error']", error: true, source: "Exact balance of gravity and suction"}
+notes:
+  - The equation contains the square root of the liquid content, which is zero in dry foam. With a plain cut-off below zero, Newton's method in FEniCSx stopped on some grids; a smooth square root solved it.
+  - The bubbles are not resolved; the foam is an average material. In one dimension.

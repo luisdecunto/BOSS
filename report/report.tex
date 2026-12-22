@@ -16,7 +16,7 @@
 \begin{itemize}
 \item \nOk{} of \nChecks{} compared numbers agree with their reference; \nOut{} do not.
 \item \nFail{} further attempts did not finish or gave impossible results. They are described with their benchmark.
-\item Against exact solutions and published calculations every compared number agrees. The differences appear against experiments, above all for thinning threads and for diffuse-interface bubbles.
+\item Every number compared with an exact solution agrees, and all but one of those compared with a published calculation. The other differences appear against experiments: rising foam, thinning threads and bubbles.
 \end{itemize}
 
 \begin{center}\includegraphics{figures/overview.pdf}\end{center}
@@ -64,7 +64,7 @@ The counts do not rank the tools: each was given the problems it is known for, a
 Everything is in the repository: \texttt{python boss.py run <benchmark>} runs one benchmark, \texttt{python boss.py check} compares, \texttt{python boss.py report} builds this document. The versions used are in \texttt{envs/}. All runs used one processor core per simulation on a cloud machine with 15\,GB of memory. Run times were taken once and change with the load of the machine.
 
 \section{Not covered yet}
-Turbulence, melting of metals, crack growth and fatigue in metals, contact in 3D, magnetic forces, compressible flow and shock waves, large models on many cores or GPUs. MFEM's shock-wave code (Laghos) with the Sedov blast, which has an exact solution, is the next candidate.
+Turbulence, swarms of many bubbles and foam with every bubble resolved, melting of metals, crack growth and fatigue in metals, contact in 3D, magnetic forces, compressible flow and shock waves, large models on many cores or GPUs. MFEM's shock-wave code (Laghos) with the Sedov blast, which has an exact solution, is the next candidate.
 
 \bibliographystyle{plainnat}\bibliography{references}
 \end{document}

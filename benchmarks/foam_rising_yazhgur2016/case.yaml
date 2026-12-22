@@ -1,0 +1,21 @@
+title: Foam that forms and rises
+area: Against experiments
+about: Gas is blown into soapy water. The bubbles pack into a foam that climbs a column of 30 cm, while liquid drains back through it. The liquid content of the foam was measured at eight heights, for three runs.
+compared_with: experiment
+references: [yazhgur2016]
+runs:
+  fenicsx: {steps: [{together: [python rise.py 80 .3, python rise.py 160 3]}, python compare.py], results: ["rise_*.json", compare.json], cost: "160 cells in 1D, 3 s per run"}
+checks:
+  - {quantity: "Column of 3 m, soap, 10 ml/min", tool: fenicsx, compared_with: published calculation, value: "r('compare')['SDS12_10']['tall_against_paper']", error: true, source: "Yazhgur et al., lines in Fig. 3, 4, 5 (read by us)"}
+  - {quantity: "Column of 3 m, soap, 30 ml/min", tool: fenicsx, compared_with: published calculation, value: "r('compare')['SDS12_30']['tall_against_paper']", error: true, source: "Yazhgur et al., lines in Fig. 3, 4, 5 (read by us)"}
+  - {quantity: "Column of 3 m, soap with dodecanol", tool: fenicsx, compared_with: published calculation, value: "r('compare')['SDS12_DOH3_10']['tall_against_paper']", error: true, source: "Yazhgur et al., lines in Fig. 3, 4, 5 (read by us)"}
+  - {quantity: "Real column, soap, 10 ml/min", tool: fenicsx, value: "r('compare')['SDS12_10']['real_against_experiment']", error: true, source: "Yazhgur et al., points in Fig. 3, 4, 5 (read by us)"}
+  - {quantity: "Real column, soap, 30 ml/min", tool: fenicsx, value: "r('compare')['SDS12_30']['real_against_experiment']", error: true, source: "Yazhgur et al., points in Fig. 3, 4, 5 (read by us)"}
+  - {quantity: "Real column, soap with dodecanol", tool: fenicsx, value: "r('compare')['SDS12_DOH3_10']['real_against_experiment']", error: true, source: "Yazhgur et al., points in Fig. 3, 4, 5 (read by us)"}
+notes:
+  - Nothing is fitted. Bubble size, gas flow, surface tension and the laws for permeability and suction are those of the paper; density and viscosity are those of water at 20 degrees.
+  - The difference from the experiment comes from the model more than from the solver. The formula of the paper, which assumes a very long column, is as far from the points (22 to 27 %). Both give too little liquid near the bottom.
+  - Bubbles are not resolved. The model follows the average liquid content over the height, bubbles have one size and do not burst.
+  - In the real column the foam is still climbing when it reaches the top, and it is drier there than the long-column formula says (by up to 60 % at 30 ml/min). In a column of 3 m the two agree.
+  - With rigid bubble surfaces the error is 66 %. So the paper's main conclusion, mobile surfaces, holds here too.
+  - The 9 % difference from the paper's line for soap with dodecanol is not explained.

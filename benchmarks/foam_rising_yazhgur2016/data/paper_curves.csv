@@ -1,0 +1,16 @@
+# Liquid content calculated in the paper for a very long column, mobile bubble surfaces, equal bubbles. Yazhgur et al. (2016), doi:10.1039/c5sm01886b
+# Read by us from the lines in figures 3, 4 (R = 558 um) and 5; reading error about 0.0001
+run,z_m,liquid
+SDS12_10,0.05,0.00811
+SDS12_10,0.06,0.00642
+SDS12_10,0.10,0.00349
+SDS12_10,0.15,0.00225
+SDS12_30,0.03,0.02361
+SDS12_30,0.05,0.01505
+SDS12_30,0.06,0.01299
+SDS12_30,0.10,0.00928
+SDS12_30,0.15,0.00773
+SDS12_DOH3_10,0.05,0.00559
+SDS12_DOH3_10,0.06,0.00439
+SDS12_DOH3_10,0.10,0.00236
+SDS12_DOH3_10,0.15,0.00161

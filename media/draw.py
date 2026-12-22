@@ -237,6 +237,28 @@ def melting_wax():
     film.add(fig, 25); film.close(fig)
 
 
+def foam_drainage():
+    sys.path.insert(0, R+"/benchmarks/foam_drainage"); import exact
+    d = np.load(f"{W}foam_drainage/fenicsx/fields_foam.npz"); fig, (x, y) = plt.subplots(1, 2, figsize=(8.4, 5), constrained_layout=True, gridspec_kw=dict(width_ratios=[1, 3])); film = Film("foam_drainage", "drainage"); X = d["x"]; im = None
+    for j, t in enumerate(d["t"]):
+        a = d["a"][j]; x.clear(); y.clear(); im = x.imshow(np.repeat(np.interp(np.linspace(0, 20, 400), X, a)[:, None], 60, 1), extent=(0, 3, 20, 0), cmap=WATER, vmin=0, vmax=1.15, aspect="auto"); x.set_xticks([]); x.set_ylabel("Depth"); x.set_title("Foam column"); y.plot(exact.front(X, t), X, color=ACC, lw=7, alpha=.45, label="Exact"); y.plot(a, X, color=MAIN, lw=2, label="FEniCSx"); y.set_xlim(-.03, 1.1); y.set_ylim(20, 0); y.set_xlabel("Liquid content (scaled)"); y.legend(loc="lower right"); y.set_title(f"Liquid runs down into dry foam          time {t:4.1f}"); film.add(fig)
+    film.add(fig, 20); film.close(fig)
+
+
+def foam_rising_yazhgur2016():
+    from matplotlib.colors import LogNorm
+    d = np.load(f"{W}foam_rising_yazhgur2016/fenicsx/fields_rise_0.3.npz"); D = table("foam_rising_yazhgur2016/data/measured.csv"); N = (("SDS12_10", "Soap\n10 ml/min", MAIN), ("SDS12_30", "Soap\n30 ml/min", ACC), ("SDS12_DOH3_10", "With dodecanol\n10 ml/min", "#7B5EA7")); fig = plt.figure(figsize=(9.4, 5.6), constrained_layout=True); g = fig.add_gridspec(1, 5, width_ratios=[1, 1, 1, .25, 4.4]); A = [fig.add_subplot(g[i]) for i in range(3)]; cb = fig.add_subplot(g[3]); y = fig.add_subplot(g[4]); film = Film("foam_rising_yazhgur2016", "rising"); LIQ = LSC.from_list("liq", ["#FFFFFF", "#D6E7EA", "#7DB6BC", "#0B6E7F", "#0A3A47"]); norm = LogNorm(.0008, .26); T = max(d[n+"_t"][-1] for n, _, _ in N); zz = np.linspace(0, .3, 600)
+    for j, t in enumerate(np.linspace(0, T, 130)):
+        y.clear()
+        for x, (n, l, c) in zip(A, N):
+            k = min(np.searchsorted(d[n+"_t"], t), len(d[n+"_t"])-1); h, e = float(d[n+"_h"][k]), d[n+"_e"][k]; v = np.interp(zz, d[n+"_x"]*h, e); v[zz > h] = np.nan; x.clear(); im = x.imshow(np.repeat(v[:, None], 40, 1), origin="lower", extent=(0, 2.5, 0, 30), cmap=LIQ, norm=norm, aspect="equal"); x.fill_between([0, 2.5], -2, 0, color="#0A3A47"); x.plot([0, 0, 2.5, 2.5], [30, -2, -2, 30], color=MUTED, lw=1.5); x.plot([0, 2.5], [h*100]*2, color=INK, lw=1); x.set_xlim(-.2, 2.7); x.set_ylim(-2.2, 30.5); x.set_xticks([]); x.set_title(l, fontsize=10, color=c); [s.set_visible(False) for s in x.spines.values()]; x.set_yticks([0, 10, 20, 30] if x is A[0] else [])
+            y.plot(100*e, d[n+"_x"]*h*100, color=c, lw=2.2); M = np.array([(100*float(q["liquid"]), 100*float(q["z_m"])) for q in D if q["run"] == n]); y.plot(M[:, 0], M[:, 1], "o", mfc="white", mec=c, ms=6, mew=1.6)
+        A[0].set_ylabel("Height [cm]"); y.plot([], [], color=MUTED, lw=2.2, label="FEniCSx"); y.plot([], [], "o", mfc="white", mec=MUTED, mew=1.6, label="Measured (steady foam)"); y.set_xscale("log"); y.set_xlim(.05, 30); y.set_ylim(0, 30); y.set_xticks([.1, 1, 10], ["0.1", "1", "10"]); y.set_xlabel("Liquid in the foam [%]"); y.legend(loc="upper right"); fig.suptitle(f"Foam forms at the bottom, climbs and drains          {t/60:4.1f} min", x=.01, ha="left", fontsize=12)
+        if j == 0: fig.colorbar(im, cax=cb); cb.set_yticks([.001, .01, .1], ["0.1 %", "1 %", "10 %"])
+        film.add(fig)
+    film.add(fig, 25); film.close(fig)
+
+
 def own(case, tool, src, name):                             # videos that the script of the benchmark draws itself
     def go():
         import shutil
@@ -247,7 +269,7 @@ def own(case, tool, src, name):                             # videos that the sc
     return go
 
 
-ALL = {f.__name__: f for f in (dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax)}
+ALL = {f.__name__: f for f in (dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016)}
 ALL.update(cylinder_vortices=own("cylinder_vortices", "fenicsx", "cylinder_cylinder", "vortices"), flag_flapping=own("flag_flapping", "fenicsx", "flag_fsi2_neo", "flag"), bubble_hysing2009=own("bubble_hysing2009", "fenicsx", "bubble_bubble", "bubble"), convection_cavity=own("convection_cavity", "fenicsx", "cavity_cavity", "convection"), thread_anna2001=own("thread_anna2001", "fenicsx", "thread_anna_pre8", "thread"))
 if __name__ == "__main__":
     bad = False

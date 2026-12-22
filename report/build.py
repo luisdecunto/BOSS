@@ -37,7 +37,7 @@ for c in C:
     if c.get("failures"): s.append(r"\textbf{What failed}\begin{itemize}"+"".join(rf"\item {NAME[f['tool']]}: {tex(f['what'])}" for f in c["failures"])+r"\end{itemize}")
     if c.get("notes"): s.append(r"\textbf{Keep in mind}\begin{itemize}"+"".join(rf"\item {tex(n)}" for n in c["notes"])+r"\end{itemize}")
     out.append((c["area"], "\n".join(s)))
-assert all(e["ok"] for c in C if c["compared_with"] in ("exact", "published calculation") for k in c["checks"] for e in [boss.evaluate(c, k)] if e["ok"] is not None), "report.tex says that every number against exact and published values agrees: change that sentence"
+miss = {q: sum(e["ok"] is False for c in C for k in c["checks"] if k.get("compared_with", c["compared_with"]) == q for e in [boss.evaluate(c, k)]) for q in ("exact", "published calculation")}; assert miss == {"exact": 0, "published calculation": 1}, f"report.tex says that all numbers against exact solutions and all but one against published calculations agree, now outside: {miss}. Change that sentence"
 g = open(R+"/report/generated.tex", "w"); nf = sum(len(c.get("failures", [])) for c in C); kinds = {k: sum(c["compared_with"] == k for c in C) for k in KIND}
 for k, v in dict(nCases=len(C), nTools=len(per), nOk=tot["ok"], nOut=tot["no"], nChecks=tot["ok"]+tot["no"], nFail=nf, nExact=kinds["exact"], nPub=kinds["published calculation"], nExp=kinds["experiment"], nOther=kinds["other tool"]).items(): g.write(rf"\newcommand{{\{k}}}{{{v}}}"+"\n")
 g.write("\\newcommand{\\summaryrows}{"+"\n".join(summ)+"}\n\\newcommand{\\toolrows}{"+"\n".join(rf"{NAME[t]} & {len(p['cases'])} & {p['ok']} of {p['n']} & {p['fail']} \\" for t, p in sorted(per.items(), key=lambda q: -len(q[1]["cases"])))+"}\n\\newcommand{\\benchmarks}{\n")

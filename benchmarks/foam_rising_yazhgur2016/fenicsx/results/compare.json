@@ -1,0 +1,21 @@
+{
+ "SDS12_10": {
+  "tall_against_paper": 0.00977594808021262,
+  "real_against_experiment": 0.24492031819260235,
+  "paper_formula_against_experiment": 0.2177763812824461,
+  "amount_error": -0.2328493580215577
+ },
+ "SDS12_30": {
+  "tall_against_paper": 0.015687614697757056,
+  "real_against_experiment": 0.22690778068356526,
+  "paper_formula_against_experiment": 0.2337309356889247,
+  "amount_error": -0.2147429466299401
+ },
+ "SDS12_DOH3_10": {
+  "tall_against_paper": 0.09009752268902055,
+  "real_against_experiment": 0.30664545337037247,
+  "paper_formula_against_experiment": 0.2637053681981286,
+  "amount_error": -0.288572225734689
+ },
+ "rigid_against_experiment": 0.6551003065808794
+}
