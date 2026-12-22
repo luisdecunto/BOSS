@@ -293,10 +293,33 @@ def step_driver1985():
 
 
 def channel_moser1999():
-    c = J(f"{W}channel_moser1999/openfoam/channel.json"); D = R+"/benchmarks/channel_moser1999/data/"; M, Q = np.loadtxt(D+"chan395.means"), np.loadtxt(D+"chan395.reystress"); N = dict(SpalartAllmaras=("Spalart-Allmaras", "#7B5EA7"), kOmegaSST=("k-omega SST", MAIN), LaunderSharmaKE=("Launder-Sharma k-epsilon", "#8A9BA1"), les_WALE=("LES", ACC)); fig, (x, y) = plt.subplots(1, 2, figsize=(9.6, 4.1), constrained_layout=True); x.plot(M[1:, 1], M[1:, 2], "o", mfc="white", mec=INK, ms=5, markevery=6, label="DNS (every eddy resolved)"); y.plot(Q[1:, 1], Q[1:, 2:5].sum(1)/2, "o", mfc="white", mec=INK, ms=5, markevery=6)
+    c = J(f"{W}channel_moser1999/openfoam/channel.json"); D = R+"/benchmarks/channel_moser1999/data/"; M, Q = np.loadtxt(D+"chan395.means"), np.loadtxt(D+"chan395.reystress"); N = dict(SpalartAllmaras=("Spalart-Allmaras", "#7B5EA7"), kOmegaSST=("k-omega SST", MAIN), LaunderSharmaKE=("Launder-Sharma k-epsilon", "#8A9BA1"), les_WALE=("LES, coarse grid", ACC)); fig, (x, y) = plt.subplots(1, 2, figsize=(9.6, 4.1), constrained_layout=True); x.plot(M[1:, 1], M[1:, 2], "o", mfc="white", mec=INK, ms=5, markevery=6, label="DNS (every eddy resolved)"); y.plot(Q[1:, 1], Q[1:, 2:5].sum(1)/2, "o", mfc="white", mec=INK, ms=5, markevery=6)
     for k, (n, col) in N.items():
         if k in c: x.plot(np.array(c[k]["y"])*392.24, c[k]["u"], color=col, lw=2, label=n); c[k]["k"] and y.plot(np.array(c[k]["y"])*392.24, c[k]["k"], color=col, lw=2)
-    x.set_xscale("log"); x.set_xlim(.4, 400); x.set_ylim(0, 22); x.set_xlabel("Distance from the wall (wall units)"); x.set_ylabel("Mean speed / friction velocity"); x.legend(fontsize=9); x.set_title("Mean speed: most models are right"); y.set_xscale("log"); y.set_xlim(.4, 400); y.set_ylim(0, 6); y.set_xlabel("Distance from the wall (wall units)"); y.set_ylabel("Energy of the fluctuations"); y.set_title("Fluctuations: averaged models miss the peak"); picture("channel_moser1999", "profiles", fig)
+    x.set_xscale("log"); x.set_xlim(.4, 400); x.set_ylim(0, 22); x.set_xlabel("Distance from the wall (wall units)"); x.set_ylabel("Mean speed / friction velocity"); x.legend(fontsize=9); x.set_title("Mean speed"); y.set_xscale("log"); y.set_xlim(.4, 400); y.set_ylim(0, 6.8); y.set_xlabel("Distance from the wall (wall units)"); y.set_ylabel("Energy of the fluctuations"); y.set_title("Fluctuations near the wall"); picture("channel_moser1999", "profiles", fig)
+
+
+def creep_tube():
+    sys.path.insert(0, R+"/benchmarks/creep_tube"); import creep_exact as ex
+    d = J(f"{W}creep_tube/fenicsx/creep_20.json"); c = J(f"{W}creep_tube/code_aster/creep_20.json"); fig, (x, y) = plt.subplots(1, 2, figsize=(9.2, 4.5), constrained_layout=True, gridspec_kw=dict(width_ratios=[1, 1.25])); film = Film("creep_tube", "creep"); r, t = np.array(d["r"]), np.array(d["t"]); g = np.linspace(1, 2, 200); th = np.linspace(0, 2*np.pi, 181); rr = np.linspace(1, 2, 60); X, Y = rr[:, None]*np.cos(th), rr[:, None]*np.sin(th); T = np.r_[0, np.geomspace(1e-3, 1, 89)]*t[-1]; H = np.array(d["hoop"])
+    for j, q in enumerate(T):
+        h = np.array([np.interp(q, t, H[:, k]) for k in range(len(r))]); x.clear(); y.clear(); im = x.pcolormesh(X, Y, np.interp(rr, r, h)[:, None]*np.ones(len(th)), cmap=HEAT, vmin=60, vmax=170, shading="gouraud"); x.set_aspect("equal"); x.set_axis_off(); x.text(0, 0, "pressure", ha="center", va="center", color=MUTED); x.set_title("Hoop stress in the wall")
+        y.plot(g, ex.lame_t(g), color="#B9C2C6", lw=5, alpha=.7, label="Exact at the start (elastic)"); y.plot(g, ex.st(g), color=ACC, lw=6, alpha=.45, label="Exact after a long time"); y.plot(r, h, color=MAIN, lw=2.2, label="FEniCSx"); k = min(range(len(c["t"])), key=lambda k: abs(np.log((c["t"][k]+1e-9)/(q+1e-9)))); y.plot(c["r"], c["hoop"][k], "o", mfc="white", mec=INK, ms=4, label="code_aster"); y.set_xlim(1, 2); y.set_ylim(55, 185); y.set_xlabel("Radius"); y.set_ylabel("Hoop stress [MPa]"); y.legend(loc="upper center", ncol=2, fontsize=8.5); y.set_title(f"A tube under pressure creeps          {q:5.1f} h")
+        if j == 0: fig.colorbar(im, ax=x, shrink=.7, label="MPa")
+        film.add(fig, 2)
+    film.add(fig, 25); film.close(fig)
+
+
+def contact_hertz():
+    sys.path.insert(0, R+"/benchmarks/contact_hertz"); import hertz_exact as ex
+    D = [(n, c, k, J(f"{W}contact_hertz/{f}.json")) for n, c, k, f in (("GetFEM", MAIN, "o", "getfem/hertz_h2"), ("code_aster", "#7B5EA7", "s", "code_aster/hertz_h2" if os.path.exists(W+"contact_hertz/code_aster/hertz_h2.json") else "code_aster/hertz_h1"))]; fig, ax = plt.subplots(1, 2, figsize=(9.6, 4.3), constrained_layout=True, sharey=True); g = np.linspace(-1.3, 1.3, 2601)
+    for x, k in zip(ax, ("hertz", "mindlin")):
+        d = D[0][3]; P = d[k+"_load"]; Q = d[k+"_force_ratio"]*ex.MU*P; a = ex.half_width(P); p0 = 2*P/np.pi/a; x.plot(g, ex.pressure(g*a, P)/p0, color=ACC, lw=6, alpha=.45, label="Exact pressure"); k == "mindlin" and x.plot(g, ex.shear(g*a, P, Q)/p0/ex.MU, color="#C93F12", lw=6, alpha=.3, label="Exact friction / 0.3")
+        for n, c, m, e in D:
+            P = e[k+"_load"]; a = ex.half_width(P); p0 = 2*P/np.pi/a; q = np.array(e[k+"_x"])/a; x.plot(q, np.array(e[k+"_p"])/p0, m, mfc="white", mec=c, ms=4.5, label=n)
+            if k == "mindlin": x.plot(q, np.abs(e[k+"_q"])/p0/ex.MU, m, color=c, ms=3.2)
+        x.set_xlim(-1.3, 1.3); x.set_ylim(0, 1.35); x.set_xlabel("Position / half width of the contact"); x.legend(fontsize=8.5, loc="upper right", ncol=2)
+    ax[0].set_ylabel("Stress / highest pressure"); ax[0].set_title("Pressed: Hertz"); ax[1].set_title("Then pushed sideways: middle sticks, edges slip"); picture("contact_hertz", "hertz", fig)
 
 
 def own(case, tool, src, name):                             # videos that the script of the benchmark draws itself
@@ -309,7 +332,7 @@ def own(case, tool, src, name):                             # videos that the sc
     return go
 
 
-ALL = {f.__name__: f for f in (dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999)}
+ALL = {f.__name__: f for f in (dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz)}
 ALL.update(cylinder_vortices=own("cylinder_vortices", "fenicsx", "cylinder_cylinder", "vortices"), flag_flapping=own("flag_flapping", "fenicsx", "flag_fsi2_neo", "flag"), bubble_hysing2009=own("bubble_hysing2009", "fenicsx", "bubble_bubble", "bubble"), convection_cavity=own("convection_cavity", "fenicsx", "cavity_cavity", "convection"), thread_anna2001=own("thread_anna2001", "fenicsx", "thread_anna_pre8", "thread"))
 if __name__ == "__main__":
     bad = False

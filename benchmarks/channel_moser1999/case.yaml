@@ -9,8 +9,13 @@ runs:
   openfoam:
     steps: ["for m in kOmegaSST SpalartAllmaras LaunderSharmaKE; do python3 channel.py $m && (cd $m && blockMesh > mesh.log && simpleFoam > run.log); done", bash les.sh WALE, {fenicsx: python read_channel.py}]
     results: [channel.json]
-    cost: "averaged models 10 s each; LES 60k cells, LESCOST"
+    cost: "averaged models 10 s each; LES 60k cells, 40 min"
 checks:
   - {quantity: "Mean speed, Spalart-Allmaras", tool: openfoam, value: "r('channel')['SpalartAllmaras']['profile_error']", error: true, source: "Moser et al., friction Reynolds number 392"}
   - {quantity: "Mean speed, k-omega SST", tool: openfoam, value: "r('channel')['kOmegaSST']['profile_error']", error: true, source: "Moser et al., friction Reynolds number 392"}
   - {quantity: "Mean speed, Launder-Sharma k-epsilon", tool: openfoam, value: "r('channel')['LaunderSharmaKE']['profile_error']", error: true, source: "Moser et al., friction Reynolds number 392"}
+  - {quantity: "Mean speed, LES (60k cells)", tool: openfoam, value: "r('channel')['les_WALE']['profile_error']", error: true, source: "Moser et al., friction Reynolds number 392"}
+notes:
+  - The averaged models are driven by the same pressure, the LES by the same flow rate as the direct simulation. Its friction comes out 10 % too low in terms of the friction velocity.
+  - The LES does worse than the averaged models. Its grid, that of the OpenFOAM tutorial, is too coarse near the wall (cells 35 wall units long and 23 wide). The energy of the fluctuations near the wall is 39 % too high.
+  - The averaged models get the mean speed right but reach only 58 to 68 % of the energy of the fluctuations near the wall. Spalart-Allmaras does not calculate it.

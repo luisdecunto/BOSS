@@ -1,7 +1,7 @@
 title: Foam that forms and rises
 area: Against experiments
 fields: [flow]
-topics: [bubbles and foam]
+topics: [foam, porous media]
 about: Gas is blown into soapy water. The bubbles pack into a foam that climbs a column of 30 cm, while liquid drains back through it. The liquid content of the foam was measured at eight heights, for three runs.
 compared_with: experiment
 references: [yazhgur2016]

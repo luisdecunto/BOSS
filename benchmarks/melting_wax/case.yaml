@@ -1,7 +1,7 @@
 title: Melting wax
 area: Against experiments
 fields: [flow, heat]
-topics: [melting and freezing, convection]
+topics: [laminar flow, convection, melting]
 about: Solid octadecane, a wax, in a box of 1.5 cm is heated from the left. The liquid rises along the hot wall and melts the top faster than the bottom. The position of the melt front was measured at two times.
 compared_with: experiment
 references: [okada1984, zimmerman2021]
@@ -14,7 +14,7 @@ runs:
     results: ["melt_*.json", compare.json]
     cost: "32k unknowns, 1 min; finest run 126k unknowns, 7 min"
 checks:
-  - {quantity: "Melt front without flow", topics: [melting and freezing, conduction], tool: fenicsx, compared_with: exact, value: "r('melt_exact_320_0.125_0.004_1e-12_0.01')['front_top']", reference: "r('melt_exact_320_0.125_0.004_1e-12_0.01')['front_exact']", source: "Exact solution (Neumann) for a half space"}
+  - {quantity: "Melt front without flow", topics: [melting, conduction], tool: fenicsx, compared_with: exact, value: "r('melt_exact_320_0.125_0.004_1e-12_0.01')['front_top']", reference: "r('melt_exact_320_0.125_0.004_1e-12_0.01')['front_exact']", source: "Exact solution (Neumann) for a half space"}
   - {quantity: "Front, strict setting, against the paper", tool: fenicsx, compared_with: published calculation, value: "r('compare')['56_1_0.004_1e-12_0.01']['paper_a_79']", error: true, source: "Zimmerman and Kowalski, Fig. 4 and 5 (read by us)"}
   - {quantity: "Front, loose setting, against the paper", tool: fenicsx, compared_with: published calculation, value: "r('compare')['56_1_0.00875_1e-08_0.01']['paper_b_79']", error: true, source: "Zimmerman and Kowalski, Fig. 4 and 5 (read by us)"}
   - {quantity: "Front against experiment, time 40, finest run", tool: fenicsx, value: "r('compare')['112_0.5_0.002_1e-14_0.01']['experiment_40']", error: true, source: "Okada, points as shown in Fig. 4 of Zimmerman and Kowalski (read by us)"}

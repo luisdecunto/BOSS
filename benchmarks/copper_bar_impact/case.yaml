@@ -1,7 +1,7 @@
 title: Copper bar hitting a wall
 area: Metals and cracks
 fields: [solids]
-topics: [impact, plasticity]
+topics: [plasticity, large deformation, impact]
 about: A copper bar hits a rigid wall at 227 m/s. The foot spreads and the bar gets shorter within 80 microseconds.
 compared_with: published calculation
 references: [mccarty1993]

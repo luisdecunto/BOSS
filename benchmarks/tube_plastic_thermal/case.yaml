@@ -1,7 +1,7 @@
 title: Thick tube, plastic collapse and thermal stress
 area: Metals and cracks
 fields: [solids, heat]
-topics: [plasticity, linear elasticity]
+topics: [plasticity, thermal stress]
 about: Inner pressure at which a thick steel tube yields completely, and the stress in a tube that is hot inside and cold outside.
 compared_with: exact
 references: []

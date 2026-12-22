@@ -1,7 +1,7 @@
 title: Slow flow between cylinders
 area: Flow and heat
 fields: [flow]
-topics: [porous media, laminar flow]
+topics: [laminar flow, porous media]
 about: Very slow flow through a square array of cylinders, a simple model of a porous material. The drag on one cylinder is compared for 10 to 70 % solid.
 compared_with: published calculation
 references: [sangani1982]

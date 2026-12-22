@@ -1,7 +1,7 @@
 title: Dam break
 area: Against experiments
 fields: [flow]
-topics: [free surfaces]
+topics: [free surface]
 about: A column of water is released and runs along a dry floor. The time at which the front reaches each distance was measured, for two column heights.
 compared_with: experiment
 references: [martin1952]

@@ -1,7 +1,7 @@
 title: Strip bent far by a force
 area: Structures
 fields: [solids]
-topics: [large deformation]
+topics: [shells, large deformation]
 about: A thin strip is clamped at one end and loaded at the other until its tip has moved by 67 % of its length.
 compared_with: exact
 references: [bisshopp1945]
