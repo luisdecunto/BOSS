@@ -36,5 +36,10 @@ Copy a folder, change `case.yaml`, run `python osss.py run <name> --keep`, then 
 `title`, `area`, `about`, `compared_with` (exact, published calculation, experiment, other tool), `references`, `runs` (per tool: `steps`, `results`, `cost`), `checks` (`quantity`, `tool`, `value`, `reference` or `error: true`, `source`), `failures`, `notes`.
 `value` and `reference` are numbers or short expressions on the result files, for example `r('tube_20')['collapse']`. A step runs in the tool's own environment, or in another one with `{fenicsx: command}`.
 
+## Licence
+- Code (scripts, `osss.py`, `lib/`, `envs/`, `case.yaml`): MIT, see `LICENSE`.
+- Report, figures, stored results and our data tables: CC BY 4.0, see `LICENSE-CC-BY-4.0.txt`.
+- The measurements in `benchmarks/*/data/` come from the papers named in each file; please cite those papers. The simulation tools have their own licences and are not included.
+
 ## State
 See `STATUS.md`.
