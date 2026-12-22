@@ -15,7 +15,7 @@ LIMIT = {"exact": .01, "other tool": .01, "published calculation": .05, "experim
 
 
 def load(case):
-    c = yaml.safe_load(open(f"{B}/{case}/case.yaml", encoding="utf-8")); c["id"] = case; assert c["compared_with"] in LIMIT, (case, c["compared_with"]); return c
+    c = yaml.safe_load(open(f"{B}/{case}/case.yaml", encoding="utf-8")); c["id"] = case; assert c["compared_with"] in LIMIT, (case, c["compared_with"]); assert all(isinstance(n, str) for n in c.get("notes", [])+[f["what"] for f in c.get("failures", [])]), f"{case}: put a note that contains a colon in quotes"; return c
 def cases(): return sorted(d for d in os.listdir(B) if os.path.exists(f"{B}/{d}/case.yaml"))
 def tools():
     t = {}

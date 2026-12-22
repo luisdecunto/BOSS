@@ -22,5 +22,5 @@ failures:
 notes:
   - On the 23 bars that both tools completed, the length ratios differ by 0.002 on average and 0.007 at most.
   - The strengths come from the same paper, where they were fitted to one shot per metal; the other shots are predictions.
-  - The densities are those of the paper. It gives no elastic constants. Aluminium is taken from the NASA handbook for 6061 (Young's modulus 10000 ksi = 69 GPa, Poisson's ratio 0.33); steel, copper and tantalum are common handbook values that still need a citation. They hardly matter: 10 % more or less stiffness changes the final length by at most 0.04 %, and 0.03 in Poisson's ratio by at most 0.08 % (FEniCSx, one shot per metal). One per cent in density changes it by 0.1 to 0.2 %.
+  - The densities are those of the paper. It gives no elastic constants. Aluminium is taken from the NASA handbook for 6061 (Young's modulus 10000 ksi = 69 GPa, Poisson's ratio 0.33); steel, copper and tantalum are common handbook values that still need a citation. They hardly matter. 10 % more or less stiffness changes the final length by at most 0.04 %, and 0.03 in Poisson's ratio by at most 0.08 % (FEniCSx, one shot per metal). One per cent in density changes it by 0.1 to 0.2 %.
   - Heating of the metal is left out. The authors name it as the reason for differences at high speed.
