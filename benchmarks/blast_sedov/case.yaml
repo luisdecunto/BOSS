@@ -6,7 +6,12 @@ about: A strong explosion at a point drives a circular shock wave into a cold ga
 compared_with: exact
 references: [taylor1950, dobrev2012]
 runs:
-  mfem: {steps: [{laghos: "for n in 16 32 64; do mkdir r$n; (cd r$n; $LAGHOS -dim 2 -nx $n -ny $n -nz 1 -rs 0 -rp 0 -ok 2 -ot 1 -p 1 -tf 0.8 -pa -print -vs 100000 -k blast > run.log); done"}, python read_blast.py 16 32 64], results: [blast.json], cost: "4096 cells, BLASTCOST"}
+  mfem: {steps: [{laghos: "for n in 16 32 64; do mkdir r$n; (cd r$n; $LAGHOS -dim 2 -nx $n -ny $n -nz 1 -rs 0 -rp 0 -ok 2 -ot 1 -p 1 -tf 0.8 -pa -print -vs 100000 -k blast > run.log); done; mkdir video; cd video; $LAGHOS -dim 2 -nx 32 -ny 32 -nz 1 -rs 0 -rp 0 -ok 2 -ot 1 -p 1 -tf 0.8 -pa -print -vs 25 -k blast > run.log"}, python read_blast.py 16 32 64], results: [blast.json], cost: "4096 cells, 11 min; 1024 cells, 1 min"}
 checks:
   - {quantity: "Radius of the shock", tool: mfem, value: "r('blast')['64']['shock_radius']", reference: "r('blast')['64']['shock_radius_exact']", source: "Exact solution of Sedov and Taylor"}
   - {quantity: "Highest density", tool: mfem, value: "r('blast')['64']['density_peak']", reference: 6, source: "Exact solution of Sedov and Taylor"}
+notes:
+  - The shock is at 0.8866, 0.8949 and 0.8980 on grids of 16, 32 and 64 cells per side (exact 0.8980). The mean error of the density over the gas falls from 15 to 6 to 2.8 %.
+  - The exact density jumps from 1 to 6 at the shock and falls steeply behind it. The calculation spreads the jump over a few cells, so its peak (averaged over a ring of 0.005) stays lower, 5.3 with 32 and 5.5 with 64 cells.
+  - Before use, the build was checked with a reference run of the authors of Laghos. Number of steps and final energy agree in all 11 digits.
+  - The exact solution is our own integration of the similarity equations. It gives the known energy constants, 0.984 in 2D and 0.851 in 3D.

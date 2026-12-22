@@ -42,5 +42,7 @@ g = open(R+"/report/generated.tex", "w"); nf = sum(len(c.get("failures", [])) fo
 for k, v in dict(nCases=len(C), nTools=len(per), nOk=tot["ok"], nOut=tot["no"], nPubOut=miss["published calculation"], nPubN=num_["published calculation"], nExOut=miss["exact"], nExN=num_["exact"], nChecks=tot["ok"]+tot["no"], nFail=nf, nExact=kinds["exact"], nPub=kinds["published calculation"], nExp=kinds["experiment"], nOther=kinds["other tool"]).items(): g.write(rf"\newcommand{{\{k}}}{{{v}}}"+"\n")
 g.write("\\newcommand{\\summaryrows}{"+"\n".join(summ)+"}\n\\newcommand{\\toolrows}{"+"\n".join(rf"{NAME[t]} & {len(p['cases'])} & {p['ok']} of {p['n']} & {p['fail']} \\" for t, p in sorted(per.items(), key=lambda q: -len(q[1]["cases"])))+"}\n\\newcommand{\\benchmarks}{\n")
 last = None
-for a, s in out: g.write((r"\needspace{21\baselineskip}"+rf"\section{{{a}}}"+"\n" if a != last else "")+s+"\n\n"); last = a
+for a, s in out:
+    n = int(re.search(r"needspace\{(\d+)", s)[1])+6          # keep the title of a section together with its first benchmark
+    g.write((rf"\needspace{{{n}\baselineskip}}\section{{{a}}}"+"\n" if a != last else "")+s+"\n\n"); last = a
 g.write("}\n"); g.close(); print("checks", tot, "failures", nf); sys.exit(subprocess.call(["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", "-quiet", "report.tex"], cwd=R+"/report"))
