@@ -2,3 +2,6 @@ name: boss-openfoam
 channels: [conda-forge]
 dependencies:
   - openfoam=2412
+  - python=3.13      # the scripts that write the cases
+  - numpy
+  - scipy
