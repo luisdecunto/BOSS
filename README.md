@@ -4,6 +4,11 @@ How far can free simulation tools be pushed before they fail? This repository ru
 
 **Report: [`report/report.pdf`](report/report.pdf)**. It is built from the stored results, so the tables always match the data.
 
+## Goal
+A harness for open simulation tools: it runs them, checks them against references, and records what each one can do, how accurate it is, what it costs and where it fails. The harness is not tied to one AI model: any agent should be able to use it to choose and run the right tool for a problem.
+
+Today the benchmarks, the runner and the checks exist. The part that lets an agent work with it is not built yet.
+
 ## Layout
 | Place | Content |
 |---|---|
