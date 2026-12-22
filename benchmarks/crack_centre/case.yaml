@@ -1,0 +1,9 @@
+title: Plate with a crack
+area: Metals and cracks
+about: A plate with a crack in the middle is pulled. The stress intensity at the crack tip decides whether the crack grows.
+compared_with: published calculation
+references: [tada2000]
+runs:
+  code_aster: {steps: [python mesh.py, N=20 run_aster crack.py], results: [crack_20.json], cost: "1 s, 0.4 GB"}
+checks:
+  - {quantity: "Stress intensity, Pa m^0.5", tool: code_aster, value: "r('crack_20')['K_from_energy']", reference: "r('crack_20')['K_reference']", source: "Formula of Tada (accuracy 0.1 %), quoted in arXiv 2210.06315"}

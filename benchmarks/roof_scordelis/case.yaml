@@ -1,0 +1,12 @@
+title: Thin curved roof under its weight (Scordelis-Lo)
+area: Structures
+about: A curved concrete roof on two walls, a classic test for shell elements.
+compared_with: published calculation
+references: [scordelis1964, casquero2023]
+runs:
+  code_aster: {steps: [python mesh.py, N=12 run_aster shells.py, N=24 run_aster shells.py, N=48 run_aster shells.py], results: ["shells_*.json"], cost: "14k unknowns, 3 s, 0.4 GB"}
+checks:
+  - {quantity: "Sag of the free edge, 48 cells", tool: code_aster, value: "r('shells_48')['roof']", reference: 0.30059, source: "Casquero and Mathews, text, R/t = 100"}
+notes:
+  - With 12 and 24 cells the difference is -6.0 % and -1.6 %.
+  - The often quoted value 0.3024 belongs to thick-shell theory. The element used here (DKT) follows thin-shell theory.

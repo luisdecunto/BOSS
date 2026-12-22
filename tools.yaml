@@ -1,0 +1,9 @@
+# How each tool is started: the command is put in front of every step of case.yaml.
+# Own set-up (Docker, modules, another conda)? Copy the lines you need to tools.local.yaml and change them there.
+fenicsx: micromamba run -n osss-fenicsx
+getfem: micromamba run -n osss-getfem
+code_aster: micromamba run -n osss-code_aster
+openfoam: micromamba run -n osss-openfoam
+mfem: micromamba run -n osss-mfem
+coupling_fenicsx: micromamba run -n osss-coupling-fenicsx     # preCICE 3.1 with FEniCSx 0.9
+coupling_getfem: micromamba run -n osss-coupling-getfem       # preCICE 3.1 with GetFEM 5.4; GetFEM 5.6 cannot share an environment with preCICE

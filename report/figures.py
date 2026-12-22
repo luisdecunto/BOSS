@@ -1,0 +1,71 @@
+"""Figures of the report, drawn only from benchmarks/*/results and benchmarks/*/data."""
+import csv, json, os, sys
+import matplotlib; matplotlib.use("Agg")
+import matplotlib.pyplot as plt, numpy as np
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, R); import osss
+B = osss.B; BLUE, ORANGE, AQUA, VIOLET, INK, MUTED = "#257de0", "#f47230", "#00b894", "#8a5cc9", "#191919", "#666666"
+plt.rcParams.update({"font.family": "sans-serif", "font.size": 9, "axes.edgecolor": "#cccccc", "axes.labelcolor": MUTED, "xtick.color": MUTED, "ytick.color": MUTED, "text.color": INK, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": "#eeeeee", "axes.axisbelow": True, "axes.titlesize": 10, "axes.titlelocation": "left", "legend.frameon": False, "legend.fontsize": 8, "pdf.fonttype": 42})
+rd = lambda f: list(csv.DictReader(l for l in open(f"{B}/{f}") if l[0] != "#")); J = lambda c, t, f: json.load(open(f"{B}/{c}/{t}/results/{f}.json")); has = lambda c, t, f: os.path.exists(f"{B}/{c}/{t}/results/{f}.json")
+def out(fig, name): os.makedirs(f"{R}/report/figures", exist_ok=True); fig.savefig(f"{R}/report/figures/{name}.pdf"); plt.close(fig)
+
+
+def overview():
+    """Largest difference of every benchmark and tool, against the limit of its kind."""
+    rows = {}
+    for x in osss.cases():
+        c = osss.load(x)
+        for k in c["checks"]:
+            e = osss.evaluate(c, k)
+            if e["value"] is not None: rows.setdefault((c["compared_with"], c["title"]), {}).setdefault(k["tool"], []).append(abs(e["diff"]))
+    kinds = ["exact", "published calculation", "other tool", "experiment"]; mk = dict(fenicsx=("o", BLUE, "FEniCSx"), code_aster=("s", ORANGE, "code_aster"), openfoam=("^", AQUA, "OpenFOAM"), getfem=("D", VIOLET, "GetFEM"), mfem=("v", INK, "MFEM"), precice=("P", MUTED, "preCICE"))
+    G = [[k for k in rows if k[0] == q] for q in kinds]; fig, ax = plt.subplots(4, 1, figsize=(6.7, 6.6), sharex=True, constrained_layout=True, gridspec_kw=dict(height_ratios=[len(g)+.6 for g in G]))
+    for a, q, g in zip(ax, kinds, G):
+        a.axvspan(100*osss.LIMIT[q], 200, color="#f6f6f6", lw=0); a.axvline(100*osss.LIMIT[q], color=MUTED, lw=1)
+        for i, k in enumerate(g):
+            for t, d in rows[k].items(): m, col, _ = mk[t]; a.plot(max(100*max(d), 1.2e-3), i, m, color=col, ms=7, mec="white", mew=.8)
+        a.set_yticks(range(len(g)), [k[1] for k in g], color=INK, fontsize=8); a.set_ylim(len(g)-.4, -.6); a.set_xscale("log"); a.set_xlim(1e-3, 150); a.set_title(dict(exact="Exact solution (limit 1 %)", experiment="Experiment (limit 10 %)").get(q, "Published calculation (limit 5 %)" if q[0] == "p" else "Another tool (limit 1 %)"), fontsize=9)
+    ax[-1].set_xlabel("Largest difference in the benchmark [%]"); ax[-1].set_xticks([.001, .01, .1, 1, 10, 100], ["0.001", "0.01", "0.1", "1", "10", "100"])
+    fig.legend([plt.Line2D([], [], marker=m, color=c, ls="", ms=6) for m, c, _ in mk.values()], [l for *_, l in mk.values()], loc="outside upper center", ncol=6); out(fig, "overview")
+
+
+def impact():
+    S = {t: J("impact_wilkins1973", t, "summary")["shots"] for t in ("code_aster", "fenicsx") if has("impact_wilkins1973", t, "summary")}; fig, ax = plt.subplots(1, 4, figsize=(6.7, 2.5), sharey=True, constrained_layout=True)
+    for a, (m, n) in zip(ax, dict(steel1090="Steel", tantalum="Tantalum", aluminium6061T6="Aluminium", copperOFHC="Copper").items()):
+        q = [s for s in S["code_aster"] if s["metal"] == m]; a.plot([s["speed"] for s in q], [s["measured"] for s in q], "o", mfc="none", color=INK, ms=4.5, label="Measured")
+        for (t, z), (mk, c, l) in zip(S.items(), (("s", ORANGE, "code_aster"), ("x", BLUE, "FEniCSx"))): p = [s for s in z if s["metal"] == m and s["computed"]]; a.plot([s["speed"] for s in p], [s["computed"] for s in p], mk, color=c, ms=3.2 if mk == "s" else 5, label=l)
+        a.set_title(n); a.set_xlabel("Speed [m/s]")
+    ax[0].set_ylabel("Final / original length"); fig.legend(*ax[0].get_legend_handles_labels(), loc="outside lower center", ncol=3); out(fig, "impact_wilkins1973")
+
+
+def dam():
+    fig, a = plt.subplots(figsize=(4.9, 3.1), constrained_layout=True)
+    for n, col in ((1, BLUE), (2, ORANGE)):
+        q = np.array([list(r.values()) for r in rd("dambreak_martin1952/data/front.csv") if list(r.values())[0] == str(n)], float); a.errorbar(q[:, 2], q[:, 1], xerr=[q[:, 2]-q[:, 3], q[:, 4]-q[:, 2]], fmt="o", ms=4, mfc="none", color=col, lw=.8); r = J("dambreak_martin1952", "openfoam", f"dam{n}_24"); a.plot(r["T"], r["Z"], color=col, lw=1.6, label=f"OpenFOAM, column height {n}")
+    q = J("dambreak_martin1952", "fenicsx", "fxdam1_20"); k = np.array(q["T"]) < 3.05; a.plot(np.array(q["T"])[k], np.array(q["Z"])[k], color=INK, lw=1.4, ls="--", label="FEniCSx, height 1, until it fails"); a.plot([], [], "o", mfc="none", color=INK, ms=4, label="Measured, with scatter")
+    a.set_xlim(0, 6.6); a.set_ylim(1, 10); a.set_xlabel("Time (scaled)"); a.set_ylabel("Front position / base width"); a.legend(loc="upper left"); out(fig, "dambreak_martin1952")
+
+
+def bubble():
+    q = rd("bubble_bhaga1981/data/bubble.csv"); fig, a = plt.subplots(figsize=(4.9, 3.1), constrained_layout=True); a.loglog([float(r["M"]) for r in q], [float(r["Re"]) for r in q], "o", mfc="none", color=INK, ms=6, label="Measured")
+    for t, p, col, m, l in (("openfoam", "tank_%s_24", AQUA, "^", "OpenFOAM"), ("fenicsx", "fx_%s_22", BLUE, "x", "FEniCSx, at the end of the run")): z = [(float(r["M"]), J("bubble_bhaga1981", t, p % r["case"])["Re"]) for r in q if has("bubble_bhaga1981", t, p % r["case"])]; a.loglog(*zip(*z), color=col, marker=m, ms=5, lw=1.4 if t == "openfoam" else 0, mew=1.4, label=l)
+    a.set_xlim(2e3, 5e-4); a.set_ylim(1.5, 250); a.set_xlabel("Morton number (thick liquids on the left)"); a.set_ylabel("Reynolds number (rise speed)"); a.legend(loc="upper left"); out(fig, "bubble_bhaga1981")
+
+
+def thread():
+    fig, ax = plt.subplots(1, 2, figsize=(6.7, 2.9), constrained_layout=True, gridspec_kw=dict(width_ratios=[1, 1.7])); D = rd("thread_anna2001/data/curves.csv")
+    for a, fl, d, runs in ((ax[0], "oil", 3.042, (("oil", "-", "FEniCSx"),)), (ax[1], "SM-1", 1.564, (("pre8", "-", "FEniCSx, polymer stretched beforehand (fitted)"), ("pre1", "--", "FEniCSx, polymer at rest")))):
+        q = [list(r.values()) for r in D if list(r.values())[0] == fl]; a.semilogy([float(r[1]) for r in q], [float(r[2])*d for r in q], "o", mfc="none", color=INK, ms=4.5, label="Measured", zorder=5)
+        for f, ls, l in runs: r = J("thread_anna2001", "fenicsx", "compare_anna_"+f); t = np.array(r["t"]); k = t >= 0; a.semilogy(t[k], np.array(r["mid"])[k], color=BLUE, ls=ls, lw=1.5, label=l)
+        a.set_xlabel("Time / capillary time"); a.legend(loc="lower left"); a.set_ylim(.02, 6)
+    ax[0].set_title("Oil"); ax[1].set_title("Polymer solution SM-1"); ax[0].set_ylabel("Diameter at mid-height [mm]"); ax[0].set_xlim(0, 5.5); ax[1].set_xlim(0, 28); out(fig, "thread_anna2001")
+
+
+def beam():
+    fig, ax = plt.subplots(1, 2, figsize=(6.7, 2.3), constrained_layout=True); T = (("fenicsx", "FEniCSx"), ("code_aster", "code_aster"), ("getfem", "GetFEM"), ("mfem", "MFEM (simple solver)")); mem = dict(fenicsx=1.72, code_aster=1.82, getfem=3.04, mfem=.68)      # memory: measured once, 22 Dec 2026
+    for a, v, t in ((ax[0], [J("beam_bending", k, "beam_0.09")["solve_s"] for k, _ in T], "Time to build and solve [s]"), (ax[1], [mem[k] for k, _ in T], "Largest memory [GB]")):
+        a.barh([l for _, l in T], v, color=BLUE, height=.55); a.invert_yaxis(); a.set_title(t); a.grid(axis="y", visible=False); a.set_xlim(0, 1.18*max(v)); [a.text(x+.02*max(v), i, f"{x:.3g}", va="center", fontsize=8) for i, x in enumerate(v)]
+    ax[1].set_yticklabels([]); out(fig, "beam_bending")
+
+
+def all_figures(): overview(); impact(); dam(); bubble(); thread(); beam()
+if __name__ == "__main__": all_figures()

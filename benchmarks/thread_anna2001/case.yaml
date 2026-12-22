@@ -1,0 +1,19 @@
+title: Thread of oil and of polymer solution
+area: Against experiments
+about: A drop between two plates is pulled into a thread, which thins and breaks. Polymer makes the thread last much longer. Times are divided by the capillary time.
+compared_with: experiment
+references: [anna2001]
+runs:
+  fenicsx:
+    steps: [python thread.py anna_oil 100 5 anna_oil 900, python thread_read.py anna_oil:oil, "LMAX=88 GMOD=.771 GRADE=1.5 PRE=1 python thread.py anna_sm1 240 5 anna_pre1 5000", "LMAX=88 GMOD=.771 GRADE=1.5 PRE=8 python thread.py anna_sm1 240 5 anna_pre8 5000", "python thread_read.py anna_pre1:SM-1 anna_pre8:SM-1"]
+    results: ["compare_*.json"]
+    cost: "5k to 24k unknowns, 20 s (oil), 20 min (polymer)"
+checks:
+  - {quantity: Breaking time of the oil thread, tool: fenicsx, value: "r('compare_anna_oil')['t_end']", reference: 4.9, source: "Anna and McKinley, Fig. 4 (read by us, error about 0.1)"}
+  - {quantity: "Mean error in diameter, oil", tool: fenicsx, value: "np.mean([abs(q[3]/q[1]-1) for q in r('compare_anna_oil')['compare'] if q[3]])", error: true, source: "Anna and McKinley, Fig. 4 (read by us)"}
+  - {quantity: "Mean error in diameter, polymer at rest before the test", tool: fenicsx, value: "np.mean([abs(q[3]/q[1]-1) for q in r('compare_anna_pre1')['compare'] if q[3]])", error: true, source: "Anna and McKinley, Fig. 4 (read by us)"}
+  - {quantity: "Mean error in diameter, polymer with fitted initial stretch", tool: fenicsx, value: "np.mean([abs(q[3]/q[1]-1) for q in r('compare_anna_pre8')['compare'] if q[3]])", error: true, source: "Anna and McKinley, Fig. 4 (read by us)"}
+  - {quantity: "Breaking time, polymer with fitted initial stretch", tool: fenicsx, value: "r('compare_anna_pre8')['t_end']", reference: [29, 37.5], source: "Low end: straight end of Fig. 4. High end: Table III"}
+notes:
+  - The initial stretch of the polymer (8) is a fit to this experiment, not a prediction. The authors also had to assume a stretch. All eight relaxation times instead of one changed nothing.
+  - The measured curve was read from Fig. 4 by us, with an error of about 0.01 in the scaled diameter.

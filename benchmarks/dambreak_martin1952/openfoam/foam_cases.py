@@ -1,0 +1,26 @@
+"""OpenFOAM cases of the experiment benchmarks.
+dam n2 cells dir      : Martin and Moyce 1952, base 57.15 mm, water, cells = cells across the base
+bubble letter cells dir: Bhaga and Weber 1981, 9.3 cm3 air bubble, axisymmetric wedge, real tank radius (146 mm), cells = cells per bubble diameter"""
+import csv, os, re, shutil, sys
+import numpy as np
+T = "base"; kind, par, n, d = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4]; shutil.copytree(T, d); shutil.copytree(d+"/0.orig", d+"/0"); H = "FoamFile { version 2.0; format ascii; class %s; object %s; }\n"; w = lambda f, c, s: open(f"{d}/{f}", "w").write(H % (c, f.split("/")[-1])+s)
+def sub(f, *ab):
+    s = open(f"{d}/{f}").read()
+    for a, b in ab: s, k = re.subn(a, b, s); assert k, (f, a)
+    open(f"{d}/{f}", "w").write(s)
+def fields(al, bcs, u=None):       # bcs: patch -> (alpha, U, p_rgh)
+    b = lambda i: "boundaryField {"+" ".join(f"{k} {{{v[i]}}}" for k, v in bcs.items())+"}\n"
+    w("0/alpha.water", "volScalarField", f"dimensions [0 0 0 0 0 0 0]; internalField nonuniform List<scalar> {len(al)} ("+" ".join("%.6g" % a for a in al)+");\n"+b(0)); w("0/U", "volVectorField", "dimensions [0 1 -1 0 0 0 0]; internalField uniform (0 0 0);\n"+b(1)); w("0/p_rgh", "volScalarField", "dimensions [1 -1 -2 0 0 0 0]; internalField uniform 0;\n"+b(2))
+zg, noslip, slip, flux = "type zeroGradient;", "type noSlip;", "type slip;", "type fixedFluxPressure; value uniform 0;"; atm = ("type inletOutlet; inletValue uniform %d; value uniform %d;", "type pressureInletOutletVelocity; value uniform (0 0 0);", "type totalPressure; p0 uniform 0;"); em = ("type empty;",)*3; we = ("type wedge;",)*3; control = lambda end, wi, co, mx: sub("system/controlDict", (r'#sinclude   "sampling"', ""), (r"endTime         1;", f"endTime {end:.6g};"), (r"writeInterval   0.05", f"writeInterval {wi:.6g}"), (r"maxCo           1", f"maxCo {co}"), (r"maxAlphaCo      1", f"maxAlphaCo {co}"), (r"maxDeltaT       1;", f"maxDeltaT {mx};"), (r"deltaT          0.001", "deltaT 1e-5"), (r"timePrecision   6", "timePrecision 8"))
+if kind == "dam":
+    n2 = int(par); a = .05715; Lx, Ly = 13*a, (1.3 if n2 == 1 else 1.15)*n2*a; nx, ny = 13*n, int(round(Ly/a*n)); dy = Ly/ny
+    w("system/blockMeshDict", "dictionary", f"scale 1; vertices ((0 0 0)({Lx} 0 0)({Lx} {Ly} 0)(0 {Ly} 0)(0 0 .01)({Lx} 0 .01)({Lx} {Ly} .01)(0 {Ly} .01)); blocks (hex (0 1 2 3 4 5 6 7) ({nx} {ny} 1) simpleGrading (1 1 1)); edges (); boundary (back {{type wall; faces ((0 4 7 3));}} floor {{type wall; faces ((0 1 5 4));}} open {{type patch; faces ((3 7 6 2)(1 2 6 5));}} fb {{type empty; faces ((0 3 2 1)(4 5 6 7));}}); mergePatchPairs ();\n")
+    x, y = (np.arange(nx)+.5)/n, (np.arange(ny)*dy); al = np.outer(np.clip((n2*a-y)/dy, 0, 1), x < 1).ravel(); o = (atm[0] % (0, 0), atm[1], atm[2]); fields(al, dict(back=(zg, noslip, flux), floor=(zg, noslip, flux), open=o, fb=em)); ts = np.sqrt(a/9.81/n2); control(6.6*ts*1.02, .05*ts, .4, .001)
+else:
+    r = {q["case"]: q for q in csv.DictReader(l for l in open(os.path.join(os.environ["OSSS_DATA"], "bubble.csv")) if l[0] != "#")}[par]; E, M, Re = float(r["E"]), float(r["M"]), float(r["Re"]); D = (6*9.3e-6/np.pi)**(1/3); rho, g = 1350., 9.81; sig = g*D*D*rho/E; mu = (M*rho*sig**3/g)**.25; U = Re*mu/rho/D; print(f"D {D*1e3:.2f} mm sigma {sig:.4f} N/m viscosity {mu:.4f} Pa s measured speed {U:.4f} m/s")
+    R1, R, Z = 1.25*D, .146, 9*D; n1, nz, n3 = int(1.25*n), 9*n, int(.62*n); tn = np.tan(np.radians(2.5)); v = lambda q, z: f"({q} {-q*tn} {z})({q} {q*tn} {z})"; h1 = R1/n1; from scipy.optimize import brentq
+    k = brentq(lambda k: h1*(k**n3-1)/(k-1)-(R-R1), 1.0001, 2); gr = k**(n3-1)
+    w("system/blockMeshDict", "dictionary", f"scale 1; vertices ((0 0 0)(0 0 {Z}){v(R1, 0)}{v(R1, Z)}{v(R, 0)}{v(R, Z)}); blocks (hex (0 2 3 0 1 4 5 1) ({n1} 1 {nz}) simpleGrading (1 1 1) hex (2 6 7 3 4 8 9 5) ({n3} 1 {nz}) simpleGrading ({gr} 1 1)); edges (); boundary (front {{type wedge; faces ((0 2 4 1)(2 6 8 4));}} rear {{type wedge; faces ((0 3 5 1)(3 7 9 5));}} side {{type wall; faces ((6 7 9 8));}} bottom {{type wall; faces ((0 2 3 0)(2 6 7 3));}} top {{type patch; faces ((1 4 5 1)(4 8 9 5));}}); mergePatchPairs ();\n")
+    s = 6; zc = 1.5*D; q = (np.arange(n1*s)+.5)/(n1*s)*R1; z = (np.arange(nz*s)+.5)/(nz*s)*Z; ins = (q[None]**2+(z[:, None]-zc)**2 < D*D/4)*q[None]; f = ins.reshape(nz, s, n1, s).sum((1, 3))/q.reshape(n1, s).sum(1)[None]/s; al = np.r_[1-f.ravel(), np.ones(n3*nz)]
+    fields(al, dict(front=we, rear=we, side=(zg, noslip, flux), bottom=(zg, noslip, flux), top=(atm[0] % (1, 1), atm[1], atm[2]))); sub("constant/g", (r"\(0 -9.81 0\)", "(0 0 -9.81)")); sub("constant/transportProperties", (r"nu              1e-06;\n    rho             1000;", f"nu {mu/rho:.6g};\n    rho {rho};"), (r"nu              1.48e-05;\n    rho             1;", "nu 1.5e-5;\n    rho 1.2;"), (r"sigma            0.07;", f"sigma {sig:.6g};")); sub("system/fvSolution", (r"momentumPredictor   no;", "momentumPredictor yes;"), (r"nOuterCorrectors    1;", "nOuterCorrectors 4;"), (r"\n    U\n", "\n    \"U.*\"\n"), (r"relTol          0.05;", "relTol 0.01;"))      # with the tutorial values the bubble is 27 % too slow in a thick liquid
+    tend = min(5.5*D/U, 12*np.sqrt(D/g)); control(tend, tend/80, .25, .002); open(d+"/case.txt", "w").write(f"{D} {mu} {rho} {U} {Re}\n")

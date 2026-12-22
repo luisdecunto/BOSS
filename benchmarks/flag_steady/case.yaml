@@ -1,0 +1,17 @@
+title: Flexible flag in a slow flow (FSI1)
+area: Fluid and structure together
+about: An elastic beam behind a cylinder bends in a steady flow. Fluid, structure and moving mesh are solved in one system.
+compared_with: published calculation
+references: [turek2006, featflow]
+runs:
+  fenicsx: {steps: [python flag.py fsi1 0.008 1000 3 fsi1_coarse], results: [flag_fsi1_coarse.json], cost: "35k unknowns, 8 s, 0.4 GB"}
+  getfem: {steps: [python flag.py .005], results: [flag.json], cost: "52k unknowns, 48 s, 0.4 GB"}
+checks:
+  - {quantity: "Tip displacement along the flow, m", tool: fenicsx, value: "r('flag_fsi1_coarse')['ux']['value']", reference: 2.2705e-5, source: "FeatFlow benchmark page, finest level"}
+  - {quantity: "Tip displacement across the flow, m", tool: fenicsx, value: "r('flag_fsi1_coarse')['uy']['value']", reference: 8.2088e-4, source: "FeatFlow benchmark page, finest level"}
+  - {quantity: "Drag, N/m", tool: fenicsx, value: "r('flag_fsi1_coarse')['drag']['value']", reference: 14.294, source: "FeatFlow benchmark page, finest level"}
+  - {quantity: "Lift, N/m", tool: fenicsx, value: "r('flag_fsi1_coarse')['lift']['value']", reference: 0.76375, source: "FeatFlow benchmark page, finest level"}
+  - {quantity: "Tip displacement along the flow, m", tool: getfem, value: "r('flag')['ux']", reference: 2.2705e-5, source: "FeatFlow benchmark page, finest level"}
+  - {quantity: "Tip displacement across the flow, m", tool: getfem, value: "r('flag')['uy']", reference: 8.2088e-4, source: "FeatFlow benchmark page, finest level"}
+  - {quantity: "Drag, N/m", tool: getfem, value: "r('flag')['drag']", reference: 14.294, source: "FeatFlow benchmark page, finest level"}
+  - {quantity: "Lift, N/m", tool: getfem, value: "r('flag')['lift']", reference: 0.76375, source: "FeatFlow benchmark page, finest level"}

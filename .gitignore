@@ -1,0 +1,16 @@
+work/
+tools.local.yaml
+__pycache__/
+*.pyc
+report/*.aux
+report/*.log
+report/*.bbl
+report/*.blg
+report/*.out
+report/*.toc
+report/*.fls
+report/*.fdb_latexmk
+report/*.bcf
+report/*.run.xml
+*.pdf
+!report/report.pdf

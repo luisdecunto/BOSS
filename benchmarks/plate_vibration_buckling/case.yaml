@@ -1,0 +1,10 @@
+title: Vibration and buckling of a thin plate
+area: Structures
+about: A square plate held at its edges. First six natural frequencies, and the load at which it buckles when pressed from two sides.
+compared_with: exact
+references: []
+runs:
+  code_aster: {steps: [python mesh.py, N=48 run_aster shells.py, N=24 run_aster buckling.py], results: [shells_48.json, buckling_24.json], cost: "14k unknowns, 3 s, 0.4 GB"}
+checks:
+  - {quantity: Largest error of six frequencies, tool: code_aster, value: "r('shells_48')['freq_max_error']", error: true, source: Thin-plate theory}
+  - {quantity: "Buckling load, N/m", tool: code_aster, value: "r('buckling_24')['critical']", reference: "r('buckling_24')['exact']", source: Thin-plate theory}

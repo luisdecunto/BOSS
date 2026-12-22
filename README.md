@@ -1,1 +1,40 @@
-# OSSS
+# OSSS: Open Source Simulation Suite
+
+How far can free simulation tools be pushed before they fail? This repository runs the same kind of problems in FEniCSx, GetFEM, code_aster, OpenFOAM, MFEM and preCICE, and compares the results with exact solutions, published calculations and published experiments.
+
+**Report: [`report/report.pdf`](report/report.pdf)**. It is built from the stored results, so the tables always match the data.
+
+## Layout
+| Place | Content |
+|---|---|
+| `benchmarks/<name>/case.yaml` | the benchmark: what it is, how to run it, reference values and their source, what failed |
+| `benchmarks/<name>/<tool>/` | input for one tool; `results/` holds its stored results |
+| `benchmarks/<name>/data/` | measurements from a paper, with source and table or figure number |
+| `envs/`, `tools.yaml` | versions of the tools, and how each one is started |
+| `lib/` | shared code (put on the path by `osss.py`) |
+| `report/` | the PDF and what builds it |
+
+## Use
+```
+micromamba create -f envs/fenicsx.yml          # one environment per tool you want to use
+python osss.py list                            # all benchmarks
+python osss.py run cavity_resonance fenicsx    # runs in work/, the stored results stay as they are
+python osss.py check cavity_resonance --work   # compare this run with the reference
+python osss.py check                           # compare all stored results
+python osss.py report                          # tables, figures and PDF (needs Matplotlib and LaTeX)
+```
+`osss.py` needs Python 3.10 or newer with PyYAML and NumPy.
+
+## Rules
+1. Reference data comes from exact solutions or peer-reviewed papers, with the DOI in `report/references.bib` and the table or figure in `case.yaml`.
+2. One limit for all benchmarks of a kind: 1 % (exact, other tool), 5 % (published calculation), 10 % (experiment). It is set in `osss.py`, not per case.
+3. Failures stay in: list them under `failures` in `case.yaml`.
+4. No PDFs of papers and no copied figures.
+
+## Adding a benchmark
+Copy a folder, change `case.yaml`, run `python osss.py run <name> --keep`, then `python osss.py check <name>`. The keys of `case.yaml`:
+`title`, `area`, `about`, `compared_with` (exact, published calculation, experiment, other tool), `references`, `runs` (per tool: `steps`, `results`, `cost`), `checks` (`quantity`, `tool`, `value`, `reference` or `error: true`, `source`), `failures`, `notes`.
+`value` and `reference` are numbers or short expressions on the result files, for example `r('tube_20')['collapse']`. A step runs in the tool's own environment, or in another one with `{fenicsx: command}`.
+
+## State
+See `STATUS.md`.

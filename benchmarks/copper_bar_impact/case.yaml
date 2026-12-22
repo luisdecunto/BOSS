@@ -1,0 +1,12 @@
+title: Copper bar hitting a wall
+area: Metals and cracks
+about: A copper bar hits a rigid wall at 227 m/s. The foot spreads and the bar gets shorter within 80 microseconds.
+compared_with: published calculation
+references: [mccarty1993]
+runs:
+  code_aster: {steps: [python mesh.py, N=9 run_aster bar.py], results: [bar_9.json], cost: "86 s, 0.4 GB"}
+checks:
+  - {quantity: "Final length, mm", tool: code_aster, value: "r('bar_9')['final_length_mm']", reference: 21.47, source: "McCarty, same value in four codes"}
+  - {quantity: "Largest radius, mm", tool: code_aster, value: "r('bar_9')['foot_radius_mm']", reference: [7.034, 7.127], source: "McCarty, range of four codes"}
+notes:
+  - The report gives size, type of material and result, but not the impact speed. Speed and material data are those of the same test in code_aster (SDNV103) and in arXiv 2602.15149.

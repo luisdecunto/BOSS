@@ -1,0 +1,9 @@
+name: osss-mfem
+channels: [conda-forge]
+dependencies:
+  - python=3.13
+  - pip
+  - pip:
+      - mfem==4.10.0.3
+      - numpy
+      - scipy

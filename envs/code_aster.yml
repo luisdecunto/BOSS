@@ -1,0 +1,5 @@
+name: osss-code_aster
+channels: [conda-forge]
+dependencies:
+  - code-aster=18.1
+  - scipy

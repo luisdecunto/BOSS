@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""OSSS: run and check the benchmarks.
+
+python osss.py list                       all benchmarks and their state
+python osss.py run CASE [TOOL] [--keep]   run a benchmark in work/CASE/TOOL (--keep: copy the results into the repository)
+python osss.py check [CASE] [--work]      compare the stored results (or the last run in work/) with the reference values
+python osss.py report                     write the tables and figures of the PDF, then build it
+
+Needs Python 3.10+, PyYAML, NumPy; the report also needs Matplotlib and LaTeX. Tools are started as set in tools.yaml (tools.local.yaml overrides it).
+"""
+import json, os, shutil, subprocess, sys, time
+import numpy as np, yaml
+ROOT = os.path.dirname(os.path.abspath(__file__)); B = os.path.join(ROOT, "benchmarks")
+LIMIT = {"exact": .01, "other tool": .01, "published calculation": .05, "experiment": .10}      # one rule for all cases: largest difference that counts as agreement
+
+
+def load(case):
+    c = yaml.safe_load(open(f"{B}/{case}/case.yaml", encoding="utf-8")); c["id"] = case; assert c["compared_with"] in LIMIT, (case, c["compared_with"]); return c
+def cases(): return sorted(d for d in os.listdir(B) if os.path.exists(f"{B}/{d}/case.yaml"))
+def tools():
+    t = {}
+    for f in ("tools.yaml", "tools.local.yaml"):
+        if os.path.exists(f"{ROOT}/{f}"): t.update(yaml.safe_load(open(f"{ROOT}/{f}")) or {})
+    return t
+
+
+def evaluate(c, chk, work=False):
+    """Value of one check, its difference from the reference, and whether it counts as agreement."""
+    def r(name, tool=chk["tool"]): return json.load(open(f"{ROOT}/work/{c['id']}/{tool}/{name}.json" if work else f"{B}/{c['id']}/{tool}/results/{name}.json"))
+    ev = lambda x: float(eval(x, {"r": r, "np": np})) if isinstance(x, str) else x          # value and reference may be short expressions on the result files
+    try: v = ev(chk["value"]); ref = ev(chk.get("reference"))
+    except FileNotFoundError: return dict(value=None, diff=None, ok=None)
+    kind = chk.get("compared_with", c["compared_with"]); lim = LIMIT[kind]
+    if "error" in chk: diff = v                                             # the value itself is already a relative error
+    elif isinstance(ref, list):                                # a published range: zero inside, else distance to the nearest end
+        lo, hi = ref; diff = 0. if lo <= v <= hi else (v-hi)/hi if v > hi else (v-lo)/lo
+    else: diff = v/ref-1
+    return dict(value=v, reference=ref, diff=diff, ok=bool(abs(diff) <= lim), limit=lim, kind=kind)
+
+
+def run(case, only=None, keep=False):
+    c, T, ok = load(case), tools(), True
+    for tool, q in c["runs"].items():
+        if only and tool != only: continue
+        w = f"{ROOT}/work/{case}/{tool}"; shutil.rmtree(w, ignore_errors=True); shutil.copytree(f"{B}/{case}/{tool}", w, ignore=shutil.ignore_patterns("results"))
+        for f in os.listdir(f"{B}/{case}"):
+            if f.endswith(".py"): shutil.copy(f"{B}/{case}/{f}", w)
+        env = dict(os.environ, OSSS_LIB=f"{ROOT}/lib", OSSS_DATA=f"{B}/{case}/data", OSSS_OUT=w, HERE=w, OMP_NUM_THREADS="1", MPLBACKEND="Agg"); start = time.time(); log = open(w+"/run.log", "w")
+        def go(step):
+            t, cmd = next(iter(step.items())) if isinstance(step, dict) else (tool, step); print(f"[{case}/{tool}] {t}: {cmd}", flush=True)
+            return subprocess.Popen(T[t].split()+["bash", "-c", cmd], cwd=w, env=env, stdout=log, stderr=subprocess.STDOUT)
+        for step in q["steps"]:
+            ps = [go(s) for s in step["together"]] if isinstance(step, dict) and "together" in step else [go(step)]; codes = [p.wait() for p in ps]
+            if any(codes) and not q.get("may_fail"): print(f"  stopped with code {codes}, see {w}/run.log"); ok = False; break
+        else:
+            print(f"  done in {time.time()-start:.0f} s")
+            if keep:
+                import glob
+                os.makedirs(f"{B}/{case}/{tool}/results", exist_ok=True)
+                for pat in q["results"]:
+                    for f in glob.glob(f"{w}/{pat}"): shutil.copy(f, f"{B}/{case}/{tool}/results/")
+    return ok
+
+
+def check(names, work=False):
+    n = {True: 0, False: 0, None: 0}
+    for case in names:
+        c = load(case); print(f"\n{case}: {c['title']} [{c['compared_with']}]")
+        for k in c["checks"]:
+            e = evaluate(c, k, work); n[e["ok"]] += 1
+            if e["value"] is None:
+                if not work: print(f"  MISSING  {k['tool']:<11} {k['quantity']}")
+                continue
+            ref = "" if "error" in k else f" reference {e['reference']}"; print(f"  {'agrees ' if e['ok'] else 'OUTSIDE'}  {k['tool']:<11} {k['quantity']:<48} {e['value']:.6g}{ref}  ({e['diff']*100:+.3g} %)")
+        for f in c.get("failures", []): print(f"  FAILED   {f['tool']:<11} {f['what']}")
+    print(f"\n{n[True]} agree, {n[False]} outside the limit, {n[None]} without a result"); return n
+
+
+if __name__ == "__main__":
+    a = [x for x in sys.argv[1:] if not x.startswith("--")]; o = set(sys.argv[1:])-set(a); cmd = a[0] if a else ""
+    if cmd == "list":
+        for x in cases(): c = load(x); print(f"{x:<28} {c['title']:<58} {', '.join(c['runs'])}")
+    elif cmd == "run" and len(a) > 1: sys.exit(0 if run(a[1], a[2] if len(a) > 2 else None, "--keep" in o) else 1)
+    elif cmd == "check": n = check(a[1:] or cases(), "--work" in o); sys.exit(0)
+    elif cmd == "report": sys.exit(subprocess.call([sys.executable, f"{ROOT}/report/build.py"]))
+    else: print(__doc__)

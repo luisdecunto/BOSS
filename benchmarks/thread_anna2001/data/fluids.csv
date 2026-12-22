@@ -1,0 +1,7 @@
+# Anna, S. L. and McKinley, G. H. (2001). Elasto-capillary thinning and breakup of model elastic liquids. J. Rheol. 45, 115-138. doi:10.1122/1.1332389
+# Tables I, II, III. Plates pulled apart at 1 1/s from aspect ratio 1.0 to 2.72, then held. density 1026 kg/m3, surface tension 0.0378 N/m, solvent viscosity 34.0 Pa s. lambda_fit from the thinning, S = breakup time / lambda
+fluid,Mw_g_mol,eta0_Pa_s,lambda_s,L,D0_mm,D1_mm,lambda_fit_s,S,alpha
+SM-1,2.0e6,39.2,3.7,88,3.0,1.564,3.19,15.8,
+SM-2,6.5e6,46.1,31.1,164,3.0,1.364,27.8,16.0,
+SM-3,2.0e7,55.5,155,277,3.0,1.320,152,17.9,
+PS oil,,32.5,,,7.0,3.042,,,0.075+-0.013

@@ -1,0 +1,14 @@
+title: Viscoelastic flow past a cylinder
+area: Complex liquids
+about: Slow flow of an elastic liquid (Oldroyd-B) past a cylinder in a channel. The Weissenberg number Wi says how elastic the liquid is.
+compared_with: published calculation
+references: [fan1999]
+runs:
+  fenicsx: {steps: [python viscoelastic.py log .03 0 1.0 300], results: [viscoelastic_log_h0.03_a0.0.json], cost: "27k unknowns, 24 s, 0.4 GB"}
+checks:
+  - {quantity: "Drag, Wi 0.1", tool: fenicsx, value: "[q['K'] for q in r('viscoelastic_log_h0.03_a0.0')['rows'] if abs(q['Wi']-0.1) < 1e-6][0]", reference: 130.36, source: "Fan, as reprinted in arXiv 2403.05904, Table 2"}
+  - {quantity: "Drag, Wi 0.3", tool: fenicsx, value: "[q['K'] for q in r('viscoelastic_log_h0.03_a0.0')['rows'] if abs(q['Wi']-0.3) < 1e-6][0]", reference: 123.19, source: "Fan, as reprinted in arXiv 2403.05904, Table 2"}
+  - {quantity: "Drag, Wi 0.5", tool: fenicsx, value: "[q['K'] for q in r('viscoelastic_log_h0.03_a0.0')['rows'] if abs(q['Wi']-0.5) < 1e-6][0]", reference: 118.83, source: "Fan, as reprinted in arXiv 2403.05904, Table 2"}
+  - {quantity: "Drag, Wi 0.7", tool: fenicsx, value: "[q['K'] for q in r('viscoelastic_log_h0.03_a0.0')['rows'] if abs(q['Wi']-0.7) < 1e-6][0]", reference: 117.32, source: "Fan, as reprinted in arXiv 2403.05904, Table 2"}
+failures:
+  - {tool: fenicsx, what: "Standard stress form: from Wi 0.6 to 0.7 it converges to impossible stresses, without a warning. The logarithmic form used here does not."}

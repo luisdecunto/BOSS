@@ -1,0 +1,15 @@
+title: Slow flow between cylinders
+area: Flow and heat
+about: Very slow flow through a square array of cylinders, a simple model of a porous material. The drag on one cylinder is compared for 10 to 70 % solid.
+compared_with: published calculation
+references: [sangani1982]
+runs:
+  fenicsx: {steps: [python pores.py permeability], results: [pores_permeability.json], cost: "7k unknowns, 2 s, 0.2 GB"}
+checks:
+  - {quantity: "Drag, 10 % solid", tool: fenicsx, value: "r('pores_permeability')[0]['drag']", reference: 24.83, source: "Sangani and Acrivos, Table 1"}
+  - {quantity: "Drag, 20 % solid", tool: fenicsx, value: "r('pores_permeability')[1]['drag']", reference: 51.53, source: "Sangani and Acrivos, Table 1"}
+  - {quantity: "Drag, 30 % solid", tool: fenicsx, value: "r('pores_permeability')[2]['drag']", reference: 102.9, source: "Sangani and Acrivos, Table 1"}
+  - {quantity: "Drag, 40 % solid", tool: fenicsx, value: "r('pores_permeability')[3]['drag']", reference: 217.89, source: "Sangani and Acrivos, Table 1"}
+  - {quantity: "Drag, 50 % solid", tool: fenicsx, value: "r('pores_permeability')[4]['drag']", reference: 532.55, source: "Sangani and Acrivos, Table 1"}
+  - {quantity: "Drag, 60 % solid", tool: fenicsx, value: "r('pores_permeability')[5]['drag']", reference: 1763, source: "Sangani and Acrivos, Table 1"}
+  - {quantity: "Drag, 70 % solid", tool: fenicsx, value: "r('pores_permeability')[6]['drag']", reference: 13520, source: "Sangani and Acrivos, Table 1"}

@@ -1,0 +1,13 @@
+title: Resonances of a closed metal box
+area: Electromagnetics
+about: The first eight natural frequencies of the electromagnetic field in a box of 1.0 x 0.8 x 0.6.
+compared_with: exact
+references: []
+runs:
+  fenicsx: {steps: [python cavity.py 12 2], results: [cavity_12_2.json], cost: "35k unknowns, 2 s, 0.4 GB"}
+  mfem: {steps: [python cavity.py 12 2 tet, python cavity.py 4 4 hex, python cavity.py 4 6 hex], results: ["cavity_*.json"], cost: "35k unknowns 17 s; 5k unknowns 3 s; 17k unknowns 53 s, 1.1 GB"}
+checks:
+  - {quantity: "Largest error, order 2, 35k unknowns", tool: fenicsx, value: "r('cavity_12_2')['max_error']", error: true, source: Exact formula}
+  - {quantity: "Largest error, order 2, 35k unknowns", tool: mfem, value: "r('cavity_tet_12_2')['max_error']", error: true, source: Exact formula}
+  - {quantity: "Largest error, order 4, 5k unknowns", tool: mfem, value: "r('cavity_hex_4_4')['max_error']", error: true, source: Exact formula}
+  - {quantity: "Largest error, order 6, 17k unknowns", tool: mfem, value: "r('cavity_hex_4_6')['max_error']", error: true, source: Exact formula}

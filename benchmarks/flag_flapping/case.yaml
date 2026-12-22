@@ -1,0 +1,16 @@
+title: Flapping flag (FSI2)
+area: Fluid and structure together
+about: The same flag in a faster flow. It swings by 8 cm on a length of 35 cm, about two times per second.
+compared_with: published calculation
+references: [turek2006, featflow]
+runs:
+  fenicsx: {steps: [MESH=neo python flag.py fsi2 .005 .005 15 fsi2_neo], results: [flag_fsi2_neo.json], cost: "52k unknowns, 22 min"}
+checks:
+  - {quantity: "Swing across the flow, mm", tool: fenicsx, value: "r('flag_fsi2_neo')['uy_mm'][1]", reference: 81.6, source: "FeatFlow benchmark page, finest level"}
+  - {quantity: "Swing along the flow, mm", tool: fenicsx, value: "r('flag_fsi2_neo')['ux_mm'][1]", reference: 12.7, source: "FeatFlow benchmark page, finest level"}
+  - {quantity: "Mean drag, N/m", tool: fenicsx, value: "r('flag_fsi2_neo')['drag'][0]", reference: 215.1, source: "FeatFlow benchmark page, finest level"}
+  - {quantity: "Drag swing, N/m", tool: fenicsx, value: "r('flag_fsi2_neo')['drag'][1]", reference: 77.65, source: "FeatFlow benchmark page, finest level"}
+  - {quantity: "Lift swing, N/m", tool: fenicsx, value: "r('flag_fsi2_neo')['lift'][1]", reference: 237.8, source: "FeatFlow benchmark page, finest level"}
+  - {quantity: "Frequency, Hz", tool: fenicsx, value: "r('flag_fsi2_neo')['freq']", reference: 1.93, source: "FeatFlow benchmark page, finest level"}
+notes:
+  - With a simpler law for the moving mesh and a coarser mesh the run stopped after 10 s because a cell folded. A rubber-like mesh law (MESH=neo) and a finer mesh solved it. Both were changed together.

@@ -1,0 +1,20 @@
+title: Dam break
+area: Against experiments
+about: A column of water is released and runs along a dry floor. The time at which the front reaches each distance was measured, for two column heights.
+compared_with: experiment
+references: [martin1952]
+runs:
+  openfoam:
+    steps: ["cp -r $CONDA_PREFIX/tutorials/multiphase/interFoam/laminar/damBreak/damBreak base", {fenicsx: python foam_cases.py dam 1 24 dam1_24}, {fenicsx: python foam_cases.py dam 2 24 dam2_24}, "for d in dam1_24 dam2_24; do (cd $d && blockMesh > mesh.log && interFoam > run.log); done", {fenicsx: python foam_read.py dam1_24 dam2_24}]
+    results: [dam1_24.json, dam2_24.json]
+    cost: "10k to 17k cells, 1 to 3 min, 0.1 GB"
+  fenicsx: {steps: [python dam.py 1 20 .035 .008], results: [fxdam1_20.json], cost: "5 min until it fails"}
+checks:
+  - {quantity: "Mean error in arrival time, height 1", tool: openfoam, value: "r('dam1_24')['mean_time_error']", error: true, source: "Martin and Moyce, tables"}
+  - {quantity: "Mean error in arrival time, height 2", tool: openfoam, value: "r('dam2_24')['mean_time_error']", error: true, source: "Martin and Moyce, tables"}
+  - {quantity: "Mean error, height 1, first 15 points", tool: fenicsx, value: "r('fxdam1_20')['mean_time_error']", error: true, source: "Martin and Moyce, tables"}
+failures:
+  - {tool: fenicsx, what: "The diffuse-interface solver fails at time 3.1, before the end of the measurements. With half the time step it fails earlier, at 1.5."}
+notes:
+  - Two-dimensional; friction on the side walls of the channel is left out. Times are aligned at distance 1.44, as in the paper.
+  - Only 8 of 21 and 9 of 17 OpenFOAM points lie inside the scatter of the repeated experiments.

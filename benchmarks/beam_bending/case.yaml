@@ -1,0 +1,28 @@
+title: Speed and memory, 3D beam
+area: Performance
+about: The same elastic beam, the same mesh (154k unknowns) and one processor core in four tools. Shows cost, and that all four give the same answer.
+compared_with: other tool
+references: []
+runs:
+  fenicsx:
+    steps: [{getfem: python mesh.py 0.2 0.125 0.09}, python beam.py 0.2, python beam.py 0.125, python beam.py 0.09]
+    results: ["beam_*.json"]
+    cost: "154k unknowns: 10.9 s, 1.7 GB"
+  getfem:
+    steps: [{getfem: python mesh.py 0.2 0.125 0.09}, python beam.py 0.2, python beam.py 0.125, python beam.py 0.09]
+    results: ["beam_*.json"]
+    cost: "154k unknowns: 29.0 s, 3.0 GB"
+  code_aster:
+    steps: [{getfem: python mesh.py 0.2 0.125 0.09}, N=0.2 run_aster beam.py, N=0.125 run_aster beam.py, N=0.09 run_aster beam.py]
+    results: ["beam_*.json"]
+    cost: "154k unknowns: 12.7 s, 1.8 GB, plus 97 s to read the mesh"
+  mfem:
+    steps: [{getfem: python mesh.py 0.2 0.125 0.09}, python beam.py 0.2 2, python beam.py 0.125 2, python beam.py 0.09 2]
+    results: ["beam_*.json"]
+    cost: "154k unknowns: 66 s, 0.7 GB"
+checks:
+  - {quantity: Deflection of the tip, tool: getfem, value: "r('beam_0.09')['tip']", reference: "r('beam_0.09', 'fenicsx')['tip']", source: FEniCSx}
+  - {quantity: Deflection of the tip, tool: code_aster, value: "r('beam_0.09')['tip']", reference: "r('beam_0.09', 'fenicsx')['tip']", source: FEniCSx}
+  - {quantity: Deflection of the tip, tool: mfem, value: "r('beam_0.09')['tip']", reference: "r('beam_0.09', 'fenicsx')['tip']", source: FEniCSx}
+notes:
+  - FEniCSx, GetFEM and code_aster use the same direct solver (MUMPS). The ready-made Python version of MFEM has only a simple iterative solver, so its time says little about MFEM itself. Its multigrid, matrix-free and GPU parts were not tested.

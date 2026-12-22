@@ -1,0 +1,16 @@
+title: One heat problem solved by two tools together
+area: Coupling of tools
+about: The left half of a plate is solved in FEniCSx, the right half in GetFEM. preCICE exchanges temperature and heat flow at the interface.
+compared_with: exact
+references: [chourdakis2022]
+runs:
+  precice:
+    steps:
+      - together: [{coupling_fenicsx: python left_fenicsx.py 8 different}, {coupling_getfem: python right_getfem.py 11 different}]
+      - together: [{coupling_fenicsx: python left_fenicsx.py 16 fine}, {coupling_getfem: python right_getfem.py 22 fine}]
+    results: ["left_*.json", "right_*.json"]
+    cost: "1 s, 0.1 GB"
+checks:
+  - {quantity: "Largest error, FEniCSx half, coarse", tool: precice, value: "r('left_different')['max_error']", error: true, source: Exact solution}
+  - {quantity: "Largest error, FEniCSx half, fine", tool: precice, value: "r('left_fine')['max_error']", error: true, source: Exact solution}
+  - {quantity: "Largest error, GetFEM half, coarse", tool: precice, value: "r('right_different')['max_error']", error: true, source: Exact solution}

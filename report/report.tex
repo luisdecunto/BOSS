@@ -1,0 +1,69 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}\renewcommand{\familydefault}{\sfdefault}
+\usepackage[margin=22mm]{geometry}\usepackage{microtype,booktabs,tabularx,longtable,graphicx,xcolor,enumitem,titlesec,parskip}
+\usepackage[round,authoryear]{natbib}\usepackage[hidelinks]{hyperref}
+\definecolor{muted}{HTML}{666666}\definecolor{good}{HTML}{008A17}\definecolor{bad}{HTML}{C2322F}
+\newcommand{\agree}{\textcolor{good}{agrees}}\newcommand{\outside}{\textcolor{bad}{\textbf{outside}}}
+\setlist{nosep,leftmargin=1.2em}\titleformat{\section}{\Large\bfseries}{\thesection}{.6em}{}\titleformat{\subsection}{\large\bfseries}{\thesubsection}{.6em}{}
+\setcounter{tocdepth}{1}\setlength{\emergencystretch}{2em}
+\input{generated.tex}
+\begin{document}
+{\LARGE\bfseries Open Source Simulation Suite\par}\medskip{\large Benchmarks of open simulation tools\par}\medskip{\color{muted}Draft, \today. All tables and figures are generated from the stored results.\par}\bigskip
+
+\textbf{How far can free simulation tools be pushed before they fail?} This report runs \nCases{} problems from mechanics and flow in open-source tools and compares the results with exact solutions, published calculations and published experiments. Failures are listed as openly as successes.
+
+\begin{itemize}
+\item \nOk{} of \nChecks{} compared numbers agree with their reference; \nOut{} do not.
+\item \nFail{} further attempts did not finish or gave impossible results. They are described with their benchmark.
+\item Against exact solutions and published calculations every compared number agrees. The differences appear against experiments, above all for thinning threads and for diffuse-interface bubbles.
+\end{itemize}
+
+\begin{center}\includegraphics{figures/overview.pdf}\end{center}
+{\footnotesize\color{muted}Each mark is the largest difference of one tool in one benchmark; marks in the grey area are outside the limit. Differences below 0.001\,\% are drawn at the left edge. Attempts that did not finish are not shown.\par}
+
+\newpage
+\section*{All benchmarks}
+{\small\begin{longtable}{@{}p{58mm}p{38mm}lrr@{}}\toprule Benchmark & Tools & Checked against & Largest diff. & Agree \\ \midrule\endhead \summaryrows \bottomrule\end{longtable}}
+{\footnotesize\color{muted}* Something was also tried here that failed; see the benchmark.\par}
+
+\section{How the results are judged}
+Three kinds of reference are kept apart, because they answer different questions.
+\begin{itemize}
+\item \textbf{Exact solution} (\nExact{} benchmarks) and \textbf{published calculation} (\nPub): does the tool solve the equations correctly?
+\item \textbf{Experiment} (\nExp): do the equations and the material data describe what really happens?
+\item \textbf{Another tool} (\nOther): do two tools give the same answer? This does not prove either right.
+\end{itemize}
+One limit is used for all benchmarks of a kind: 1\,\% for exact solutions and for another tool, 5\,\% for published calculations, 10\,\% for experiments. Where a paper gives a range, a result inside it has no difference; outside it, the distance to the nearest end counts. The limits were set after most results were known. They sort the results, and are not a proof of quality.
+
+Material data and settings that do not come from the cited source are named with the benchmark. Every reference with a DOI was looked up; numbers taken from a later paper that reprints them are marked as such.
+
+\section{The tools}
+\begin{tabularx}{\linewidth}{@{}lrrrX@{}}\toprule Tool & Benchmarks & Numbers that agree & Failed attempts & \\ \midrule \toolrows \bottomrule\end{tabularx}
+
+The counts do not rank the tools: each was given the problems it is known for, and the experiments are harder than the rest.
+\begin{itemize}
+\item \textbf{FEniCSx} \citep{baratta2023}: equations are written almost as on paper. Strong for new or coupled physics; contact and break-up need own code.
+\item \textbf{GetFEM} \citep{renard2020}: large strain with contact and friction works out of the box.
+\item \textbf{code\_aster} \citep{codeaster}: structures, metals and cracks with ready-made elements and material laws.
+\item \textbf{OpenFOAM} \citep{weller1998}: the only tool here that ran the water experiments to the end.
+\item \textbf{MFEM} \citep{anderson2021}: elements of high order; very accurate with few unknowns. Large models and GPUs were not tested.
+\item \textbf{preCICE} \citep{chourdakis2022}: connects two tools while they run.
+\end{itemize}
+
+\textbf{Findings that may help other users}
+\begin{itemize}
+\item OpenFOAM's \texttt{interFoam} with the settings of its dam-break tutorial lets a bubble in a thick liquid rise 27\,\% too slowly, and a finer mesh makes it worse. Four outer iterations, the momentum predictor and a tighter pressure tolerance solve it. The three were changed together.
+\item code\_aster's \texttt{readGmshFile} mixes physical and geometry numbers of a gmsh 2.2 file when they coincide. A beam was clamped at both ends because of this. It is also slow: 97\,s for 154\,000 unknowns.
+\item FEniCSx, water and air (density ratio 1000): the solver blew up until a grad-div term was added to the momentum equation.
+\end{itemize}
+
+\benchmarks
+
+\section{How to repeat this}
+Everything is in the repository: \texttt{python osss.py run <benchmark>} runs one benchmark, \texttt{python osss.py check} compares, \texttt{python osss.py report} builds this document. The versions used are in \texttt{envs/}. All runs used one processor core per simulation on a cloud machine with 15\,GB of memory. Run times were taken once and change with the load of the machine.
+
+\section{Not covered yet}
+Turbulence, crack growth and fatigue in metals, contact in 3D, magnetic forces, compressible flow and shock waves, large models on many cores or GPUs. MFEM's shock-wave code (Laghos) with the Sedov blast, which has an exact solution, is the next candidate.
+
+\bibliographystyle{plainnat}\bibliography{references}
+\end{document}

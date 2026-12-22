@@ -1,0 +1,14 @@
+title: Water sloshing in a tank
+area: Free surfaces
+about: The water in a tank of 1 m starts tilted and swings back and forth.
+compared_with: exact
+references: []
+runs:
+  openfoam:
+    steps: ["cp -r $CONDA_PREFIX/tutorials/multiphase/interFoam/laminar/damBreak/damBreak base", {fenicsx: python make.py slosh 100 slosh100}, "cd slosh100 && blockMesh > mesh.log && interFoam > run.log", {fenicsx: python slosh_check.py 100}]
+    results: [slosh100.json]
+    cost: "8k cells, 55 s, 0.1 GB"
+checks:
+  - {quantity: "Period, s", tool: openfoam, value: "r('slosh100')['period']", reference: "r('slosh100')['period_theory']", source: "Wave theory for small waves, two fluids"}
+notes:
+  - The period is right, the energy is not. The wave height grows by 2.4 to 2.8 % per second, although it should not.

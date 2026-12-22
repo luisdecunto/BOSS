@@ -1,0 +1,6 @@
+"""Beam 1 x 1 x 5, quadratic tetrahedra, for the speed comparison."""
+import sys, gmsh
+for h in map(float, sys.argv[1:]):
+    gmsh.initialize(); gmsh.option.setNumber("General.Terminal", 0); gmsh.model.occ.addBox(0, 0, 0, 5, 1, 1); gmsh.model.occ.synchronize(); gmsh.model.addPhysicalGroup(3, [1], 1, "BODY"); f = [t for _, t in gmsh.model.getEntities(2) if gmsh.model.getBoundingBox(2, t)[3] < .01]; e = [t for _, t in gmsh.model.getEntities(2) if gmsh.model.getBoundingBox(2, t)[0] > 4.99]; gmsh.model.addPhysicalGroup(2, f, 2, "CLAMP"); gmsh.model.addPhysicalGroup(2, e, 3, "END"); gmsh.option.setNumber("Mesh.MeshSizeMin", h); gmsh.option.setNumber("Mesh.MeshSizeMax", h); gmsh.model.mesh.generate(3); gmsh.model.mesh.setOrder(2); gmsh.option.setNumber("Mesh.MshFileVersion", 2.2); gmsh.write(f"beam_{h}.msh"); print(h, "unknowns", 3*len(gmsh.model.mesh.getNodes()[0])); gmsh.finalize()
+    # code_aster's readGmshFile mixes physical and geometry numbers when they coincide: write the physical number in both places
+    L = open(f"beam_{h}.msh").read().split("\n"); i = L.index("$Elements")+2; L[i:-2] = [" ".join(q[:4]+[q[3]]+q[5:]) if len(q) > 5 else " ".join(q) for q in (a.split(" ") for a in L[i:-2])]; open(f"beam_{h}.msh", "w").write("\n".join(L))

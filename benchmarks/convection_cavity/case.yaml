@@ -1,0 +1,16 @@
+title: Natural convection in a square cavity
+area: Flow and heat
+about: Air between a hot and a cold wall starts to circulate. The Rayleigh number sets how strong the flow is; at 1e8 the layers at the walls are about 1 % of the width.
+compared_with: published calculation
+references: [devahldavis1983, hortmann1990, lequere1991]
+runs:
+  fenicsx: {steps: [python cavity.py], results: [cavity.json], cost: "61k unknowns, 26 s, 0.4 GB"}
+checks:
+  - {quantity: "Nusselt number, Ra 1e3", tool: fenicsx, value: "r('cavity')['runs'][0]['Nu']", reference: 1.118, source: "De Vahl Davis, as reprinted in arXiv 1906.01460"}
+  - {quantity: "Nusselt number, Ra 1e4", tool: fenicsx, value: "r('cavity')['runs'][1]['Nu']", reference: 2.245, source: "Hortmann, as reprinted in arXiv physics/0305049"}
+  - {quantity: "Nusselt number, Ra 1e5", tool: fenicsx, value: "r('cavity')['runs'][2]['Nu']", reference: 4.522, source: "Hortmann, as reprinted in arXiv physics/0305049"}
+  - {quantity: "Nusselt number, Ra 1e6", tool: fenicsx, value: "r('cavity')['runs'][3]['Nu']", reference: 8.825, source: "Le Quéré, Table 4"}
+  - {quantity: "Nusselt number, Ra 1e7", tool: fenicsx, value: "r('cavity')['runs'][4]['Nu']", reference: 16.523, source: "Le Quéré, Table 4"}
+  - {quantity: "Nusselt number, Ra 1e8", tool: fenicsx, value: "r('cavity')['runs'][5]['Nu']", reference: 30.225, source: "Le Quéré, Table 4"}
+notes:
+  - Steady flow only. Above about Ra 1e8 the flow becomes unsteady and then turbulent; not tested.

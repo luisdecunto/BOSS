@@ -1,0 +1,6 @@
+name: osss-coupling-getfem
+channels: [conda-forge]
+dependencies:
+  - getfem=5.4.2
+  - pyprecice=3.1
+  - mkl=2024

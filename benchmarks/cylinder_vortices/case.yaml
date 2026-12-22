@@ -1,0 +1,11 @@
+title: Vortices behind a cylinder
+area: Flow and heat
+about: Flow in a channel past a cylinder at Reynolds number 100. Vortices leave the cylinder in turn, so drag and lift go up and down.
+compared_with: published calculation
+references: [schaefer1996]
+runs:
+  fenicsx: {steps: [python cylinder.py 0.006 0.004 7 fine], results: [cylinder_fine.json], cost: "29k unknowns, 4 min, 0.3 GB"}
+checks:
+  - {quantity: Largest drag coefficient, tool: fenicsx, value: "r('cylinder_fine')['cd_max']", reference: [3.22, 3.24], source: "Schäfer and Turek, Table 4 (range)"}
+  - {quantity: Largest lift coefficient, tool: fenicsx, value: "r('cylinder_fine')['cl_max']", reference: [0.99, 1.01], source: "Schäfer and Turek, Table 4 (range)"}
+  - {quantity: Strouhal number, tool: fenicsx, value: "r('cylinder_fine')['St']", reference: [0.295, 0.305], source: "Schäfer and Turek, Table 4 (range)"}

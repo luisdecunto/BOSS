@@ -1,0 +1,4 @@
+name: osss-openfoam
+channels: [conda-forge]
+dependencies:
+  - openfoam=2412

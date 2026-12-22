@@ -1,0 +1,11 @@
+title: Strip bent far by a force
+area: Structures
+about: A thin strip is clamped at one end and loaded at the other until its tip has moved by 67 % of its length.
+compared_with: exact
+references: [bisshopp1945]
+runs:
+  code_aster: {steps: [python mesh.py, N=20 run_aster strip.py], results: [strip_20.json], cost: "1k unknowns, 5 s, 0.4 GB"}
+checks:
+  - {quantity: "Largest error of the tip position / length", tool: code_aster, value: "r('strip_20')['max_error_over_length']", error: true, source: "Exact curve of a bent strip, solved in the script"}
+failures:
+  - {tool: code_aster, what: "The same strip bent into a circle by an end moment stops at about 17 % of the load (rollup_fails.py)."}

@@ -1,0 +1,11 @@
+name: osss-fenicsx
+channels: [conda-forge]
+dependencies:
+  - python=3.14
+  - fenics-dolfinx=0.11.0
+  - mpich
+  - slepc4py
+  - python-gmsh=4.15
+  - scipy
+  - pyvista
+  - ffmpeg
