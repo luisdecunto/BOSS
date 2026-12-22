@@ -17,8 +17,9 @@ checks:
   - {quantity: "Mean error in length, copper", tool: fenicsx, value: "r('summary')['metals']['copperOFHC']['mean_error']", error: true, source: "Wilkins and Guinan, tables of shots"}
 failures:
   - {tool: code_aster, what: "Five fast shots. The mesh folds at the foot at 380 and 384 m/s (tantalum) and 603 m/s (aluminium); smaller time steps did not help. At 329 and 333 m/s (tantalum) the length jumps back by 5 and 8 % near the end, which a real bar does not do."}
-  - {tool: fenicsx, what: "pending"}
+  - {tool: fenicsx, what: "8 of the 31 short bars were stopped after 5 minutes each: steel from 445, tantalum from 247 and aluminium from 478 m/s. The cells at the foot get so thin that the time step collapses. The long bars were not run."}
 notes:
+  - On the 23 bars that both tools completed, the length ratios differ by 0.002 on average and 0.007 at most.
   - The strengths come from the same paper, where they were fitted to one shot per metal; the other shots are predictions.
   - Elastic constants are handbook values, because the paper gives none. They still need a citation.
   - Heating of the metal is left out. The authors name it as the reason for differences at high speed.
