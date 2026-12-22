@@ -8,7 +8,7 @@ Fresh copy of the repository, all seven environments created from `envs/`, one o
 Tested on Linux only (x86-64). `boss.py report` was not part of this test.
 
 ## In progress (22 December 2026)
-- `bubble_bhaga1981`: the bubble in FEniCSx was too slow because its surface smeared out (mobility about 100 times too weak: only 63 % of the bubble was left in liquid d). Corrected, runs going; the stored results are still the old ones. Aphros (3D) is being added as third tool; it needs hypre to be fast enough.
+- `bubble_bhaga1981`: the bubble in FEniCSx slows down and dissolves (63 % left in liquid d), which explains the low speed. A stronger mobility delays this but does not stop it (77 to 82 % left). A conservative Allen-Cahn equation is being tested. The stored results are still the old ones. Aphros needs a 3D quarter of the bubble: with the real gas it blows up, with a gas 100 times thinner and lighter than the liquid it runs, about 10 s per step on 115k cells.
 - Automatic rerun on GitHub (`.github/workflows/rerun.yml`): the quick set passes, 107 of 107 numbers are the stored ones. The very first run failed in the solids part; the second passed without a fix. Cause unknown; the installer now tries again and reports.
 - Clean install: fresh clone, empty home, all environments created as in the README, then every benchmark run again and compared with `boss.py same`. Found so far: the OpenFOAM environment had no Python of its own (fixed).
 - `channel_moser1999`: our direct simulation has 4 % too little friction, and so does a coarser one. Solving each step more exactly does not change it (4.5 %). A box twice as wide neither (3.6 %). A box twice as long neither (4.3 %). A test with a time step three times shorter is running.
