@@ -48,7 +48,9 @@ def install(names):
         if m[1] != "laghos" and f"boss-{m[1]}" not in have: todo[m[1]] = ["micromamba", "create", "-y", "-q", "-f", f"{ROOT}/envs/{m[1]}.yml"]
         if built and not os.path.exists(os.path.join(os.environ.get(t.upper()+"_HOME", os.path.expanduser("~/"+t)), "ap.mfer" if t == "aphros" else "src/laghos")): todo["build "+t] = ["bash", f"{ROOT}/envs/{t}.sh"]+([os.environ[t.upper()+"_HOME"]] if t.upper()+"_HOME" in os.environ else [])
     for k, cmd in sorted(todo.items(), key=lambda q: q[0].startswith("build")):
-        start = time.time(); print(f"{k}: {' '.join(cmd)}", flush=True); code = subprocess.call(cmd); print(f"  {'done' if code == 0 else 'FAILED'} in {time.time()-start:.0f} s", flush=True); bad += [k]*(code != 0)
+        start = time.time(); print(f"{k}: {' '.join(cmd)}", flush=True); code = subprocess.call(cmd)
+        if code and not k.startswith("build"): print("  failed, once more in 30 s (downloads break off now and then)", flush=True); time.sleep(30); code = subprocess.call(cmd)
+        print(f"  {'done' if code == 0 else 'FAILED'} in {time.time()-start:.0f} s", flush=True); bad += [k]*(code != 0)
     print("everything is installed" if not bad else "failed: "+", ".join(bad)); return not bad
 
 

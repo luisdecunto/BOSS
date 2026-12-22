@@ -54,7 +54,10 @@ jobs:
           echo "$HOME/bin" >> "$GITHUB_PATH"; echo "MAMBA_ROOT_PREFIX=$HOME/micromamba" >> "$GITHUB_ENV"; echo "TUTORIAL=$HOME/micromamba/envs/boss-openfoam/tutorials/incompressible/pimpleFoam/LES/periodicPlaneChannel" >> "$GITHUB_ENV"
           python3 -m venv "$HOME/boss"; "$HOME/boss/bin/pip" install -q pyyaml numpy
       - name: Install the tools
-        run: '"$HOME/boss/bin/python" boss.py install $CASES && micromamba clean -y -a > /dev/null; df -h / | tail -1'
+        run: |
+          set +e; "$HOME/boss/bin/python" boss.py install $CASES 2>&1 | tee install.txt; code=${PIPESTATUS[0]}; micromamba clean -y -a > /dev/null; df -h / | tail -1
+          [ $code = 0 ] || echo "::error title=Installation::$(tail -n 12 install.txt | cut -c1-300 | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')"
+          exit $code
       - name: Run
         run: |
           set +e; "$HOME/boss/bin/python" boss.py run $CASES | tee run.txt; code=${PIPESTATUS[0]}

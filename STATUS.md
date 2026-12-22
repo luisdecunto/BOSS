@@ -8,7 +8,7 @@ Fresh copy of the repository, all seven environments created from `envs/`, one o
 Tested on Linux only (x86-64). `boss.py report` was not part of this test.
 
 ## In progress (22 December 2026)
-- Automatic rerun on GitHub (`.github/workflows/rerun.yml`): just added, first run not judged yet.
+- Automatic rerun on GitHub (`.github/workflows/rerun.yml`): the quick set passes, 107 of 107 numbers are the stored ones. The very first run failed in the solids part; the second passed without a fix. Cause unknown; the installer now tries again and reports.
 - Clean install: fresh clone, empty home, all environments created as in the README, then every benchmark run again and compared with `boss.py same`. Found so far: the OpenFOAM environment had no Python of its own (fixed).
 - `channel_moser1999`: our direct simulation has 4 % too little friction, and so does a coarser one. Solving each step more exactly does not change it (4.5 %). A test with a box twice as wide is running.
 
