@@ -1,6 +1,6 @@
 \documentclass[10pt,a4paper]{article}
 \usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}\renewcommand{\familydefault}{\sfdefault}
-\usepackage[margin=22mm]{geometry}\usepackage{microtype,booktabs,tabularx,longtable,graphicx,xcolor,enumitem,titlesec,parskip,needspace}
+\usepackage[margin=22mm]{geometry}\usepackage{microtype,booktabs,array,tabularx,longtable,graphicx,xcolor,enumitem,titlesec,parskip,needspace}
 \usepackage[round,authoryear]{natbib}\usepackage[hidelinks]{hyperref}
 \definecolor{muted}{HTML}{666666}\definecolor{good}{HTML}{008A17}\definecolor{bad}{HTML}{C2322F}
 \newcommand{\agree}{\textcolor{good}{agrees}}\newcommand{\outside}{\textcolor{bad}{\textbf{outside}}}
@@ -24,7 +24,7 @@
 
 \newpage
 \section*{All benchmarks}
-{\small\begin{longtable}{@{}p{58mm}p{38mm}lrr@{}}\toprule Benchmark & Tools & Checked against & Largest diff. & Agree \\ \midrule\endhead \summaryrows \bottomrule\end{longtable}}
+{\small\begin{longtable}{@{}p{62mm}>{\raggedright\arraybackslash}p{38mm}lrr@{}}\toprule Benchmark & Tools & Checked against & Largest diff. & Agree \\ \midrule\endhead \summaryrows \bottomrule\end{longtable}}
 {\footnotesize\color{muted}* Something was also tried here that failed; see the benchmark.\par}
 
 \section{How the results are judged}
@@ -46,7 +46,7 @@ The counts do not rank the tools: each was given the problems it is known for, a
 \item \textbf{FEniCSx} \citep{baratta2023}: equations are written almost as on paper. Strong for new or coupled physics; contact and break-up need own code.
 \item \textbf{GetFEM} \citep{renard2020}: large strain with contact and friction works out of the box.
 \item \textbf{code\_aster} \citep{codeaster}: structures, metals and cracks with ready-made elements and material laws.
-\item \textbf{OpenFOAM} \citep{weller1998}: the only tool here that ran the water experiments to the end.
+\item \textbf{OpenFOAM} \citep{weller1998}: liquids with a free surface. The only tool here that ran the dam break to the end, and the closest one for the bubbles.
 \item \textbf{MFEM} \citep{anderson2021}: elements of high order; very accurate with few unknowns. Large models and GPUs were not tested.
 \item \textbf{preCICE} \citep{chourdakis2022}: connects two tools while they run.
 \end{itemize}

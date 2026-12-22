@@ -18,7 +18,7 @@ def overview():
             e = osss.evaluate(c, k)
             if e["value"] is not None: rows.setdefault((c["compared_with"], c["title"]), {}).setdefault(k["tool"], []).append(abs(e["diff"]))
     kinds = ["exact", "published calculation", "other tool", "experiment"]; mk = dict(fenicsx=("o", BLUE, "FEniCSx"), code_aster=("s", ORANGE, "code_aster"), openfoam=("^", AQUA, "OpenFOAM"), getfem=("D", VIOLET, "GetFEM"), mfem=("v", INK, "MFEM"), precice=("P", MUTED, "preCICE"))
-    G = [[k for k in rows if k[0] == q] for q in kinds]; fig, ax = plt.subplots(4, 1, figsize=(6.7, 6.6), sharex=True, constrained_layout=True, gridspec_kw=dict(height_ratios=[len(g)+.6 for g in G]))
+    G = [[k for k in rows if k[0] == q] for q in kinds]; fig, ax = plt.subplots(4, 1, figsize=(6.5, 5.75), sharex=True, constrained_layout=True, gridspec_kw=dict(height_ratios=[len(g)+.6 for g in G]))
     for a, q, g in zip(ax, kinds, G):
         a.axvspan(100*osss.LIMIT[q], 200, color="#f6f6f6", lw=0); a.axvline(100*osss.LIMIT[q], color=MUTED, lw=1)
         for i, k in enumerate(g):
@@ -56,7 +56,7 @@ def thread():
     for a, fl, d, runs in ((ax[0], "oil", 3.042, (("oil", "-", "FEniCSx"),)), (ax[1], "SM-1", 1.564, (("pre8", "-", "FEniCSx, polymer stretched beforehand (fitted)"), ("pre1", "--", "FEniCSx, polymer at rest")))):
         q = [list(r.values()) for r in D if list(r.values())[0] == fl]; a.semilogy([float(r[1]) for r in q], [float(r[2])*d for r in q], "o", mfc="none", color=INK, ms=4.5, label="Measured", zorder=5)
         for f, ls, l in runs: r = J("thread_anna2001", "fenicsx", "compare_anna_"+f); t = np.array(r["t"]); k = t >= 0; a.semilogy(t[k], np.array(r["mid"])[k], color=BLUE, ls=ls, lw=1.5, label=l)
-        a.set_xlabel("Time / capillary time"); a.legend(loc="lower left"); a.set_ylim(.02, 6)
+        a.set_xlabel("Time / capillary time"); a.legend(loc="lower left"); a.set_ylim(.012, 6)
     ax[0].set_title("Oil"); ax[1].set_title("Polymer solution SM-1"); ax[0].set_ylabel("Diameter at mid-height [mm]"); ax[0].set_xlim(0, 5.5); ax[1].set_xlim(0, 28); out(fig, "thread_anna2001")
 
 

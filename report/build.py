@@ -39,5 +39,5 @@ g = open(R+"/report/generated.tex", "w"); nf = sum(len(c.get("failures", [])) fo
 for k, v in dict(nCases=len(C), nTools=len(per), nOk=tot["ok"], nOut=tot["no"], nChecks=tot["ok"]+tot["no"], nFail=nf, nExact=kinds["exact"], nPub=kinds["published calculation"], nExp=kinds["experiment"], nOther=kinds["other tool"]).items(): g.write(rf"\newcommand{{\{k}}}{{{v}}}"+"\n")
 g.write("\\newcommand{\\summaryrows}{"+"\n".join(summ)+"}\n\\newcommand{\\toolrows}{"+"\n".join(rf"{NAME[t]} & {len(p['cases'])} & {p['ok']} of {p['n']} & {p['fail']} \\" for t, p in sorted(per.items(), key=lambda q: -len(q[1]["cases"])))+"}\n\\newcommand{\\benchmarks}{\n")
 last = None
-for a, s in out: g.write((rf"\section{{{a}}}"+"\n" if a != last else "")+s+"\n\n"); last = a
+for a, s in out: g.write((r"\needspace{22\baselineskip}"+rf"\section{{{a}}}"+"\n" if a != last else "")+s+"\n\n"); last = a
 g.write("}\n"); g.close(); print("checks", tot, "failures", nf); sys.exit(subprocess.call(["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", "-quiet", "report.tex"], cwd=R+"/report"))

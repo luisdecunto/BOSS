@@ -7,19 +7,19 @@ runs:
   fenicsx:
     steps: [{getfem: python mesh.py 0.2 0.125 0.09}, python beam.py 0.2, python beam.py 0.125, python beam.py 0.09]
     results: ["beam_*.json"]
-    cost: "see the figure"
+    cost: "direct solver"
   getfem:
     steps: [{getfem: python mesh.py 0.2 0.125 0.09}, python beam.py 0.2, python beam.py 0.125, python beam.py 0.09]
     results: ["beam_*.json"]
-    cost: "see the figure"
+    cost: "direct solver"
   code_aster:
     steps: [{getfem: python mesh.py 0.2 0.125 0.09}, N=0.2 run_aster beam.py, N=0.125 run_aster beam.py, N=0.09 run_aster beam.py]
     results: ["beam_*.json"]
-    cost: "see the figure; reading the mesh takes another 97 s"
+    cost: "direct solver, plus 97 s to read the mesh"
   mfem:
     steps: [{getfem: python mesh.py 0.2 0.125 0.09}, python beam.py 0.2 2, python beam.py 0.125 2, python beam.py 0.09 2]
     results: ["beam_*.json"]
-    cost: "see the figure"
+    cost: "iterative solver"
 checks:
   - {quantity: Deflection of the tip, tool: getfem, value: "r('beam_0.09')['tip']", reference: "r('beam_0.09', 'fenicsx')['tip']", source: FEniCSx}
   - {quantity: Deflection of the tip, tool: code_aster, value: "r('beam_0.09')['tip']", reference: "r('beam_0.09', 'fenicsx')['tip']", source: FEniCSx}

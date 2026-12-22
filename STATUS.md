@@ -12,5 +12,4 @@ All benchmarks except those in the next list. The results in `results/` come fro
 ## Open
 - Logo: chosen and in `logo/`; not checked against existing trademarks yet.
 - Impact: citation for the elastic constants.
-- Thread: second fluid (SM-2) with the initial stretch fitted to the first one, as a real test.
 - Next benchmark: Sedov blast with MFEM's Laghos (exact solution). It has to be compiled.
