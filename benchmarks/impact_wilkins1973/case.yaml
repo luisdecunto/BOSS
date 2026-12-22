@@ -16,7 +16,7 @@ checks:
   - {quantity: "Mean error in length, aluminium", tool: fenicsx, value: "r('summary')['metals']['aluminium6061T6']['mean_error']", error: true, source: "Wilkins and Guinan, tables of shots"}
   - {quantity: "Mean error in length, copper", tool: fenicsx, value: "r('summary')['metals']['copperOFHC']['mean_error']", error: true, source: "Wilkins and Guinan, tables of shots"}
 failures:
-  - {tool: code_aster, what: "The 3 fastest shots (tantalum 380 and 384 m/s, aluminium 603 m/s): the mesh folds at the foot. Smaller time steps did not help."}
+  - {tool: code_aster, what: "Five fast shots. The mesh folds at the foot at 380 and 384 m/s (tantalum) and 603 m/s (aluminium); smaller time steps did not help. At 329 and 333 m/s (tantalum) the length jumps back by 5 and 8 % near the end, which a real bar does not do."}
   - {tool: fenicsx, what: "pending"}
 notes:
   - The strengths come from the same paper, where they were fitted to one shot per metal; the other shots are predictions.

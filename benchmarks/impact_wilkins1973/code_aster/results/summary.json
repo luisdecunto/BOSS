@@ -1,0 +1,553 @@
+{
+ "metals": {
+  "steel1090": {
+   "attempted": 20,
+   "completed": 20,
+   "mean_error": 0.030532342027287357,
+   "max_error": 0.07811159207184226
+  },
+  "tantalum": {
+   "attempted": 17,
+   "completed": 13,
+   "mean_error": 0.01440497497963102,
+   "max_error": 0.06688446150042127
+  },
+  "aluminium6061T6": {
+   "attempted": 19,
+   "completed": 18,
+   "mean_error": 0.0093056183935875,
+   "max_error": 0.02736740032939744
+  },
+  "copperOFHC": {
+   "attempted": 6,
+   "completed": 6,
+   "mean_error": 0.015586478358527889,
+   "max_error": 0.046703350719799586
+  }
+ },
+ "failed": [
+  [
+   "tantalum",
+   23.47,
+   333.0
+  ],
+  [
+   "tantalum",
+   23.47,
+   380.0
+  ],
+  [
+   "tantalum",
+   46.94,
+   329.0
+  ],
+  [
+   "tantalum",
+   46.94,
+   384.0
+  ],
+  [
+   "aluminium6061T6",
+   23.47,
+   603.0
+  ]
+ ],
+ "shots": [
+  {
+   "metal": "steel1090",
+   "length_mm": 23.47,
+   "speed": 175.0,
+   "measured": 0.911,
+   "computed": 0.9170679524651796,
+   "foot_mm": 1.2494884981840124
+  },
+  {
+   "metal": "steel1090",
+   "length_mm": 23.47,
+   "speed": 252.0,
+   "measured": 0.842,
+   "computed": 0.843139527376971,
+   "foot_mm": 2.3242670623528676
+  },
+  {
+   "metal": "steel1090",
+   "length_mm": 23.47,
+   "speed": 269.0,
+   "measured": 0.817,
+   "computed": 0.8245926810975963,
+   "foot_mm": 2.5804723069152757
+  },
+  {
+   "metal": "steel1090",
+   "length_mm": 23.47,
+   "speed": 311.0,
+   "measured": 0.766,
+   "computed": 0.7770905165023982,
+   "foot_mm": 3.270292544425176
+  },
+  {
+   "metal": "steel1090",
+   "length_mm": 23.47,
+   "speed": 328.0,
+   "measured": 0.754,
+   "computed": 0.7568891840514911,
+   "foot_mm": 3.5714535983636986
+  },
+  {
+   "metal": "steel1090",
+   "length_mm": 23.47,
+   "speed": 361.0,
+   "measured": 0.696,
+   "computed": 0.7159252961366755,
+   "foot_mm": 4.125918760279473
+  },
+  {
+   "metal": "steel1090",
+   "length_mm": 23.47,
+   "speed": 384.0,
+   "measured": 0.661,
+   "computed": 0.6874163026356788,
+   "foot_mm": 4.562853780749111
+  },
+  {
+   "metal": "steel1090",
+   "length_mm": 23.47,
+   "speed": 402.0,
+   "measured": 0.635,
+   "computed": 0.6636875601474636,
+   "foot_mm": 4.9134784277362975
+  },
+  {
+   "metal": "steel1090",
+   "length_mm": 23.47,
+   "speed": 445.0,
+   "measured": 0.565,
+   "computed": 0.6063905477512246,
+   "foot_mm": 5.789295158986807
+  },
+  {
+   "metal": "steel1090",
+   "length_mm": 23.47,
+   "speed": 458.0,
+   "measured": 0.545,
+   "computed": 0.5875708176791541,
+   "foot_mm": 6.043804061553756
+  },
+  {
+   "metal": "steel1090",
+   "length_mm": 46.94,
+   "speed": 51.0,
+   "measured": 0.992,
+   "computed": 0.991151053985883,
+   "foot_mm": 0.11136028407281831
+  },
+  {
+   "metal": "steel1090",
+   "length_mm": 46.94,
+   "speed": 161.0,
+   "measured": 0.905,
+   "computed": 0.9260610064459834,
+   "foot_mm": 1.2978478046707833
+  },
+  {
+   "metal": "steel1090",
+   "length_mm": 46.94,
+   "speed": 192.0,
+   "measured": 0.891,
+   "computed": 0.9020542448081161,
+   "foot_mm": 1.7350533598981308
+  },
+  {
+   "metal": "steel1090",
+   "length_mm": 46.94,
+   "speed": 251.0,
+   "measured": 0.829,
+   "computed": 0.8429345568899231,
+   "foot_mm": 2.709338403486268
+  },
+  {
+   "metal": "steel1090",
+   "length_mm": 46.94,
+   "speed": 266.0,
+   "measured": 0.812,
+   "computed": 0.8267002385532364,
+   "foot_mm": 2.981390804452795
+  },
+  {
+   "metal": "steel1090",
+   "length_mm": 46.94,
+   "speed": 319.0,
+   "measured": 0.745,
+   "computed": 0.7654184110264699,
+   "foot_mm": 4.007165786799907
+  },
+  {
+   "metal": "steel1090",
+   "length_mm": 46.94,
+   "speed": 357.0,
+   "measured": 0.69,
+   "computed": 0.7185835939712752,
+   "foot_mm": 4.830689725038867
+  },
+  {
+   "metal": "steel1090",
+   "length_mm": 46.94,
+   "speed": 387.0,
+   "measured": 0.648,
+   "computed": 0.6810314609767241,
+   "foot_mm": 5.576909450465153
+  },
+  {
+   "metal": "steel1090",
+   "length_mm": 46.94,
+   "speed": 394.0,
+   "measured": 0.64,
+   "computed": 0.6718331035916476,
+   "foot_mm": 5.758772172446906
+  },
+  {
+   "metal": "steel1090",
+   "length_mm": 46.94,
+   "speed": 452.0,
+   "measured": 0.55,
+   "computed": 0.5878932928956079,
+   "foot_mm": 7.140925043351603
+  },
+  {
+   "metal": "tantalum",
+   "length_mm": 23.47,
+   "speed": 123.0,
+   "measured": 0.89,
+   "computed": 0.8895456486868879,
+   "foot_mm": 1.6920981070114072
+  },
+  {
+   "metal": "tantalum",
+   "length_mm": 23.47,
+   "speed": 202.0,
+   "measured": 0.751,
+   "computed": 0.7434841716043934,
+   "foot_mm": 3.7957278636914262
+  },
+  {
+   "metal": "tantalum",
+   "length_mm": 23.47,
+   "speed": 247.0,
+   "measured": 0.645,
+   "computed": 0.6467114461047946,
+   "foot_mm": 5.131398179022029
+  },
+  {
+   "metal": "tantalum",
+   "length_mm": 23.47,
+   "speed": 298.0,
+   "measured": 0.515,
+   "computed": 0.5237541806662156,
+   "foot_mm": 6.920149883409458
+  },
+  {
+   "metal": "tantalum",
+   "length_mm": 23.47,
+   "speed": 333.0,
+   "measured": 0.44,
+   "computed": null,
+   "foot_mm": null
+  },
+  {
+   "metal": "tantalum",
+   "length_mm": 23.47,
+   "speed": 380.0,
+   "measured": 0.322,
+   "computed": null,
+   "foot_mm": null
+  },
+  {
+   "metal": "tantalum",
+   "length_mm": 46.94,
+   "speed": 101.0,
+   "measured": 0.924,
+   "computed": 0.9215087719133482,
+   "foot_mm": 1.4569025660891182
+  },
+  {
+   "metal": "tantalum",
+   "length_mm": 46.94,
+   "speed": 117.0,
+   "measured": 0.899,
+   "computed": 0.8982642833906618,
+   "foot_mm": 1.8586765881003322
+  },
+  {
+   "metal": "tantalum",
+   "length_mm": 46.94,
+   "speed": 199.0,
+   "measured": 0.739,
+   "computed": 0.746798839526192,
+   "foot_mm": 4.400666321455756
+  },
+  {
+   "metal": "tantalum",
+   "length_mm": 46.94,
+   "speed": 212.0,
+   "measured": 0.712,
+   "computed": 0.7198167870271583,
+   "foot_mm": 4.905006530529037
+  },
+  {
+   "metal": "tantalum",
+   "length_mm": 46.94,
+   "speed": 214.0,
+   "measured": 0.708,
+   "computed": 0.7155843531440852,
+   "foot_mm": 4.985917484016798
+  },
+  {
+   "metal": "tantalum",
+   "length_mm": 46.94,
+   "speed": 250.0,
+   "measured": 0.629,
+   "computed": 0.63753868112117,
+   "foot_mm": 6.483541424718922
+  },
+  {
+   "metal": "tantalum",
+   "length_mm": 46.94,
+   "speed": 271.0,
+   "measured": 0.578,
+   "computed": 0.5820790020489571,
+   "foot_mm": 7.241986920624199
+  },
+  {
+   "metal": "tantalum",
+   "length_mm": 46.94,
+   "speed": 299.0,
+   "measured": 0.512,
+   "computed": 0.4946845244917165,
+   "foot_mm": 7.741414355069218
+  },
+  {
+   "metal": "tantalum",
+   "length_mm": 46.94,
+   "speed": 321.0,
+   "measured": 0.455,
+   "computed": 0.4245675700173083,
+   "foot_mm": 8.192386905028993
+  },
+  {
+   "metal": "tantalum",
+   "length_mm": 46.94,
+   "speed": 329.0,
+   "measured": 0.442,
+   "computed": null,
+   "foot_mm": null
+  },
+  {
+   "metal": "tantalum",
+   "length_mm": 46.94,
+   "speed": 384.0,
+   "measured": 0.302,
+   "computed": null,
+   "foot_mm": null
+  },
+  {
+   "metal": "aluminium6061T6",
+   "length_mm": 23.47,
+   "speed": 50.0,
+   "measured": 0.993,
+   "computed": 0.9890142686040457,
+   "foot_mm": 0.0710149391042859
+  },
+  {
+   "metal": "aluminium6061T6",
+   "length_mm": 23.47,
+   "speed": 169.0,
+   "measured": 0.92,
+   "computed": 0.9182571694597617,
+   "foot_mm": 0.9829848748523868
+  },
+  {
+   "metal": "aluminium6061T6",
+   "length_mm": 23.47,
+   "speed": 191.0,
+   "measured": 0.906,
+   "computed": 0.8993105470666917,
+   "foot_mm": 1.2259930079520445
+  },
+  {
+   "metal": "aluminium6061T6",
+   "length_mm": 23.47,
+   "speed": 262.0,
+   "measured": 0.844,
+   "computed": 0.8296527018375544,
+   "foot_mm": 2.183252311810388
+  },
+  {
+   "metal": "aluminium6061T6",
+   "length_mm": 23.47,
+   "speed": 283.0,
+   "measured": 0.806,
+   "computed": 0.8071130097636967,
+   "foot_mm": 2.4912976668046176
+  },
+  {
+   "metal": "aluminium6061T6",
+   "length_mm": 23.47,
+   "speed": 306.0,
+   "measured": 0.784,
+   "computed": 0.7817322067754526,
+   "foot_mm": 2.851052287489458
+  },
+  {
+   "metal": "aluminium6061T6",
+   "length_mm": 23.47,
+   "speed": 373.0,
+   "measured": 0.703,
+   "computed": 0.7033698662904868,
+   "foot_mm": 3.974258210527792
+  },
+  {
+   "metal": "aluminium6061T6",
+   "length_mm": 23.47,
+   "speed": 478.0,
+   "measured": 0.562,
+   "computed": 0.5727110436627364,
+   "foot_mm": 5.925032693982276
+  },
+  {
+   "metal": "aluminium6061T6",
+   "length_mm": 23.47,
+   "speed": 603.0,
+   "measured": 0.37,
+   "computed": null,
+   "foot_mm": null
+  },
+  {
+   "metal": "aluminium6061T6",
+   "length_mm": 46.94,
+   "speed": 51.0,
+   "measured": 0.995,
+   "computed": 0.9886124920147046,
+   "foot_mm": 0.07970116388031384
+  },
+  {
+   "metal": "aluminium6061T6",
+   "length_mm": 46.94,
+   "speed": 69.0,
+   "measured": 0.988,
+   "computed": 0.9819831416519357,
+   "foot_mm": 0.15631292629377552
+  },
+  {
+   "metal": "aluminium6061T6",
+   "length_mm": 46.94,
+   "speed": 90.0,
+   "measured": 0.978,
+   "computed": 0.9727440520931803,
+   "foot_mm": 0.27582316631518056
+  },
+  {
+   "metal": "aluminium6061T6",
+   "length_mm": 46.94,
+   "speed": 132.0,
+   "measured": 0.952,
+   "computed": 0.9468582544884838,
+   "foot_mm": 0.6330344314156426
+  },
+  {
+   "metal": "aluminium6061T6",
+   "length_mm": 46.94,
+   "speed": 207.0,
+   "measured": 0.888,
+   "computed": 0.8822992175307686,
+   "foot_mm": 1.5327916829756292
+  },
+  {
+   "metal": "aluminium6061T6",
+   "length_mm": 46.94,
+   "speed": 275.0,
+   "measured": 0.823,
+   "computed": 0.8098205049720639,
+   "foot_mm": 2.6232266618803357
+  },
+  {
+   "metal": "aluminium6061T6",
+   "length_mm": 46.94,
+   "speed": 367.0,
+   "measured": 0.722,
+   "computed": 0.702240736962175,
+   "foot_mm": 4.372565372522232
+  },
+  {
+   "metal": "aluminium6061T6",
+   "length_mm": 46.94,
+   "speed": 412.0,
+   "measured": 0.66,
+   "computed": 0.6456707463239051,
+   "foot_mm": 5.423592594160231
+  },
+  {
+   "metal": "aluminium6061T6",
+   "length_mm": 46.94,
+   "speed": 434.0,
+   "measured": 0.626,
+   "computed": 0.6175346706570614,
+   "foot_mm": 5.992600371426426
+  },
+  {
+   "metal": "aluminium6061T6",
+   "length_mm": 46.94,
+   "speed": 484.0,
+   "measured": 0.552,
+   "computed": 0.549222299954385,
+   "foot_mm": 7.218296652532108
+  },
+  {
+   "metal": "copperOFHC",
+   "length_mm": 23.47,
+   "speed": 89.0,
+   "measured": 0.895,
+   "computed": 0.8962806623553572,
+   "foot_mm": 0.6564245963593629
+  },
+  {
+   "metal": "copperOFHC",
+   "length_mm": 23.47,
+   "speed": 123.0,
+   "measured": 0.835,
+   "computed": 0.8377583490806233,
+   "foot_mm": 1.1501558193306607
+  },
+  {
+   "metal": "copperOFHC",
+   "length_mm": 23.47,
+   "speed": 153.0,
+   "measured": 0.78,
+   "computed": 0.7826658730204344,
+   "foot_mm": 1.7095115257023663
+  },
+  {
+   "metal": "copperOFHC",
+   "length_mm": 23.47,
+   "speed": 183.0,
+   "measured": 0.716,
+   "computed": 0.7258631547471953,
+   "foot_mm": 2.397930109644043
+  },
+  {
+   "metal": "copperOFHC",
+   "length_mm": 23.47,
+   "speed": 204.0,
+   "measured": 0.669,
+   "computed": 0.6856501107908557,
+   "foot_mm": 2.8882172057182003
+  },
+  {
+   "metal": "copperOFHC",
+   "length_mm": 23.47,
+   "speed": 210.0,
+   "measured": 0.643,
+   "computed": 0.6730302545128312,
+   "foot_mm": 3.0416693924333535
+  }
+ ]
+}
