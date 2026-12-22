@@ -1,5 +1,7 @@
 title: Soft bodies sliding with friction
 area: Contact
+fields: [solids]
+topics: [contact and friction, large deformation]
 about: A soft half cylinder is pressed into a soft slab by 30 % of its radius and then dragged by one radius. Large strain, friction coefficient 0.3.
 compared_with: other tool
 references: []

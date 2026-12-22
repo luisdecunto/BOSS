@@ -1,5 +1,7 @@
 title: Metal bar heated by eddy currents
 area: Electromagnetics
+fields: [electromagnetics]
+topics: [eddy currents]
 about: A long bar in a magnetic field that changes 5000 times per second. The field makes currents in the skin of the bar, and these heat it.
 compared_with: exact
 references: []

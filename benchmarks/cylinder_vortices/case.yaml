@@ -1,5 +1,7 @@
 title: Vortices behind a cylinder
 area: Flow and heat
+fields: [flow]
+topics: [laminar flow]
 about: Flow in a channel past a cylinder at Reynolds number 100. Vortices leave the cylinder in turn, so drag and lift go up and down.
 compared_with: published calculation
 references: [schaefer1996]

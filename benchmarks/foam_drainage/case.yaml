@@ -1,5 +1,7 @@
 title: Liquid draining through foam
 area: Complex liquids
+fields: [flow]
+topics: [bubbles and foam, porous media]
 about: Liquid runs down between the bubbles of a foam, driven by gravity and held back by suction. First a wet front moves down into dry foam, then a column comes to rest on its liquid.
 compared_with: exact
 references: [verbist1996]

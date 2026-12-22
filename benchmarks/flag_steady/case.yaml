@@ -1,5 +1,7 @@
 title: Flexible flag in a slow flow (FSI1)
 area: Fluid and structure together
+fields: [solids, flow]
+topics: [laminar flow]
 about: An elastic beam behind a cylinder bends in a steady flow. Fluid, structure and moving mesh are solved in one system.
 compared_with: published calculation
 references: [turek2006, featflow]

@@ -1,5 +1,7 @@
 title: Fast crack in a steel plate
 area: Against experiments
+fields: [solids]
+topics: [fracture, impact]
 about: A projectile hits a notched plate of high strength steel at the edge, between the notches. Above a certain speed a crack leaves the notch at about 70 degrees. At still higher speed the real plate fails in another way, by a straight shear band.
 compared_with: experiment
 references: [kalthoff2000, zhou2018]

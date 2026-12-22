@@ -1,5 +1,7 @@
 title: Thin curved roof under its weight (Scordelis-Lo)
 area: Structures
+fields: [solids]
+topics: [shells and buckling]
 about: A curved concrete roof on two walls, a classic test for shell elements.
 compared_with: published calculation
 references: [scordelis1964, casquero2023]

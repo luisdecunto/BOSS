@@ -1,5 +1,7 @@
 title: Turbulent flow between two plates
 area: Turbulence
+fields: [flow]
+topics: [turbulence]
 about: Fully developed turbulent flow in a channel. Averaged turbulence models, then a simulation that resolves the large eddies (LES), against the direct simulation of Moser, Kim and Mansour, where every eddy is resolved.
 compared_with: published calculation
 references: [moser1999]

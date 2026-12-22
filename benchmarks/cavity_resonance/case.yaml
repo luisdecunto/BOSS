@@ -1,5 +1,7 @@
 title: Resonances of a closed metal box
 area: Electromagnetics
+fields: [electromagnetics]
+topics: [waves]
 about: The first eight natural frequencies of the electromagnetic field in a box of 1.0 x 0.8 x 0.6.
 compared_with: exact
 references: []

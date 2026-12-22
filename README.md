@@ -8,6 +8,11 @@ How far can free simulation tools be pushed before they fail? This repository ru
 
 **All pictures and videos: [gallery](media/README.md).** **Report: [`report/report.pdf`](report/report.pdf)**. It is built from the stored results, so the tables always match the data.
 
+## Which physics is covered
+<img src="media/venn.png" width="620" alt="Venn diagram of the benchmarks in flow, solids, heat and electromagnetics">
+
+Benchmarks per field and per combination. Red marks a gap. A benchmark counts for a field only if a result in that field was checked. The [grid of topics](media/topics.png) shows the gaps inside each field.
+
 ## Goal
 A reference set for open simulation tools: what each one can do, how accurate it is, what it costs and where it fails. Every number is checked against a published reference, and failures are reported as openly as successes.
 
@@ -48,7 +53,7 @@ Some benchmarks borrow a second environment, for example to make a mesh or to re
 
 ## Adding a benchmark
 Copy a folder, change `case.yaml`, run `python boss.py run <name> --keep`, then `python boss.py check <name>`. Add a drawing function to `media/draw.py` and run `python boss.py media <name>`. The keys of `case.yaml`:
-`title`, `area`, `about`, `compared_with` (exact, published calculation, experiment, other tool), `references`, `input_from` (sources of material data, optional), `runs` (per tool: `steps`, `results`, `cost`), `checks` (`quantity`, `tool`, `value`, `reference` or `error: true`, `source`), `failures`, `notes`.
+`title`, `area`, `fields` and `topics` (for the overview, see `report/coverage.py`), `about`, `compared_with` (exact, published calculation, experiment, other tool), `references`, `input_from` (sources of material data, optional), `runs` (per tool: `steps`, `results`, `cost`), `checks` (`quantity`, `tool`, `value`, `reference` or `error: true`, `source`), `failures`, `notes`.
 `value` and `reference` are numbers or short expressions on the result files, for example `r('tube_20')['collapse']`. A step runs in the tool's own environment, or in another one with `{fenicsx: command}`.
 
 ## Licence

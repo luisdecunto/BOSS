@@ -1,5 +1,7 @@
 title: Plate with a crack
 area: Metals and cracks
+fields: [solids]
+topics: [fracture]
 about: A plate with a crack in the middle is pulled. The stress intensity at the crack tip decides whether the crack grows.
 compared_with: published calculation
 references: [tada2000]

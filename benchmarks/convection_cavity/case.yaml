@@ -1,5 +1,7 @@
 title: Natural convection in a square cavity
 area: Flow and heat
+fields: [flow, heat]
+topics: [convection]
 about: Air between a hot and a cold wall starts to circulate. The Rayleigh number sets how strong the flow is; at 1e8 the layers at the walls are about 1 % of the width.
 compared_with: published calculation
 references: [devahldavis1983, hortmann1990, lequere1991]

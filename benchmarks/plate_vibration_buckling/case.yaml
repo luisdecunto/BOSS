@@ -1,5 +1,7 @@
 title: Vibration and buckling of a thin plate
 area: Structures
+fields: [solids]
+topics: [shells and buckling, vibration]
 about: A square plate held at its edges. First six natural frequencies, and the load at which it buckles when pressed from two sides.
 compared_with: exact
 references: []

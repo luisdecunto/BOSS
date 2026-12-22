@@ -1,5 +1,7 @@
 title: Rising bubble, calculated reference
 area: Free surfaces
+fields: [flow]
+topics: [bubbles and foam]
 about: A light bubble rises in a heavier liquid (density ratio 10). In FEniCSx the interface has a finite width; Aphros and the published codes use a sharp one.
 compared_with: published calculation
 references: [hysing2009]

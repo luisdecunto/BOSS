@@ -16,7 +16,7 @@ def pct(d, signed=True):
     if a == 0: return "inside" if signed else r"0\,\%"
     if a < 1e-3: return rf"$<$0.001\,\%"
     s = f"{a:.2g}" if a < 9.95 else f"{a:.0f}"; return (("$+$" if d > 0 else "$-$") if signed else "")+s+r"\,\%"
-figures.all_figures(); C = sorted((boss.load(x) for x in boss.cases()), key=lambda c: (AREAS.index(c["area"]), c["id"])); out, tot, summ, per = [], dict(ok=0, no=0, miss=0), [], {}
+figures.all_figures(); assert subprocess.call([sys.executable, R+"/report/coverage.py"]) == 0; C = sorted((boss.load(x) for x in boss.cases()), key=lambda c: (AREAS.index(c["area"]), c["id"])); out, tot, summ, per = [], dict(ok=0, no=0, miss=0), [], {}
 for c in C:
     E = [(k, boss.evaluate(c, k)) for k in c["checks"]]
     for k, e in E:

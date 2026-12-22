@@ -1,5 +1,7 @@
 title: Speed and memory, 3D beam
 area: Performance
+fields: [solids]
+topics: [linear elasticity]
 about: The same elastic beam, the same mesh (154k unknowns) and one processor core in four tools. Shows cost, and that all four give the same answer.
 compared_with: other tool
 references: []

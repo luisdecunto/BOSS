@@ -1,5 +1,7 @@
 title: Flapping flag (FSI2)
 area: Fluid and structure together
+fields: [solids, flow]
+topics: [laminar flow, large deformation]
 about: An elastic beam behind a cylinder in a channel. The flow makes its tip swing by 8 cm to each side, on a length of 35 cm, about two times per second.
 compared_with: published calculation
 references: [turek2006, featflow]

@@ -1,5 +1,7 @@
 title: Turbulent flow over a step
 area: Turbulence
+fields: [flow]
+topics: [turbulence]
 about: Air flows over a downward step at a Reynolds number of 36000 (step height). The flow separates at the edge and attaches to the floor again further on. Averaged turbulence models; the point of reattachment was measured.
 compared_with: experiment
 references: [driver1985]
