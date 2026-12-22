@@ -6,7 +6,7 @@ about: A liquid that gets thinner when sheared (sauce), a paste that only flows 
 compared_with: exact
 references: [herschel1926, mosolov1965, chan1999]
 runs:
-  fenicsx: {steps: [python paste_fx.py 12 5], results: [paste_12.json], cost: "24k unknowns, FXCOST"}
+  fenicsx: {steps: [python paste_fx.py 12 5], results: [paste_12.json], cost: "24k unknowns, 7 min"}
   openfoam: {steps: [{fenicsx: bash make_all.sh 64}, bash run.sh, {fenicsx: python read.py}], results: [paste_foam.json], cost: "3 to 4k cells, 1 min per flow"}
 checks:
   - {quantity: "Flow in the pipe, sauce", tool: fenicsx, value: "r('paste_12')['pipe']['sauce']['flow']", reference: "r('paste_12')['pipe']['sauce']['exact']", source: Exact solution}

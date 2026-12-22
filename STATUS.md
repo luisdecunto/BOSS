@@ -10,7 +10,7 @@ Tested on Linux only (x86-64). `boss.py report` was not part of this test.
 ## In progress (22 December 2026)
 - Clean install: fresh clone, empty home, all environments created as in the README, then every benchmark run again and compared with `boss.py same`. Found so far: the OpenFOAM environment had no Python of its own (fixed).
 - `paste_pipe`: scripts are ready, the final runs are not finished, so there are no stored results yet.
-- `channel_moser1999`: our direct simulation has 4 % too little friction, and so does a coarser one. Two tests on the coarse grid are running: equations solved more exactly, box twice as wide.
+- `channel_moser1999`: our direct simulation has 4 % too little friction, and so does a coarser one. Solving each step more exactly does not change it (4.5 %). A test with a box twice as wide is running.
 
 ## Open
 - Logo: gas, mesh, crack, heat, in `logo/`; not checked against existing trademarks yet.
