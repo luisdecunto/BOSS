@@ -37,6 +37,7 @@ python boss.py list                            # all benchmarks
 python boss.py run cavity_resonance fenicsx    # runs in work/, the stored results stay as they are
 python boss.py check cavity_resonance --work   # compare this run with the reference
 python boss.py check                           # compare all stored results
+python boss.py same                            # does your machine give the stored numbers? compares all runs in work/
 python boss.py media cavity_resonance          # pictures and videos of the last run
 python boss.py report                          # tables, figures and PDF (needs Matplotlib and LaTeX)
 ```

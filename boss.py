@@ -4,6 +4,7 @@
 python boss.py list                       all benchmarks and their state
 python boss.py run CASE [TOOL] [--keep]   run a benchmark in work/CASE/TOOL (--keep: copy the results into the repository)
 python boss.py check [CASE] [--work]      compare the stored results (or the last run in work/) with the reference values
+python boss.py same [CASE]                compare the last run in work/ with the stored results: does this machine give the same numbers?
 python boss.py media [CASE]               draw the pictures and videos of the last run in work/
 python boss.py report                     write the tables and figures of the PDF, then build it
 
@@ -77,12 +78,26 @@ def check(names, work=False):
     print(f"\n{n[True]} agree, {n[False]} outside the limit, {n[None]} without a result"); return n
 
 
+def same(names):
+    """Every checked value of the last run next to the stored one. The difference is counted in units of the reference, like in check()."""
+    n = {"same": 0, "close": 0, "CHANGED": 0, "not run": 0}
+    for case in names:
+        c = load(case)
+        for k in c["checks"]:
+            a, b = evaluate(c, k), evaluate(c, k, True)
+            if b["value"] is None: n["not run"] += 1; continue
+            d = abs(b["diff"]-a["diff"]) if a["diff"] is not None else np.inf; if_ok = b["ok"] == a["ok"]; w = "same" if d < 1e-6 and if_ok else "close" if d < .1*b["limit"] and if_ok else "CHANGED"; n[w] += 1          # close: moved by less than a tenth of the limit
+            if w != "same": print(f"  {w:<8}{case:<26} {k['tool']:<11} {k['quantity']:<48} {b['value']:.6g} stored {a['value']}  (moved by {d*100:.3g} %)")
+    print("\n"+", ".join(f"{v} {k}" for k, v in n.items())+"   (same: to 0.0001 %; close: moved by less than a tenth of the limit)"); return n
+
+
 if __name__ == "__main__":
     a = [x for x in sys.argv[1:] if not x.startswith("--")]; o = set(sys.argv[1:])-set(a); cmd = a[0] if a else ""
     if cmd == "list":
         for x in cases(): c = load(x); print(f"{x:<28} {c['title']:<58} {', '.join(c['runs'])}")
     elif cmd == "run" and len(a) > 1: sys.exit(0 if run(a[1], a[2] if len(a) > 2 else None, "--keep" in o) else 1)
     elif cmd == "check": n = check(a[1:] or cases(), "--work" in o); sys.exit(0)
+    elif cmd == "same": n = same(a[1:] or cases()); sys.exit(1 if n["CHANGED"] else 0)
     elif cmd == "media": q = subprocess.call(tools()["fenicsx"].split()+["python", f"{ROOT}/media/draw.py"]+a[1:]); subprocess.call([sys.executable, f"{ROOT}/media/gallery.py"]); sys.exit(q)
     elif cmd == "report": sys.exit(subprocess.call([sys.executable, f"{ROOT}/report/build.py"]))
     else: print(__doc__)
