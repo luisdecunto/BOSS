@@ -8,9 +8,8 @@ Fresh copy of the repository, all seven environments created from `envs/`, one o
 Tested on Linux only (x86-64). `boss.py report` was not part of this test.
 
 ## In progress (22 December 2026)
-The PDF was not built again since `bubble_raft`, `crack_kalthoff2000`, `step_driver1985` and `channel_moser1999` were added. Still running:
-- `channel_moser1999`: LES at Re_tau 392 and our own DNS at Re_tau 178 (`dns.py`, `dns.sh`).
+- `channel_moser1999`: our own direct simulation at Re_tau 178 (`dns.py`, `dns.sh`).
 
 ## Open
 - Logo: gas, mesh, crack, heat, in `logo/`; not checked against existing trademarks yet.
-- Next benchmark: Sedov blast with MFEM's Laghos (exact solution). It has to be compiled.
+- Next: drying, microwave heating (papers chosen); then shear-thinning and yield-stress liquids.

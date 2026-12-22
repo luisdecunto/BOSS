@@ -2,7 +2,7 @@
 
 # BOSS: Benchmarks for Open Source Simulation
 
-How far can free simulation tools be pushed before they fail? This repository runs the same kind of problems in FEniCSx, GetFEM, code_aster, OpenFOAM, MFEM, preCICE and Aphros, and compares the results with exact solutions, published calculations and published experiments.
+How far can free simulation tools be pushed before they fail? This repository runs the same kind of problems in FEniCSx, GetFEM, code_aster, OpenFOAM, MFEM (with Laghos), preCICE and Aphros, and compares the results with exact solutions, published calculations and published experiments.
 
 <table><tr><td width="50%"><img src="benchmarks/dambreak_martin1952/media/dambreak.gif" width="100%" alt="Dam break, with the measured front"><br>Dam break, with the measured front</td><td width="50%"><img src="benchmarks/impact_wilkins1973/media/impact.gif" width="100%" alt="Metal bars hit a wall, with the measured length"><br>Metal bars hit a wall, with the measured length</td></tr><tr><td width="50%"><img src="benchmarks/flag_flapping/media/flag.gif" width="100%" alt="Flag flapping in a flow"><br>Flag flapping in a flow</td><td width="50%"><img src="benchmarks/eddy_current_bar/media/induction.gif" width="100%" alt="Coil heating a steel bar"><br>Coil heating a steel bar</td></tr></table>
 
@@ -42,7 +42,7 @@ python boss.py report                          # tables, figures and PDF (needs 
 ```
 `boss.py` needs Python 3.10 or newer with PyYAML and NumPy.
 
-Some benchmarks borrow a second environment, for example to make a mesh or to read results: the OpenFOAM ones also need `fenicsx`, `soft_contact_friction` and `beam_bending` also need `getfem`, and `coupled_heat` needs the two `coupling-*` ones. Aphros has no conda package: `bash envs/aphros.sh` builds it (10 minutes). No micromamba? Set your own start commands in `tools.local.yaml`, see `tools.yaml`.
+Some benchmarks borrow a second environment, for example to make a mesh or to read results: the OpenFOAM ones also need `fenicsx`, `soft_contact_friction` and `beam_bending` also need `getfem`, and `coupled_heat` needs the two `coupling-*` ones. Aphros and Laghos have no conda package: `bash envs/aphros.sh` (10 minutes) and `bash envs/laghos.sh` (30 minutes) build them. No micromamba? Set your own start commands in `tools.local.yaml`, see `tools.yaml`.
 
 ## Rules
 1. Reference data comes from exact solutions or peer-reviewed papers, with the DOI in `report/references.bib` and the table or figure in `case.yaml`.

@@ -322,6 +322,18 @@ def contact_hertz():
     ax[0].set_ylabel("Stress / highest pressure"); ax[0].set_title("Pressed: Hertz"); ax[1].set_title("Then pushed sideways: middle sticks, edges slip"); picture("contact_hertz", "hertz", fig)
 
 
+def blast_sedov():
+    sys.path.insert(0, R+"/benchmarks/blast_sedov"); from sedov import Blast
+    from matplotlib.collections import PolyCollection
+    d = np.load(f"{W}blast_sedov/laghos/fields_blast.npz"); q = int(d["q"]); N = sum(k.startswith("t") for k in d.files); o = np.argsort([float(d[f"t{j}"]) for j in range(N)]); B = Blast(2); fig, (x, y) = plt.subplots(1, 2, figsize=(9.6, 4.9), constrained_layout=True, gridspec_kw=dict(width_ratios=[1.15, 1])); film = Film("blast_sedov", "blast"); CM = LSC.from_list("blast", ["#0A3A47", "#0B6E7F", "#EAF3F4", "#FFC896", "#FF7A3D", "#C93F12"]); from matplotlib.colors import TwoSlopeNorm; nm = TwoSlopeNorm(1., 0., 5.5); I = np.array([[i+k*(q), i+1+k*q, i+1+(k+1)*q, i+(k+1)*q] for k in range(q-1) for i in range(q-1)])
+    for n, j in enumerate(o):
+        t = float(d[f"t{j}"]); P, V = d[f"x{j}"].reshape(-1, q*q, 2), d[f"v{j}"].reshape(-1, q*q); C = P[:, I].reshape(-1, 4, 2); v = V[:, I].mean(2).ravel(); x.clear(); y.clear(); im = PolyCollection(np.concatenate([C*[a, b] for a in (1, -1) for b in (1, -1)]), array=np.tile(v, 4), cmap=CM, norm=nm, edgecolors="face", lw=.2); x.add_collection(im); Rs = B.radius(max(t, 1e-6)); x.add_patch(plt.Circle((0, 0), Rs, fc="none", ec=INK, lw=1.3, ls="--")); x.set_xlim(-1, 1); x.set_ylim(-1, 1); x.set_aspect("equal"); x.set_axis_off(); x.set_title("Density (dashed: exact shock front)")
+        g = np.r_[np.linspace(1e-3, Rs*.999999, 600), Rs*1.000001, 1.05]; y.plot(g, B(g, max(t, 1e-6))[1], color=ACC, lw=5, alpha=.5, label="Exact"); r = np.hypot(*P.reshape(-1, 2).T); y.plot(r, V.ravel(), ".", color=MAIN, ms=1.6, alpha=.35, label="Laghos, all points"); y.set_xlim(0, 1.02); y.set_ylim(0, 6.6); y.set_xlabel("Distance from the explosion"); y.set_ylabel("Density / density of the gas at rest"); y.legend(loc="upper left", markerscale=6); y.set_title(f"Blast wave          time {t:.2f}")
+        if n == 0: fig.colorbar(im, ax=x, shrink=.7)
+        film.add(fig, 3)
+    film.add(fig, 25); film.close(fig)
+
+
 def own(case, tool, src, name):                             # videos that the script of the benchmark draws itself
     def go():
         import shutil
@@ -332,7 +344,7 @@ def own(case, tool, src, name):                             # videos that the sc
     return go
 
 
-ALL = {f.__name__: f for f in (dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz)}
+ALL = {f.__name__: f for f in (dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov)}
 ALL.update(cylinder_vortices=own("cylinder_vortices", "fenicsx", "cylinder_cylinder", "vortices"), flag_flapping=own("flag_flapping", "fenicsx", "flag_fsi2_neo", "flag"), bubble_hysing2009=own("bubble_hysing2009", "fenicsx", "bubble_bubble", "bubble"), convection_cavity=own("convection_cavity", "fenicsx", "cavity_cavity", "convection"), thread_anna2001=own("thread_anna2001", "fenicsx", "thread_anna_pre8", "thread"))
 if __name__ == "__main__":
     bad = False

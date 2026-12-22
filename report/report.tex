@@ -16,7 +16,7 @@
 \begin{itemize}
 \item \nOk{} of \nChecks{} compared numbers agree with their reference; \nOut{} do not.
 \item \nFail{} further attempts did not finish or gave impossible results. They are described with their benchmark.
-\item Every number compared with an exact solution agrees, and all but \nPubOut{} of those compared with a published calculation. The other differences appear against experiments: rising foam, thinning threads and bubbles.
+\item All but \nExOut{} of the \nExN{} numbers compared with an exact solution agree, and all but \nPubOut{} of the \nPubN{} compared with a published calculation. The other differences appear against experiments: rising foam, thinning threads and bubbles.
 \end{itemize}
 
 \begin{center}\includegraphics{figures/overview.pdf}\end{center}
@@ -53,7 +53,7 @@ The counts do not rank the tools: each was given the problems it is known for, a
 \item \textbf{GetFEM} \citep{renard2020}: large strain with contact and friction works out of the box.
 \item \textbf{code\_aster} \citep{codeaster}: structures, metals and cracks with ready-made elements and material laws.
 \item \textbf{OpenFOAM} \citep{weller1998}: liquids with a free surface. The only tool here that ran the dam break to the end, and the closest one for the bubbles.
-\item \textbf{MFEM} \citep{anderson2021}: elements of high order; very accurate with few unknowns. Large models and GPUs were not tested.
+\item \textbf{MFEM} \citep{anderson2021}: elements of high order; very accurate with few unknowns. Laghos, built on MFEM, solves shock waves. Large models and GPUs were not tested.
 \item \textbf{preCICE} \citep{chourdakis2022}: connects two tools while they run.
 \item \textbf{Aphros} \citep{karnakov2022}: bubbles and foams; keeps touching bubbles apart, which the usual method cannot. Built from source, no package.
 \end{itemize}
@@ -71,7 +71,7 @@ The counts do not rank the tools: each was given the problems it is known for, a
 Everything is in the repository: \texttt{python boss.py run <benchmark>} runs one benchmark, \texttt{python boss.py check} compares, \texttt{python boss.py report} builds this document. The versions used are in \texttt{envs/}. All runs used one processor core per simulation on a cloud machine with 15\,GB of memory. Run times were taken once and change with the load of the machine.
 
 \section{Not covered yet}
-Turbulence with every eddy resolved at high Reynolds numbers, bubble swarms in 3D, melting of metals, slow crack growth and fatigue in metals, shear bands, contact in 3D, magnetic forces, compressible flow and shock waves, large models on many cores or GPUs. MFEM's shock-wave code (Laghos) with the Sedov blast, which has an exact solution, is the next candidate.
+Turbulence with every eddy resolved at high Reynolds numbers, bubble swarms in 3D, melting of metals, slow crack growth and fatigue in metals, shear bands, contact in 3D, magnetic forces, liquids that thin when sheared or have a yield stress, drying and other mass transport, large models on many cores or GPUs.
 
 \bibliographystyle{plainnat}\bibliography{references}
 \end{document}

@@ -1,0 +1,12 @@
+title: Blast wave
+area: Flow and heat
+fields: [flow]
+topics: [shocks]
+about: A strong explosion at a point drives a circular shock wave into a cold gas. Solved with Laghos, a code for shocks built on MFEM, whose mesh moves with the gas. In 2D, a quarter of the circle.
+compared_with: exact
+references: [taylor1950, dobrev2012]
+runs:
+  mfem: {steps: [{laghos: "for n in 16 32 64; do mkdir r$n; (cd r$n; $LAGHOS -dim 2 -nx $n -ny $n -nz 1 -rs 0 -rp 0 -ok 2 -ot 1 -p 1 -tf 0.8 -pa -print -vs 100000 -k blast > run.log); done"}, python read_blast.py 16 32 64], results: [blast.json], cost: "4096 cells, BLASTCOST"}
+checks:
+  - {quantity: "Radius of the shock", tool: mfem, value: "r('blast')['64']['shock_radius']", reference: "r('blast')['64']['shock_radius_exact']", source: "Exact solution of Sedov and Taylor"}
+  - {quantity: "Highest density", tool: mfem, value: "r('blast')['64']['density_peak']", reference: 6, source: "Exact solution of Sedov and Taylor"}
