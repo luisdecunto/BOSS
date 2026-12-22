@@ -20,5 +20,5 @@ checks:
 notes:
   - The model needs two numbers that are not physical, the width of the melting band and the drag that stops the flow in the solid. The published result depends on them, and so does ours.
   - "A good fit for the wrong reason: the loose setting (band 0.00875) is closest to the measured front, 3 to 4 % off. But with it 13 % of the solid counts as liquid before the heating starts. Without flow, its front is 7 % ahead of the exact solution. Started a little colder, so that only 0.6 % is liquid, the same setting is 9 % behind the measured front, like the strict one."
-  - The strict calculations melt less than the experiment, mostly in the upper part. The paper sees the same and names the insulation of the top and bottom walls in the experiment as a possible reason. Two-dimensional.
+  - The strict calculations melt less than the experiment, in ours along the whole front. The paper also finds too little melting, most near the top wall, and names the insulation of the top and bottom walls in the experiment as a possible reason. Two-dimensional.
   - Strict means band 0.004 and drag time 1e-12, loose means 0.00875 and 1e-8, both as in the paper. The finest run uses 0.002 and 1e-14.
