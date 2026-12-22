@@ -5,7 +5,7 @@ import csv, json, os, sys, time
 import basix.ufl, numpy as np, ufl
 from dolfinx import fem, mesh
 from mpi4py import MPI
-MATS = dict(steel1090=(2.07e11, .29, 7850., 1.2e9, 0., 1.), tantalum=(1.86e11, .34, 16660., .9e9, 0., 1.), aluminium6061T6=(6.9e10, .33, 2700., 3e8, 1.5e8, .035), copperOFHC=(1.17e11, .35, 8900., 1.2e8, 5e8, .14))
+MATS = dict(steel1090=(2.07e11, .29, 7850., 1.2e9, 0., 1.), tantalum=(1.86e11, .34, 16660., .9e9, 0., 1.), aluminium6061T6=(6.9e10, .33, 2700., 3e8, 1.5e8, .035), copperOFHC=(1.235e11, .35, 8900., 1.2e8, 5e8, .14))
 
 
 def shot(mt, L0, U, n):

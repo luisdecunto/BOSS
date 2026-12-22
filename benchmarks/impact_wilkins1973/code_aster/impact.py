@@ -1,9 +1,9 @@
 """code_aster: metal cylinder against a rigid wall, to be compared with Wilkins and Guinan (1973). MAT, L0 (mm), U (m/s), N (cells across the radius) through the environment.
-Strength laws from the paper (fitted there to one shot per metal). Elastic constants are handbook values: the paper does not give them."""
+Strength laws from the paper (fitted there to one shot per metal). The paper gives no elastic constants; their sources are in case.yaml."""
 import os, sys; sys.path.insert(0, os.environ["OSSS_LIB"])
 from aster_common import *
 import math
-P = os.environ; mt, L0, U = P["MAT"], float(P["L0"])*1e-3, float(P["U"]); E, nu, rho, Y = dict(steel1090=(2.07e11, .29, 7850., lambda e: 1.2e9), tantalum=(1.86e11, .34, 16660., lambda e: .9e9), aluminium6061T6=(6.9e10, .33, 2700., lambda e: 3e8+1.5e8*e/(.035+e)), copperOFHC=(1.17e11, .35, 8900., lambda e: 1.2e8+5e8*e/(.14+e)))[mt]
+P = os.environ; mt, L0, U = P["MAT"], float(P["L0"])*1e-3, float(P["U"]); E, nu, rho, Y = dict(steel1090=(2.07e11, .29, 7850., lambda e: 1.2e9), tantalum=(1.86e11, .34, 16660., lambda e: .9e9), aluminium6061T6=(6.9e10, .33, 2700., lambda e: 3e8+1.5e8*e/(.035+e)), copperOFHC=(1.235e11, .35, 8900., lambda e: 1.2e8+5e8*e/(.14+e)))[mt]
 m = groups(mesh(f"cyl_{P['L0']}_{N}"), "W", "S", "P10", "P01"); mo = AFFE_MODELE(MAILLAGE=m, AFFE=_F(TOUT="OUI", PHENOMENE="MECANIQUE", MODELISATION="AXIS_SI")); pts = []
 for e in (0., .005, .01, .02, .04, .07, .1, .15, .2, .3, .4, .6, .8, 1., 1.5, 2., 3., 5.): pts += [Y(e)/E+e, Y(e)+1e3*e]
 mat = DEFI_MATERIAU(ELAS=_F(E=E, NU=nu, RHO=rho), TRACTION=_F(SIGM=DEFI_FONCTION(NOM_PARA="EPSI", VALE=pts, PROL_DROITE="LINEAIRE"))); cm = AFFE_MATERIAU(MAILLAGE=m, AFFE=_F(TOUT="OUI", MATER=mat))

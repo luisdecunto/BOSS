@@ -21,8 +21,8 @@
   "copperOFHC": {
    "attempted": 6,
    "completed": 6,
-   "mean_error": 0.015586478358527889,
-   "max_error": 0.046703350719799586
+   "mean_error": 0.014958674645135192,
+   "max_error": 0.048191842718783295
   }
  },
  "failed": [
@@ -506,48 +506,48 @@
    "length_mm": 23.47,
    "speed": 89.0,
    "measured": 0.895,
-   "computed": 0.8962806623553572,
-   "foot_mm": 0.6564245963593629
+   "computed": 0.896196056135252,
+   "foot_mm": 0.6595382398306538
   },
   {
    "metal": "copperOFHC",
    "length_mm": 23.47,
    "speed": 123.0,
    "measured": 0.835,
-   "computed": 0.8377583490806233,
-   "foot_mm": 1.1501558193306607
+   "computed": 0.8366437561404569,
+   "foot_mm": 1.1509919770486639
   },
   {
    "metal": "copperOFHC",
    "length_mm": 23.47,
    "speed": 153.0,
    "measured": 0.78,
-   "computed": 0.7826658730204344,
-   "foot_mm": 1.7095115257023663
+   "computed": 0.782536001846194,
+   "foot_mm": 1.7102608539776991
   },
   {
    "metal": "copperOFHC",
    "length_mm": 23.47,
    "speed": 183.0,
    "measured": 0.716,
-   "computed": 0.7258631547471953,
-   "foot_mm": 2.397930109644043
+   "computed": 0.7249502718416595,
+   "foot_mm": 2.387623828976541
   },
   {
    "metal": "copperOFHC",
    "length_mm": 23.47,
    "speed": 204.0,
    "measured": 0.669,
-   "computed": 0.6856501107908557,
-   "foot_mm": 2.8882172057182003
+   "computed": 0.684054905234628,
+   "foot_mm": 2.8790970673922134
   },
   {
    "metal": "copperOFHC",
    "length_mm": 23.47,
    "speed": 210.0,
    "measured": 0.643,
-   "computed": 0.6730302545128312,
-   "foot_mm": 3.0416693924333535
+   "computed": 0.6739873548681777,
+   "foot_mm": 3.0582665849814217
   }
  ]
 }

@@ -12,5 +12,4 @@ Tested on Linux only (x86-64). `osss.py report` was not part of this test.
 
 ## Open
 - Logo: mesh, crack, gas, heat, in `logo/`; not checked against existing trademarks yet.
-- Impact: citation for the elastic constants of steel, copper and tantalum (aluminium and all densities are done).
 - Next benchmark: Sedov blast with MFEM's Laghos (exact solution). It has to be compiled.
