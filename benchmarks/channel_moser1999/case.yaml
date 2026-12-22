@@ -2,20 +2,24 @@ title: Turbulent flow between two plates
 area: Turbulence
 fields: [flow]
 topics: [turbulence]
-about: Fully developed turbulent flow in a channel. Averaged turbulence models, then a simulation that resolves the large eddies (LES), against the direct simulation of Moser, Kim and Mansour, where every eddy is resolved.
+about: Fully developed turbulent flow in a channel. Averaged turbulence models, a simulation that resolves the large eddies (LES) and one without any turbulence model (DNS), against the direct simulation of Moser, Kim and Mansour, where every eddy is resolved.
 compared_with: published calculation
 references: [moser1999]
 runs:
   openfoam:
-    steps: ["for m in kOmegaSST SpalartAllmaras LaunderSharmaKE; do python3 channel.py $m && (cd $m && blockMesh > mesh.log && simpleFoam > run.log); done", bash les.sh WALE, {fenicsx: python read_channel.py}]
+    steps: ["for m in kOmegaSST SpalartAllmaras LaunderSharmaKE; do python3 channel.py $m && (cd $m && blockMesh > mesh.log && simpleFoam > run.log); done", bash les.sh WALE, {fenicsx: "TUTORIAL=${TUTORIAL:?folder of the OpenFOAM tutorial periodicPlaneChannel} python dns.py 64 96 64 12 dns"}, bash dns.sh dns, {fenicsx: python read_channel.py}]
     results: [channel.json]
-    cost: "averaged models 10 s each; LES 60k cells, 40 min"
+    cost: "averaged models 10 s each; LES 60k cells, 40 min; DNS 393k cells, 100 min on 2 processors"
 checks:
   - {quantity: "Mean speed, Spalart-Allmaras", tool: openfoam, value: "r('channel')['SpalartAllmaras']['profile_error']", error: true, source: "Moser et al., friction Reynolds number 392"}
   - {quantity: "Mean speed, k-omega SST", tool: openfoam, value: "r('channel')['kOmegaSST']['profile_error']", error: true, source: "Moser et al., friction Reynolds number 392"}
   - {quantity: "Mean speed, Launder-Sharma k-epsilon", tool: openfoam, value: "r('channel')['LaunderSharmaKE']['profile_error']", error: true, source: "Moser et al., friction Reynolds number 392"}
   - {quantity: "Mean speed, LES (60k cells)", tool: openfoam, value: "r('channel')['les_WALE']['profile_error']", error: true, source: "Moser et al., friction Reynolds number 392"}
+  - {quantity: "Mean speed, our DNS (393k cells)", tool: openfoam, value: "r('channel')['dns']['profile_error']", error: true, source: "Moser et al., friction Reynolds number 178"}
+  - {quantity: "Friction velocity, our DNS", tool: openfoam, value: "r('channel')['dns']['friction_velocity_error']", error: true, source: "Moser et al., friction Reynolds number 178"}
+  - {quantity: "Peak energy of the fluctuations, our DNS", tool: openfoam, value: "r('channel')['dns']['energy_peak']", reference: "r('channel')['dns']['energy_peak_dns']", source: "Moser et al., friction Reynolds number 178"}
 notes:
+  - Our DNS has a friction velocity 4.3 % too low (uncertainty from the averaging time 0.9 %), and the parts of the fluctuations across and away from the wall are 14 to 21 % off. It is within the limit used here but not of reference quality. A grid with 166k cells gives the same shortfall (3.7 %), so the grid is not the reason. A more exact solution of each time step and a wider box are being tested.
   - The averaged models are driven by the same pressure, the LES by the same flow rate as the direct simulation. Its friction comes out 10 % too low in terms of the friction velocity.
   - The LES does worse than the averaged models. Its grid, that of the OpenFOAM tutorial, is too coarse near the wall (cells 35 wall units long and 23 wide). The energy of the fluctuations near the wall is 39 % too high.
   - The averaged models get the mean speed right but reach only 58 to 68 % of the energy of the fluctuations near the wall. Spalart-Allmaras does not calculate it.
