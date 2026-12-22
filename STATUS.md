@@ -11,6 +11,6 @@ All benchmarks except those in the next list. The results in `results/` come fro
 - The environment files in `envs/`: all seven resolve to packages (dry run); no benchmark was run in an environment made from them yet.
 
 ## Open
-- Logo: chosen and in `logo/`; not checked against existing trademarks yet.
+- Logo: mesh, crack, heat, gas, in `logo/`; not checked against existing trademarks yet.
 - Impact: citation for the elastic constants.
 - Next benchmark: Sedov blast with MFEM's Laghos (exact solution). It has to be compiled.
