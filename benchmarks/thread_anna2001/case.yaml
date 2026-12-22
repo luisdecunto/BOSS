@@ -17,6 +17,6 @@ checks:
   - {quantity: "Relaxation time from the thinning, second fluid, s", tool: fenicsx, value: "r('compare_anna2_pre8')['lambda_fit']", reference: 27.8, source: "Table III"}
   - {quantity: "Breaking time / relaxation time, second fluid", tool: fenicsx, value: "r('compare_anna2_pre8')['t_end_over_lambda']", reference: 16.0, source: "Table III"}
 notes:
-  - "The second fluid (SM-2) is a prediction: it uses the initial stretch fitted to the first fluid. The thread thins at the right rate but breaks much too early, so one fitted stretch does not carry over."
+  - "The second fluid (SM-2) is a prediction: it uses the initial stretch fitted to the first fluid. The thread thins at the right rate but breaks much too early, so one fitted stretch does not carry over. Its run ended with a solver failure at a radius of 7 micrometres (start 1500), which is taken as the breaking time."
   - The initial stretch of the polymer (8) is a fit to this experiment, not a prediction. The authors also had to assume a stretch. All eight relaxation times instead of one changed nothing.
   - The measured curve was read from Fig. 4 by us, with an error of about 0.01 in the scaled diameter.
