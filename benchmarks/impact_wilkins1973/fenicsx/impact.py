@@ -8,14 +8,15 @@ from mpi4py import MPI
 MATS = dict(steel1090=(2.07e11, .29, 7850., 1.2e9, 0., 1.), tantalum=(1.86e11, .34, 16660., .9e9, 0., 1.), aluminium6061T6=(6.9e10, .33, 2700., 3e8, 1.5e8, .035), copperOFHC=(1.235e11, .35, 8900., 1.2e8, 5e8, .14))
 
 
+RADIUS, TEND = 3.81e-3, None                                # another case may change these
 FRAMES, FR, CELLS = os.environ.get("FRAMES"), [], []
 def shot(mt, L0, U, n):
     FR.clear()
-    E, nu, rho, Y0, Y1, e1 = MATS[mt]; G, K = E/2/(1+nu), E/3/(1-2*nu); Y = lambda e: Y0+Y1*e/(e1+e); dY = lambda e: Y1*e1/(e1+e)**2; Rb, L = 3.81e-3, L0*1e-3; nz = int(round(L/Rb*n*.9)); t0 = time.time(); m = mesh.create_rectangle(MPI.COMM_WORLD, [[0, 0], [Rb, L]], [n, nz], mesh.CellType.quadrilateral); m.geometry.x[:, 1] = L*(m.geometry.x[:, 1]/L)**1.25
+    E, nu, rho, Y0, Y1, e1 = MATS[mt]; G, K = E/2/(1+nu), E/3/(1-2*nu); Y = lambda e: Y0+Y1*e/(e1+e); dY = lambda e: Y1*e1/(e1+e)**2; Rb, L = RADIUS, L0*1e-3; nz = int(round(L/Rb*n*.9)); t0 = time.time(); m = mesh.create_rectangle(MPI.COMM_WORLD, [[0, 0], [Rb, L]], [n, nz], mesh.CellType.quadrilateral); m.geometry.x[:, 1] = L*(m.geometry.x[:, 1]/L)**1.25
     V = fem.functionspace(m, ("Lagrange", 1, (2,))); u, v = fem.Function(V), ufl.TestFunction(V); md = dict(quadrature_degree=2, quadrature_scheme="default"); dx = ufl.dx(metadata=md); Qe = basix.ufl.quadrature_element("quadrilateral", degree=2); QT = fem.functionspace(m, basix.ufl.quadrature_element("quadrilateral", value_shape=(5,), degree=2)); P = fem.Function(QT); r = ufl.SpatialCoordinate(m)[0]
     pts = basix.make_quadrature(basix.CellType.quadrilateral, 2)[0]; nq = len(pts); nc = m.topology.index_map(2).size_local; cells = np.arange(nc, dtype=np.int32); gu = fem.Expression(ufl.as_vector([u[0].dx(0), u[0].dx(1), u[1].dx(0), u[1].dx(1), u[0]/r]), pts); wq = fem.Expression(ufl.as_vector([r*ufl.JacobianDeterminant(m)]), pts).eval(m, cells).reshape(nc, nq)
     f = fem.form((P[0]*v[0].dx(0)+P[1]*v[0].dx(1)+P[2]*v[1].dx(0)+P[3]*v[1].dx(1)+P[4]*v[0]/r)*r*dx); one = fem.Constant(m, (1., 1.)); M = fem.assemble_vector(fem.form(rho*ufl.inner(one, v)*r*dx)).array.copy(); X = V.tabulate_dof_coordinates(); w = np.zeros(len(M)); w[1::2] = -U; wall = np.where(X[:, 1] < 1e-9)[0]*2+1; axis = np.where(X[:, 0] < 1e-9)[0]*2; w[wall] = 0; w[axis] = 0; tip = np.argmax(X[:, 1]-X[:, 0]*1e-3)*2+1
-    Ci = np.zeros((nc*nq, 4)); Ci[:, [0, 2, 3]] = 1; ep = np.zeros(nc*nq); dm = V.dofmap.list; T, Lh, t, k = [], [], 0., 0; tend = max(3.2*L/U*(1-np.exp(-rho*U*U/2/Y(.3))), 2.5*L/np.sqrt(E/rho)); c = np.sqrt((K+4*G/3)/rho); jo = None; Wp = 0.
+    Ci = np.zeros((nc*nq, 4)); Ci[:, [0, 2, 3]] = 1; ep = np.zeros(nc*nq); dm = V.dofmap.list; T, Lh, t, k = [], [], 0., 0; tend = TEND or max(3.2*L/U*(1-np.exp(-rho*U*U/2/Y(.3))), 2.5*L/np.sqrt(E/rho)); c = np.sqrt((K+4*G/3)/rho); jo = None; Wp = 0.
     while t < tend:
         g = gu.eval(m, cells).reshape(-1, 5); a, b, cc, d, h = 1+g[:, 0], g[:, 1], g[:, 2], 1+g[:, 3], 1+g[:, 4]; J2 = a*d-b*cc; J = J2*h
         if not np.isfinite(J).all() or J.min() <= 0: return dict(status=f"cell folded at {t*1e6:.1f} us", ratio=None, wall=time.time()-t0)
