@@ -63,6 +63,8 @@ The counts do not rank the tools: each was given the problems it is known for, a
 \item OpenFOAM's \texttt{interFoam} with the settings of its dam-break tutorial lets a bubble in a thick liquid rise 27\,\% too slowly, and a finer mesh makes it worse. Four outer iterations, the momentum predictor and a tighter pressure tolerance solve it. The three were changed together.
 \item code\_aster's \texttt{readGmshFile} mixes physical and geometry numbers of a gmsh 2.2 file when they coincide. A beam was clamped at both ends because of this. It is also slow: 97\,s for 154\,000 unknowns.
 \item FEniCSx, water and air (density ratio 1000): the solver blew up until a grad-div term was added to the momentum equation.
+\item Rubber with linear cells and displacement only: the calculation finishes without a warning, with a torque 66 times too high. FEniCSx and GetFEM give the same wrong number. A pressure as extra unknown (FEniCSx, GetFEM) or reduced integration (code\_aster) solves it.
+\item FEniCSx, 9-node cells with $2\times2$ integration points: some movements cost no energy, and the thermal stress in a tube came out 165 times too high, without a warning. Use $3\times3$ points.
 \end{itemize}
 
 \benchmarks
