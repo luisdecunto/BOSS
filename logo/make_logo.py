@@ -1,4 +1,4 @@
-"""Draws the OSSS logo: an O as a mesh and three S that carry a crack, gas and heat. The first S runs parallel to the O, the last one is made of circle arcs, the middle one is in between.
+"""Draws the OSSS logo: an O as a mesh and three S that carry a crack, gas and heat.
 python make_logo.py   (needs numpy, shapely and cairosvg; no font is used)"""
 import os
 import cairosvg, numpy as np
@@ -6,7 +6,7 @@ from shapely import affinity
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
 D = os.path.dirname(os.path.abspath(__file__)); INK, MAIN, ACCENT = "#0C2730", "#0B6E7F", "#FF7A3D"; HEAT = ("#FFC896", "#FFA566", "#FF7A3D", "#E9571F", "#C93F12")
-H, W, GAP = 100., 23., 8.                                   # height, stroke width, clear distance between letters
+H, W, GAP, GAP_O = 100., 23., 7.5, 6.                       # height, stroke width, clear distance between the S and from the O to the first S
 DISC = Point(H/2, H/2).buffer(H/2, 256)
 
 
@@ -15,31 +15,22 @@ def ring(nr=3, na=28, g=1.4):                               # the O; nr rings of
     lines = [c.buffer(r+W*k/nr, 256).exterior.buffer(g/2) for k in range(1, nr)]+[LineString([(H/2+q*np.cos(t), H/2+q*np.sin(t)) for q in (r-1, H/2+1)]).buffer(g/2) for t in a]; return o.difference(unary_union(lines)) if lines else o
 
 
-# centre lines: a list of (length, curvature) gives the heading along the stroke, starting at the upper end and going left
-def heading(parts):
-    s, t = [0.], [np.pi]
-    for l, k in parts: m = max(3, int(l*6)); s += list(s[-1]+l*np.arange(1, m+1)/m); t += list(t[-1]+k*l*np.arange(1, m+1)/m)
-    return np.array(s), np.array(t)
-def parallel(r1=17, r2=20, t1=14, t2=18): R, h = H/2+GAP+W/2, H/2-W/2; a, b = np.arcsin((h-r1)/(R+r1)), np.arcsin((h-r2)/(R-r2)); return heading([(t1, 0), (r1*(np.pi/2+a), 1/r1), (R*(a+b), -1/R), (r2*(np.pi/2-b), -1/r2), (t2, 0)])
-def arcs(t=16): r = (H-W)/4; return heading([(t, 0), (np.pi*r, 1/r), (np.pi*r, -1/r), (t, 0)])
-def mix(A, B, k, n=1200): u = np.linspace(0, 1, n); q = lambda C: np.interp(u*C[0][-1], *C); t = q(A)*(1-k)+q(B)*k; p = np.c_[np.cumsum(np.cos(t)), np.cumsum(-np.sin(t))]; p[:, 1] -= p[:, 1].min(); p *= (H-W)/np.ptp(p[:, 1]); return p+[0, W/2]
-def letters():
-    A, B, out, prev = parallel(), arcs(), [], DISC
-    for i, k in enumerate((0, .65, 1)):
-        p = mix(A, B, k); g = LineString(p).buffer(W/2, 64, cap_style=2, join_style=1)
-        if i == 0:                                          # follows the O at the clear distance; the thin tip is rounded
-            dx = H/2+H/2+GAP+W/2-p[np.argmin(abs(p[:, 1]-H/2)), 0]; g = affinity.translate(g, dx, 0).difference(DISC.buffer(GAP, 256)); g = max(getattr(g, "geoms", [g]), key=lambda q: q.area); g = g.buffer(-2).buffer(2, 32).union(g.intersection(Polygon([(95, -5), (400, -5), (400, 105), (95, 105)])))
-        else:
-            lo, hi = -150., 600.
-            for _ in range(50): m = (lo+hi)/2; q = affinity.translate(g, m, 0); lo, hi = (lo, m) if q.distance(prev) >= GAP and q.centroid.x > prev.centroid.x else (m, hi)
-            dx = hi; g = affinity.translate(g, hi, 0)
-        out.append((g, p+[dx, 0])); prev = g
+def letter(t0=27, t1=30.5, top=.47, n=1200):               # an S of circle arcs: t0, t1 = length of the ends; top = share of the height in the upper bowl (a bit under half, or it looks top-heavy)
+    a, b = (H-W)*top/2, (H-W)*(1-top)/2; s, t = [0.], [np.pi]  # heading along the stroke, starting at the upper end and going left
+    for l, k in ((t0, 0), (np.pi*a, 1/a), (np.pi*b, -1/b), (t1, 0)): m = max(3, int(l*6)); s += list(s[-1]+l*np.arange(1, m+1)/m); t += list(t[-1]+k*l*np.arange(1, m+1)/m)
+    h = np.interp(np.linspace(0, s[-1], n), s, t); p = np.c_[np.cumsum(np.cos(h)), np.cumsum(-np.sin(h))]; p[:, 1] -= p[:, 1].min(); p = p*(H-W)/np.ptp(p[:, 1])+[0, W/2]; return LineString(p).buffer(W/2, 64, cap_style=2, join_style=1), p
+def letters():                                              # three equal S, each at the clear distance from the letter before
+    (S, p), out, prev = letter(), [], DISC
+    for gap in (GAP_O, GAP, GAP):
+        lo, hi = 0., 900.
+        for _ in range(50): m = (lo+hi)/2; q = affinity.translate(S, m, 0); lo, hi = (lo, m) if q.distance(prev) >= gap and q.centroid.x > prev.centroid.x else (m, hi)
+        prev = affinity.translate(S, hi, 0); out.append((prev, p+[hi, 0]))
     return out
 
 
 def frame(p):                                               # position and sideways direction at a fraction u of the stroke
     s = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]; d = np.gradient(p, axis=0); d /= np.hypot(*d.T)[:, None]; at = lambda f, u: np.array([np.interp(u*s[-1], s, f[:, 0]), np.interp(u*s[-1], s, f[:, 1])]); return lambda u: (at(p, u), np.array([-at(d, u)[1], at(d, u)[0]]))
-CRACKS = ((((-.05, 0), (.06, 1.7), (.14, -2.8), (.21, 2.5), (.29, -2.3), (.37, 2.7), (.45, -2.1), (.53, 2.2), (.61, -1.8), (.69, 1.2), (.76, -.4)), 4., .9), (((.21, 2.5), (.27, 6.2), (.32, 6.4), (.37, 8.6)), 2.1, .8), (((.37, 2.7), (.43, 6), (.48, 5.7), (.55, 8.2)), 2.1, .8), (((.45, -2.1), (.51, -5.8), (.57, -5.3), (.63, -8)), 2.1, .8))
+CRACKS = ((((-.05, 0), (.05, 1.8), (.12, -2.6), (.19, 2.6), (.26, -2.4), (.33, 2.8), (.40, -2.2), (.47, 2.4), (.54, -2.2), (.61, 2), (.68, -1.4), (.74, .4)), 4.2, .9), (((.19, 2.6), (.235, 6.4), (.28, 6.2), (.33, 8.8)), 2.2, .8), (((.40, -2.2), (.445, -6), (.49, -5.6), (.55, -8.4)), 2.2, .8), (((.54, -2.2), (.585, -6), (.63, -5.4), (.68, -8.2)), 2.1, .8))
 def crack(g, p):                                            # corners as (fraction of the stroke, sideways), width at the start and at the tip
     at, cut = frame(p), []
     for K, w0, w1 in CRACKS:
@@ -53,7 +44,8 @@ def gas(g, p, u0=.46, d=4.9, r0=.85):                       # particles that gro
         for x in np.arange(x0-d+(j % 2)*d/2+1.6, x1+d, d):
             q = Point(x, y); u = L.project(q)/L.length; r = r0+(d*.6-r0)*min(1, u/u0)**1.25
             if u < u0+.05 and (q.buffer(r*.9).within(g) if r < d*.47 else q.within(g.buffer(r))): dots.append(q.buffer(r, 32).intersection(g))
-    return unary_union(dots+[LineString(p[int(u0*len(p)):]).buffer(W/2+.01, 64, cap_style=2).intersection(g)]).buffer(.12).buffer(-.12)
+    m = unary_union(dots+[LineString(p[int(u0*len(p)):]).buffer(W/2+.01, 64, cap_style=2).intersection(g)]).buffer(.12).buffer(-.12).buffer(-.35).buffer(.35, 32)      # the last step removes thin splinters
+    return unary_union([q for q in m.geoms if q.area > 1.5])
 
 
 def path(g): return "".join("M"+"L".join(f"{a:.2f} {b:.2f}" for a, b in np.array(c.coords)[:-1])+"Z" for q in getattr(g.simplify(.01), "geoms", [g.simplify(.01)]) if q.area > .1 for c in (q.exterior, *q.interiors))
