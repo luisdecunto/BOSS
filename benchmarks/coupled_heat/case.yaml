@@ -2,7 +2,7 @@ title: One heat problem solved by two tools together
 area: Coupling of tools
 about: The left half of a plate is solved in FEniCSx, the right half in GetFEM. preCICE exchanges temperature and heat flow at the interface.
 compared_with: exact
-references: [chourdakis2022]
+references: []
 runs:
   precice:
     steps:

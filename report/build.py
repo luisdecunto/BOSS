@@ -25,7 +25,7 @@ for c in C:
     for t in c["runs"]: per.setdefault(t, dict(cases=set(), ok=0, n=0, fail=0))["cases"].add(c["id"])
     for f in c.get("failures", []): per[f["tool"]]["fail"] += 1
     good = [e for _, e in E if e["ok"] is not None]; w = max((abs(e["diff"]) for e in good), default=0); no = sum(not e["ok"] for e in good); summ.append(rf"\hyperref[sec:{c['id']}]{{{tex(c['title'])}}} & {', '.join(NAME[t] for t in c['runs'])} & {KIND[c['compared_with']]} & {pct(w, False)} & {len(good)-no}/{len(good)}{' *' if c.get('failures') else ''} \\")
-    s = [rf"\subsection{{{tex(c['title'])}}}\label{{sec:{c['id']}}}", tex(c["about"])+r"\par\smallskip", rf"\textbf{{Checked against:}} {KIND[c['compared_with']]}"+(rf" \citep{{{','.join(c['references'])}}}" if c["references"] else "")+r".\par\medskip", r"\noindent\begin{tabularx}{\linewidth}{@{}Xlrrrl@{}}\toprule Quantity & Tool & Result & Reference & Difference & \\ \midrule"]
+    s = [rf"\needspace{{{len(E)+13}\baselineskip}}\subsection{{{tex(c['title'])}}}\label{{sec:{c['id']}}}", tex(c["about"])+r"\par\smallskip", rf"\textbf{{Checked against:}} {KIND[c['compared_with']]}"+(rf" \citep{{{','.join(c['references'])}}}" if c["references"] else "")+r".\par\medskip", r"\noindent\begin{tabularx}{\linewidth}{@{}Xlrrrl@{}}\toprule Quantity & Tool & Result & Reference & Difference & \\ \midrule"]
     for k, e in E:
         v = "" if "error" in k else num(e["value"]); ref = "" if "error" in k else num(e["reference"]); s.append(rf"{tex(k['quantity'])} & {NAME[k['tool']]} & {v} & {ref} & {'--' if e['diff'] is None else pct(e['diff']) if 'error' not in k or e['diff'] < 0 else pct(e['diff'], False)} & {r'\agree' if e['ok'] else r'not run' if e['ok'] is None else r'\outside'} \\")
     s.append(r"\bottomrule\end{tabularx}\par\smallskip"); src = list(dict.fromkeys(str(k["source"]) for k in c["checks"])); s.append(r"{\footnotesize\color{muted}Reference values: "+tex("; ".join(src))+r".\par}")
@@ -34,6 +34,7 @@ for c in C:
     if c.get("failures"): s.append(r"\textbf{What failed}\begin{itemize}"+"".join(rf"\item {NAME[f['tool']]}: {tex(f['what'])}" for f in c["failures"])+r"\end{itemize}")
     if c.get("notes"): s.append(r"\textbf{Keep in mind}\begin{itemize}"+"".join(rf"\item {tex(n)}" for n in c["notes"])+r"\end{itemize}")
     out.append((c["area"], "\n".join(s)))
+assert all(e["ok"] for c in C if c["compared_with"] in ("exact", "published calculation") for k in c["checks"] for e in [osss.evaluate(c, k)] if e["ok"] is not None), "report.tex says that every number against exact and published values agrees: change that sentence"
 g = open(R+"/report/generated.tex", "w"); nf = sum(len(c.get("failures", [])) for c in C); kinds = {k: sum(c["compared_with"] == k for c in C) for k in KIND}
 for k, v in dict(nCases=len(C), nTools=len(per), nOk=tot["ok"], nOut=tot["no"], nChecks=tot["ok"]+tot["no"], nFail=nf, nExact=kinds["exact"], nPub=kinds["published calculation"], nExp=kinds["experiment"], nOther=kinds["other tool"]).items(): g.write(rf"\newcommand{{\{k}}}{{{v}}}"+"\n")
 g.write("\\newcommand{\\summaryrows}{"+"\n".join(summ)+"}\n\\newcommand{\\toolrows}{"+"\n".join(rf"{NAME[t]} & {len(p['cases'])} & {p['ok']} of {p['n']} & {p['fail']} \\" for t, p in sorted(per.items(), key=lambda q: -len(q[1]["cases"])))+"}\n\\newcommand{\\benchmarks}{\n")

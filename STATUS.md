@@ -7,7 +7,7 @@ All benchmarks except those in the next list. The results in `results/` come fro
 - `flag_flapping` (22 min), `bubble_hysing2009` (10 min), `thread_anna2001` (40 min), `bubble_bhaga1981`, FEniCSx part of `dambreak_martin1952`
 
 ## Not tested
-- The environment files in `envs/`: written from the versions used, but no new environment was created from them yet.
+- The environment files in `envs/`: all seven resolve to packages (dry run); no benchmark was run in an environment made from them yet.
 
 ## Open
 - Licence of this repository.

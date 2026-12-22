@@ -29,12 +29,12 @@ def overview():
 
 
 def impact():
-    S = {t: J("impact_wilkins1973", t, "summary")["shots"] for t in ("code_aster", "fenicsx") if has("impact_wilkins1973", t, "summary")}; fig, ax = plt.subplots(1, 4, figsize=(6.7, 2.5), sharey=True, constrained_layout=True)
+    S = {t: J("impact_wilkins1973", t, "summary")["shots"] for t in ("code_aster", "fenicsx") if has("impact_wilkins1973", t, "summary")}; fig, ax = plt.subplots(1, 4, figsize=(6.7, 2.5), sharex=True, sharey=True, constrained_layout=True)
     for a, (m, n) in zip(ax, dict(steel1090="Steel", tantalum="Tantalum", aluminium6061T6="Aluminium", copperOFHC="Copper").items()):
         q = [s for s in S["code_aster"] if s["metal"] == m]; a.plot([s["speed"] for s in q], [s["measured"] for s in q], "o", mfc="none", color=INK, ms=4.5, label="Measured")
         for (t, z), (mk, c, l) in zip(S.items(), (("s", ORANGE, "code_aster"), ("x", BLUE, "FEniCSx"))): p = [s for s in z if s["metal"] == m and s["computed"]]; a.plot([s["speed"] for s in p], [s["computed"] for s in p], mk, color=c, ms=3.2 if mk == "s" else 5, label=l)
         a.set_title(n); a.set_xlabel("Speed [m/s]")
-    ax[0].set_ylabel("Final / original length"); fig.legend(*ax[0].get_legend_handles_labels(), loc="outside lower center", ncol=3); out(fig, "impact_wilkins1973")
+    ax[0].set_xlim(0, 650); ax[0].set_xticks([0, 200, 400, 600]); ax[0].set_ylabel("Final / original length"); fig.legend(*ax[0].get_legend_handles_labels(), loc="outside lower center", ncol=3); out(fig, "impact_wilkins1973")
 
 
 def dam():

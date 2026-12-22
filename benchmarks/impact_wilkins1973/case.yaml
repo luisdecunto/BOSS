@@ -17,7 +17,7 @@ checks:
   - {quantity: "Mean error in length, copper", tool: fenicsx, value: "r('summary')['metals']['copperOFHC']['mean_error']", error: true, source: "Wilkins and Guinan, tables of shots"}
 failures:
   - {tool: code_aster, what: "The 3 fastest shots (tantalum 380 and 384 m/s, aluminium 603 m/s): the mesh folds at the foot. Smaller time steps did not help."}
-  - {tool: fenicsx, what: "FAILFX"}
+  - {tool: fenicsx, what: "pending"}
 notes:
   - The strengths come from the same paper, where they were fitted to one shot per metal; the other shots are predictions.
   - Elastic constants are handbook values, because the paper gives none. They still need a citation.

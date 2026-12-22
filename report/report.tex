@@ -1,6 +1,6 @@
 \documentclass[10pt,a4paper]{article}
 \usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}\renewcommand{\familydefault}{\sfdefault}
-\usepackage[margin=22mm]{geometry}\usepackage{microtype,booktabs,tabularx,longtable,graphicx,xcolor,enumitem,titlesec,parskip}
+\usepackage[margin=22mm]{geometry}\usepackage{microtype,booktabs,tabularx,longtable,graphicx,xcolor,enumitem,titlesec,parskip,needspace}
 \usepackage[round,authoryear]{natbib}\usepackage[hidelinks]{hyperref}
 \definecolor{muted}{HTML}{666666}\definecolor{good}{HTML}{008A17}\definecolor{bad}{HTML}{C2322F}
 \newcommand{\agree}{\textcolor{good}{agrees}}\newcommand{\outside}{\textcolor{bad}{\textbf{outside}}}
@@ -38,7 +38,7 @@ One limit is used for all benchmarks of a kind: 1\,\% for exact solutions and fo
 Material data and settings that do not come from the cited source are named with the benchmark. Every reference with a DOI was looked up; numbers taken from a later paper that reprints them are marked as such.
 
 \section{The tools}
-\begin{tabularx}{\linewidth}{@{}lrrrX@{}}\toprule Tool & Benchmarks & Numbers that agree & Failed attempts & \\ \midrule \toolrows \bottomrule\end{tabularx}
+\begin{tabular}{@{}lrrr@{}}\toprule Tool & Benchmarks & Numbers that agree & Failed attempts \\ \midrule \toolrows \bottomrule\end{tabular}
 
 The counts do not rank the tools: each was given the problems it is known for, and the experiments are harder than the rest.
 \begin{itemize}
