@@ -1,4 +1,6 @@
-# OSSS: Open Source Simulation Suite
+<picture><source media="(prefers-color-scheme: dark)" srcset="logo/osss-logo-dark.svg"><img src="logo/osss-logo.svg" alt="OSSS" height="90"></picture>
+
+# Open Source Simulation Suite
 
 How far can free simulation tools be pushed before they fail? This repository runs the same kind of problems in FEniCSx, GetFEM, code_aster, OpenFOAM, MFEM and preCICE, and compares the results with exact solutions, published calculations and published experiments.
 
@@ -18,6 +20,7 @@ Today the benchmarks, the runner and the checks exist. The part that lets an age
 | `envs/`, `tools.yaml` | versions of the tools, and how each one is started |
 | `lib/` | shared code (put on the path by `osss.py`) |
 | `report/` | the PDF and what builds it |
+| `logo/` | logo files (SVG, PNG) and the script that draws them |
 
 ## Use
 ```
