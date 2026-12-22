@@ -1,7 +1,7 @@
 """Mean speed and fluctuations in a channel against the DNS of Moser, Kim and Mansour (1999), Re_tau 392. python read_channel.py       writes channel.json"""
 import json, os, re
 import numpy as np
-D = os.environ["BOSS_DATA"]+"/"; M, R = np.loadtxt(D+"chan395.means"), np.loadtxt(D+"chan395.reystress"); y, U = M[:, 0], M[:, 2]; RE = 392.24; kd = R[:, 2:5].sum(1)/2; I = lambda f, x=y: float(((f[1:]+f[:-1])/2*np.diff(x)).sum()); out = {}
+D = os.environ["BOSS_DATA"]+"/"; M, R = np.loadtxt(D+"chan395.means"), np.loadtxt(D+"chan395.reystress"); y, U = M[:, 0], M[:, 2]; RE = 392.24; kd = R[:, 2:5].sum(1)/2; I = lambda f, x=None: float(((f[1:]+f[:-1])/2*np.diff(y if x is None else x)).sum()); out = {}
 def field(p): s = open(p).read(); return np.array(re.search(r"internalField\s+nonuniform List<\w+>\s*\d+\s*\(\n(.*?)\n\)\s*;", s, re.S)[1].replace("(", "").replace(")", "").split(), float)
 def last(d): return f"{d}/"+sorted((a for a in os.listdir(d) if re.fullmatch(r"\d+", a) and a != "0"), key=int)[-1]+"/"
 def store(name, Y, u, e, ut_error=0., **kw):                # everything in units of the friction velocity and the half height
@@ -12,4 +12,8 @@ for d in sorted(a for a in os.listdir(".") if a.startswith("les_") and os.path.i
     p = last(d); Y = field(p+"Cy").round(8); Um = field(p+"UMean").reshape(-1, 3)[:, 0]; P = field(p+"UPrime2Mean").reshape(-1, 6)          # xx xy xz yy yz zz
     half = np.minimum(Y, 2-Y).round(4); L = np.unique(half); av = lambda f: np.array([f[half == v].mean() for v in L]); s = np.where(Y > 1, -1, 1); u = av(Um); nu = 2e-5; ut = np.sqrt(nu*u[0]/L[0]); ub = .13764; g = [float(v) for v in re.findall(r"pressure gradient = ([\d.e+-]+)", open(d+"/run.log", errors="ignore").read())]; ut = np.sqrt(np.mean(g[len(g)//4:]))          # friction from the pressure gradient that keeps the flow going
     dns = ub/I(U); store(d, L, u/ut, av(P[:, 0]+P[:, 3]+P[:, 5])/2/ut**2, float(ut/dns-1), re_tau=float(ut/nu), uu=(av(P[:, 0])/ut**2).tolist(), vv=(av(P[:, 3])/ut**2).tolist(), ww=(av(P[:, 5])/ut**2).tolist(), uv=(av(P[:, 1]*s)/ut**2).tolist())
+if os.path.isdir("dns"):                                    # our own direct simulation, Re_tau 178, against theirs
+    M, R = np.loadtxt(D+"chan180.means"), np.loadtxt(D+"chan180.reystress"); y, U = M[:, 0], M[:, 2]; kd = R[:, 2:5].sum(1)/2; t = [a for a in os.listdir("dns") if re.fullmatch(r"[\d.]+", a) and a != "0"]; p = "dns/"+max(t, key=float)+"/"; Y = field(p+"Cy").round(8); Um = field(p+"UMean").reshape(-1, 3)[:, 0]; P = field(p+"UPrime2Mean").reshape(-1, 6); half = np.minimum(Y, 2-Y).round(5); L = np.unique(half); av = lambda f: np.array([f[half == v].mean() for v in L]); s = np.where(Y > 1, -1, 1); u = av(Um)
+    g = np.array([float(v) for v in re.findall(r"pressure gradient = ([\d.e+-]+)", open("dns/run.log", errors="ignore").read())]); ut = np.sqrt(g[int(.3*len(g)):].mean()); q = np.sqrt([a.mean() for a in np.array_split(g[int(.3*len(g)):], 7)]); store("dns", L, u/ut, av(P[:, 0]+P[:, 3]+P[:, 5])/2/ut**2, float(ut-1), friction_uncertainty=float(q.std(ddof=1)/np.sqrt(len(q))), re_tau=float(178.12*ut), wall_check=float(np.sqrt(u[0]/L[0]/178.12)/ut-1), **{n: (av(P[:, i]*(s if n == "uv" else 1))/ut**2).tolist() for n, i in (("uu", 0), ("uv", 1), ("vv", 3), ("ww", 5))})
+    for n, i in (("uu", 2), ("vv", 3), ("ww", 4), ("uv", 5)): out["dns"][n+"_error"] = I(np.abs(np.interp(y, L, out["dns"][n])-R[:, i]))/I(np.abs(R[:, i])); print("  ", n, round(out["dns"][n+"_error"], 4))
 json.dump(out, open("channel.json", "w"))

@@ -1,0 +1,26 @@
+title: Liquid squeezed out of a porous block
+area: Fluid and structure together
+fields: [solids, flow]
+topics: [porous solid, porous media, elasticity]
+about: A wet porous block between two stiff plates is squeezed by a constant force, and the liquid leaves at the sides (Mandel). The pressure in the middle first goes up, although nothing more is added, because the drained sides give way and the middle takes over the load.
+compared_with: exact
+references: [mandel1953, abousleiman1996]
+runs:
+  fenicsx: {steps: [python mandel_fx.py 16 4], results: [mandel_16.json], cost: "2k unknowns, 500 steps, 1 min"}
+  getfem: {steps: [python mandel_gf.py 16 4], results: [mandel_16.json], cost: "2k unknowns, 500 steps, 1 min"}
+  code_aster: {steps: [{fenicsx: python mesh.py 16}, N=16 SUB=4 run_aster mandel_ca.py], results: [mandel_16.json], cost: "2k unknowns, 500 steps, 1 min"}
+checks:
+  - {quantity: "Highest pressure in the middle", tool: fenicsx, value: "r('mandel_16')['peak']", reference: "r('mandel_16')['peak_exact']", source: "Exact series"}
+  - {quantity: "Largest error of the pressure in the middle", tool: fenicsx, value: "r('mandel_16')['middle_error']", error: true, source: "Exact series"}
+  - {quantity: "Largest error of the plate movement", tool: fenicsx, value: "r('mandel_16')['plate_error']", error: true, source: "Exact series"}
+  - {quantity: "Highest pressure in the middle", tool: getfem, value: "r('mandel_16')['peak']", reference: "r('mandel_16')['peak_exact']", source: "Exact series"}
+  - {quantity: "Largest error of the pressure in the middle", tool: getfem, value: "r('mandel_16')['middle_error']", error: true, source: "Exact series"}
+  - {quantity: "Largest error of the plate movement", tool: getfem, value: "r('mandel_16')['plate_error']", error: true, source: "Exact series"}
+  - {quantity: "Highest pressure in the middle", tool: code_aster, value: "r('mandel_16')['peak']", reference: "r('mandel_16')['peak_exact']", source: "Exact series"}
+  - {quantity: "Largest error of the pressure in the middle", tool: code_aster, value: "r('mandel_16')['middle_error']", error: true, source: "Exact series"}
+  - {quantity: "Largest error of the plate movement", tool: code_aster, value: "r('mandel_16')['plate_error']", error: true, source: "Exact series"}
+notes:
+  - FEniCSx and GetFEM use the same elements and give the same numbers to about 12 digits.
+  - The error left comes from the time steps. With a quarter of the steps it is 1.2 %.
+  - The model of code_aster changes the pore space with the strain, which the exact solution does not. With strains of about 40 % it differs by 3 %; here the force is 10 000 times smaller, and it agrees.
+  - Errors are taken from time 0.005 on (1 is the time in which most of the liquid leaves). The very first moment has a jump in pressure at the open side.

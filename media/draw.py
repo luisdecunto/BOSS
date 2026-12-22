@@ -334,6 +334,52 @@ def blast_sedov():
     film.add(fig, 25); film.close(fig)
 
 
+def rubber_rivlin():
+    sys.path.insert(0, R+"/benchmarks/rubber_rivlin"); import rubber as ex
+    from mpl_toolkits.mplot3d.art3d import Poly3DCollection
+    w = f"{W}rubber_rivlin/"; D = {k: np.load(f"{w}fenicsx/fields_n4_{k}.npz") for k in ("shell", "cyl")}; J_ = J(w+"fenicsx/rivlin_n4.json"); Jg = J(w+"getfem/rivlin_n4.json") if os.path.exists(w+"getfem/rivlin_n4.json") else None; Jc = {k: J(f"{w}code_aster/rivlin_n4_{k}_3D_SI.json") for k in ("shell", "cyl")}; Q = {}
+    for k, d in D.items():                                  # outer faces of the cells (corners of the dolfinx numbering), split into 4 with the middle nodes would be finer; corners are enough here
+        c = d["cells"]; F = np.vstack([c[:, f] for f in ((0, 1, 3, 2), (4, 5, 7, 6), (0, 1, 5, 4), (2, 3, 7, 6), (0, 2, 6, 4), (1, 3, 7, 5))]); K = np.sort(F, 1); _, i, n = np.unique(K, axis=0, return_index=True, return_counts=True); Q[k] = F[i[n == 1]]
+    fig = plt.figure(figsize=(10, 7.4)); film = Film("rubber_rivlin", "rubber"); S = {k: np.r_[1. if k == "shell" else 0., d["steps"]] for k, d in D.items()}; U = {k: np.concatenate([0*d["u"][:1], d["u"]]) for k, d in D.items()}; norm = plt.Normalize
+    for j, q in enumerate(np.linspace(0, 10, 91)):
+        i = min(int(q), 9); a = q-i; fig.clear(); A = [fig.add_axes(b, projection="3d") for b in ([-.02, .43, .46, .5], [-.02, -.02, .46, .5])]; B = [fig.add_axes(b) for b in ([.54, .56, .43, .34], [.54, .08, .43, .34])]
+        for x, k in zip(A, ("shell", "cyl")):
+            d, X = D[k], D[k]["X"]; Y = X+(1-a)*U[k][i]+a*U[k][i+1]; f = Q[k]; r0 = np.linalg.norm(X, axis=1) if k == "shell" else np.hypot(X[:, 0], X[:, 1]); v = np.linalg.norm(Y, axis=1)/r0 if k == "shell" else X[:, 2]; P = Y[f]; C = v[f].mean(1); x.add_collection3d(Poly3DCollection(P, facecolors=HEAT(norm(1, 3)(C)) if k == "shell" else np.where((((np.arctan2(X[f, 1], X[f, 0]).mean(1)+np.pi)/(np.pi/4)).astype(int) % 2 == 0)[:, None], plt.matplotlib.colors.to_rgba(ACC), plt.matplotlib.colors.to_rgba("#FFD2BC")), edgecolors="#0C273066", lw=.4)); L = 3.05 if k == "shell" else 1.05; x.set_xlim(0 if k == "shell" else -L, L); x.set_ylim(0 if k == "shell" else -L, L); x.set_zlim(0, L if k == "shell" else 1); x.set_box_aspect((1, 1, 1) if k == "shell" else (2.1, 2.1, 1)); x.set_axis_off(); x.view_init(22, 222 if k == "shell" else 40)
+        s1, s2 = (np.interp(q, range(11), S[k]) for k in ("shell", "cyl")); g = np.linspace(1.0005, 3, 80); B[0].plot(g, [ex.shell_pressure(z) for z in g] if j == 0 else rubber_rivlin.g, color=ACC, lw=6, alpha=.45, label="Exact")
+        if j == 0: rubber_rivlin.g = [ex.shell_pressure(z) for z in g]
+        t = np.linspace(0, 2, 60); B[1].plot(t, ex.torque(t), color=ACC, lw=6, alpha=.45, label="Exact torque"); B[1].plot(t, -ex.end_force(t), color="#7B5EA7", lw=6, alpha=.3, label="Exact force on the ends")
+        T = [("FEniCSx", MAIN, "o", 8, J_["shell_Q2Q1"], J_["cyl_Q2Q1"])]+([("GetFEM", INK, "x", 6, Jg["shell_Q2P1"], Jg["cyl_Q2P1"])] if Jg else [])+[("code_aster", "#C93F12", "+", 9, Jc["shell"], Jc["cyl"])]
+        for n, c, m, z, h, y in T:
+            k = np.array(h["steps"]) <= s1+1e-9; B[0].plot(np.array(h["steps"])[k], np.array(h["pressure"])[k], m, color=c, mfc="none", ms=z, mew=1.6, label=n); k = np.array(y["steps"]) <= s2+1e-9; B[1].plot(np.array(y["steps"])[k], np.array(y["torque"])[k], m, color=c, mfc="none", ms=z, mew=1.6); B[1].plot(np.array(y["steps"])[k], -np.array(y["force"])[k], m, color=c, mfc="none", ms=z, mew=1.6)
+        L1 = J(w+"fenicsx/rivlin_n2.json"); B[0].plot(np.r_[1, L1["shell_Q1"]["steps"]], np.r_[0, L1["shell_Q1"]["pressure"]], color="#8A9BA1", lw=1.6, ls="--", label="Linear cells: wrong"); B[1].plot(np.r_[0, L1["cyl_Q1"]["steps"]], np.r_[0, L1["cyl_Q1"]["torque"]], color="#8A9BA1", lw=1.6, ls="--", label="Linear cells: wrong torque")
+        B[0].set_xlim(1, 3.05); B[0].set_ylim(0, 1.4); B[0].set_xlabel("Inner radius / inner radius at rest"); B[0].set_title("Pressure inside"); B[0].legend(fontsize=9, loc="lower right"); B[1].set_xlim(0, 2.05); B[1].set_ylim(0, 4.4); B[1].set_xlabel("Twist [rad]"); B[1].set_title("Torque, and force that keeps the length"); B[1].legend(fontsize=9, loc="upper left"); fig.text(.02, .955, "Rubber in 3D: a hollow sphere blown up (one eighth, seen from inside), a cylinder twisted", fontsize=12.5); film.add(fig, 2)
+    film.add(fig, 25); film.close(fig)
+
+
+def porous_mandel():
+    sys.path.insert(0, R+"/benchmarks/porous_mandel"); import mandel as ex
+    D = [(n, c, m, z, J(f"{W}porous_mandel/{t}/mandel_16.json")) for n, c, m, z, t in (("FEniCSx", MAIN, "o", 8, "fenicsx"), ("GetFEM", INK, "x", 6, "getfem"), ("code_aster", "#C93F12", "+", 9, "code_aster"))]; fig, ax = plt.subplots(1, 3, figsize=(11, 4), constrained_layout=True, gridspec_kw=dict(width_ratios=[1.25, 1, 1])); film = Film("porous_mandel", "mandel"); g = np.linspace(0, 1, 200); T = np.geomspace(1e-3, 1, 110); tt = np.geomspace(1e-3, 1, 200); E_ = [float(ex.pressure(0., q)) for q in tt]
+    for q in T:
+        for x in ax: x.clear()
+        h = 1+.35*(ex.plate(q)); X, Y = np.meshgrid(np.r_[-g[::-1], g], [0, 1]); p = np.r_[ex.pressure(g, q)[::-1], ex.pressure(g, q)]; im = ax[0].pcolormesh(X, np.array([[-h], [h]])*np.ones(X.shape), np.vstack([p, p]), cmap=WATER, vmin=0, vmax=.6, shading="gouraud"); [ax[0].add_patch(plt.Rectangle((-1.15, s*h-(0 if s > 0 else .12)), 2.3, .12, color="#4A5F66")) for s in (1, -1)]; [ax[0].annotate("", (0, s*(h+.12)), (0, s*(h+.42)), arrowprops=dict(arrowstyle="-|>", color=INK, lw=2.4)) for s in (1, -1)]; f = float(-(ex.pressure(1., q)-ex.pressure(.99, q))/.01); [ax[0].annotate("", (s*(1.05+.12*min(f, 3)), y), (s*1.03, y), arrowprops=dict(arrowstyle="-|>", color=MAIN, lw=1.8)) for s in (1, -1) for y in (-.5, 0, .5)]; ax[0].set_xlim(-1.5, 1.5); ax[0].set_ylim(-1.45, 1.45); ax[0].set_aspect("equal"); ax[0].set_axis_off(); ax[0].set_title("Squeezed wet block, pressure of the liquid", fontsize=11)
+        ax[1].plot(g, ex.pressure(g, q), color=ACC, lw=6, alpha=.45, label="Exact"); ax[1].set_xlim(0, 1); ax[1].set_ylim(0, .62); ax[1].set_xlabel("Distance from the middle"); ax[1].set_title("Pressure from the middle to the side", fontsize=11); s = max((float(k) for k in D[0][4]["profiles"] if float(k) <= q*1.0001), default=None)
+        if s and q/s < 1.25: [ax[1].plot(*[np.array(v)[::2] for v in d["profiles"][f"{s:g}"]], m, color=c, mfc="none", ms=z, mew=1.5) for n, c, m, z, d in D]
+        ax[2].plot(tt, E_, color=ACC, lw=6, alpha=.45, label="Exact"); ax[2].set_xscale("log"); ax[2].set_xlim(1e-3, 1); ax[2].set_ylim(0, .62); ax[2].set_xlabel("Time"); ax[2].set_title("In the middle: first up, then down", fontsize=11)
+        for n, c, m, z, d in D: t, v = np.array(d["t"]), np.array(d["mid"]); k = np.where((t <= q) & (t > 1e-3))[0][::24]; ax[2].plot(t[k], v[k], m, color=c, mfc="none", ms=z, mew=1.5, label=n)
+        ax[2].legend(fontsize=9, loc="lower left"); film.add(fig, 2)
+        if .095 < q < .101: fig.savefig(film.f+".png", dpi=150)
+    film.add(fig, 25); film.close()
+
+
+def channel_dns():                                          # video of our direct simulation
+    d = f"{W}channel_moser1999/openfoam/dns/postProcessing/slices"; T = [t for t in sorted(os.listdir(d), key=float) if float(t) > 6][::2]; rd = lambda t, n: np.array(open(f"{d}/{t}/U_{n}.raw").read().split("U_z\n", 1)[1].split(), float).reshape(-1, 6); A, B = rd(T[0], "side"), rd(T[0], "floor"); o1, o2 = np.lexsort((A[:, 0].round(5), A[:, 1].round(5))), np.lexsort((B[:, 0].round(5), B[:, 2].round(5))); nx = len(np.unique(A[:, 0].round(5))); y = A[o1, 1].reshape(-1, nx)[:, 0]; g = np.linspace(0, 2, 160)
+    def side(t): S = rd(t, "side")[o1, 3].reshape(-1, nx); S = np.vstack([0*S[:1], S, 0*S[:1]]); q = np.r_[0, y, 2]; k = np.clip(np.searchsorted(q, g)-1, 0, len(q)-2); a = ((g-q[k])/(q[k+1]-q[k]))[:, None]; return S[k]*(1-a)+S[k+1]*a
+    top = lambda t: rd(t, "floor")[o2, 3].reshape(-1, nx); fig, ax = plt.subplots(2, 1, figsize=(8.6, 8.4), constrained_layout=True); film = Film("channel_moser1999", "dns", fps=12); kw = dict(origin="lower", extent=(0, 4, 0, 2), interpolation="bicubic"); im = [ax[0].imshow(side(T[0]), cmap=FLOW, vmin=0, vmax=20, **kw), ax[1].imshow(top(T[0]), cmap=BOTH, vmin=2, vmax=17, **kw)]; [(x.set_xticks([]), x.set_yticks([]), fig.colorbar(i, ax=x, label="Speed / friction velocity", shrink=.8)) for i, x in zip(im, ax)]; ax[1].set_title("Seen from above, close to the wall: fast and slow streaks", fontsize=11)
+    fig.canvas.draw(); fig.set_layout_engine("none")
+    for t in T: im[0].set_data(side(t)); im[1].set_data(top(t)); ax[0].set_title(f"Turbulent flow between two plates, without a turbulence model, from the side          time {float(t)-6:.2f}", fontsize=11); film.add(fig)
+    film.close(fig, width=440, fps=8)
+
+
 def own(case, tool, src, name):                             # videos that the script of the benchmark draws itself
     def go():
         import shutil
@@ -344,7 +390,7 @@ def own(case, tool, src, name):                             # videos that the sc
     return go
 
 
-ALL = {f.__name__: f for f in (dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov)}
+ALL = {f.__name__: f for f in (dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns)}
 ALL.update(cylinder_vortices=own("cylinder_vortices", "fenicsx", "cylinder_cylinder", "vortices"), flag_flapping=own("flag_flapping", "fenicsx", "flag_fsi2_neo", "flag"), bubble_hysing2009=own("bubble_hysing2009", "fenicsx", "bubble_bubble", "bubble"), convection_cavity=own("convection_cavity", "fenicsx", "cavity_cavity", "convection"), thread_anna2001=own("thread_anna2001", "fenicsx", "thread_anna_pre8", "thread"))
 if __name__ == "__main__":
     bad = False
