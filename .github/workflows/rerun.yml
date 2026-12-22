@@ -56,11 +56,16 @@ jobs:
       - name: Install the tools
         run: '"$HOME/boss/bin/python" boss.py install $CASES && micromamba clean -y -a > /dev/null; df -h / | tail -1'
       - name: Run
-        run: '"$HOME/boss/bin/python" boss.py run $CASES'
+        run: |
+          set +e; "$HOME/boss/bin/python" boss.py run $CASES | tee run.txt; code=${PIPESTATUS[0]}
+          grep -o "stopped with code .*" run.txt | while read -r line; do      # show the end of the log on the page of the run
+            log=${line##*see }; echo "::error title=${log#"$PWD/work/"}::$(tail -n 12 "$log" | cut -c1-300 | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')"
+          done; exit $code
       - name: Compare with the stored results
         if: ${{ !cancelled() }}
         run: |
           set +e; "$HOME/boss/bin/python" boss.py same > same.txt; code=$?; cat same.txt
+          grep CHANGED same.txt | grep -v "same:" | head -8 | while read -r line; do echo "::error title=Another number than stored::${line//%/%25}"; done; echo "::notice title=Compared with the stored results::$(tail -n 1 same.txt | sed 's/%/%25/g')"
           names=$(for c in $CASES; do echo "${c%%/*}"; done | sort -u)
           { echo '### Same numbers as stored?'; echo '```'; cat same.txt; echo '```'; echo '### Against the references'; echo '```'; "$HOME/boss/bin/python" boss.py check $names --work; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit $code
