@@ -33,6 +33,8 @@ python osss.py report                          # tables, figures and PDF (needs 
 ```
 `osss.py` needs Python 3.10 or newer with PyYAML and NumPy.
 
+Some benchmarks borrow a second environment, for example to make a mesh or to read results: the OpenFOAM ones also need `fenicsx`, `soft_contact_friction` and `beam_bending` also need `getfem`, and `coupled_heat` needs the two `coupling-*` ones. No micromamba? Set your own start commands in `tools.local.yaml`, see `tools.yaml`.
+
 ## Rules
 1. Reference data comes from exact solutions or peer-reviewed papers, with the DOI in `report/references.bib` and the table or figure in `case.yaml`.
 2. One limit for all benchmarks of a kind: 1 % (exact, other tool), 5 % (published calculation), 10 % (experiment). It is set in `osss.py`, not per case.
