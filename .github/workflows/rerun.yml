@@ -1,12 +1,13 @@
 # Installs the tools on a fresh GitHub machine, runs benchmarks and compares them with the stored results.
 #   by itself: the quick set, on the 1st of every month and after a change of envs/, lib/ or this file
+#   by a push: change .github/rerun.txt (one line per machine, names of benchmarks); it runs these instead of the quick set
 #   by hand:   Actions > Rerun > Run workflow; "quick", "everything" (about 10 hours of machine time) or names, for example: rubber_rivlin crack_centre/getfem
 name: Rerun
-run-name: "Rerun: ${{ inputs.what || 'quick' }}"
+run-name: "Rerun: ${{ inputs.what || (github.event_name == 'push' && github.event.head_commit.message) || 'quick' }}"
 on:
   push:
     branches: [main]
-    paths: ["envs/**", "lib/**", ".github/workflows/rerun.yml"]
+    paths: ["envs/**", "lib/**", ".github/workflows/rerun.yml", ".github/rerun.txt"]
   schedule: [{cron: "17 3 1 * *"}]
   workflow_dispatch:
     inputs:
@@ -19,11 +20,13 @@ jobs:
     runs-on: ubuntu-latest
     outputs: {groups: "${{ steps.plan.outputs.groups }}"}
     steps:
+      - uses: actions/checkout@v7
+        with: {fetch-depth: 2}
       - id: plan
-        env: {WHAT: "${{ inputs.what || 'quick' }}"}
+        env: {WHAT: "${{ inputs.what || 'quick' }}", EVENT: "${{ github.event_name }}"}
         shell: python
         run: |
-          import json, os, re
+          import json, os, re, subprocess
           what = os.environ["WHAT"].strip()
           quick = {
             "solids": "bree_ratchet contact_hertz copper_bar_impact crack_centre creep_tube plate_vibration_buckling porous_mandel roof_scordelis rubber_rivlin soft_contact_friction strip_elastica tube_plastic_thermal",
@@ -36,6 +39,9 @@ jobs:
             "turbulence": "channel_moser1999"}
           assert re.fullmatch(r"[\w /.-]+", what), "only names of benchmarks, please"
           g = quick if what == "quick" else {**quick, **slow} if what == "everything" else {"chosen": what}
+          changed = subprocess.run(["git", "diff", "--name-only", "HEAD~1"], capture_output=True, text=True).stdout.split()
+          if os.environ["EVENT"] == "push" and ".github/rerun.txt" in changed:
+              lines = [l.strip() for l in open(".github/rerun.txt") if l.strip() and l[0] != "#"]; assert all(re.fullmatch(r"[\w /.-]+", l) for l in lines); g = {f"list {i+1}": l for i, l in enumerate(lines)}
           open(os.environ["GITHUB_OUTPUT"], "a").write("groups="+json.dumps([dict(name=k, cases=v) for k, v in g.items()])+"\n")
 
   rerun:
