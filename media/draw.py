@@ -172,12 +172,12 @@ def eddy_current_bar():
 
 def pores_sangani1982():
     from matplotlib.tri import Triangulation as Tr
-    d = np.load(f"{W}pores_sangani1982/fenicsx/fields_pores.npz"); r = J(f"{W}pores_sangani1982/fenicsx/pores_permeability.json"); C = (.1, .3, .5, .7); fig, ax = plt.subplots(1, 4, figsize=(9.6, 3.1), constrained_layout=True)
+    d = np.load(f"{W}pores_sangani1982/fenicsx/fields_pores.npz"); r = J(f"{W}pores_sangani1982/fenicsx/pores_permeability.json"); g_ = J(f"{W}pores_sangani1982/getfem/pores.json"); C = (.1, .3, .5, .7); fig, ax = plt.subplots(1, 4, figsize=(9.6, 3.1), constrained_layout=True)
     for x, c in zip(ax, C):
         X, s = d[f"x{c}"], d[f"s{c}"]; x.set_facecolor("#C9D3D6")
         for i in (0, 1):
             for k in (0, 1): im = x.tripcolor(Tr(X[:, 0]+i, X[:, 1]+k, d[f"t{c}"]), s/s.max(), cmap=FLOW, vmin=0, vmax=1, shading="gouraud"); x.add_patch(plt.Circle((i+.5, k+.5), np.sqrt(c/np.pi), color="#C9D3D6"))
-        q = [a for a in r if a["solid"] == c][0]; x.set_xlim(0, 2); x.set_ylim(0, 2); x.set_aspect("equal"); x.set_xticks([]); x.set_yticks([]); x.set_title(f"{100*c:.0f} % solid\ndrag {q['drag']:.5g}, paper {q['ref']:.5g}", fontsize=10.5); [a.set_visible(False) for a in x.spines.values()]
+        q = [a for a in r if a["solid"] == c][0]; x.set_xlim(0, 2); x.set_ylim(0, 2); x.set_aspect("equal"); x.set_xticks([]); x.set_yticks([]); x.set_title(f"{100*c:.0f} % solid\nFEniCSx {q['drag']:.5g}, GetFEM {[a for a in g_ if a['solid'] == c][0]['drag']:.5g}\npaper {q['ref']:.5g}", fontsize=9); [a.set_visible(False) for a in x.spines.values()]
     fig.colorbar(im, ax=ax, label="Speed / highest speed", shrink=.85); picture("pores_sangani1982", "pores", fig)
 
 

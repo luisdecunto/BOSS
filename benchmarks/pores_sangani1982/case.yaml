@@ -7,6 +7,7 @@ compared_with: published calculation
 references: [sangani1982]
 runs:
   fenicsx: {steps: [python pores.py permeability], results: [pores_permeability.json], cost: "7k unknowns, 2 s, 0.2 GB"}
+  getfem: {steps: [python pores_gf.py 48 10], results: [pores.json], cost: "6k unknowns, 2 s"}
 checks:
   - {quantity: "Drag, 10 % solid", tool: fenicsx, value: "r('pores_permeability')[0]['drag']", reference: 24.83, source: "Sangani and Acrivos, Table 1"}
   - {quantity: "Drag, 20 % solid", tool: fenicsx, value: "r('pores_permeability')[1]['drag']", reference: 51.53, source: "Sangani and Acrivos, Table 1"}
@@ -15,3 +16,12 @@ checks:
   - {quantity: "Drag, 50 % solid", tool: fenicsx, value: "r('pores_permeability')[4]['drag']", reference: 532.55, source: "Sangani and Acrivos, Table 1"}
   - {quantity: "Drag, 60 % solid", tool: fenicsx, value: "r('pores_permeability')[5]['drag']", reference: 1763, source: "Sangani and Acrivos, Table 1"}
   - {quantity: "Drag, 70 % solid", tool: fenicsx, value: "r('pores_permeability')[6]['drag']", reference: 13520, source: "Sangani and Acrivos, Table 1"}
+  - {quantity: "Drag, 10 % solid", tool: getfem, value: "r('pores')[0]['drag']", reference: 24.83, source: "Sangani and Acrivos, Table 1"}
+  - {quantity: "Drag, 20 % solid", tool: getfem, value: "r('pores')[1]['drag']", reference: 51.53, source: "Sangani and Acrivos, Table 1"}
+  - {quantity: "Drag, 30 % solid", tool: getfem, value: "r('pores')[2]['drag']", reference: 102.9, source: "Sangani and Acrivos, Table 1"}
+  - {quantity: "Drag, 40 % solid", tool: getfem, value: "r('pores')[3]['drag']", reference: 217.89, source: "Sangani and Acrivos, Table 1"}
+  - {quantity: "Drag, 50 % solid", tool: getfem, value: "r('pores')[4]['drag']", reference: 532.55, source: "Sangani and Acrivos, Table 1"}
+  - {quantity: "Drag, 60 % solid", tool: getfem, value: "r('pores')[5]['drag']", reference: 1763, source: "Sangani and Acrivos, Table 1"}
+  - {quantity: "Drag, 70 % solid", tool: getfem, value: "r('pores')[6]['drag']", reference: 13520, source: "Sangani and Acrivos, Table 1"}
+notes:
+  - GetFEM uses its own mesh of curved cells that follow the cylinder. With half as many cells in each direction the error at 70 % solid, where the gap is narrowest, is 0.7 %.
