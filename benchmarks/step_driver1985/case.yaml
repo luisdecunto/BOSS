@@ -7,12 +7,15 @@ runs:
   openfoam:
     steps: [{together: [bash step.sh kOmegaSST, bash step.sh SpalartAllmaras, bash step.sh kOmegaSST fine]}, {fenicsx: python read_step.py kOmegaSST SpalartAllmaras kOmegaSSTfine}]
     results: [step.json]
-    cost: "21k cells 3 min, 82k cells STEPFINE"
+    cost: "21k cells 3 min, 82k cells 15 min"
 checks:
   - {quantity: "Reattachment / step height, k-omega SST", tool: openfoam, value: "r('step')['kOmegaSSTfine']['reattachment']", reference: 6.26, source: "Driver and Seegmiller, 6.26 with an uncertainty of 0.10"}
   - {quantity: "Reattachment / step height, Spalart-Allmaras", tool: openfoam, value: "r('step')['SpalartAllmaras']['reattachment']", reference: 6.26, source: "Driver and Seegmiller, 6.26 with an uncertainty of 0.10"}
 failures:
   - {tool: openfoam, what: "Started from rest on this mesh, the k-epsilon and k-omega models blow up within 12 steps. The mesh resolves the wall layer; the k-epsilon model of OpenFOAM is meant for coarser cells at the wall."}
 notes:
+  - With four times the cells the point of reattachment for k-omega SST moves from 6.41 to 6.39 only.
+  - Both models give too much reverse friction under the recirculating flow. Further downstream k-omega SST follows the measured friction, Spalart-Allmaras stays below it.
+  - The tutorial puts a wall function on this mesh, which already resolves the wall layer. Single cells then get friction values that are up to 100 times too high. We switched it off.
   - The case comes with OpenFOAM (tutorial backwardFacingStep2D), with the mesh layout of the NASA Turbulence Modeling Resource.
   - The tutorial gives the Spalart-Allmaras model no turbulence at the inlet. The flow then stays laminar and never settles. We set the usual 3 times the viscosity.

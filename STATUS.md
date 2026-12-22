@@ -8,9 +8,7 @@ Fresh copy of the repository, all seven environments created from `envs/`, one o
 Tested on Linux only (x86-64). `boss.py report` was not part of this test.
 
 ## In progress (22 December 2026)
-The report does not contain these yet.
-- `crack_kalthoff2000`: the fine run at 32.5 m/s.
-- `step_driver1985`: runs without wall function.
+The PDF was not built again since `bubble_raft`, `crack_kalthoff2000`, `step_driver1985` and `channel_moser1999` were added. Still running:
 - `channel_moser1999`: LES at Re_tau 392 and our own DNS at Re_tau 178 (`dns.py`, `dns.sh`).
 
 ## Open
