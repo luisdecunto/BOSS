@@ -5,7 +5,7 @@ import cairosvg, numpy as np
 from shapely import affinity
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
-D = os.path.dirname(os.path.abspath(__file__)); INK, MAIN, ACCENT = "#0C2730", "#0B6E7F", "#FF7A3D"; HEAT = ("#FFC896", "#FFA566", "#FF7A3D", "#E9571F", "#C93F12")
+D = os.path.dirname(os.path.abspath(__file__)); INK, MAIN, ACCENT = "#0C2730", "#0B6E7F", "#FF7A3D"; HEAT = ("#FFC896", "#FFA566", "#FF7A3D", "#E9571F", "#C93F12"); GREY = ("#B9C2C6", "#8E9BA1", "#64757C", "#38505A", INK)      # same steps for heat in black and white
 H, W, GAP, GAP_O = 100., 23., 7.5, 6.                       # height, stroke width, clear distance between the S and from the O to the first S
 DISC = Point(H/2, H/2).buffer(H/2, 256)
 
@@ -56,7 +56,8 @@ if __name__ == "__main__":
     (a, pa), (b, pb), (c, pc) = letters(); w = c.bounds[2]
     full = lambda main, r0=.85: draw([(ring(), main), (crack(a, pa), main), (gas(b, pb, .42, r0=r0), main)]+heat(c, pc, HEAT))
     small = lambda main, accent: draw([(ring(2, 16, 2.6), main), (a, main), (b, main), (c, accent)])
-    save("osss-logo", full(MAIN), w, 1600); save("osss-logo-dark", full("#FFFFFF", 1.05), w, 1600); save("osss-logo-one-colour", draw([(ring(), INK), (crack(a, pa), INK), (gas(b, pb, .42, r0=1.), INK), (c, INK)]), w, 1600)
+    save("osss-logo", full(MAIN), w, 1600); save("osss-logo-dark", full("#FFFFFF", 1.05), w, 1600)
+    bw = [(ring(), INK), (crack(a, pa), INK), (gas(b, pb, .42, r0=1.), INK)]; save("osss-logo-black-white", draw(bw+heat(c, pc, GREY)), w, 1600); save("osss-logo-one-ink", draw(bw+[(c, INK)]), w, 1600)      # one ink: for stamps and engraving, no greys
     save("osss-logo-small", small(MAIN, ACCENT), w, 320); save("osss-logo-small-dark", small("#FFFFFF", ACCENT), w, 320)
     save("osss-icon", draw([(ring(), MAIN)]), 100, 512); save("osss-icon-small", draw([(ring(1, 12, 5), MAIN)]), 100, 64); save("osss-app-icon", f'<g transform="translate(17 17) scale(.66)">{draw([(ring(3, 24, 1.9), "#FFFFFF")])}</g>', 100, 512, f'<rect width="100" height="100" rx="23" fill="{MAIN}"/>', 0)
     cairosvg.svg2pdf(url=f"{D}/osss-logo.svg", write_to=f"{D}/osss-logo.pdf")
