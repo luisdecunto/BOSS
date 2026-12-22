@@ -28,6 +28,7 @@ if test.startswith("anna"):     # Anna and McKinley 2001, fluid SM-1 or styrene 
     if test in ("anna_sm2", "anna_sm3"):           # the other two polymer solutions of the paper; modulus from Table I and the Zimm spectrum (8 modes)
         e0, l0, aT = dict(anna_sm2=(46.1, 31.1, 2.55), anna_sm3=(55.5, 155., 2.51))[test]; G_ = (e0-34)/(l0*1.824); law = dict(etas=(e0-l0*G_)*aT, G=G_, lam=l0*aT, al=0.); t_end = 1+25*l0*aT
     if test == "anna_oil": R0, H0, t_end, stop, law = 3.5e-3, 7e-3, 60., .01, dict(etas=32.5, G=0., lam=1., al=0.)
+H0 *= float(os.environ.get("HEIGHT", 1))          # HEIGHT: starting height / diameter
 ve = law["G"] > 0; eta0 = car["e0"] if car else law["etas"] + law["G"]*law["lam"]
 TR = .02
 LMAX = float(os.environ.get('LMAX', 0))         # largest stretch of the polymer (FENE-P); 0 = no limit
