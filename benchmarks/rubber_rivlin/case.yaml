@@ -7,7 +7,7 @@ compared_with: exact
 references: [rivlin1948]
 runs:
   fenicsx: {steps: [NODES=27 python rubber.py 4 n4, NODES=27 python rubber.py 2 n2, python rivlin.py n4 Q2Q1, python rivlin.py n2 Q2Q1 Q2 Q1], results: ["rivlin_*.json"], cost: "10k unknowns, 2 min"}
-  getfem: {steps: [NODES=27 python rubber.py 4 n4, NODES=27 python rubber.py 2 n2, python rivlin.py n4 Q2P1, python rivlin.py n2 Q2P1 Q1], results: ["rivlin_*.json"], cost: "12k unknowns, GFCOST"}
+  getfem: {steps: [NODES=27 python rubber.py 4 n4, NODES=27 python rubber.py 2 n2, python rivlin.py n4 Q2P1, python rivlin.py n2 Q2P1 Q1], results: ["rivlin_*.json"], cost: "12k unknowns, 4 min"}
   code_aster: {steps: [{getfem: python rubber.py 4 n4}, MESH=n4 KIND=shell run_aster rivlin.py, MESH=n4 KIND=cyl run_aster rivlin.py], results: ["rivlin_*.json"], cost: "5k unknowns, 3 min"}
 checks:
   - {quantity: "Pressure in the sphere, blown up 3 times", tool: fenicsx, value: "r('rivlin_n4')['shell_Q2Q1']['pressure'][-1]", reference: "r('rivlin_n4')['shell_Q2Q1']['exact'][-1]", source: "Exact solution"}

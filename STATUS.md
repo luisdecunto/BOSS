@@ -8,7 +8,7 @@ Fresh copy of the repository, all seven environments created from `envs/`, one o
 Tested on Linux only (x86-64). `boss.py report` was not part of this test.
 
 ## In progress (22 December 2026)
-- `channel_moser1999`: our own direct simulation at Re_tau 178 (`dns.py`, `dns.sh`).
+- `channel_moser1999`: a coarser direct simulation (48 x 72 x 48 cells), to see how much of the difference of our own one (64 x 96 x 64) comes from the grid. The PDF is built again after that.
 
 ## Open
 - Logo: gas, mesh, crack, heat, in `logo/`; not checked against existing trademarks yet.
