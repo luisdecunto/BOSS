@@ -1,0 +1,19 @@
+title: Paste pushed through a pipe, and when it stops
+area: Flow and heat
+fields: [flow]
+topics: [laminar flow, shear-thinning, yield stress]
+about: A liquid that gets thinner when sheared (sauce), a paste that only flows above a yield stress, and a gel that does both, pushed through a pipe. Then the paste in a square duct. Its corners stand still, and above an exactly known yield stress everything stops.
+compared_with: exact
+references: [herschel1926, mosolov1965, chan1999]
+runs:
+  fenicsx: {steps: [python paste_fx.py 12 5], results: [paste_12.json], cost: "24k unknowns, FXCOST"}
+  openfoam: {steps: [{fenicsx: bash make_all.sh 64}, bash run.sh, {fenicsx: python read.py}], results: [paste_foam.json], cost: "3 to 4k cells, 1 min per flow"}
+checks:
+  - {quantity: "Flow in the pipe, sauce", tool: fenicsx, value: "r('paste_12')['pipe']['sauce']['flow']", reference: "r('paste_12')['pipe']['sauce']['exact']", source: Exact solution}
+  - {quantity: "Flow in the pipe, paste", tool: fenicsx, value: "r('paste_12')['pipe']['paste']['flow']", reference: "r('paste_12')['pipe']['paste']['exact']", source: Exact solution}
+  - {quantity: "Flow in the pipe, gel", tool: fenicsx, value: "r('paste_12')['pipe']['gel']['flow']", reference: "r('paste_12')['pipe']['gel']['exact']", source: Exact solution}
+  - {quantity: "Yield stress at which the duct stops", tool: fenicsx, value: "r('paste_12')['stops']", reference: "r('paste_12')['stops_exact']", source: "Mosolov and Miasnikov, side x pressure gradient / (2 + square root of pi)"}
+  - {quantity: "Flow in the pipe, sauce", tool: openfoam, value: "r('paste_foam')['pipe']['sauce']['flow']", reference: "r('paste_foam')['pipe']['sauce']['exact']", source: Exact solution}
+  - {quantity: "Flow in the pipe, paste", tool: openfoam, value: "r('paste_foam')['pipe']['paste']['flow']", reference: "r('paste_foam')['pipe']['paste']['exact']", source: Exact solution}
+  - {quantity: "Flow in the pipe, gel", tool: openfoam, value: "r('paste_foam')['pipe']['gel']['flow']", reference: "r('paste_foam')['pipe']['gel']['exact']", source: Exact solution}
+  - {quantity: "Flow in the duct, yield stress 0.3", tool: openfoam, value: "[d['flow'] for d in r('paste_foam')['duct'] if d['yield_stress'] == .3 and d['nu0'] == 1e4][0]", reference: "[d['flow'] for d in r('paste_12', 'fenicsx')['duct'] if d['yield_stress'] == .3][0]", compared_with: other tool, source: FEniCSx}

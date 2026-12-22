@@ -8,8 +8,9 @@ Fresh copy of the repository, all seven environments created from `envs/`, one o
 Tested on Linux only (x86-64). `boss.py report` was not part of this test.
 
 ## In progress (22 December 2026)
+- Clean install: fresh clone, empty home, all environments created as in the README, then every benchmark run again and compared with `boss.py same`. Found so far: the OpenFOAM environment had no Python of its own (fixed).
+- `paste_pipe`: scripts are ready, the final runs are not finished, so there are no stored results yet.
 - `channel_moser1999`: our direct simulation has 4 % too little friction, and so does a coarser one. Two tests on the coarse grid are running: equations solved more exactly, box twice as wide.
-- `convection_cavity`: second tool OpenFOAM (folder `openfoam/`), runs not finished.
 
 ## Open
 - Logo: gas, mesh, crack, heat, in `logo/`; not checked against existing trademarks yet.

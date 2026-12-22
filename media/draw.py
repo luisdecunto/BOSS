@@ -392,6 +392,21 @@ def bree_ratchet():
     film.add(fig, 22); film.close(fig)
 
 
+def paste_pipe():
+    sys.path.insert(0, R+"/benchmarks/paste_pipe"); import paste as ex
+    from matplotlib.tri import Triangulation as Tr, LinearTriInterpolator as LI
+    w = f"{W}paste_pipe/"; f, o = J(w+"fenicsx/paste_12.json"), J(w+"openfoam/paste_foam.json"); V = np.load(w+"fenicsx/fields_video.npz"); P = np.load(w+"fenicsx/fields_pipe.npz"); O = np.load(w+"openfoam/fields_foam.npz"); X = V["X"]; tri = Tr(X[:, 0], X[:, 1]); g = np.linspace(0, 1, 120); GX, GY = np.meshgrid(g, g); fig, ax = plt.subplots(1, 3, figsize=(12, 4.4), constrained_layout=True, gridspec_kw=dict(width_ratios=[1.12, .9, 1.1])); film = Film("paste_pipe", "paste", fps=10); C = dict(sauce=ACC, paste=MAIN, gel="#7B5EA7"); top0 = V["u"][0].max(); ti, cb = V["ty"], None
+    for name, (ty, n) in ex.FLUIDS.items():
+        r = np.linspace(-1, 1, 300); ax[1].plot(ex.speed(np.abs(r), ty, n), r, color=C[name], lw=6, alpha=.35); q = np.where(np.abs(P["X"][:, 1]) < 1e-9)[0]; q = q[np.argsort(P["X"][q, 0])][::4]; ax[1].plot(P[name][q], P["X"][q, 0], "o", color=C[name], mfc="none", ms=6, mew=1.4); x, y, u = O[name]; k = np.where(y < y.min()*1.5)[0]; k = k[np.argsort(x[k])][::5]; ax[1].plot(u[k], -x[k], "x", color=C[name], ms=6, mew=1.5); ax[1].text(ex.speed(0., ty, n)+.006, .0 if name != "paste" else .0, name, color=C[name], va="center", fontsize=11)
+    ax[1].plot([], [], color=MUTED, lw=6, alpha=.35, label="Exact"); ax[1].plot([], [], "o", color=MUTED, mfc="none", label="FEniCSx"); ax[1].plot([], [], "x", color=MUTED, label="OpenFOAM"); ax[1].legend(fontsize=9, loc="upper right"); ax[1].set_xlim(0, .4); ax[1].set_ylim(-1.03, 1.03); ax[1].set_yticks([-1, 0, 1], ["wall", "axis", "wall"]); ax[1].set_xlabel("Speed"); ax[1].set_title("Three liquids in a pipe", fontsize=11.5)
+    b = [d for d in o["duct"]]; F = lambda n: np.array(sorted((d["yield_stress"], d["flow"]) for d in b if d["nu0"] == n)).T; z = np.array([(d["yield_stress"], d["flow"]) for d in f["duct"]]).T
+    for j, t in enumerate(ti):
+        a = ax[0]; a.clear(); u = LI(tri, V["u"][j])(GX, GY).filled(0); gr = np.hypot(*np.gradient(u, g, g)); m = u.max(); go = m > 2e-5; full = np.block([[u[::-1, ::-1], u[::-1]], [u[:, ::-1], u]]); solid = gr < 2e-3*max(m, 1e-3)*4; solid = np.block([[solid[::-1, ::-1], solid[::-1]], [solid[:, ::-1], solid]]); im = a.imshow(full/top0, origin="lower", extent=(-1, 1, -1, 1), cmap=FLOW, vmin=0, vmax=max(m/top0, .004) if go else 1, interpolation="bilinear"); a.contour(np.linspace(-1, 1, 240), np.linspace(-1, 1, 240), solid.astype(float), [.5], colors=ACC, linewidths=1.4) if go and t > 0 else None; a.set_xticks([]); a.set_yticks([]); a.set_title(f"Square duct, yield stress {t:.2f}\n"+(f"fastest: {100*m/top0:.2g} % of the thin liquid" if go else "everything stands still"), fontsize=11.5); a.text(0, -1.13, "orange: edge of the paste that moves or stands as a solid", ha="center", fontsize=8.5, color=MUTED)
+        a = ax[2]; a.clear(); a.axvline(ex.STOP, color=ACC, lw=6, alpha=.4, label="Exact: stops here"); a.semilogy(*z, "o-", color=MAIN, mfc="none", ms=7, mew=1.5, lw=1.4, label="FEniCSx"); a.semilogy([z[0][-1], f["stops"]], [z[1][-1], 1e-6], color=MAIN, lw=1.4); a.semilogy(*F(1e4), "x--", color=INK, ms=7, mew=1.6, lw=1, label="OpenFOAM, solid 10 000 times thicker"); a.semilogy(*F(1e2), "+--", color="#C93F12", ms=9, mew=1.6, lw=1, label="OpenFOAM, solid 100 times thicker"); a.axvline(t, color=MUTED, lw=1, ls=":"); a.set_xlim(0, .62); a.set_ylim(1e-6, 2); a.legend(fontsize=8.5, loc="lower left"); a.set_xlabel("Yield stress"); a.set_ylabel("Flow through the duct"); a.set_title("The paste must stop. Does it?", fontsize=11.5); film.add(fig, 3)
+        if abs(t-.3) < 1e-6: fig.savefig(film.f+".png", dpi=150)
+    film.add(fig, 15); film.close()
+
+
 def own(case, tool, src, name):                             # videos that the script of the benchmark draws itself
     def go():
         import shutil
@@ -402,7 +417,7 @@ def own(case, tool, src, name):                             # videos that the sc
     return go
 
 
-ALL = {f.__name__: f for f in (dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet)}
+ALL = {f.__name__: f for f in (dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe)}
 ALL.update(cylinder_vortices=own("cylinder_vortices", "fenicsx", "cylinder_cylinder", "vortices"), flag_flapping=own("flag_flapping", "fenicsx", "flag_fsi2_neo", "flag"), bubble_hysing2009=own("bubble_hysing2009", "fenicsx", "bubble_bubble", "bubble"), convection_cavity=own("convection_cavity", "fenicsx", "cavity_cavity", "convection"), thread_anna2001=own("thread_anna2001", "fenicsx", "thread_anna_pre8", "thread"))
 if __name__ == "__main__":
     bad = False
