@@ -43,7 +43,7 @@ Some benchmarks borrow a second environment, for example to make a mesh or to re
 
 ## Adding a benchmark
 Copy a folder, change `case.yaml`, run `python osss.py run <name> --keep`, then `python osss.py check <name>`. The keys of `case.yaml`:
-`title`, `area`, `about`, `compared_with` (exact, published calculation, experiment, other tool), `references`, `runs` (per tool: `steps`, `results`, `cost`), `checks` (`quantity`, `tool`, `value`, `reference` or `error: true`, `source`), `failures`, `notes`.
+`title`, `area`, `about`, `compared_with` (exact, published calculation, experiment, other tool), `references`, `input_from` (sources of material data, optional), `runs` (per tool: `steps`, `results`, `cost`), `checks` (`quantity`, `tool`, `value`, `reference` or `error: true`, `source`), `failures`, `notes`.
 `value` and `reference` are numbers or short expressions on the result files, for example `r('tube_20')['collapse']`. A step runs in the tool's own environment, or in another one with `{fenicsx: command}`.
 
 ## Licence

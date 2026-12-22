@@ -30,6 +30,7 @@ for c in C:
         v = "" if "error" in k else num(e["value"]); ref = "" if "error" in k else num(e["reference"]); s.append(rf"{tex(k['quantity'])} & {NAME[k['tool']]} & {v} & {ref} & {'--' if e['diff'] is None else pct(e['diff']) if 'error' not in k or e['diff'] < 0 else pct(e['diff'], False)} & {r'\agree' if e['ok'] else r'not run' if e['ok'] is None else r'\outside'} \\")
     s.append(r"\bottomrule\end{tabularx}\par\smallskip"); src = list(dict.fromkeys(str(k["source"]) for k in c["checks"])); s.append(r"{\footnotesize\color{muted}Reference values: "+tex("; ".join(src))+r".\par}")
     if c["id"] in FIG: s.append(rf"\begin{{center}}\includegraphics{{figures/{c['id']}.pdf}}\end{{center}}")
+    if c.get("input_from"): s.append(rf"\textbf{{Input data also from:}} \citet{{{','.join(c['input_from'])}}}.\par")
     s.append(r"\textbf{Cost:} "+"; ".join(f"{NAME[t]}: {tex(q['cost'])}" for t, q in c["runs"].items())+r".\par")
     if c.get("failures"): s.append(r"\textbf{What failed}\begin{itemize}"+"".join(rf"\item {NAME[f['tool']]}: {tex(f['what'])}" for f in c["failures"])+r"\end{itemize}")
     if c.get("notes"): s.append(r"\textbf{Keep in mind}\begin{itemize}"+"".join(rf"\item {tex(n)}" for n in c["notes"])+r"\end{itemize}")

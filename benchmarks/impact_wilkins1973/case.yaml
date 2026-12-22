@@ -3,6 +3,7 @@ area: Against experiments
 about: Cylinders of steel, tantalum, aluminium and copper hit a rigid wall at 50 to 603 m/s. The length after the impact was measured for 62 shots.
 compared_with: experiment
 references: [wilkins1973]
+input_from: [muraca1972]
 runs:
   code_aster: {steps: [python impact_mesh.py, bash all.sh, python compare.py], results: [summary.json], may_fail: true, cost: "about 10 s per shot, 0.4 GB"}
   fenicsx: {steps: [bash all.sh, python compare.py], results: [summary.json], may_fail: true, cost: "3 s to several minutes per shot"}
@@ -21,5 +22,5 @@ failures:
 notes:
   - On the 23 bars that both tools completed, the length ratios differ by 0.002 on average and 0.007 at most.
   - The strengths come from the same paper, where they were fitted to one shot per metal; the other shots are predictions.
-  - Elastic constants are handbook values, because the paper gives none. They still need a citation.
+  - The densities are those of the paper. It gives no elastic constants. Aluminium is taken from the NASA handbook for 6061 (Young's modulus 10000 ksi = 69 GPa, Poisson's ratio 0.33); steel, copper and tantalum are common handbook values that still need a citation. They hardly matter: 10 % more or less stiffness changes the final length by at most 0.04 %, and 0.03 in Poisson's ratio by at most 0.08 % (FEniCSx, one shot per metal). One per cent in density changes it by 0.1 to 0.2 %.
   - Heating of the metal is left out. The authors name it as the reason for differences at high speed.
