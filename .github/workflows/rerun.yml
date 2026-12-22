@@ -1,0 +1,70 @@
+# Installs the tools on a fresh GitHub machine, runs benchmarks and compares them with the stored results.
+#   by itself: the quick set, on the 1st of every month and after a change of envs/, lib/ or this file
+#   by hand:   Actions > Rerun > Run workflow; "quick", "everything" (about 10 hours of machine time) or names, for example: rubber_rivlin crack_centre/getfem
+name: Rerun
+run-name: "Rerun: ${{ inputs.what || 'quick' }}"
+on:
+  push:
+    branches: [main]
+    paths: ["envs/**", "lib/**", ".github/workflows/rerun.yml"]
+  schedule: [{cron: "17 3 1 * *"}]
+  workflow_dispatch:
+    inputs:
+      what: {description: "quick, everything, or names of benchmarks", default: quick, required: true}
+permissions: {contents: read}
+concurrency: {group: rerun, cancel-in-progress: true}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {groups: "${{ steps.plan.outputs.groups }}"}
+    steps:
+      - id: plan
+        env: {WHAT: "${{ inputs.what || 'quick' }}"}
+        shell: python
+        run: |
+          import json, os, re
+          what = os.environ["WHAT"].strip()
+          quick = {
+            "solids": "bree_ratchet contact_hertz copper_bar_impact crack_centre creep_tube plate_vibration_buckling porous_mandel roof_scordelis rubber_rivlin soft_contact_friction strip_elastica tube_plastic_thermal",
+            "flow, heat, fields": "cavity_resonance/fenicsx convection_cavity/fenicsx coupled_heat cylinder_vortices dambreak_martin1952/openfoam eddy_current_bar flag_steady foam_drainage pores_sangani1982 sloshing_tank viscoelastic_cylinder"}
+          slow = {
+            "solids, slow": "beam_bending cavity_resonance/mfem crack_kalthoff2000 impact_wilkins1973",
+            "bubbles": "bubble_bhaga1981 bubble_hysing2009 bubble_raft dambreak_martin1952/fenicsx",
+            "flow, slow": "convection_cavity/openfoam flag_flapping paste_pipe step_driver1985",
+            "foam, wax, threads, blast": "blast_sedov foam_rising_yazhgur2016 melting_wax thread_anna2001",
+            "turbulence": "channel_moser1999"}
+          assert re.fullmatch(r"[\w /.-]+", what), "only names of benchmarks, please"
+          g = quick if what == "quick" else {**quick, **slow} if what == "everything" else {"chosen": what}
+          open(os.environ["GITHUB_OUTPUT"], "a").write("groups="+json.dumps([dict(name=k, cases=v) for k, v in g.items()])+"\n")
+
+  rerun:
+    needs: plan
+    strategy: {fail-fast: false, matrix: {group: "${{ fromJSON(needs.plan.outputs.groups) }}"}}
+    name: ${{ matrix.group.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env: {CASES: "${{ matrix.group.cases }}"}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Get micromamba
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc      # room for the tools
+          mkdir -p "$HOME/bin"; curl -fsSL -o "$HOME/bin/micromamba" https://github.com/mamba-org/micromamba-releases/releases/latest/download/micromamba-linux-64; chmod +x "$HOME/bin/micromamba"
+          echo "$HOME/bin" >> "$GITHUB_PATH"; echo "MAMBA_ROOT_PREFIX=$HOME/micromamba" >> "$GITHUB_ENV"; echo "TUTORIAL=$HOME/micromamba/envs/boss-openfoam/tutorials/incompressible/pimpleFoam/LES/periodicPlaneChannel" >> "$GITHUB_ENV"
+          python3 -m venv "$HOME/boss"; "$HOME/boss/bin/pip" install -q pyyaml numpy
+      - name: Install the tools
+        run: '"$HOME/boss/bin/python" boss.py install $CASES && micromamba clean -y -a > /dev/null; df -h / | tail -1'
+      - name: Run
+        run: '"$HOME/boss/bin/python" boss.py run $CASES'
+      - name: Compare with the stored results
+        if: ${{ !cancelled() }}
+        run: |
+          set +e; "$HOME/boss/bin/python" boss.py same > same.txt; code=$?; cat same.txt
+          names=$(for c in $CASES; do echo "${c%%/*}"; done | sort -u)
+          { echo '### Same numbers as stored?'; echo '```'; cat same.txt; echo '```'; echo '### Against the references'; echo '```'; "$HOME/boss/bin/python" boss.py check $names --work; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $code
+      - name: Keep the logs
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with: {name: "logs ${{ strategy.job-index }}", path: "work/*/*/run.log", retention-days: 14}

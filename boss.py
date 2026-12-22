@@ -2,7 +2,8 @@
 """BOSS: run and check the benchmarks.
 
 python boss.py list                       all benchmarks and their state
-python boss.py run CASE [TOOL] [--keep]   run a benchmark in work/CASE/TOOL (--keep: copy the results into the repository)
+python boss.py install [CASE ...]         create the environments that these benchmarks need (none given: all)
+python boss.py run CASE [TOOL] [--keep]   run a benchmark in work/CASE/TOOL (--keep: copy the results into the repository); several: run CASE/TOOL CASE ...
 python boss.py check [CASE] [--work]      compare the stored results (or the last run in work/) with the reference values
 python boss.py same [CASE]                compare the last run in work/ with the stored results: does this machine give the same numbers?
 python boss.py media [CASE]               draw the pictures and videos of the last run in work/
@@ -10,7 +11,7 @@ python boss.py report                     write the tables and figures of the PD
 
 Needs Python 3.10+, PyYAML, NumPy; the report also needs Matplotlib and LaTeX. Tools are started as set in tools.yaml (tools.local.yaml overrides it).
 """
-import json, os, shutil, subprocess, sys, time
+import json, os, re, shutil, subprocess, sys, time
 import numpy as np, yaml
 ROOT = os.path.dirname(os.path.abspath(__file__)); B = os.path.join(ROOT, "benchmarks")
 LIMIT = {"exact": .01, "other tool": .01, "published calculation": .05, "experiment": .10}      # one rule for all cases: largest difference that counts as agreement
@@ -24,6 +25,31 @@ def tools():
     for f in ("tools.yaml", "tools.local.yaml"):
         if os.path.exists(f"{ROOT}/{f}"): t.update(yaml.safe_load(open(f"{ROOT}/{f}")) or {})
     return t
+
+
+def pairs(names):
+    """CASE and CASE/TOOL to a list of (case, tool)."""
+    out = []
+    for n in names or cases():
+        c, _, t = n.partition("/"); q = list(load(c)["runs"]); assert not t or t in q, f"{c} has no tool {t}, only {', '.join(q)}"; out += [(c, t)] if t else [(c, k) for k in q]
+    return out
+
+
+def install(names):
+    """Every tool that the steps use, also borrowed ones. Environments that exist are left alone."""
+    need, T, bad = set(), tools(), []
+    for c, t in pairs(names):
+        for step in load(c)["runs"][t]["steps"]:
+            for s in step["together"] if isinstance(step, dict) and "together" in step else [step]: need.add(next(iter(s)) if isinstance(s, dict) else t)
+    have = {os.path.basename(e) for e in json.loads(subprocess.run(["micromamba", "env", "list", "--json"], capture_output=True, text=True, check=True).stdout)["envs"]}; todo = {}
+    for t in sorted(need):
+        m = re.match(r"micromamba run -n boss-(\S+)", T[t]); built = t in ("aphros", "laghos")
+        if not m: print(f"{t}: has its own start command in tools.local.yaml, nothing to install"); continue
+        if m[1] != "laghos" and f"boss-{m[1]}" not in have: todo[m[1]] = ["micromamba", "create", "-y", "-q", "-f", f"{ROOT}/envs/{m[1]}.yml"]
+        if built and not os.path.exists(os.path.join(os.environ.get(t.upper()+"_HOME", os.path.expanduser("~/"+t)), "ap.mfer" if t == "aphros" else "src/laghos")): todo["build "+t] = ["bash", f"{ROOT}/envs/{t}.sh"]+([os.environ[t.upper()+"_HOME"]] if t.upper()+"_HOME" in os.environ else [])
+    for k, cmd in sorted(todo.items(), key=lambda q: q[0].startswith("build")):
+        start = time.time(); print(f"{k}: {' '.join(cmd)}", flush=True); code = subprocess.call(cmd); print(f"  {'done' if code == 0 else 'FAILED'} in {time.time()-start:.0f} s", flush=True); bad += [k]*(code != 0)
+    print("everything is installed" if not bad else "failed: "+", ".join(bad)); return not bad
 
 
 def evaluate(c, chk, work=False):
@@ -95,7 +121,9 @@ if __name__ == "__main__":
     a = [x for x in sys.argv[1:] if not x.startswith("--")]; o = set(sys.argv[1:])-set(a); cmd = a[0] if a else ""
     if cmd == "list":
         for x in cases(): c = load(x); print(f"{x:<28} {c['title']:<58} {', '.join(c['runs'])}")
-    elif cmd == "run" and len(a) > 1: sys.exit(0 if run(a[1], a[2] if len(a) > 2 else None, "--keep" in o) else 1)
+    elif cmd == "install": sys.exit(0 if install(a[1:]) else 1)
+    elif cmd == "run" and len(a) > 1:
+        todo = [f"{a[1]}/{a[2]}"] if len(a) == 3 and a[2] not in cases() and "/" not in a[2] else a[1:]; ok = [run(c, t, "--keep" in o) for c, t in pairs(todo)]; sys.exit(0 if all(ok) else 1)
     elif cmd == "check": n = check(a[1:] or cases(), "--work" in o); sys.exit(0)
     elif cmd == "same": n = same(a[1:] or cases()); sys.exit(1 if n["CHANGED"] else 0)
     elif cmd == "media": q = subprocess.call(tools()["fenicsx"].split()+["python", f"{ROOT}/media/draw.py"]+a[1:]); subprocess.call([sys.executable, f"{ROOT}/media/gallery.py"]); sys.exit(q)

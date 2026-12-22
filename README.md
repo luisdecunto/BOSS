@@ -32,8 +32,8 @@ Later, a separate harness should let any AI agent choose and run the right tool 
 
 ## Use
 ```
-micromamba create -f envs/fenicsx.yml          # one environment per tool you want to use
 python boss.py list                            # all benchmarks
+python boss.py install cavity_resonance        # get the tools for one benchmark; without a name: all of them (15 GB)
 python boss.py run cavity_resonance fenicsx    # runs in work/, the stored results stay as they are
 python boss.py check cavity_resonance --work   # compare this run with the reference
 python boss.py check                           # compare all stored results
@@ -41,9 +41,12 @@ python boss.py same                            # does your machine give the stor
 python boss.py media cavity_resonance          # pictures and videos of the last run
 python boss.py report                          # tables, figures and PDF (needs Matplotlib and LaTeX)
 ```
-`boss.py` needs Python 3.10 or newer with PyYAML and NumPy.
+`boss.py` needs Python 3.10 or newer with PyYAML and NumPy, and [micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html) to install the tools (Linux).
 
-Some benchmarks borrow a second environment, for example to make a mesh or to read results: the OpenFOAM ones also need `fenicsx`, `soft_contact_friction` and `beam_bending` also need `getfem`, and `coupled_heat` needs the two `coupling-*` ones. Aphros and Laghos have no conda package: `bash envs/aphros.sh` (10 minutes) and `bash envs/laghos.sh` (30 minutes) build them. No micromamba? Set your own start commands in `tools.local.yaml`, see `tools.yaml`.
+Some benchmarks borrow a second tool, for example to make a mesh or to read results; `install` takes care of that. Aphros (10 minutes) and Laghos (30 minutes or more) have no conda package and are built from source. No micromamba? Set your own start commands in `tools.local.yaml`, see `tools.yaml`.
+
+## Does it work on another machine?
+`.github/workflows/rerun.yml` installs the tools on a fresh GitHub machine, runs a quick set of benchmarks and compares every number with the stored one. It runs on the 1st of every month and after a change of `envs/` or `lib/`. To run all or some benchmarks: Actions > Rerun > Run workflow. The result is on the page of the run.
 
 ## Rules
 1. Reference data comes from exact solutions or peer-reviewed papers, with the DOI in `report/references.bib` and the table or figure in `case.yaml`.
