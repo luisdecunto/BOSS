@@ -1,4 +1,4 @@
-"""Draws the OSSS logo: an O as a mesh and three S that carry a crack, heat and gas. The first S runs parallel to the O, the last one is made of circle arcs, the middle one is in between.
+"""Draws the OSSS logo: an O as a mesh and three S that carry a crack, gas and heat. The first S runs parallel to the O, the last one is made of circle arcs, the middle one is in between.
 python make_logo.py   (needs numpy, shapely and cairosvg; no font is used)"""
 import os
 import cairosvg, numpy as np
@@ -62,9 +62,9 @@ def save(name, body, w, px, bg="", pad=2, h=100):
     s = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{-pad} {-pad} {w+2*pad:.1f} {h+2*pad}" role="img" aria-label="OSSS">{bg}{body}</svg>'; open(f"{D}/{name}.svg", "w").write(s); cairosvg.svg2png(bytestring=s.encode(), write_to=f"{D}/{name}.png", output_width=px)
 if __name__ == "__main__":
     (a, pa), (b, pb), (c, pc) = letters(); w = c.bounds[2]
-    full = lambda main, r0=.85: draw([(ring(), main), (crack(a, pa), main)]+heat(b, pb, HEAT)+[(gas(c, pc, r0=r0), main)])
-    small = lambda main, accent: draw([(ring(2, 16, 2.6), main), (a, main), (b, accent), (c, main)])
-    save("osss-logo", full(MAIN), w, 1600); save("osss-logo-dark", full("#FFFFFF", 1.05), w, 1600); save("osss-logo-one-colour", draw([(ring(), INK), (crack(a, pa), INK), (b, INK), (gas(c, pc, r0=1.), INK)]), w, 1600)
+    full = lambda main, r0=.85: draw([(ring(), main), (crack(a, pa), main), (gas(b, pb, .42, r0=r0), main)]+heat(c, pc, HEAT))
+    small = lambda main, accent: draw([(ring(2, 16, 2.6), main), (a, main), (b, main), (c, accent)])
+    save("osss-logo", full(MAIN), w, 1600); save("osss-logo-dark", full("#FFFFFF", 1.05), w, 1600); save("osss-logo-one-colour", draw([(ring(), INK), (crack(a, pa), INK), (gas(b, pb, .42, r0=1.), INK), (c, INK)]), w, 1600)
     save("osss-logo-small", small(MAIN, ACCENT), w, 320); save("osss-logo-small-dark", small("#FFFFFF", ACCENT), w, 320)
     save("osss-icon", draw([(ring(), MAIN)]), 100, 512); save("osss-icon-small", draw([(ring(1, 12, 5), MAIN)]), 100, 64); save("osss-app-icon", f'<g transform="translate(17 17) scale(.66)">{draw([(ring(3, 24, 1.9), "#FFFFFF")])}</g>', 100, 512, f'<rect width="100" height="100" rx="23" fill="{MAIN}"/>', 0)
     cairosvg.svg2pdf(url=f"{D}/osss-logo.svg", write_to=f"{D}/osss-logo.pdf")
