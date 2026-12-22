@@ -30,6 +30,8 @@ for c in C:
         v = "" if "error" in k else num(e["value"]); ref = "" if "error" in k else num(e["reference"]); s.append(rf"{tex(k['quantity'])} & {NAME[k['tool']]} & {v} & {ref} & {'--' if e['diff'] is None else pct(e['diff']) if 'error' not in k or e['diff'] < 0 else pct(e['diff'], False)} & {r'\agree' if e['ok'] else r'not run' if e['ok'] is None else r'\outside'} \\")
     s.append(r"\bottomrule\end{tabularx}\par\smallskip"); src = list(dict.fromkeys(str(k["source"]) for k in c["checks"])); s.append(r"{\footnotesize\color{muted}Reference values: "+tex("; ".join(src))+r".\par}")
     if c["id"] in FIG: s.append(rf"\begin{{center}}\includegraphics{{figures/{c['id']}.pdf}}\end{{center}}")
+    M = sorted(f for f in os.listdir(f"{R}/benchmarks/{c['id']}/media") if f.endswith(".png")) if os.path.isdir(f"{R}/benchmarks/{c['id']}/media") else []
+    for f in M: vid = f[:-4]+".mp4"; s.append(rf"\begin{{center}}\includegraphics[width=.86\linewidth,height=52mm,keepaspectratio]{{../benchmarks/{c['id']}/media/{f}}}"+(rf"\\{{\footnotesize\color{{muted}}Video: {tex('benchmarks/'+c['id']+'/media/'+vid)}}}" if os.path.exists(f"{R}/benchmarks/{c['id']}/media/{vid}") else "")+r"\end{center}")
     if c.get("input_from"): s.append(rf"\textbf{{Input data also from:}} \citet{{{','.join(c['input_from'])}}}.\par")
     s.append(r"\textbf{Cost:} "+"; ".join(f"{NAME[t]}: {tex(q['cost'])}" for t, q in c["runs"].items())+r".\par")
     if c.get("failures"): s.append(r"\textbf{What failed}\begin{itemize}"+"".join(rf"\item {NAME[f['tool']]}: {tex(f['what'])}" for f in c["failures"])+r"\end{itemize}")
@@ -40,5 +42,5 @@ g = open(R+"/report/generated.tex", "w"); nf = sum(len(c.get("failures", [])) fo
 for k, v in dict(nCases=len(C), nTools=len(per), nOk=tot["ok"], nOut=tot["no"], nChecks=tot["ok"]+tot["no"], nFail=nf, nExact=kinds["exact"], nPub=kinds["published calculation"], nExp=kinds["experiment"], nOther=kinds["other tool"]).items(): g.write(rf"\newcommand{{\{k}}}{{{v}}}"+"\n")
 g.write("\\newcommand{\\summaryrows}{"+"\n".join(summ)+"}\n\\newcommand{\\toolrows}{"+"\n".join(rf"{NAME[t]} & {len(p['cases'])} & {p['ok']} of {p['n']} & {p['fail']} \\" for t, p in sorted(per.items(), key=lambda q: -len(q[1]["cases"])))+"}\n\\newcommand{\\benchmarks}{\n")
 last = None
-for a, s in out: g.write((r"\needspace{22\baselineskip}"+rf"\section{{{a}}}"+"\n" if a != last else "")+s+"\n\n"); last = a
+for a, s in out: g.write((r"\needspace{21\baselineskip}"+rf"\section{{{a}}}"+"\n" if a != last else "")+s+"\n\n"); last = a
 g.write("}\n"); g.close(); print("checks", tot, "failures", nf); sys.exit(subprocess.call(["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", "-quiet", "report.tex"], cwd=R+"/report"))

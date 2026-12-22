@@ -4,7 +4,9 @@
 
 How far can free simulation tools be pushed before they fail? This repository runs the same kind of problems in FEniCSx, GetFEM, code_aster, OpenFOAM, MFEM and preCICE, and compares the results with exact solutions, published calculations and published experiments.
 
-**Report: [`report/report.pdf`](report/report.pdf)**. It is built from the stored results, so the tables always match the data.
+<table><tr><td width="50%"><img src="benchmarks/dambreak_martin1952/media/dambreak.gif" width="100%" alt="Dam break, with the measured front"><br>Dam break, with the measured front</td><td width="50%"><img src="benchmarks/impact_wilkins1973/media/impact.gif" width="100%" alt="Metal bars hit a wall, with the measured length"><br>Metal bars hit a wall, with the measured length</td></tr><tr><td width="50%"><img src="benchmarks/flag_flapping/media/flag.gif" width="100%" alt="Flag flapping in a flow"><br>Flag flapping in a flow</td><td width="50%"><img src="benchmarks/eddy_current_bar/media/induction.gif" width="100%" alt="Coil heating a steel bar"><br>Coil heating a steel bar</td></tr></table>
+
+**All pictures and videos: [gallery](media/README.md).** **Report: [`report/report.pdf`](report/report.pdf)**. It is built from the stored results, so the tables always match the data.
 
 ## Goal
 A harness for open simulation tools: it runs them, checks them against references, and records what each one can do, how accurate it is, what it costs and where it fails. The harness is not tied to one AI model: any agent should be able to use it to choose and run the right tool for a problem.
@@ -20,6 +22,7 @@ Today the benchmarks, the runner and the checks exist. The part that lets an age
 | `envs/`, `tools.yaml` | versions of the tools, and how each one is started |
 | `lib/` | shared code (put on the path by `osss.py`) |
 | `report/` | the PDF and what builds it |
+| `media/` | gallery, and the script that draws the pictures and videos; the files are in `benchmarks/<name>/media/` |
 | `logo/` | logo files (SVG, PNG) and the script that draws them |
 
 ## Use
@@ -29,6 +32,7 @@ python osss.py list                            # all benchmarks
 python osss.py run cavity_resonance fenicsx    # runs in work/, the stored results stay as they are
 python osss.py check cavity_resonance --work   # compare this run with the reference
 python osss.py check                           # compare all stored results
+python osss.py media cavity_resonance          # pictures and videos of the last run
 python osss.py report                          # tables, figures and PDF (needs Matplotlib and LaTeX)
 ```
 `osss.py` needs Python 3.10 or newer with PyYAML and NumPy.
@@ -38,11 +42,12 @@ Some benchmarks borrow a second environment, for example to make a mesh or to re
 ## Rules
 1. Reference data comes from exact solutions or peer-reviewed papers, with the DOI in `report/references.bib` and the table or figure in `case.yaml`.
 2. One limit for all benchmarks of a kind: 1 % (exact, other tool), 5 % (published calculation), 10 % (experiment). It is set in `osss.py`, not per case.
-3. Failures stay in: list them under `failures` in `case.yaml`.
-4. No PDFs of papers and no copied figures.
+3. Every benchmark has a picture, and a video if something moves. Draw the experiment or the exact solution on top where possible.
+4. Failures stay in: list them under `failures` in `case.yaml`.
+5. No PDFs of papers and no copied figures.
 
 ## Adding a benchmark
-Copy a folder, change `case.yaml`, run `python osss.py run <name> --keep`, then `python osss.py check <name>`. The keys of `case.yaml`:
+Copy a folder, change `case.yaml`, run `python osss.py run <name> --keep`, then `python osss.py check <name>`. Add a drawing function to `media/draw.py` and run `python osss.py media <name>`. The keys of `case.yaml`:
 `title`, `area`, `about`, `compared_with` (exact, published calculation, experiment, other tool), `references`, `input_from` (sources of material data, optional), `runs` (per tool: `steps`, `results`, `cost`), `checks` (`quantity`, `tool`, `value`, `reference` or `error: true`, `source`), `failures`, `notes`.
 `value` and `reference` are numbers or short expressions on the result files, for example `r('tube_20')['collapse']`. A step runs in the tool's own environment, or in another one with `{fenicsx: command}`.
 

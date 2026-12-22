@@ -70,6 +70,8 @@ def inlet(W_):                                    # fully developed Oldroyd-B st
     sin.interpolate(f_)
 if __name__ == "__main__":
     n = W.dofmap.index_map.size_global*W.dofmap.index_map_bs; name = f"viscoelastic_{form}_h{hc}_a{AL}"; print(name, "dofs", n, flush=True)
+    from common import triangulation
+    T1 = fem.functionspace(m, ("Lagrange", 2)); tr_ = fem.Function(T1); trx = fem.Expression((1-B)*ufl.tr(tau), T1.element.interpolation_points); tri, keep = triangulation(T1), []
     rows, wi, step, good, last, t0 = [], 0. if form == "conf" else .02, .1, None, None, time.perf_counter()
     while wi <= wmax + 1e-9 and time.perf_counter()-t0 < limit:
         Wi.value = wi; inlet(wi)
@@ -78,6 +80,7 @@ if __name__ == "__main__":
         if ok:
             K = fem.assemble_scalar(drag); dmin.interpolate(dex); rf = REF.get(round(wi, 3)) if AL == 0 else None
             rows.append(dict(Wi=round(wi, 4), K=K, ref=rf, err=abs(K/rf-1) if rf else None, min_detC=float(dmin.x.array.min()), max_s=float(np.abs(w.sub(2).collapse().x.array).max()), its=prob.solver.getIterationNumber())); print(rows[-1], flush=True)
+            tr_.interpolate(trx); keep.append((wi, tr_.x.array.astype("f4")))                  # polymer stress, for the video
             good, last = w.x.array.copy(), wi; wi = round((np.floor(wi/.1 + 1e-6)+1)*.1, 4) if step == .1 else round(wi+step, 4)
         else:
             if last is None: print("failed at the first step"); break
@@ -85,4 +88,4 @@ if __name__ == "__main__":
             if step < .01: break
             w.x.array[:] = good; wi = round(last+step, 4)
     save(name, dict(dofs=n, last_wi=last, rows=rows, wall=time.perf_counter()-t0)); print("last converged Wi", last, f"{time.perf_counter()-t0:.0f}s")
-    if good is not None: np.save(f"{name}.npy", good)
+    if good is not None: np.save(f"{name}.npy", good); np.savez_compressed("fields_visco.npz", x=np.c_[tri.x, tri.y], tri=tri.triangles, wi=[k[0] for k in keep], s=[k[1] for k in keep])

@@ -11,4 +11,4 @@ while p.is_coupling_ongoing():
     q = np.zeros(mf.nbdof()); q[I] = p.read_data("Right-Mesh", "Flux", ids, dt); md.set_variable("q", q); md.set_variable("b", ue(t+dt)); md.solve("max_res", 1e-11, "max_iter", 5); u = md.variable("u").copy(); p.write_data("Right-Mesh", "Temperature", ids, u[I]); p.advance(dt)
     if p.requires_reading_checkpoint(): md.set_variable("un", save); t = ts
     else: md.set_variable("un", u); t += dt; err = max(err, np.abs(u-ue(t)).max())
-p.finalize(); print("RESULT GetFEM", dict(max_error=float(err))); json.dump(dict(max_error=float(err)), open(f"right_{sys.argv[2]}.json", "w"))
+p.finalize(); np.savez(f"fields_right_{sys.argv[2]}.npz", x=mf.basic_dof_nodes().T, u=u); print("RESULT GetFEM", dict(max_error=float(err))); json.dump(dict(max_error=float(err)), open(f"right_{sys.argv[2]}.json", "w"))

@@ -4,7 +4,7 @@ about: A long bar in a magnetic field that changes 5000 times per second. The fi
 compared_with: exact
 references: []
 runs:
-  fenicsx: {steps: [python induction.py check 0.4], results: [induction_check_0.4.json], cost: "354 unknowns, 1 s, 0.2 GB"}
+  fenicsx: {steps: [python induction.py check 0.4, python induction.py coil 0.3], results: ["induction_*.json"], cost: "354 unknowns, 1 s, 0.2 GB"}
 checks:
   - {quantity: "Heating power, W", tool: fenicsx, value: "r('induction_check_0.4')['power_W']", reference: "r('induction_check_0.4')['power_exact_W']", source: Exact solution with Bessel functions}
 notes:

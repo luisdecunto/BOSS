@@ -14,4 +14,4 @@ while p.is_coupling_ongoing():
     b.x.array[:] = ue(X.T, t+dt); b.x.array[I[1:-1]] = p.read_data("Left-Mesh", "Temperature", ids, dt)[1:-1]; lp.solve(); g.interpolate(ge); p.write_data("Left-Mesh", "Flux", ids, g.eval(X[I], cells).ravel()); p.advance(dt); its += 1
     if p.requires_reading_checkpoint(): un.x.array[:] = save; t = ts
     else: un.x.array[:] = uh.x.array; t += dt; err = max(err, np.abs(uh.x.array-ue(X.T, t)).max())
-p.finalize(); print("RESULT FEniCSx", dict(max_error=float(err), iterations=its, windows=round(t/dt), wall=time.time()-t0)); json.dump(dict(max_error=float(err), iterations=its, windows=round(t/dt)), open(f"left_{sys.argv[2]}.json", "w"))
+p.finalize(); np.savez(f"fields_left_{sys.argv[2]}.npz", x=X[:, :2], u=uh.x.array); print("RESULT FEniCSx", dict(max_error=float(err), iterations=its, windows=round(t/dt), wall=time.time()-t0)); json.dump(dict(max_error=float(err), iterations=its, windows=round(t/dt)), open(f"left_{sys.argv[2]}.json", "w"))

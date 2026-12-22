@@ -94,6 +94,7 @@ if case == "fsi1":
     r_ = row(0); ref = [2.270e-5, 8.209e-4, 14.295, .7638]
     res = dict(tag=tag, dofs=dofs, converged=bool(ok), seconds=time.perf_counter()-t0,
                **{k: dict(value=a, ref=b_, err=abs(a/b_-1)) for k, a, b_ in zip(("ux", "uy", "drag", "lift"), r_[1:], ref)})
+    tr = triangulation(V); np.savez_compressed("fields_flag.npz", x=np.c_[tr.x, tr.y], tri=tr.triangles, u=u.x.array.reshape(-1, 2), v=v.x.array.reshape(-1, 2))
     print(res); save("flag_"+tag, res); raise SystemExit
 
 tri0 = V.dofmap.list; from common import p2_triangles; T = p2_triangles(V)

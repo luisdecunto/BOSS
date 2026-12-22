@@ -4,6 +4,7 @@
 python osss.py list                       all benchmarks and their state
 python osss.py run CASE [TOOL] [--keep]   run a benchmark in work/CASE/TOOL (--keep: copy the results into the repository)
 python osss.py check [CASE] [--work]      compare the stored results (or the last run in work/) with the reference values
+python osss.py media [CASE]               draw the pictures and videos of the last run in work/
 python osss.py report                     write the tables and figures of the PDF, then build it
 
 Needs Python 3.10+, PyYAML, NumPy; the report also needs Matplotlib and LaTeX. Tools are started as set in tools.yaml (tools.local.yaml overrides it).
@@ -82,5 +83,6 @@ if __name__ == "__main__":
         for x in cases(): c = load(x); print(f"{x:<28} {c['title']:<58} {', '.join(c['runs'])}")
     elif cmd == "run" and len(a) > 1: sys.exit(0 if run(a[1], a[2] if len(a) > 2 else None, "--keep" in o) else 1)
     elif cmd == "check": n = check(a[1:] or cases(), "--work" in o); sys.exit(0)
+    elif cmd == "media": sys.exit(subprocess.call(tools()["fenicsx"].split()+["python", f"{ROOT}/media/draw.py"]+a[1:]))
     elif cmd == "report": sys.exit(subprocess.call([sys.executable, f"{ROOT}/report/build.py"]))
     else: print(__doc__)

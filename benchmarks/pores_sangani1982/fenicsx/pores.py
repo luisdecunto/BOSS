@@ -38,12 +38,13 @@ def stokes(m, Lx, disks):
     return uh, fem.assemble_scalar(fem.form(uh[0]*ufl.dx))/Lx, W.dofmap.index_map.size_global*W.dofmap.index_map_bs, ds
 
 if sys.argv[1] == "permeability":
-    ref = {.1: 24.83, .2: 51.53, .3: 102.90, .4: 217.89, .5: 532.55, .6: 1763., .7: 13520.}; rows = []
+    ref = {.1: 24.83, .2: 51.53, .3: 102.90, .4: 217.89, .5: 532.55, .6: 1763., .7: 13520.}; rows, keep = [], {}
     for c, F in ref.items():
         a = np.sqrt(c/np.pi); d = [(.5, .5, a)]; uh, U, n, _ = stokes(domain(1, d, .04, max(.003, min(.02, (1-2*a)/6))), 1, d)
+        tr = triangulation(uh.function_space); keep.update({f"x{c}": np.c_[tr.x, tr.y].astype("f4"), f"t{c}": tr.triangles, f"s{c}": (np.linalg.norm(uh.x.array.reshape(-1, 2), axis=1)/U).astype("f4")})
         series = 4*np.pi/(-.5*np.log(c)-.738+c-.887*c**2+2.038*c**3) if c <= .3 else None
         rows.append(dict(solid=c, drag=1/U, ref=F, err=abs(1/U/F-1), series=series, dofs=n)); print(rows[-1], flush=True)
-    save("pores_permeability", rows); raise SystemExit
+    save("pores_permeability", rows); np.savez_compressed("fields_pores.npz", **keep); raise SystemExit
 
 rng = np.random.default_rng(3); disks = []; Lx = 2.4
 for _ in range(40000):

@@ -10,4 +10,5 @@ r = STAT_NON_LINE(MODELE=mo, CHAM_MATER=cm, CARA_ELEM=ca, EXCIT=(_F(CHARGE=fix),
 v, t = at(r, "P10", ("DX", "DZ")); EI = E*h**3/12
 def tip(p): q = solve_bvp(lambda s, y: np.vstack([y[1], -p*np.cos(y[0])/EI, np.cos(y[0]), np.sin(y[0])]), lambda a, b: np.array([a[0], b[1], a[2], a[3]]), np.linspace(0, L, 101), np.vstack([np.linspace(0, min(1.2, p/3), 101), np.zeros(101), np.linspace(0, L, 101), np.zeros(101)]), tol=1e-8, max_nodes=20000); return q.y[2, -1]-L, q.y[3, -1]
 ex = [tip(P*a) if a > 0 else (0., 0.) for a in t]; err = max(math.hypot(a-c, b-d) for a, b, (c, d) in zip(v["DX"], v["DZ"], ex))/L
+F = [r.getField("DEPL", i).getValuesWithDescription(["DX", "DZ"]) for i in r.getIndexes()]; json.dump(dict(xyz=list(m.getCoordinates().getValues()), node=list(F[0][1][0]), cmp=list(F[0][1][1]), val=[list(a[0]) for a in F], t=list(t), EI=EI, P=P), open(f"{HERE}/fields_strip.json", "w"))
 save("strip_"+N, tip=(v["DX"][-1], v["DZ"][-1]), exact=ex[-1], tip_dx=v["DX"][-1], tip_dz=v["DZ"][-1], exact_dx=ex[-1][0], exact_dz=ex[-1][1], max_error_over_length=err, t=t, dx=v["DX"], dz=v["DZ"], ex=ex); CA.close()

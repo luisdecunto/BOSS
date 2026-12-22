@@ -1,0 +1,242 @@
+"""Pictures and videos of the benchmarks, drawn from the fields of the last run in work/.
+python media/draw.py [case ...]     writes benchmarks/<case>/media/: <name>.mp4 (video), <name>.png (picture), <name>.gif (small preview for the README)
+Run the benchmark first: python osss.py run CASE. Needs numpy, scipy, matplotlib and ffmpeg (all in envs/fenicsx.yml). Where an experiment exists, the measurement is drawn on top."""
+import csv, json, os, re, subprocess, sys
+import matplotlib; matplotlib.use("Agg")
+import matplotlib.pyplot as plt, numpy as np
+from matplotlib.colors import LinearSegmentedColormap as LSC
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); W = R+"/work/"; INK, MUTED, MAIN, ACC, PALE = "#0C2730", "#4A5F66", "#0B6E7F", "#FF7A3D", "#EAF3F4"
+HEAT = LSC.from_list("heat", ["#EAF3F4", "#FFC896", "#FFA566", "#FF7A3D", "#E9571F", "#C93F12"]); WATER = LSC.from_list("water", ["#FFFFFF", "#0B6E7F"]); FLOW = LSC.from_list("flow", ["#FFFFFF", "#9CC7CC", "#3C9A9B", "#0B6E7F", "#0A3A47"]); BOTH = LSC.from_list("both", ["#0A3A47", "#0B6E7F", "#7DB6BC", "#F4F7F7", "#FFC08A", "#FF7A3D", "#B8370D"])
+plt.rcParams.update({"font.family": "sans-serif", "font.size": 11, "text.color": INK, "axes.edgecolor": "#C9D3D6", "axes.labelcolor": MUTED, "xtick.color": MUTED, "ytick.color": MUTED, "axes.spines.top": False, "axes.spines.right": False, "axes.titlelocation": "left", "axes.titlesize": 12, "figure.facecolor": "white", "legend.frameon": False})
+J = lambda f: json.load(open(f)); table = lambda f: list(csv.DictReader(l for l in open(R+"/benchmarks/"+f) if l[0] != "#"))
+DONE = []
+
+
+class Film:
+    """Frames of a figure to mp4, one frame to png, a small gif for the README."""
+    def __init__(self, case, name, fps=25): self.d = f"{R}/benchmarks/{case}/media"; os.makedirs(self.d, exist_ok=True); self.f, self.fps, self.p, self.case = f"{self.d}/{name}", fps, None, case
+    def add(self, fig, n=1):
+        fig.canvas.draw(); a = np.asarray(fig.canvas.buffer_rgba())[:, :, :3]; h, w = a.shape[0]//2*2, a.shape[1]//2*2
+        if not self.p: self.p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(self.fps), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "23", "-movflags", "+faststart", self.f+".mp4"], stdin=subprocess.PIPE)
+        for _ in range(n): self.p.stdin.write(np.ascontiguousarray(a[:h, :w]).tobytes())
+    def close(self, still=None, width=480, fps=10):
+        self.p.stdin.close(); assert self.p.wait() == 0
+        if still is not None: still.savefig(self.f+".png", dpi=150)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", self.f+".mp4", "-vf", f"fps={fps},scale={width}:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=64[p];[b][p]paletteuse=dither=none", self.f+".gif"], check=True); plt.close("all"); DONE.append(self.f)
+def picture(case, name, fig): d = f"{R}/benchmarks/{case}/media"; os.makedirs(d, exist_ok=True); fig.savefig(f"{d}/{name}.png", dpi=150); plt.close(fig); DONE.append(f"{d}/{name}")
+
+
+# OpenFOAM --------------------------------------------------------------------------------------------
+def foam(d):
+    num = lambda s: np.array(re.search(r"internalField\s+nonuniform List<scalar>\s*\d+\s*\(([^)]*)\)", s)[1].split(), float)
+    for t, s in sorted((float(a), a) for a in os.listdir(d) if re.fullmatch(r"[\d.e+-]+", a) and os.path.exists(f"{d}/{a}/alpha.water")): yield t, num(open(f"{d}/{s}/alpha.water").read())
+
+
+def dambreak_martin1952():
+    a, D = .05715, {k: list(foam(f"{W}dambreak_martin1952/openfoam/dam{k}_24")) for k in (1, 2)}; S = {k: J(f"{W}dambreak_martin1952/openfoam/dam{k}_24.json") for k in (1, 2)}; M = {k: np.array([[float(q["Z"]), float(q["T_mean"])] for q in table("dambreak_martin1952/data/front.csv") if q["n2"] == str(k)]) for k in (1, 2)}
+    fig, ax = plt.subplots(2, 1, figsize=(9, 5), constrained_layout=True, gridspec_kw=dict(height_ratios=[1.3, 2.3])); film = Film("dambreak_martin1952", "dambreak"); T = np.linspace(0, 6.2, 156); keep = None
+    for tt in T:
+        for x, k in zip(ax, (1, 2)):
+            tr = np.array([np.sqrt(k)*t*np.sqrt(9.81/a) for t, _ in D[k]])+S[k]["shift"]; i = int(np.argmin(abs(tr-tt))); al = D[k][i][1].reshape(-1, 13*24); h = (1.3 if k == 1 else 1.15)*k; x.clear(); x.imshow(al, origin="lower", extent=(0, 13, 0, h), cmap=WATER, vmin=0, vmax=1, aspect="equal", interpolation="bilinear"); m = M[k][np.argsort(M[k][:, 1])]
+            if m[0, 1] <= tt <= m[-1, 1]: z = np.interp(tt, m[:, 1], m[:, 0]); x.plot([z, z], [0, .55], color=ACC, lw=2.5); x.text(z+.1, .5, "measured front", color=ACC, fontsize=10, va="center")
+            x.set_xlim(0, 11); x.set_ylim(0, h); x.set_yticks(range(int(h)+1)); x.set_title(f"Water column {k} x as high as wide" if k > 1 else "Water column as high as wide"); [x.spines[q].set_visible(False) for q in ("left",)]
+        ax[1].set_xlabel("Distance / width of the column"); fig.suptitle(f"Dam break, OpenFOAM against Martin and Moyce (1952)          time {tt:.1f} (scaled)", x=.01, ha="left", fontsize=11, color=MUTED); film.add(fig)
+        if abs(tt-3) < .021: fig.savefig(film.f+".png", dpi=150)
+    film.close()
+
+
+def bubble_bhaga1981():
+    n = 24; n1, nz = int(1.25*n), 9*n; q = {r["case"]: r for r in table("bubble_bhaga1981/data/bubble.csv")}; C = "abcdef"; F = {c: list(foam(f"{W}bubble_bhaga1981/openfoam/tank_{c}_24")) for c in C}; I = {c: list(map(float, open(f"{W}bubble_bhaga1981/openfoam/tank_{c}_24/case.txt").read().split())) for c in C}; S = {c: J(f"{W}bubble_bhaga1981/openfoam/tank_{c}_24.json") for c in C}
+    fig, ax = plt.subplots(1, 6, figsize=(9, 6), constrained_layout=True, sharey=True); film = Film("bubble_bhaga1981", "bubbles"); te = max(F[c][-1][0] for c in C)
+    for j, tt in enumerate(np.linspace(0, te, 130)):
+        for x, c in zip(ax, C):
+            t = np.array([p[0] for p in F[c]]); al = F[c][int(np.argmin(abs(t-tt)))][1][:n1*nz].reshape(nz, n1); x.clear(); x.set_facecolor("#D9E8EA"); x.contourf(np.r_[-(np.arange(n1)[::-1]+.5), np.arange(n1)+.5]/n, (np.arange(nz)+.5)/n, np.c_[al[:, ::-1], al], levels=[-1, .5, 2], colors=["#FFFFFF", MAIN]); x.set_aspect("equal"); x.set_xlim(-1.2, 1.2); x.set_ylim(0, 8.9); x.set_xticks([]); x.set_yticks([]); [x.spines[k].set_visible(False) for k in ("left", "bottom")]
+            x.set_title(f"Liquid {c}", fontsize=11); v = I[c][3]; x.set_xlabel(f"measured\n{v*100:.0f} cm/s\ncomputed\n{S[c]['speed']*100:.0f} cm/s", fontsize=10, color=INK)
+        fig.suptitle(f"One air bubble of 9.3 cm³, from thick (a) to thin sugar solution (f)          {tt:.2f} s", x=.01, ha="left", fontsize=12); film.add(fig, 1)
+        if j == 96: fig.savefig(film.f+".png", dpi=150)
+    film.add(fig, 20); film.close()
+
+
+def sloshing_tank():
+    s = J(f"{W}sloshing_tank/openfoam/slosh100.json"); D = list(foam(f"{W}sloshing_tank/openfoam/slosh100")); fig, (x, y) = plt.subplots(2, 1, figsize=(7, 6.4), constrained_layout=True, gridspec_kw=dict(height_ratios=[2.6, 1])); film = Film("sloshing_tank", "sloshing"); p = s["period_theory"]
+    for j, (t, al) in enumerate(D[:int(3*p/.02)+2]):
+        x.clear(); x.imshow(al.reshape(80, 100), origin="lower", extent=(0, 1, 0, .8), cmap=WATER, vmin=0, vmax=1, interpolation="bilinear"); xx = np.linspace(0, 1, 99); x.plot(xx, .5+.02*np.cos(np.pi*xx)*np.cos(2*np.pi*t/p), color=ACC, lw=1.6, label="Wave theory"); x.set_ylim(.4, .6); x.set_aspect(2.2); x.set_xticks([0, .5, 1]); x.set_yticks([.4, .5, .6]); x.set_ylabel("Height [m]"); x.legend(loc="upper right"); x.set_title("Water swinging in a tank of 1 m (heights enlarged)")
+        y.clear(); k = np.array(s["t"]) <= t; y.plot(np.linspace(0, 3*p, 300), .5+.02*np.cos(2*np.pi*np.linspace(0, 3*p, 300)/p), color=ACC, lw=1.4); y.plot(np.array(s["t"])[k], np.array(s["h"])[k], color=MAIN, lw=2); y.set_xlim(0, 3*p); y.set_ylim(.474, .526); y.set_xlabel("Time [s]"); y.set_ylabel("At the left wall [m]"); film.add(fig)
+        if j == 60: fig.savefig(film.f+".png", dpi=150)
+    film.close()
+
+
+# code_aster ------------------------------------------------------------------------------------------
+def gmsh_quads(f):
+    L = open(f).read().split("\n"); i = L.index("$Nodes"); n = int(L[i+1]); X = np.array([l.split()[1:3] for l in L[i+2:i+2+n]], float); i = L.index("$Elements"); E = [list(map(int, l.split())) for l in L[i+2:i+2+int(L[i+1])]]; return X, np.array([e[5:9] for e in E if e[1] in (16, 3)])-1
+
+
+def copper_bar_impact():
+    d = J(f"{W}copper_bar_impact/code_aster/bar_field_9.json"); X, Q = gmsh_quads(f"{W}copper_bar_impact/code_aster/bar9.msh"); X = X*1e3; node, cmp = np.array(d["node"]), np.array(d["cmp"]); ax_ = cmp == "DX"; fig, x = plt.subplots(figsize=(5.4, 7), constrained_layout=True); film = Film("copper_bar_impact", "bar"); from matplotlib.collections import PolyCollection
+    def state(v):
+        U = np.zeros_like(X); v = np.array(v)*1e3; U[node[ax_], 0] = v[ax_]; U[node[~ax_], 1] = v[~ax_]; x_ = X+U; a, b = X[Q], x_[Q]; g = lambda p: np.stack([(p[:, 1]+p[:, 2]-p[:, 0]-p[:, 3])/2, (p[:, 2]+p[:, 3]-p[:, 0]-p[:, 1])/2], 2); F = g(b)@np.linalg.inv(g(a)); e = .5*np.log(np.linalg.eigvalsh(F.transpose(0, 2, 1)@F)); h = np.log(b[:, :, 0].mean(1)/a[:, :, 0].mean(1)); E = np.c_[e, h]; E = E-E.mean(1, keepdims=True); return x_, np.sqrt(2/3*(E**2).sum(1))
+    for j, (t, v) in enumerate(zip(d["t"], d["val"])):
+        y, e = state(v); x.clear(); P = y[Q]; M = P.copy(); M[:, :, 0] *= -1; c = PolyCollection(np.r_[P, M], array=np.r_[e, e], cmap=HEAT, clim=(0, 2.2), edgecolors="face", lw=.2); x.add_collection(c); x.axhline(0, color=INK, lw=3); x.plot([-6, 6], [21.47]*2, color=MAIN, lw=1.6, ls="--"); x.text(-7.8, 21.9, "final length in four published codes", color=MAIN, fontsize=10); x.set_xlim(-8, 8); x.set_ylim(-.6, 33.5); x.set_aspect("equal"); x.set_xlabel("mm"); x.set_title(f"Copper bar hits a wall at 227 m/s\n{t*1e6:.0f} microseconds"); film.add(fig, 3)
+        if j == 0: fig.colorbar(c, ax=x, label="Equivalent strain", shrink=.6)
+    film.add(fig, 25); film.close(fig)
+
+
+# more code_aster ------------------------------------------------------------------------------------
+def grid3(d, key="val"):                                    # node coordinates and one displacement array from a field file
+    X = np.array(d["xyz"]).reshape(-1, 3); U = np.zeros_like(X); n, c, v = np.array(d["node"]), np.array(d["cmp"]), np.array(d[key]); n = n-n.min(); [U.__setitem__((n[c == q], k), v[c == q]) for k, q in enumerate(("DX", "DY", "DZ"))]; return X, U
+def triangles(f): L = open(f).read().split("\n"); i = L.index("$Elements"); return np.array([[int(a) for a in e.split()[5:]] for e in L[i+2:i+2+int(L[i+1])] if e.split()[1] == "2"])-1
+
+
+def roof_scordelis():
+    d = J(f"{W}roof_scordelis/code_aster/roof_field_24.json"); X, U = grid3(d); T = triangles(f"{W}roof_scordelis/code_aster/roof24.msh"); fig = plt.figure(figsize=(8, 5.2)); film = Film("roof_scordelis", "roof"); w = -U[:, 2]; top = w.max()
+    for j, a in enumerate(np.r_[np.sin(np.linspace(0, np.pi/2, 45)), np.ones(15)]):
+        fig.clear(); x = fig.add_axes([-.08, -.12, 1.06, 1.2], projection="3d"); P = X+20*a*U; C = a*w[T].mean(1)
+        for sx in (1, -1):
+            for sy in (1, -1): Y = P*[sx, 1, 1]; Y[:, 1] = Y[:, 1] if sy == 1 else 50-Y[:, 1]; s = x.plot_trisurf(Y[:, 0], Y[:, 1], T, Y[:, 2], cmap=HEAT, lw=0, antialiased=False); s.set_array(C); s.set_clim(0, top)
+        x.set_xlim(-18, 18); x.set_ylim(0, 50); x.set_zlim(8, 27); x.set_box_aspect((36, 50, 19)); x.set_axis_off(); x.view_init(26, -58); fig.text(.03, .94, "Thin roof under its own weight, code_aster (sag drawn 20 times larger)", fontsize=12); fig.text(.03, .89, f"Sag of the free edge: {a*top:.3f}      published: 0.301", color=MUTED); fig.colorbar(s, ax=x, shrink=.5, pad=0, label="Sag"); film.add(fig)
+    film.add(fig, 15); film.close(fig)
+
+
+def plate_vibration_buckling():
+    d = J(f"{W}plate_vibration_buckling/code_aster/fields_modes_48.json"); f = J(f"{W}plate_vibration_buckling/code_aster/shells_48.json"); X = np.array(d["xyz"]).reshape(-1, 3); T = triangles(f"{W}plate_vibration_buckling/code_aster/plate48.msh"); n = np.array(d["node"]); n = n-n.min(); fig = plt.figure(figsize=(9, 5.4)); film = Film("plate_vibration_buckling", "plate"); M = []
+    for m in d["modes"]: z = np.zeros(len(X)); z[n] = m; M.append(z/np.abs(z).max())
+    for j, p in enumerate(np.linspace(0, 4*np.pi, 81)[:-1]):
+        fig.clear()
+        for k, z in enumerate(M):
+            x = fig.add_axes([.01+.33*(k % 3), .46-.45*(k//3), .33, .46], projection="3d"); h = .16*z*np.sin(p+.5); s = x.plot_trisurf(X[:, 0], X[:, 1], T, h, cmap=BOTH, lw=0, antialiased=False); s.set_clim(-.16, .16); x.set_zlim(-.25, .25); x.set_axis_off(); x.view_init(32, -55); fig.text(.05+.33*(k % 3), .895-.45*(k//3), f"{f['freq'][k]:.1f} Hz   (exact {f['freq_exact'][k]:.1f})", fontsize=10, color=MUTED)
+        fig.text(.03, .955, "First six vibrations of a thin steel plate held at its edges, code_aster", fontsize=12); film.add(fig)
+        if j == 6: fig.savefig(film.f+".png", dpi=150)
+    film.close()
+
+
+def strip_elastica():
+    from scipy.integrate import solve_bvp
+    d = J(f"{W}strip_elastica/code_aster/fields_strip.json"); X = np.array(d["xyz"]).reshape(-1, 3); n, c = np.array(d["node"]), np.array(d["cmp"]); n = n-n.min(); line = np.where(np.abs(X[:, 1]-X[:, 1].min()) < 1e-6)[0]; line = line[np.argsort(X[line, 0])]; fig, x = plt.subplots(figsize=(7.4, 6), constrained_layout=True); film = Film("strip_elastica", "strip"); S = []; old = None
+    for t, v in zip(d["t"], d["val"]):
+        v = np.array(v); U = np.zeros((len(X), 2)); U[n[c == "DX"], 0] = v[c == "DX"]; U[n[c == "DZ"], 1] = v[c == "DZ"]; p = d["P"]*t; g = np.linspace(0, 10, 101); q = solve_bvp(lambda s, y: np.vstack([y[1], -p*np.cos(y[0])/d["EI"], np.cos(y[0]), np.sin(y[0])]), lambda a, b: np.array([a[0], b[1], a[2], a[3]]), g if old is None else old.x, np.vstack([np.zeros(101), np.zeros(101), g, 0*g]) if old is None else old.y, tol=1e-7, max_nodes=20000); old = q; S.append((t, X[line, 0]+U[line, 0], U[line, 1], q.sol(np.linspace(0, 10, 200))))
+    for a, b in zip(S[:-1], S[1:]):
+        for k in np.linspace(0, 1, 5)[:-1] if a is not S[-2] else np.linspace(0, 1, 5):
+            m = lambda i: a[i]*(1-k)+b[i]*k; x.clear(); [x.plot(s[1], s[2], color="#CFE0E3", lw=2) for s in S if s[0] <= a[0]]; e = m(3); x.plot(e[2], e[3], color=ACC, lw=6, alpha=.45, solid_capstyle="round", label="Exact curve"); x.plot(m(1), m(2), "o-", color=MAIN, lw=2, ms=4, label="code_aster"); x.add_patch(plt.Rectangle((-.5, -1.2), .5, 2.4, color="#C9D3D6")); x.annotate("", (m(1)[-1], m(2)[-1]+1.3*m(0)+.01), (m(1)[-1], m(2)[-1]), arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.6)); x.set_xlim(-.6, 10.6); x.set_ylim(-1.3, 8.6); x.set_aspect("equal"); x.legend(loc="upper left"); x.set_title("Strip bent by a force at its end"); film.add(fig)
+    film.add(fig, 20); film.close(fig)
+
+
+def tube_plastic_thermal():
+    d = J(f"{W}tube_plastic_thermal/code_aster/tube_20.json"); sy = 2.5e8; fig, (x, y) = plt.subplots(1, 2, figsize=(9.4, 3.9), constrained_layout=True); u, p = np.array(d["u"])*1e3, np.array(d["p"])/1e6; x.axhline(d["collapse_exact"]/1e6, color=ACC, lw=1.8, label="Exact collapse pressure"); x.plot(u, p, color=MAIN, lw=2.2, label="code_aster"); x.set_xlabel("Inner wall pushed outwards [mm]"); x.set_ylabel("Pressure [MPa]"); x.legend(loc="lower right"); x.set_title("Thick steel tube yields through its whole wall"); x.set_ylim(0, 230)
+    r = np.array(d["r"]); o = np.argsort(r); E, nu, al, dT = 2.1e11, .3, 1.2e-5, 100.; q = E*al*dT/(2*(1-nu)*np.log(2)); g = np.linspace(1, 2, 200); y.plot(g, q*(1-np.log(2/g)-1/3*(1+4/g**2)*np.log(2))/1e6, color=ACC, lw=6, alpha=.45, label="Exact"); y.plot(r[o], np.array(d["hoop"])[o]/1e6, "o", color=MAIN, ms=4, label="code_aster"); y.axhline(0, color="#C9D3D6", lw=1); y.set_xlabel("Radius [m]"); y.set_ylabel("Hoop stress [MPa]"); y.set_title("Hot inside, cold outside (100 degrees)"); y.legend(loc="lower right"); picture("tube_plastic_thermal", "tube", fig)
+
+
+def crack_centre():
+    d = J(f"{W}crack_centre/code_aster/fields_crack.json"); X, Q = gmsh_quads(f"{W}crack_centre/code_aster/crack20.msh"); s = np.zeros(len(X)); n = np.array(d["node"]); s[n-n.min()] = np.array(d["s"])/1e8; U = np.zeros_like(X); m, c, v = np.array(d["dnode"]), np.array(d["cmp"]), np.array(d["d"]); m = m-m.min(); U[m[c == "DX"], 0] = v[c == "DX"]; U[m[c == "DY"], 1] = v[c == "DY"]; from matplotlib.collections import PolyCollection
+    fig, ax = plt.subplots(1, 2, figsize=(8.4, 5.4), constrained_layout=True, gridspec_kw=dict(width_ratios=[1, 1.15])); film = Film("crack_centre", "crack")
+    for j, a in enumerate(np.r_[np.sin(np.linspace(0, np.pi/2, 40)), np.ones(15)]):
+        P = (X+150*a*U)[Q]; A = np.concatenate([P*[i, k] for i in (1, -1) for k in (1, -1)]); C = np.tile(a*s[Q].mean(1), 4)
+        for x, L in zip(ax, ((1.08, 1.6), (.28, .3))):
+            x.clear(); x.set_facecolor("white"); col = PolyCollection(A, array=C, cmap=HEAT, clim=(0, 4), edgecolors="face", lw=.2); x.add_collection(col); o = .5 if L[0] < 1 else 0; x.set_xlim(o-L[0], o+L[0]); x.set_ylim(-L[1], L[1]); x.set_aspect("equal"); x.set_xticks([]); x.set_yticks([]); [q.set_visible(False) for q in x.spines.values()]
+        ax[0].set_title("Plate with a crack, pulled up and down"); ax[1].set_title("Close to the crack tip")
+        if j == 0: fig.colorbar(col, ax=ax, label="Stress / applied stress", extend="max", shrink=.7)
+        film.add(fig)
+    film.close(fig)
+
+
+# FEniCSx and GetFEM ----------------------------------------------------------------------------------
+def impact_wilkins1973():
+    from matplotlib.collections import PolyCollection
+    S = (("steel1090", 252, "Steel, 252 m/s"), ("tantalum", 202, "Tantalum, 202 m/s"), ("aluminium6061T6", 373, "Aluminium, 373 m/s"), ("copperOFHC", 183, "Copper, 183 m/s")); D = [np.load(f"{W}impact_wilkins1973/fenicsx/fields_{m}_{u}.npz") for m, u, _ in S]; fig, ax = plt.subplots(1, 4, figsize=(9.4, 5.2), constrained_layout=True, sharey=True); film = Film("impact_wilkins1973", "impact")
+    for j in range(80):
+        for x, d, (_, _, n) in zip(ax, D, S):
+            i = min(j, len(d["t"])-1); P = d["x"][i][d["cells"][:, [0, 1, 3, 2]]]*1e3; M = P*[-1, 1]; e = d["e"][i]; x.clear(); c = PolyCollection(np.r_[P, M], array=np.r_[e, e], cmap=HEAT, clim=(0, 1.6), edgecolors="face", lw=.2); x.add_collection(c); x.axhline(0, color=INK, lw=3); L = float(d["measured"])*23.47; x.plot([-7, 7], [L, L], color=MAIN, lw=1.8, ls="--"); x.text(0, L+.4, "measured", color=MAIN, ha="center", fontsize=10); x.set_xlim(-8, 8); x.set_ylim(-.5, 24.5); x.set_aspect("equal"); x.set_title(f"{n}\n{d['t'][i]*1e6:.0f} microseconds", fontsize=10.5); x.set_xticks([]); x.set_yticks([0, 10, 20]); x.spines["bottom"].set_visible(False)
+        ax[0].set_ylabel("Height [mm]")
+        if j == 0: fig.colorbar(c, ax=ax, label="Plastic strain", extend="max", shrink=.6)
+        film.add(fig)
+    film.add(fig, 25); film.close(fig)
+
+
+def cavity_resonance():
+    d = np.load(f"{W}cavity_resonance/fenicsx/fields_cavity.npz"); r = J(f"{W}cavity_resonance/fenicsx/cavity_12_2.json"); fig, ax = plt.subplots(2, 3, figsize=(9, 5.2), constrained_layout=True)
+    for i, (x, E) in enumerate(zip(ax.flat, d["E"])): A = E.mean(2); x.imshow((A/A.max()).T, origin="lower", extent=(0, 1, 0, .8), cmap=HEAT, vmin=0, vmax=1, interpolation="bicubic"); x.set_xticks([]); x.set_yticks([]); x.set_title(f"k² = {r['eigenvalues'][i]:.3f}   exact {r['exact'][i]:.3f}", fontsize=10.5); [q.set_visible(False) for q in x.spines.values()]
+    fig.suptitle("Strength of the electric field in a metal box, first six resonances, seen from above (FEniCSx)", x=.01, ha="left", fontsize=12); picture("cavity_resonance", "resonances", fig)
+
+
+def split6(t): return np.vstack([t[:, [0, 5, 4]], t[:, [5, 1, 3]], t[:, [4, 3, 2]], t[:, [5, 3, 4]]])
+def eddy_current_bar():
+    from matplotlib.tri import Triangulation as Tr
+    d = np.load(f"{W}eddy_current_bar/fenicsx/fields_coil.npz"); X, A, t, ta = d["x"]*1e3, d["xa"]*1e3, split6(d["t"]), split6(d["ta"]); fig, x = plt.subplots(figsize=(6.4, 6.6), constrained_layout=True); film = Film("eddy_current_bar", "induction"); lev = np.linspace(d["flux"].min(), d["flux"].max(), 22)
+    for k in range(len(d["T"])):
+        x.clear()
+        for s in (1, -1): x.tricontour(Tr(s*A[:, 0], A[:, 1], ta), d["flux"], levels=lev, colors="#9CC7CC", linewidths=.8, linestyles="solid"); im = x.tripcolor(Tr(s*X[:, 0], X[:, 1], t), d["T"][k], cmap=HEAT, vmin=20, vmax=280, shading="gouraud"); [x.add_patch(plt.Circle((s*a*1e3, z*1e3), float(d["rc"])*1e3, color=MAIN)) for a, z in d["turns"]]
+        x.set_xlim(-62, 62); x.set_ylim(-66, 66); x.set_aspect("equal"); x.set_axis_off(); x.set_title(f"Coil heats a steel bar, 4 kW at 5 kHz          {(k+1)*.25:4.1f} s")
+        if k == 0: fig.colorbar(im, ax=x, label="Temperature [°C]", shrink=.6)
+        film.add(fig, 2)
+    film.add(fig, 15); film.close(fig)
+
+
+def pores_sangani1982():
+    from matplotlib.tri import Triangulation as Tr
+    d = np.load(f"{W}pores_sangani1982/fenicsx/fields_pores.npz"); r = J(f"{W}pores_sangani1982/fenicsx/pores_permeability.json"); C = (.1, .3, .5, .7); fig, ax = plt.subplots(1, 4, figsize=(9.6, 3.1), constrained_layout=True)
+    for x, c in zip(ax, C):
+        X, s = d[f"x{c}"], d[f"s{c}"]; x.set_facecolor("#C9D3D6")
+        for i in (0, 1):
+            for k in (0, 1): im = x.tripcolor(Tr(X[:, 0]+i, X[:, 1]+k, d[f"t{c}"]), s/s.max(), cmap=FLOW, vmin=0, vmax=1, shading="gouraud"); x.add_patch(plt.Circle((i+.5, k+.5), np.sqrt(c/np.pi), color="#C9D3D6"))
+        q = [a for a in r if a["solid"] == c][0]; x.set_xlim(0, 2); x.set_ylim(0, 2); x.set_aspect("equal"); x.set_xticks([]); x.set_yticks([]); x.set_title(f"{100*c:.0f} % solid\ndrag {q['drag']:.5g}, paper {q['ref']:.5g}", fontsize=10.5); [a.set_visible(False) for a in x.spines.values()]
+    fig.colorbar(im, ax=ax, label="Speed / highest speed", shrink=.85); picture("pores_sangani1982", "pores", fig)
+
+
+def viscoelastic_cylinder():
+    from matplotlib.tri import Triangulation as Tr
+    d = np.load(f"{W}viscoelastic_cylinder/fenicsx/fields_visco.npz"); X, T, n = d["x"], d["tri"], len(d["x"]); F = Tr(np.r_[X[:, 0], X[:, 0]], np.r_[X[:, 1], -X[:, 1]], np.vstack([T, T+n])); fig, x = plt.subplots(figsize=(9.4, 4), constrained_layout=True); film = Film("viscoelastic_cylinder", "viscoelastic"); W_ = d["wi"]
+    for j, w in enumerate(np.linspace(W_[0], W_[-1], 90)):
+        i = min(np.searchsorted(W_, w, side="right")-1, len(W_)-2); a = (w-W_[i])/(W_[i+1]-W_[i]); s = d["s"][i]*(1-a)+d["s"][i+1]*a; x.clear(); im = x.tripcolor(F, np.r_[s, s], cmap=HEAT, vmin=0, vmax=20, shading="gouraud"); x.add_patch(plt.Circle((0, 0), 1, color=MAIN)); x.set_xlim(-3.4, 7); x.set_ylim(-2, 2); x.set_aspect("equal"); x.set_axis_off(); x.set_title(f"Elastic liquid flows past a cylinder from left to right.   Weissenberg number {w:.2f}")
+        if j == 0: fig.colorbar(im, ax=x, label="Stress of the polymer", extend="max", shrink=.7)
+        film.add(fig)
+    film.add(fig, 20); film.close(fig)
+
+
+def flag_steady():
+    from matplotlib.tri import Triangulation as Tr
+    d = np.load(f"{W}flag_steady/fenicsx/fields_flag.npz"); X, u, v = d["x"], d["u"], d["v"]; g = 20; Y = X+u*g; fig, x = plt.subplots(figsize=(9.6, 3.1), constrained_layout=True); im = x.tripcolor(Tr(Y[:, 0], Y[:, 1], d["tri"]), np.linalg.norm(v, axis=1), cmap=FLOW, shading="gouraud"); b = (X[:, 0] > .24) & (X[:, 0] < .601) & (np.abs(X[:, 1]-.2) < .0101); e = [np.where(b & (np.abs(X[:, 1]-y) < 1e-6))[0] for y in (.19, .21)]; P = np.vstack([Y[k[np.argsort(X[k, 0])]] for k in e[:1]]+[Y[k[np.argsort(-X[k, 0])]] for k in e[1:]]); x.fill(P[:, 0], P[:, 1], color=ACC); x.add_patch(plt.Circle((.2, .2), .05, color="#C9D3D6")); x.set_xlim(0, 1.5); x.set_ylim(0, .41); x.set_aspect("equal"); x.set_axis_off(); x.set_title(f"Slow flow bends an elastic beam behind a cylinder (bending drawn {g} times larger)"); fig.colorbar(im, ax=x, label="Speed [m/s]", shrink=.8); picture("flag_steady", "flag_steady", fig)
+
+
+def coupled_heat():
+    a, b = (np.load(f"{W}coupled_heat/precice/fields_{k}_fine.npz") for k in ("left", "right")); fig, x = plt.subplots(figsize=(8.4, 4.4), constrained_layout=True); lo, hi = min(a["u"].min(), b["u"].min()), max(a["u"].max(), b["u"].max()); L = np.linspace(lo, hi, 15); im = [x.tricontourf(d["x"][:, 0], d["x"][:, 1], d["u"], levels=L, cmap=HEAT) for d in (a, b)][0]; x.axvline(1, color=INK, lw=2, ls="--"); x.set_xlim(0, 2); x.set_ylim(0, 1); x.set_aspect("equal"); x.set_xticks([]); x.set_yticks([]); x.text(.5, 1.03, "FEniCSx", ha="center", color=MAIN, fontsize=12); x.text(1.5, 1.03, "GetFEM", ha="center", color=MAIN, fontsize=12); x.set_title("One plate, two tools: preCICE passes temperature and heat across the dashed line", pad=24); fig.colorbar(im, ax=x, label="Temperature", shrink=.7); picture("coupled_heat", "coupled", fig)
+
+
+def beam_bending():
+    d = np.load(f"{W}beam_bending/fenicsx/fields_beam_0.125.npz"); L = open(f"{W}beam_bending/fenicsx/beam_0.125.msh").read().split("\n"); i = L.index("$Nodes"); n = int(L[i+1]); X = np.array([l.split()[1:4] for l in L[i+2:i+2+n]], float); i = L.index("$Elements"); T = np.array([[int(a) for a in e.split()[5:9]] for e in L[i+2:i+2+int(L[i+1])] if e.split()[1] == "11"])-1; from scipy.spatial import cKDTree; from collections import Counter
+    U = d["u"][cKDTree(d["x"]).query(X)[1]]; F = np.vstack([T[:, k] for k in ((0, 1, 2), (0, 1, 3), (0, 2, 3), (1, 2, 3))]); K = np.sort(F, 1); _, ix, ct = np.unique(K, axis=0, return_index=True, return_counts=True); F = F[ix[ct == 1]]; fig = plt.figure(figsize=(8.4, 4.4)); film = Film("beam_bending", "beam")
+    for j, a in enumerate(np.r_[np.sin(np.linspace(0, np.pi/2, 40)), np.ones(15)]):
+        fig.clear(); x = fig.add_axes([-.1, -.25, 1.15, 1.45], projection="3d"); P = X+12*a*U; s = x.plot_trisurf(P[:, 0], P[:, 1], F, P[:, 2], cmap=HEAT, lw=.15, edgecolor="#0C273055", antialiased=True); s.set_array(-a*U[F, 2].mean(1)); s.set_clim(0, .096); x.set_xlim(0, 5); x.set_ylim(-1, 2); x.set_zlim(-1.4, 1.2); x.set_box_aspect((5, 3, 2.6)); x.set_axis_off(); x.view_init(18, -62); fig.text(.03, .93, "3D beam under its own weight: the test for speed and memory (bending drawn 12 times larger)", fontsize=11.5); film.add(fig)
+    film.close(fig)
+
+
+def soft_contact_friction():
+    from matplotlib.tri import Triangulation as Tr
+    d = np.load(f"{W}soft_contact_friction/getfem/getfem_nu49_coarse_frames.npz"); fig, x = plt.subplots(figsize=(9.4, 4.2), constrained_layout=True); film = Film("soft_contact_friction", "contact"); N = len(d["u1"]); top = np.percentile(np.r_[d["e1"].ravel(), d["e2"].ravel()], 99.5)
+    for j in range(N):
+        x.clear()
+        for i in (1, 2): P = d[f"p{i}"]+d[f"u{i}"][j]; t = d[f"t{i}"]; t = t if t.shape[1] == 3 else t.T; im = x.tripcolor(Tr(P[0], P[1], t), d[f"e{i}"][j], cmap=HEAT, vmin=0, vmax=top, shading="gouraud")
+        x.set_xlim(-2.6, 3.6); x.set_ylim(-1.6, 1.1); x.set_aspect("equal"); x.set_axis_off(); x.set_title("Soft half cylinder pressed into a soft slab, then dragged with friction (GetFEM)")
+        if j == 0: fig.colorbar(im, ax=x, label="Strain", extend="max", shrink=.7)
+        film.add(fig, 3)
+        if j == N*3//4: fig.savefig(film.f+".png", dpi=150)
+    film.add(fig, 15); film.close()
+
+
+def own(case, tool, src, name):                             # videos that the script of the benchmark draws itself
+    def go():
+        import shutil
+        d = f"{R}/benchmarks/{case}/media"; os.makedirs(d, exist_ok=True); w = f"{W}{case}/{tool}/{src}"
+        if os.path.exists(w+".mp4"): shutil.copy(w+".mp4", f"{d}/{name}.mp4"); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", w+".mp4", "-vf", "fps=6,scale=420:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=64[p];[b][p]paletteuse=dither=none", f"{d}/{name}.gif"], check=True)
+        if os.path.exists(w+".png"): shutil.copy(w+".png", f"{d}/{name}.png")
+        DONE.append(f"{d}/{name}")
+    return go
+
+
+ALL = {f.__name__: f for f in (dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction)}
+ALL.update(cylinder_vortices=own("cylinder_vortices", "fenicsx", "cylinder_cylinder", "vortices"), flag_flapping=own("flag_flapping", "fenicsx", "flag_fsi2_neo", "flag"), bubble_hysing2009=own("bubble_hysing2009", "fenicsx", "bubble_bubble", "bubble"), convection_cavity=own("convection_cavity", "fenicsx", "cavity_cavity", "convection"), thread_anna2001=own("thread_anna2001", "fenicsx", "thread_anna_pre8", "thread"))
+if __name__ == "__main__":
+    bad = False
+    for c in sys.argv[1:] or ALL:
+        try: ALL[c](); print(c, [f"{os.path.basename(f)}: "+", ".join(f"{e} {os.path.getsize(f+'.'+e)//1024}k" for e in ("mp4", "gif", "png") if os.path.exists(f+"."+e)) for f in DONE], flush=True)
+        except Exception as e: bad = True; print("FAILED", c, type(e).__name__, str(e)[:200], flush=True)
+        DONE.clear(); plt.close("all")
+    sys.exit(bad)
