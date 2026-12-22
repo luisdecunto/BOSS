@@ -1,7 +1,7 @@
 """Write generated.tex (tables, numbers, one section per benchmark) from the case files and stored results, then build report.pdf."""
 import os, re, subprocess, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [R, R+"/report"]; import boss, figures
-NAME = dict(fenicsx="FEniCSx", getfem="GetFEM", code_aster=r"code\_aster", openfoam="OpenFOAM", mfem="MFEM", precice="preCICE"); AREAS = ["Flow and heat", "Free surfaces", "Complex liquids", "Fluid and structure together", "Structures", "Metals and cracks", "Contact", "Electromagnetics", "Coupling of tools", "Performance", "Against experiments"]
+NAME = dict(fenicsx="FEniCSx", getfem="GetFEM", code_aster=r"code\_aster", openfoam="OpenFOAM", mfem="MFEM", precice="preCICE", aphros="Aphros"); AREAS = ["Flow and heat", "Turbulence", "Free surfaces", "Complex liquids", "Fluid and structure together", "Structures", "Metals and cracks", "Contact", "Electromagnetics", "Coupling of tools", "Performance", "Against experiments"]
 KIND = {"exact": "exact solution", "published calculation": "published calculation", "experiment": "experiment", "other tool": "another tool"}; FIG = {"impact_wilkins1973", "dambreak_martin1952", "bubble_bhaga1981", "thread_anna2001", "beam_bending"}
 def tex(s):
     s = str(s).replace("\\", "/")

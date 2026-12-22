@@ -1,0 +1,17 @@
+title: Bubbles that rise and pack into a foam
+area: Free surfaces
+about: Fifty bubbles of 2 mm rise in soapy water, reach the surface and stay there as a foam. Soap keeps them apart, so their number and the area of each one must not change. Every bubble is resolved, in 2D.
+compared_with: exact
+references: [karnakov2022]
+runs:
+  aphros: {steps: [python raft_conf.py 8 ap_8, "cd ap_8 && $APHROS a.conf > run.log 2>&1", python read_raft.py aphros ap_8 8], results: ["raft_*.json"], cost: "15k cells, 20 min"}
+  openfoam: {steps: ["cp -r $CONDA_PREFIX/tutorials/multiphase/interFoam/laminar/damBreak/damBreak base", {fenicsx: python raft_case.py 8 of_8}, "cd of_8 && blockMesh > mesh.log && interFoam > run.log", {fenicsx: python read_raft.py openfoam of_8 8}], results: ["raft_*.json"], cost: "15k cells, 4 min"}
+checks:
+  - {quantity: "Separate bubbles at the end, of 50", tool: aphros, value: "r('raft_8')['bubbles_end']", reference: 50, source: "Soap prevents merging"}
+  - {quantity: "Largest change in area of a bubble", tool: aphros, value: "r('raft_8')['largest_area_change']", error: true, source: "Gas is conserved"}
+failures:
+  - {tool: openfoam, what: "interFoam joins bubbles that touch, and no foam forms. Of 50 bubbles 12 are left after 0.1 s and 1 at the end. With cells half the size 17 are left after 0.1 s, so the grid decides how fast they merge. The method has no model for soap."}
+notes:
+  - Aphros runs slowly when the domain is cut into many small blocks, and its simple pressure solver stops too early with the default limit of steps. One large block and a higher limit made it six times faster.
+  - The two checks say that the method does what it promises. They do not say that the foam looks like a real one. Karnakov et al. show photos of such rafts (bubbles of 2 mm in soapy water) but give no numbers, and theirs is in 3D.
+  - Liquid, surface tension (0.018 N/m) and gas density (30 kg/m3) are those of their example. The gas is heavier than air, which makes the calculation easier.

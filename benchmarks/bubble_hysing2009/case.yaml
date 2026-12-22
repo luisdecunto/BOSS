@@ -1,12 +1,16 @@
 title: Rising bubble, calculated reference
 area: Free surfaces
-about: A light bubble rises in a heavier liquid (density ratio 10). The interface has a finite width here; the published codes use a sharp one.
+about: A light bubble rises in a heavier liquid (density ratio 10). In FEniCSx the interface has a finite width; Aphros and the published codes use a sharp one.
 compared_with: published calculation
 references: [hysing2009]
 runs:
   fenicsx: {steps: [python bubble.py 32 0.01 0.006 fine], results: [bubble_fine.json], cost: "71k unknowns, 10 min, 0.4 GB"}
+  aphros: {steps: [python bubble.py 40, python bubble.py 80], results: ["aphros_*.json"], cost: "13k cells, 4 min"}
 checks:
   - {quantity: Highest rise speed, tool: fenicsx, value: "r('bubble_fine')['vmax']", reference: 0.2417, source: "Hysing, Table V"}
   - {quantity: Height at time 3, tool: fenicsx, value: "r('bubble_fine')['y_end']", reference: 1.0813, source: "Hysing, Table V"}
+  - {quantity: Highest rise speed, tool: aphros, value: "r('aphros_80')['max_speed']", reference: 0.2417, source: "Hysing, Table V"}
+  - {quantity: Height at time 3, tool: aphros, value: "r('aphros_80')['height_end']", reference: 1.0813, source: "Hysing, Table V"}
 notes:
+  - In Aphros the rise speed is 1.5 % too high on both grids (40 and 80 cells across), so a finer grid does not remove this difference. The reason was not found.
   - The difference shrinks with the width of the interface (5.9 % at twice the width).

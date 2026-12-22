@@ -1,0 +1,26 @@
+# Kalthoff (2000), Int. J. Fracture 101, 1-31, doi:10.1023/A:1007647800529, table 1: high strength steel X2 NiCoMo 18 9 5, plate hit between two edge notches
+# thickness and notch tip radius in mm, speed of the projectile in m/s, length of the damage in mm (CF = through the whole plate)
+# damage: none, tensile = tensile crack at about 70 degrees, shear = shear band in line with the notch
+shot,thickness,radius,speed,damage,length
+908,8.2,0.75,12.0,none,
+909,8.2,0.75,12.7,none,0
+910,8.9,0.75,12.9,none,0
+911,8.9,0.75,12.8,none,0
+912,8.9,0.75,32.5,tensile,CF
+913,9.3,0,19.8,shear,4
+914,9.3,0,31.9,shear,30
+915,8.4,0.25,32.5,shear,17
+916,7.9,0,31.7,shear,26
+918,9.4,0,32.0,shear,20
+919,8.6,0,30.3,shear,20
+920,8.8,0.35,32.4,shear,12.5
+921,8.5,0.35,50.7,shear,37
+955,18.8,0.85,39.3,shear,0.5
+955,18.8,0.85,39.3,tensile,CF
+956,19.0,0.85,71.8,shear,47
+959,18.8,0.85,27.3,tensile,CF
+960,19.0,0.30,29.8,shear,5
+961,19.0,0.30,38.2,shear,31
+962,19.4,0.35,22.4,tensile,CF
+964,19.0,0,54.3,shear,CF
+965,19.0,0,32.1,shear,31.5

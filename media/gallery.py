@@ -1,7 +1,7 @@
 """Write media/README.md, one preview per benchmark. Run by boss.py media."""
 import os
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ORDER = "dambreak_martin1952 bubble_bhaga1981 impact_wilkins1973 foam_rising_yazhgur2016 flag_flapping melting_wax cylinder_vortices soft_contact_friction thread_anna2001 viscoelastic_cylinder foam_drainage eddy_current_bar strip_elastica sloshing_tank copper_bar_impact crack_centre plate_vibration_buckling roof_scordelis bubble_hysing2009 beam_bending convection_cavity pores_sangani1982 flag_steady cavity_resonance coupled_heat tube_plastic_thermal".split()
+ORDER = "dambreak_martin1952 bubble_bhaga1981 impact_wilkins1973 bubble_raft crack_kalthoff2000 foam_rising_yazhgur2016 step_driver1985 flag_flapping melting_wax cylinder_vortices channel_moser1999 soft_contact_friction thread_anna2001 viscoelastic_cylinder foam_drainage eddy_current_bar strip_elastica sloshing_tank copper_bar_impact crack_centre plate_vibration_buckling roof_scordelis bubble_hysing2009 beam_bending convection_cavity pores_sangani1982 flag_steady cavity_resonance coupled_heat tube_plastic_thermal".split()
 REMARK = dict(eddy_current_bar=" The video shows a coil and bar without a reference; the check against the exact solution uses a simpler case.", flag_steady=" The bending is drawn 20 times larger.")
 
 

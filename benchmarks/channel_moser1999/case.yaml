@@ -1,0 +1,14 @@
+title: Turbulent flow between two plates
+area: Turbulence
+about: Fully developed turbulent flow in a channel. Averaged turbulence models, then a simulation that resolves the large eddies (LES), against the direct simulation of Moser, Kim and Mansour, where every eddy is resolved.
+compared_with: published calculation
+references: [moser1999]
+runs:
+  openfoam:
+    steps: ["for m in kOmegaSST SpalartAllmaras LaunderSharmaKE; do python3 channel.py $m && (cd $m && blockMesh > mesh.log && simpleFoam > run.log); done", bash les.sh WALE, {fenicsx: python read_channel.py}]
+    results: [channel.json]
+    cost: "averaged models 10 s each; LES 60k cells, LESCOST"
+checks:
+  - {quantity: "Mean speed, Spalart-Allmaras", tool: openfoam, value: "r('channel')['SpalartAllmaras']['profile_error']", error: true, source: "Moser et al., friction Reynolds number 392"}
+  - {quantity: "Mean speed, k-omega SST", tool: openfoam, value: "r('channel')['kOmegaSST']['profile_error']", error: true, source: "Moser et al., friction Reynolds number 392"}
+  - {quantity: "Mean speed, Launder-Sharma k-epsilon", tool: openfoam, value: "r('channel')['LaunderSharmaKE']['profile_error']", error: true, source: "Moser et al., friction Reynolds number 392"}

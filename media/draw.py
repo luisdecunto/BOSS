@@ -259,6 +259,46 @@ def foam_rising_yazhgur2016():
     film.add(fig, 25); film.close(fig)
 
 
+def crack_kalthoff2000():
+    S = (("12.8", "12.8 m/s", "real plate: no damage"), ("22.4", "22.4 m/s", "real plate: crack at 70 degrees"), ("32.5", "32.5 m/s", "real plate: crack at 70 degrees"), ("71.8", "71.8 m/s", "real plate: straight shear band")); D = [np.load(f"{W}crack_kalthoff2000/fenicsx/fields_plate_{k}_256.npz") for k, _, _ in S]; o = np.lexsort((D[0]["x"][:, 0].round(6), D[0]["x"][:, 1].round(6))); m = int(len(o)**.5); g = lambda a: a[o].reshape(m, m); D = [dict(t=d["t"], d=d["d"], v=d["v"]) for d in D]
+    fig, ax = plt.subplots(1, 4, figsize=(10.4, 3.7), constrained_layout=True); film = Film("crack_kalthoff2000", "crack"); n = len(D[0]["t"]); q = np.linspace(0, 100, m)
+    for j in range(n):
+        for x, d, (_, a, b), sp in zip(ax, D, S, (12.8, 22.4, 32.5, 71.8)):
+            i = min(j, len(d["t"])-1); x.clear(); im = x.imshow(g(d["v"][i])/sp, origin="lower", extent=(0, 100, 0, 100), cmap=FLOW, vmin=0, vmax=1, interpolation="bilinear"); c = g(d["d"][i]); c.max() > .75 and x.contourf(q, q, c, levels=[.75, 1.5], colors=[ACC]); x.plot([0, 50], [25.2, 25.2], color=INK, lw=2); x.annotate("", (0, 12), (-13, 12), arrowprops=dict(arrowstyle="-|>", color=INK, lw=2.2)); x.set_xlim(-14, 101); x.set_ylim(-1, 101); x.set_aspect("equal"); x.set_axis_off(); x.set_title(a+"\n"+b, fontsize=9.5)
+        fig.suptitle(f"A projectile hits a notched steel plate (upper half shown), FEniCSx          {D[0]['t'][min(j, n-1)]*1e6:3.0f} microseconds", x=.01, ha="left", fontsize=11.5)
+        if j == 0: fig.colorbar(im, ax=ax, label="Speed / projectile speed", shrink=.75)
+        film.add(fig, 2)
+    film.add(fig, 25); film.close(fig)
+
+
+def bubble_raft():
+    a, o = (np.load(f"{W}bubble_raft/{k}/fields_raft.npz") for k in ("aphros", "openfoam")); fig, ax = plt.subplots(1, 2, figsize=(9, 5.3), constrained_layout=True); film = Film("bubble_raft", "raft"); from matplotlib.collections import LineCollection; T = np.arange(0, min(a["t"][-1], o["t"][-1])+1e-9, .01)
+    for t in T:
+        for x, d, n, c in zip(ax, (a, o), ("Aphros: soap keeps the bubbles apart", "OpenFOAM: bubbles merge and leave"), (MAIN, ACC)):
+            i = int(np.argmin(np.abs(d["t"]-t))); x.clear(); x.imshow(d["a"][i]/255., origin="lower", extent=(0, 30, 0, 32), cmap=WATER, vmin=0, vmax=1, interpolation="bilinear"); (f"s{i}" in d) and x.add_collection(LineCollection([q for q in d[f"s{i}"]*1e3 if abs(q[0, 0]-q[1, 0]) < 5], colors=INK, lw=1.3)); x.set_xlim(0, 30); x.set_ylim(0, 32); x.set_xticks([]); x.set_yticks([]); x.set_title(n, fontsize=11, color=c); x.text(.5, 30.2, f"{d['n'][i]} bubble{'s' if d['n'][i] != 1 else ''}", fontsize=12, color=INK); [q.set_visible(False) for q in x.spines.values()]
+        fig.suptitle(f"50 bubbles of 2 mm rise in soapy water          {t:.2f} s", x=.01, ha="left", fontsize=12); film.add(fig, 2)
+    film.add(fig, 25); film.close(fig)
+
+
+def foamfield(p): q = open(p).read(); return np.array(re.search(r"internalField\s+nonuniform List<\w+>\s*\d+\s*\(\n(.*?)\n\)\s*;", q, re.S)[1].replace("(", "").replace(")", "").split(), float)
+
+
+def step_driver1985():
+    from scipy.interpolate import LinearNDInterpolator as Li
+    w = f"{W}step_driver1985/openfoam/"; J_ = J(w+"step.json"); d = "kOmegaSSTfine" if "kOmegaSSTfine" in J_ else "kOmegaSST"; T = max((a for a in os.listdir(w+d) if a.isdigit()), key=int); h = .0127; X = np.c_[foamfield(f"{w}{d}/{T}/Cx"), foamfield(f"{w}{d}/{T}/Cy")]/h; U = foamfield(f"{w}{d}/{T}/U").reshape(-1, 3)[:, :2]/44.2; k = (X[:, 0] > -3) & (X[:, 0] < 13); X, U = X[k], U[k]; gx, gy = np.linspace(-2, 12, 900), np.linspace(0, 3.2, 240); A, B = np.meshgrid(gx, gy); V = Li(X, U)(A, B); out = (A < 0) & (B < 1); V[out] = np.nan
+    fig, (x, y) = plt.subplots(2, 1, figsize=(9.4, 5.4), constrained_layout=True, gridspec_kw=dict(height_ratios=[1.25, 1]), sharex=True); im = x.pcolormesh(gx, gy, V[:, :, 0], cmap=BOTH, vmin=-1, vmax=1, shading="gouraud"); x.streamplot(gx, gy, V[:, :, 0], V[:, :, 1], color=INK, linewidth=.6, density=(1.7, .9), arrowsize=.6); x.fill_between([-2, 0], 0, 1, color="#C9D3D6"); x.set_xlim(-2, 12); x.set_ylim(0, 3.2); x.set_ylabel("Height / step"); x.plot([6.26, 6.26], [0, .45], color="#E9571F", lw=3); x.text(6.35, .32, "measured reattachment", color="#B8370D", fontsize=10); fig.colorbar(im, ax=x, label="Speed / inflow"); x.set_title("Turbulent air flow over a step, OpenFOAM (k-omega SST)")
+    M = np.loadtxt(R+"/benchmarks/step_driver1985/data/cf.exp.dat", skiprows=3); y.axhline(0, color="#C9D3D6", lw=1); y.axvspan(6.16, 6.36, color="#FFD9C4", lw=0)
+    for m, c, n in ((d, MAIN, "k-omega SST"), ("SpalartAllmaras", "#7B5EA7", "Spalart-Allmaras")): y.plot(J_[m]["x"], 1e3*np.array(J_[m]["friction"]), color=c, lw=2, label=n)
+    y.errorbar(M[:, 0], 1e3*M[:, 1], 1e3*M[:, 2], fmt="o", mfc="white", mec=INK, ecolor=INK, ms=5, lw=1, label="Measured, Driver and Seegmiller 1985"); y.set_ylim(-1.6, 3.4); y.set_xlabel("Distance / step"); y.set_ylabel("Friction x 1000"); y.legend(loc="upper right", ncol=3, fontsize=9); y.set_title("Friction on the floor: zero where the flow attaches again"); picture("step_driver1985", "step", fig)
+
+
+def channel_moser1999():
+    c = J(f"{W}channel_moser1999/openfoam/channel.json"); D = R+"/benchmarks/channel_moser1999/data/"; M, Q = np.loadtxt(D+"chan395.means"), np.loadtxt(D+"chan395.reystress"); N = dict(SpalartAllmaras=("Spalart-Allmaras", "#7B5EA7"), kOmegaSST=("k-omega SST", MAIN), LaunderSharmaKE=("Launder-Sharma k-epsilon", "#8A9BA1"), les_WALE=("LES", ACC)); fig, (x, y) = plt.subplots(1, 2, figsize=(9.6, 4.1), constrained_layout=True); x.plot(M[1:, 1], M[1:, 2], "o", mfc="white", mec=INK, ms=5, markevery=6, label="DNS (every eddy resolved)"); y.plot(Q[1:, 1], Q[1:, 2:5].sum(1)/2, "o", mfc="white", mec=INK, ms=5, markevery=6)
+    for k, (n, col) in N.items():
+        if k in c: x.plot(np.array(c[k]["y"])*392.24, c[k]["u"], color=col, lw=2, label=n); c[k]["k"] and y.plot(np.array(c[k]["y"])*392.24, c[k]["k"], color=col, lw=2)
+    x.set_xscale("log"); x.set_xlim(.4, 400); x.set_ylim(0, 22); x.set_xlabel("Distance from the wall (wall units)"); x.set_ylabel("Mean speed / friction velocity"); x.legend(fontsize=9); x.set_title("Mean speed: most models are right"); y.set_xscale("log"); y.set_xlim(.4, 400); y.set_ylim(0, 6); y.set_xlabel("Distance from the wall (wall units)"); y.set_ylabel("Energy of the fluctuations"); y.set_title("Fluctuations: averaged models miss the peak"); picture("channel_moser1999", "profiles", fig)
+
+
 def own(case, tool, src, name):                             # videos that the script of the benchmark draws itself
     def go():
         import shutil
@@ -269,7 +309,7 @@ def own(case, tool, src, name):                             # videos that the sc
     return go
 
 
-ALL = {f.__name__: f for f in (dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016)}
+ALL = {f.__name__: f for f in (dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999)}
 ALL.update(cylinder_vortices=own("cylinder_vortices", "fenicsx", "cylinder_cylinder", "vortices"), flag_flapping=own("flag_flapping", "fenicsx", "flag_fsi2_neo", "flag"), bubble_hysing2009=own("bubble_hysing2009", "fenicsx", "bubble_bubble", "bubble"), convection_cavity=own("convection_cavity", "fenicsx", "cavity_cavity", "convection"), thread_anna2001=own("thread_anna2001", "fenicsx", "thread_anna_pre8", "thread"))
 if __name__ == "__main__":
     bad = False

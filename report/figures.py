@@ -17,7 +17,7 @@ def overview():
         for k in c["checks"]:
             e = boss.evaluate(c, k)
             if e["value"] is not None: rows.setdefault((c["compared_with"], c["title"]), {}).setdefault(k["tool"], []).append(abs(e["diff"]))
-    kinds = ["exact", "published calculation", "other tool", "experiment"]; mk = dict(fenicsx=("o", BLUE, "FEniCSx"), code_aster=("s", ORANGE, "code_aster"), openfoam=("^", AQUA, "OpenFOAM"), getfem=("D", VIOLET, "GetFEM"), mfem=("v", INK, "MFEM"), precice=("P", MUTED, "preCICE"))
+    kinds = ["exact", "published calculation", "other tool", "experiment"]; mk = dict(fenicsx=("o", BLUE, "FEniCSx"), code_aster=("s", ORANGE, "code_aster"), openfoam=("^", AQUA, "OpenFOAM"), getfem=("D", VIOLET, "GetFEM"), mfem=("v", INK, "MFEM"), precice=("P", MUTED, "preCICE"), aphros=("*", "#C93F12", "Aphros"))
     G = [[k for k in rows if k[0] == q] for q in kinds]; fig, ax = plt.subplots(4, 1, figsize=(6.5, 5.75), sharex=True, constrained_layout=True, gridspec_kw=dict(height_ratios=[len(g)+.6 for g in G]))
     for a, q, g in zip(ax, kinds, G):
         a.axvspan(100*boss.LIMIT[q], 200, color="#f6f6f6", lw=0); a.axvline(100*boss.LIMIT[q], color=MUTED, lw=1)
@@ -25,7 +25,7 @@ def overview():
             for t, d in rows[k].items(): m, col, _ = mk[t]; a.plot(max(100*max(d), 1.2e-3), i, m, color=col, ms=7, mec="white", mew=.8)
         a.set_yticks(range(len(g)), [k[1] for k in g], color=INK, fontsize=8); a.set_ylim(len(g)-.4, -.6); a.set_xscale("log"); a.set_xlim(1e-3, 150); a.set_title(dict(exact="Exact solution (limit 1 %)", experiment="Experiment (limit 10 %)").get(q, "Published calculation (limit 5 %)" if q[0] == "p" else "Another tool (limit 1 %)"), fontsize=9)
     ax[-1].set_xlabel("Largest difference in the benchmark [%]"); ax[-1].set_xticks([.001, .01, .1, 1, 10, 100], ["0.001", "0.01", "0.1", "1", "10", "100"])
-    fig.legend([plt.Line2D([], [], marker=m, color=c, ls="", ms=6) for m, c, _ in mk.values()], [l for *_, l in mk.values()], loc="outside upper center", ncol=6); out(fig, "overview")
+    fig.legend([plt.Line2D([], [], marker=m, color=c, ls="", ms=6) for m, c, _ in mk.values()], [l for *_, l in mk.values()], loc="outside upper center", ncol=7, fontsize=8, columnspacing=1, handletextpad=.2); out(fig, "overview")
 
 
 def impact():

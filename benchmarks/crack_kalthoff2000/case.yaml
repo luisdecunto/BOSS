@@ -1,0 +1,22 @@
+title: Fast crack in a steel plate
+area: Against experiments
+about: A projectile hits a notched plate of high strength steel at the edge, between the notches. Above a certain speed a crack leaves the notch at about 70 degrees. At still higher speed the real plate fails in another way, by a straight shear band.
+compared_with: experiment
+references: [kalthoff2000, zhou2018]
+runs:
+  fenicsx:
+    steps: [{together: [python plate.py 32.5 256, python plate.py 12.8 256, python plate.py 22.4 256, python plate.py 71.8 256]}, python plate.py 32.5 512]
+    results: ["plate_*.json"]
+    cost: "66k cells 5 min per shot; 262k cells FINECOST"
+checks:
+  - {quantity: "Direction of the crack at 32.5 m/s, degrees", tool: fenicsx, value: "r('plate_32.5_512')['angle_start']", reference: 70, source: "Kalthoff, shot 912 and text"}
+  - {quantity: "Direction of the crack at 22.4 m/s, degrees", tool: fenicsx, value: "r('plate_22.4_256')['angle_start']", reference: 70, source: "Kalthoff, shot 962 and text"}
+  - {quantity: "Start of the crack at 32.5 m/s, microseconds", tool: fenicsx, compared_with: published calculation, value: "r('plate_32.5_512')['start_us']", reference: 26, source: "Zhou et al., calculated in COMSOL"}
+  - {quantity: "Crack speed / speed of surface waves", tool: fenicsx, compared_with: published calculation, value: "r('plate_32.5_512')['fastest_over_rayleigh']", reference: 0.6, source: "Zhou et al., calculated in COMSOL"}
+failures:
+  - {tool: fenicsx, what: "At 71.8 m/s the real plate (shot 956) fails by a shear band of 47 mm in line with the notch. The model still gives cracks that leave at 72 degrees and then branch. It is elastic up to fracture and knows neither plastic flow nor heating, which make the shear band."}
+notes:
+  - At 12.8 m/s the model gives no crack, and neither did the four shots at 12.0 to 12.9 m/s.
+  - At 22.4 m/s the crack is only 11 mm long after 90 microseconds, when the calculation ends. The real plate broke completely; when is not known.
+  - The other crack data are those of the paper by Zhou et al. (fracture energy 22.13 kJ/m2, width 0.39 mm). The steel edge moves at half the projectile speed, which holds for a projectile of the same steel. Upper half of the plate, in 2D.
+  - Kalthoff gives the angle as about 70 degrees, without a scatter. Notch sharpness matters in the experiment (sharp notches gave shear bands from 20 m/s on); the model has one notch only.
