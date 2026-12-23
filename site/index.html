@@ -43,11 +43,11 @@
 <div id="gbox"><canvas id="gcan" aria-hidden="true"></canvas><span></span><span></span></div>
 <div id="gafter"><div class="nums"><div><span class="num a" id="gnum"></span><span class="sm">of the published shaking of the pillar</span></div></div><div class="play one"><input type="range" id="gcells" min="0" max="7" step="1" value="1" aria-label="Number of cells"><output id="gcellsn"></output></div></div></section>
 
-<section class="s" id="tools"><div class="head"><h2>The <span data-n="tools"></span> tools</h2><div><p class="brief">Tap one.</p><p class="deep">All of them are free and open. They come from universities, laboratories and companies, and each has its own strengths. The symbols are ours and show how each one works; they are not the logos of the projects. Choose a tool to see its website and its results.</p></div></div>
-<div id="mosaic"></div></section>
+<section class="s" id="tools"><div class="head"><h2>The <span data-n="tools"></span> tools</h2><div><p class="brief">Tap one.</p><p class="deep">All of them are free and open. They come from universities, laboratories and companies, and each has its own strengths. Where a project publishes its logo under a free licence, you see the logo. The other symbols are ours and show how the program works. Choose a tool to see its website and its results.</p></div></div>
+<div id="mosaic"></div>
+<div class="row story"><a class="go" href="#pick">See them at work</a></div></section>
 
-<section class="s" id="pick"><div class="head"><h2>Pick a question</h2><div>
-<p class="deep">We gave the tools <span data-n="cases"></span> problems with known answers. Follow one of these four to its verdict. All were treated the same way.</p></div></div>
+<section class="s" id="pick"><div class="head"><h2>Now see them at work</h2><div><p>Four tests. The answer is known in each of them. Can the tools find it? Pick one.</p></div></div>
 <div id="four"></div></section>
 
 <section class="s top" id="dam-break"><div class="head"><h2>Does the water arrive on time?</h2><div>
@@ -98,7 +98,7 @@
 <div class="row story"><a class="go" href="#misses"><span>How did all <span data-n="cases"></span> do?</span></a><a class="go line" href="#pick">Try another question</a></div></div></div>
 <div id="vrows"></div></section>
 
-<section class="s dark" id="misses"><div class="head"><h2>All results, and the misses stay in</h2><div>
+<section class="s dark" id="misses"><div class="head"><h2>That was one test. Here are all <span data-n="cases"></span></h2><div>
 <p class="brief">Each dot is one number. <span class="o"><span data-n="outside"></span> of <span data-n="checks"></span></span> miss the target. One led to <a href="#finding">our first find</a>.</p><p class="deep"><span data-n="outside"></span> of <span data-n="checks"></span> numbers miss their target. Each dot is one number. The further right, the larger the difference from the reference. The limit is the same for all benchmarks of a kind, and dots beyond it are orange. Your case has a white ring.</p></div></div>
 <div class="row"><div class="tabs" id="mtool"></div></div>
 <div class="chart" id="swarm"></div>
@@ -111,7 +111,7 @@
 <div class="deep"><h3>The clue</h3><p>Our flow around a cylinder in 3D did not reach the published value. Finer cells did not help.</p><h3>The cause</h3><p>One friction formula in the OpenFOAM 2412 package of conda-forge. The source code is not the problem as such: with two options of the compiler it comes out wrong, without them right.</p></div>
 <div><h3 class="wideonly">What it changed</h3><div class="nums"><div><span class="num a">4.3 %</span><span class="sm">friction missing before</span></div><div><span class="num">0.1 %</span><span class="sm">off after the repair</span></div></div><p class="deep">For seven runs we had searched our own work for this difference. A fresh computer at GitHub shows the same defect.</p></div></div></section>
 
-<section class="s" id="choose"><div class="head"><h2>Know before you choose</h2><div>
+<section class="s" id="choose"><div class="head"><h2>Which tool fits your problem?</h2><div>
 <p class="brief">Pick a topic. Each dot is a tested number.</p><p class="deep">What do you want to simulate? Pick a topic and see what each tool has proved so far. In the end this should be an open toolbox, where you, or an AI agent, find the tool that fits the problem. The part that chooses for you does not exist yet.</p></div></div>
 <div class="tabs" id="topics"></div><div id="proof"></div></section>
 

@@ -696,6 +696,21 @@ def thread_anna2001():
     film.add(fig, 18); film.close()
 
 
+def grain_column():                                          # both tools release the same 4000 grains; colours: layers at the start. Below: how far the heaps run, against the law of the paper
+    from matplotlib.collections import EllipseCollection; sys.path.insert(0, R+"/benchmarks/grain_column"); from grains import spread
+    D = {t: np.load(f"{W}grain_column/{t}/fields_3_1.npz") for t in ("lammps", "chrono")}; G = {t: J(f"{W}grain_column/{t}/grains.json") for t in D}; film = Film("grain_column", "grains"); layers = np.array([matplotlib.colors.to_rgb(c) for c in (MAIN, "#7DB6BC", ACC, "#FFC08A", INK)]); T = np.arange(0, 88, .55); keep = 45.
+    fig, ax = plt.subplots(3, 1, figsize=(9.4, 7.2), constrained_layout=True, gridspec_kw=dict(height_ratios=[1, 1, .95])); C = {}
+    for x, (t, d), n in zip(ax, D.items(), ("LAMMPS: grains are stiff springs", "Chrono: grains are hard")):
+        k = np.minimum((d["y"][0]/d["y"][0].max()*5).astype(int), 4); x.set_xlim(-190, 190); x.set_ylim(-1.5, 80); x.set_aspect("equal"); x.axis("off"); x.axhline(0, color=INK, lw=1.5); x.text(-188, 70, n, fontsize=12); C[t] = EllipseCollection(d["d"], d["d"], np.zeros(len(d["d"])), units="xy", offsets=np.c_[d["x"][0], d["y"][0]], transOffset=x.transData, facecolors=layers[k], edgecolors="none"); x.add_collection(C[t])
+        for s in (-1, 1): h = s*float(d["R0"])*(1+spread(3)); x.plot([h, h], [0, 14], color=ACC, lw=2); x.text(h, 16, "paper", ha="center", fontsize=9, color="#C93F12")
+    y = ax[2]; g = np.linspace(.6, 6.6, 200); y.plot(g, [spread(v) for v in g], color=ACC, lw=2.5, label="Published law, Staron and Hinch (2005)"); q = ("1", "3", "6"); y.plot([G["lammps"][k]["a"] for k in q], [G["lammps"][k]["spread"] for k in q], "o", color=MAIN, ms=9, label="LAMMPS"); y.plot([G["chrono"][k]["a"] for k in q], [G["chrono"][k]["spread"] for k in q], "x", color=INK, ms=9, mew=2.2, label="Chrono"); y.set_xlabel("Height / half width of the column at the start"); y.set_title("Distance the heap runs / half width", color=MUTED); y.legend(loc="upper left"); y.set_ylim(0, 13)
+    for t in T:
+        for n, d in D.items(): j = min(int(np.searchsorted(d["t"], t)), len(d["t"])-1); i = max(j-1, 0); w = 1. if j == i else float(np.clip((t-d["t"][i])/(d["t"][j]-d["t"][i]), 0, 1)); C[n].set_offsets(np.c_[d["x"][i]+w*(d["x"][j]-d["x"][i]), d["y"][i]+w*(d["y"][j]-d["y"][i])])
+        film.add(fig, 12 if t == T[0] else 1)
+        if abs(t-keep) < .28: fig.savefig(film.f+".png", dpi=150)
+    film.add(fig, 30); film.close()
+
+
 def own(case, tool, src, name):                             # videos that the script of the benchmark draws itself
     def go():
         import shutil
@@ -706,7 +721,7 @@ def own(case, tool, src, name):                             # videos that the sc
     return go
 
 
-ALL = {f.__name__: f for f in (duct_flow, cylinder_3d, fatigue_virkler1979, rubber_balloon, drying_banana, crack_wet_gel, reaction_front, radiation_fin, magnet_wire, drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
+ALL = {f.__name__: f for f in (grain_column, duct_flow, cylinder_3d, fatigue_virkler1979, rubber_balloon, drying_banana, crack_wet_gel, reaction_front, radiation_fin, magnet_wire, drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
 ALL.update(crack_kalthoff2000=lambda f=crack_kalthoff2000: (f(), crack_two_tools()))
 ALL.update(melting_wax=lambda f=melting_wax: (f(), melting_two_tools()))
 ALL.update(viscoelastic_cylinder=lambda f=viscoelastic_cylinder: (f(), viscoelastic_drag()))
