@@ -264,7 +264,9 @@ def foam_rising_yazhgur2016():
         A[0].set_ylabel("Height [cm]"); y.plot([], [], color=MUTED, lw=2.2, label="FEniCSx"); y.plot([], [], "o", mfc="white", mec=MUTED, mew=1.6, label="Measured (steady foam)"); y.set_xscale("log"); y.set_xlim(.05, 30); y.set_ylim(0, 30); y.set_xticks([.1, 1, 10], ["0.1", "1", "10"]); y.set_xlabel("Liquid in the foam [%]"); y.legend(loc="upper right"); fig.suptitle(f"Foam forms at the bottom, climbs and drains          {t/60:4.1f} min", x=.01, ha="left", fontsize=12)
         if j == 0: fig.colorbar(im, cax=cb); cb.set_yticks([.001, .01, .1], ["0.1 %", "1 %", "10 %"])
         film.add(fig)
-    film.add(fig, 25); film.close(fig)
+    g = J(f"{W}foam_rising_yazhgur2016/getfem/rise_80_0.3.json")
+    for i, (n, l, c) in enumerate(N): y.plot(100*np.interp(np.linspace(.02, .2, 10), g[n]["zz"], g[n]["growing"]), 100*np.linspace(.02, .2, 10), "x", color=INK, ms=6, mew=1.6, label="GetFEM" if i == 0 else None)
+    y.legend(loc="upper right"); film.add(fig, 35); fig.savefig(film.f+".png", dpi=150); film.close()
 
 
 def crack_kalthoff2000():
@@ -557,6 +559,12 @@ def viscoelastic_drag():
     y.axhline(0, color=ACC, lw=6, alpha=.4); y.set_ylim(-.2, .2); y.set_xlabel("Weissenberg number"); y.set_title("Difference from the published drag [%]"); y.legend(fontsize=9); picture("viscoelastic_cylinder", "drag", fig)
 
 
+def melting_two_tools():
+    f, g = J(f"{R}/benchmarks/melting_wax/fenicsx/results/melt_flow_112_0.5_0.002_1e-14_0.01.json"), J(f"{R}/benchmarks/melting_wax/openfoam/results/flow.json"); M = [(float(q["time"]), 15*float(q["x"]), 15*float(q["y"])) for q in table("melting_wax/data/front_okada1984.csv")]; fig, x = plt.subplots(figsize=(6.2, 5.2), constrained_layout=True)
+    for t, k, c in ((40, "front_40", MAIN), (79, "front_end", "#7B5EA7")): P = np.array([m[1:] for m in M if m[0] == t]); x.plot(P[:, 0], P[:, 1], "o", mfc="white", mec=ACC, mew=1.6, ms=6, label="Measured, Okada 1984" if t == 40 else None); x.plot(15*np.array(f[k]), 15*np.array(f["y"]), color=c, lw=2.2, label=f"FEniCSx, {t*22.5/60:.0f} min"); x.plot(15*np.array(g[k]), 15*np.array(g["y"]), "--", color=INK, lw=1.6, label="OpenFOAM" if t == 40 else None)
+    x.set_xlim(0, 15); x.set_ylim(0, 15); x.set_aspect("equal"); x.set_xlabel("Distance from the hot wall [mm]"); x.set_ylabel("Height [mm]"); x.set_title("Melt front of the wax, two tools and experiment"); x.legend(fontsize=9, loc="lower right"); picture("melting_wax", "two_tools", fig)
+
+
 def bubble_two_tools():                                     # the same bubble in two tools, half each
     from matplotlib.tri import LinearTriInterpolator as LI, Triangulation as Tr
     n = 24; n1, nz = int(1.25*n), 9*n; D = .02609; T0 = np.sqrt(D/9.81); w = f"{W}bubble_bhaga1981/"; m = {q["case"]: float(q["Re"]) for q in table("bubble_bhaga1981/data/bubble.csv")}; fig, ax = plt.subplots(1, 3, figsize=(10.6, 6.6), constrained_layout=True, gridspec_kw=dict(width_ratios=[1, 1, 1.5])); film = Film("bubble_bhaga1981", "two_tools", fps=20); O = {c: list(foam(f"{w}openfoam/tank_{c}_24")) for c in "bd"}; F = {c: np.load(f"{w}fenicsx/fx_{c}_22.npz") for c in "bd"}; g, h = np.meshgrid(np.linspace(1e-4, 1.24, 160), np.linspace(.02, 7.9, 1000)); G = {c: [LI(Tr(*F[c]["x"].T), q)(g, h).filled(1) for q in F[c]["c"]] for c in "bd"}; U_ = dict(b=m["b"]*(266*(1/116)**3)**.25, d=m["d"]*(5.51*(1/116)**3)**.25); R_ = {c: (J(f"{w}openfoam/tank_{c}_24.json"), J(f"{w}fenicsx/fx_{c}_22.json")) for c in "bd"}
@@ -596,6 +604,7 @@ def own(case, tool, src, name):                             # videos that the sc
 
 
 ALL = {f.__name__: f for f in (crack_wet_gel, reaction_front, radiation_fin, magnet_wire, drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
+ALL.update(melting_wax=lambda f=melting_wax: (f(), melting_two_tools()))
 ALL.update(viscoelastic_cylinder=lambda f=viscoelastic_cylinder: (f(), viscoelastic_drag()))
 ALL.update(flag_steady=lambda f=flag_steady: (f(), flag_coupled()))
 ALL.update(cylinder_vortices=lambda: (own("cylinder_vortices", "fenicsx", "cylinder_cylinder", "vortices")(), cylinder_two_tools()), flag_flapping=own("flag_flapping", "fenicsx", "flag_fsi2_neo", "flag"), bubble_hysing2009=own("bubble_hysing2009", "fenicsx", "bubble_bubble", "bubble"), convection_cavity=own("convection_cavity", "fenicsx", "cavity_cavity", "convection"))

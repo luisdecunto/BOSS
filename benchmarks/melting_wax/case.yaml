@@ -13,14 +13,27 @@ runs:
       - python compare.py
     results: ["melt_*.json", compare.json]
     cost: "32k unknowns, 1 min; finest run 126k unknowns, 7 min"
+  openfoam:
+    steps:
+      - {fenicsx: "python make.py exact 320 .01 exact; python make.py flow 56 .002 flow"}
+      - together: [bash run.sh exact, bash run.sh flow]
+      - {fenicsx: "python read.py exact exact && python read.py flow flow"}
+    results: [exact.json, flow.json]
+    cost: "3k cells, 40 000 steps, 6 min; finer run 13k cells, 76 min"
 checks:
   - {quantity: "Melt front without flow", topics: [melting, conduction], tool: fenicsx, compared_with: exact, value: "r('melt_exact_320_0.125_0.004_1e-12_0.01')['front_top']", reference: "r('melt_exact_320_0.125_0.004_1e-12_0.01')['front_exact']", source: "Exact solution (Neumann) for a half space"}
   - {quantity: "Front, strict setting, against the paper", tool: fenicsx, compared_with: published calculation, value: "r('compare')['56_1_0.004_1e-12_0.01']['paper_a_79']", error: true, source: "Zimmerman and Kowalski, Fig. 4 and 5 (read by us)"}
   - {quantity: "Front, loose setting, against the paper", tool: fenicsx, compared_with: published calculation, value: "r('compare')['56_1_0.00875_1e-08_0.01']['paper_b_79']", error: true, source: "Zimmerman and Kowalski, Fig. 4 and 5 (read by us)"}
   - {quantity: "Front against experiment, time 40, finest run", tool: fenicsx, value: "r('compare')['112_0.5_0.002_1e-14_0.01']['experiment_40']", error: true, source: "Okada, points as shown in Fig. 4 of Zimmerman and Kowalski (read by us)"}
   - {quantity: "Front against experiment, time 79, finest run", tool: fenicsx, value: "r('compare')['112_0.5_0.002_1e-14_0.01']['experiment_79']", error: true, source: "Okada, points as shown in Fig. 4 of Zimmerman and Kowalski (read by us)"}
+  - {quantity: "Melt front without flow", topics: [melting, conduction], tool: openfoam, compared_with: exact, value: "r('exact')['front_top']", reference: "r('exact')['front_exact']", source: "Exact solution (Neumann) for a half space"}
+  - {quantity: "Front against experiment, time 40", tool: openfoam, value: "r('flow')['experiment_40']", error: true, source: "Okada, points as shown in Fig. 4 of Zimmerman and Kowalski (read by us)"}
+  - {quantity: "Front against experiment, time 79", tool: openfoam, value: "r('flow')['experiment_79']", error: true, source: "Okada, points as shown in Fig. 4 of Zimmerman and Kowalski (read by us)"}
 notes:
+  - The two tools model melting differently. OpenFOAM keeps a melt fraction in every cell and has no melting band. Its front is within 1 to 2 % of the strict one of FEniCSx, on 3k and on 13k cells. Both melt 7 to 8 % less than the experiment, so the gap is probably not a calculation error.
   - The model needs two numbers that are not physical, the width of the melting band and the drag that stops the flow in the solid. The published result depends on them, and so does ours.
   - "A good fit for the wrong reason: the loose setting (band 0.00875) is closest to the measured front, 3 to 4 % off. But with it 13 % of the solid counts as liquid before the heating starts. Without flow, its front is 7 % ahead of the exact solution. Started a little colder, so that only 0.6 % is liquid, the same setting is 9 % behind the measured front, like the strict one."
   - The strict calculations melt less than the experiment, in ours along the whole front. The paper also finds too little melting, most near the top wall, and names the insulation of the top and bottom walls in the experiment as a possible reason. Two-dimensional.
   - Strict means band 0.004 and drag time 1e-12, loose means 0.00875 and 1e-8, both as in the paper. The finest run uses 0.002 and 1e-14.
+failures:
+  - {tool: openfoam, what: "The melt fraction is changed once per time step, so the steps must be short. With steps four times longer (0.008) the run ended normally, but 65 % instead of 51 % had melted. On 13k cells steps of 0.004 made it crash; 0.001 works."}
