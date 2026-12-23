@@ -1,0 +1,10 @@
+# Experiment 3 of the same paper, Figure 5a (vector graphics, read by us). Volume in the crack: integral of the measured thickness over the circle, middle part filled in with the nearest value.
+# Injected: 10 ml/min until 6 ml.
+t_s,injected_ml,in_crack_ml,R_mm,thickest_mm
+9,1.5,0.187,10.5,0.65
+21,3.5,0.671,13.5,1.84
+33,5.5,1.392,18.5,2.10
+81,6,2.045,22.5,2.09
+105,6,1.969,24.5,1.98
+117,6,1.872,25.5,1.87
+762,6,1.807,25.5,1.39

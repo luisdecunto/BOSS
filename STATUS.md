@@ -7,7 +7,8 @@ All benchmarks, including the long polymer runs (100 min in total). They gave th
 Fresh copy of the repository, all seven environments created from `envs/`, one or more benchmarks run in each: `cavity_resonance` (MFEM), `pores_sangani1982` and `viscoelastic_cylinder` (FEniCSx), `crack_centre` and `plate_vibration_buckling` (code_aster), `sloshing_tank` (OpenFOAM), `soft_contact_friction` (GetFEM), `coupled_heat` (preCICE). All give the stored results.
 Tested on Linux only (x86-64). `boss.py report` was not part of this test.
 
-## In progress (22 December 2026)
+## In progress (23 December 2026)
+- `crack_injected`: new and complete (oil injected into gelatin). Open question for the authors of the paper: two thirds of the injected oil does not show in the measured thickness.
 - `bubble_bhaga1981`: the bubble in FEniCSx slows down and dissolves (63 % left in liquid d), which explains the low speed. A stronger mobility delays this but does not stop it (77 to 82 % left). A conservative Allen-Cahn equation is being tested. The stored results are still the old ones. Aphros needs a 3D quarter of the bubble: with the real gas it blows up, with a gas 100 times thinner and lighter than the liquid it runs, about 10 s per step on 115k cells.
 - Automatic rerun on GitHub (`.github/workflows/rerun.yml`): the quick set passes, 107 of 107 numbers are the stored ones. The very first run failed in the solids part; the second passed without a fix. Cause unknown; the installer now tries again and reports.
 - Clean install: fresh clone, empty home, all environments created as in the README, then every benchmark run again and compared with `boss.py same`. Found so far: the OpenFOAM environment had no Python of its own (fixed).

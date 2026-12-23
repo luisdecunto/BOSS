@@ -1,0 +1,35 @@
+title: Oil injected into gelatin opens a crack
+area: Fluid and structure together
+fields: [solids, flow]
+topics: [fracture, crack driven by liquid, soft matter, elasticity]
+about: Thick oil is pumped into a block of gelatin and opens a disc-shaped crack. The oil flows through the thin gap, the gel bends away, and the edge of the crack moves on when the load on it reaches the toughness of the gel. After the pump stops, the crack grows until it is in balance.
+compared_with: exact
+references: [sneddon1946, savitski2002, tanikella2023]
+runs:
+  fenicsx: {steps: [python solid_fx.py 32, python run_all.py], results: [injected.json], cost: "26k unknowns for the solid, 15 s in all"}
+  getfem: {steps: [python solid_gf.py 8, python run_all.py], results: [injected.json], cost: "17k unknowns for the solid, 15 s in all"}
+checks:
+  - {quantity: "Opening under uniform pressure, largest error", tool: fenicsx, value: "r('injected')['opening_error']", error: true, source: "Sneddon 1946"}
+  - {quantity: "Stress intensity under uniform pressure", tool: fenicsx, value: "r('injected')['intensity']", reference: "r('injected')['intensity_exact']", source: "Sneddon 1946"}
+  - {quantity: "Growth with very thin liquid, radius", tool: fenicsx, value: "r('injected')['thin']", reference: "r('injected')['thin_exact']", source: "Exact limit without viscosity"}
+  - {quantity: "Growth with very thick liquid, radius", tool: fenicsx, value: "r('injected')['thick']", reference: "r('injected')['thick_exact']", source: "Savitski and Detournay 2002, limit without toughness"}
+  - {quantity: "Gelatin, measured volume: final radius, mm", tool: fenicsx, value: "r('injected')['real_volume']['end']", reference: [25.5, 27.9], compared_with: experiment, source: "Tanikella et al. 2023, Figures 5a and 4a (two values, read by us)"}
+  - {quantity: "Gelatin, measured volume: final thickness, mm", tool: fenicsx, value: "r('injected')['real_volume']['thick']", reference: "r('injected')['real_volume']['thick_measured']", compared_with: experiment, source: "Tanikella et al. 2023, Figure 5a (read by us)"}
+  - {quantity: "Gelatin, measured volume: radius after 5 s, mean error", tool: fenicsx, value: "r('injected')['real_volume']['mean_error']", error: true, compared_with: experiment, source: "Tanikella et al. 2023, Figure 4a (read by us)"}
+  - {quantity: "Gelatin, injected volume: final radius of 11 cracks, mean error", tool: fenicsx, value: "r('injected')['end_error_injected']", error: true, compared_with: experiment, source: "Tanikella et al. 2023, Figure 4a (read by us)"}
+  - {quantity: "Opening under uniform pressure, largest error", tool: getfem, value: "r('injected')['opening_error']", error: true, source: "Sneddon 1946"}
+  - {quantity: "Stress intensity under uniform pressure", tool: getfem, value: "r('injected')['intensity']", reference: "r('injected')['intensity_exact']", source: "Sneddon 1946"}
+  - {quantity: "Growth with very thin liquid, radius", tool: getfem, value: "r('injected')['thin']", reference: "r('injected')['thin_exact']", source: "Exact limit without viscosity"}
+  - {quantity: "Growth with very thick liquid, radius", tool: getfem, value: "r('injected')['thick']", reference: "r('injected')['thick_exact']", source: "Savitski and Detournay 2002, limit without toughness"}
+  - {quantity: "Gelatin, measured volume: final radius, mm", tool: getfem, value: "r('injected')['real_volume']['end']", reference: [25.5, 27.9], compared_with: experiment, source: "Tanikella et al. 2023, Figures 5a and 4a (two values, read by us)"}
+  - {quantity: "Gelatin, measured volume: final thickness, mm", tool: getfem, value: "r('injected')['real_volume']['thick']", reference: "r('injected')['real_volume']['thick_measured']", compared_with: experiment, source: "Tanikella et al. 2023, Figure 5a (read by us)"}
+  - {quantity: "Gelatin, measured volume: radius after 5 s, mean error", tool: getfem, value: "r('injected')['real_volume']['mean_error']", error: true, compared_with: experiment, source: "Tanikella et al. 2023, Figure 4a (read by us)"}
+  - {quantity: "Gelatin, injected volume: final radius of 11 cracks, mean error", tool: getfem, value: "r('injected')['end_error_injected']", error: true, compared_with: experiment, source: "Tanikella et al. 2023, Figure 4a (read by us)"}
+failures:
+  - {tool: getfem, what: "On the graded rectangular grid used for FEniCSx, GetFEM merges points in the long thin cells at the tip. The opening was then 1.5 % to 150 % wrong, without a warning. With triangles of good shape it is right."}
+notes:
+  - With the injected volume every crack comes out too large, during the injection up to twice the radius. The measured thickness shows why. In experiment 3 the crack holds 1.8 to 2 ml of oil, but 6 ml were injected. The paper reports the difference from theory (a factor of 0.28 instead of 0.7) but not the missing volume. We do not know where the oil is.
+  - With the measured volume and the fracture energy from the literature (1 J/m2) nothing is fitted. A fit of the fracture energy to the final radii (6.3 J/m2) would hide the missing oil, and would give a crack 3.8 mm thick instead of the measured 1.4 mm.
+  - The two figures of the paper differ by up to 10 % in the radius of the same crack.
+  - The solid comes from FEniCSx or GetFEM. The flow in the gap and the motion of the edge are solved by the same script for both (inject.py).
+  - The thick limit is reached with a small toughness left (0.38 in the units of the paper), because the formula needs exactly zero.
