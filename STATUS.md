@@ -15,7 +15,7 @@ Tested on Linux only (x86-64). `boss.py report` was not part of this test.
 - `crack_injected`: new and complete (oil injected into gelatin). Open question for the authors of the paper: two thirds of the injected oil does not show in the measured thickness.
 - Automatic rerun on GitHub (`.github/workflows/rerun.yml`): the quick set passes, 107 of 107 numbers are the stored ones. Some runs failed at random: on machines with a special network card, MPI in FEniCSx stops at the start. `boss.py` now allows plain network only (UCX_TLS). The benchmarks hit by this have to run again.
 - Clean install: fresh clone, empty home, all environments created as in the README, then every benchmark run again and compared with `boss.py same`. Found so far: the OpenFOAM environment had no Python of its own (fixed).
-- `channel_moser1999`: our direct simulation has 4 % too little friction, and so does a coarser one. Solving each step more exactly does not change it (4.5 %). A box twice as wide neither (3.6 %). A box twice as long neither (4.3 %). A time step three times shorter helps (2.7 %). Last run: the fine grid with the short time step (`dns_best`).
+- `channel_moser1999`: closed. Our direct simulation has 2.7 to 4.5 % too little friction in all seven runs. Grid, time step, solver accuracy and box size are not the reason. An earlier line here said that a shorter time step helps; with the fine grid it does not (3.7 %), and the difference was within the uncertainty. Left to test: other schemes, longer averaging.
 
 ## Open
 - Logo: gas, mesh, crack, heat, in `logo/`; not checked against existing trademarks yet.
