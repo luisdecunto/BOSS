@@ -470,8 +470,8 @@ def thread_anna2001():
         x = ax[3]; x.clear()
         for k, n, tc, a, r0, col in Q:
             c = C[k]; u, m = np.array(c["t"]), np.array(c["mid"])/c["D1"]; q = (u >= 0) & (u <= max(t, 0)); x.semilogy(u[q], m[q], color=col, lw=2.2, label=n+", computed"); f = {"oil": "oil", "sm1": "SM-1", "sm2": "SM-2"}[k]; p = np.array([(float(l[1]), float(l[2])) for l in M if l[0] == f]); x.semilogy(*p.T, "o", color=col, mfc="none", ms=6, mew=1.5, label=n+", measured") if len(p) else None
-        x.set_xlim(0, end*1.03); x.set_ylim(.008, 1.3); x.set_xlabel("Time after the plates stop / capillary time"); x.set_title("Diameter in the middle / diameter at the stop", fontsize=11.5); x.legend(fontsize=9, loc="upper right"); film.add(fig)
-        if t <= 8 < t*1.06 and t > 0: fig.savefig(film.f+".png", dpi=150)
+        x.set_xlim(0, max(32, t*1.06)); x.set_ylim(.004, 1.3); x.set_xlabel("Time after the plates stop / capillary time"); x.set_title("Diameter in the middle / diameter at the stop", fontsize=11.5); x.legend(fontsize=9, loc="upper right"); film.add(fig)
+        if t <= 16 < t*1.072 and t > 0: fig.savefig(film.f+".png", dpi=150)
     film.add(fig, 18); film.close()
 
 
