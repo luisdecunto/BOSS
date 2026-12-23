@@ -8,6 +8,9 @@ How far can free simulation tools be pushed before they fail? This repository ru
 
 **All pictures and videos: [gallery](media/README.md).** **Report: [`report/report.pdf`](report/report.pdf)**. It is built from the stored results, so the tables always match the data.
 
+## First finding: a broken package
+OpenFOAM 2412 from conda-forge (build h946d6a9_1) gives wrong results in 3D without any warning. Slow flow through a square duct needs 23 % too much pressure. The cause is two compiler options, `-O2 -ftree-vectorize`; the same source code compiled without vectorization is right. We noticed it because a benchmark did not reach its published value. With the repair, our turbulent channel went from 4.3 % too little friction to 0.1 %. See [`duct_flow`](benchmarks/duct_flow/case.yaml) and check your own installation in 15 seconds with [`reproduce.sh`](benchmarks/duct_flow/reproduce.sh).
+
 ## Which physics is covered
 <img src="media/venn.png" width="620" alt="Venn diagram of the benchmarks in flow, solids, heat and electromagnetics">
 

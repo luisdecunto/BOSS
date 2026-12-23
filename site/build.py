@@ -43,6 +43,8 @@ def cases():
 def guess():                                                 # two cross-sections of a square duct for the start of the story, speed / mean speed x 100
     F = {k: np.load(f"{R}/work/duct_flow/openfoam/fields_{k}.npz")["u"] for k in ("delivered", "repaired")}; m = F["repaired"].shape[2]; Q = {k: json.load(open(f"{R}/benchmarks/duct_flow/openfoam/results/duct_{k}.json")) for k in F}
     dump(dict(n=20, frames=1, drop={k: round(100*(q["drop"]/q["drop_exact"]-1), None if k == "delivered" else 1) for k, q in Q.items()}, **{k: np.round(100*f[:, :, 30]).astype(int).ravel().tolist() for k, f in F.items()}), "guess.json")
+def finding():                                               # turbulent channel before and after the repair of OpenFOAM
+    r = f"{R}/benchmarks/channel_moser1999/"; o, n = (json.load(open(r+f"openfoam/results/{f}.json"))["dns"] for f in ("channel_delivered", "channel")); M = np.loadtxt(r+"data/chan180.means"); i = np.unique(np.geomspace(5, len(M)-1, 22).astype(int)); q = lambda v: [float(f"{x:.4g}") for x in v]; y = np.array(n["y"])*178.12; k = y >= 1; assert np.allclose(o["y"], n["y"], atol=1e-4); dump(dict(y=q(y[k]), delivered=q(np.array(o["u"])[k]), repaired=q(np.array(n["u"])[k]), py=q(M[i, 1]), pu=q(M[i, 2])), "finding.json")
 def clips():
     P = []
     for f in sorted(glob.glob(R+"/benchmarks/*/media/*.png")):
@@ -126,4 +128,4 @@ def raft(s=9):
 
 
 if __name__ == "__main__":
-    for p in sys.argv[1:] or "cases wall clips guess dam vortices bars balloon crack raft".split(): globals()[p]()
+    for p in sys.argv[1:] or "cases wall clips guess finding dam vortices bars balloon crack raft".split(): globals()[p]()

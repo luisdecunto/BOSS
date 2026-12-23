@@ -99,6 +99,13 @@
 <div class="chart" id="swarm"></div>
 <div class="info" id="minfo"></div></section>
 
+<section class="s" id="finding"><div class="head"><h2>Our first find: the broken pipe was real</h2><div>
+<p>Remember the two pictures at the start? A miss is more than a bad mark. This one led to a defect that anybody who downloads the same package gets, without knowing it.</p>
+<div class="row"><a class="go" href="https://github.com/luisdecunto/BOSS/blob/main/benchmarks/duct_flow/reproduce.sh" target="_blank" rel="noopener">Test your own OpenFOAM</a><a class="go line" href="#duct-flow">The full case</a></div></div></div>
+<div id="fbody"><div><div class="chart" id="fchart"></div><p class="sm">Turbulent flow between two plates. Rings: published (Moser et al. 1999). Orange: the package as downloaded. Blue: repaired.</p></div>
+<div><h3>The clue</h3><p>Our flow around a cylinder in 3D did not reach the published value. Finer cells made it worse, not better.</p><h3>The cause</h3><p>One friction formula in the OpenFOAM 2412 package of conda-forge. The source code is not the problem as such: with two options of the compiler it comes out wrong, without them right.</p></div>
+<div><h3>What it changed</h3><div class="nums"><div><span class="num a">4.3 %</span><span class="sm">friction missing before</span></div><div><span class="num">0.1 %</span><span class="sm">off after the repair</span></div></div><p>For seven runs we had searched our own work for this difference. A fresh computer at GitHub shows the same defect.</p></div></div></section>
+
 <section class="s" id="choose"><div class="head"><h2>The goal: know before you choose</h2><div>
 <p>What do you want to simulate? Pick a topic and see what each tool has proved so far. In the end this should be an open toolbox, where you, or an AI agent, find the tool that fits the problem. The part that chooses for you does not exist yet.</p></div></div>
 <div class="tabs" id="topics"></div><div id="proof"></div></section>

@@ -10,7 +10,7 @@ Draft, 23 December 2026: 50 benchmarks, all but the two turbulence cases in two 
 ## A defect in our OpenFOAM installation, found on 23 December
 OpenFOAM 2412 from conda-forge (build h946d6a9_1) gets one part of the friction term wrong in 3D and on wedge-shaped grids. In a plain square duct the pressure drop is 23 % too high (`duct_flow`). The cause is the compiler options `-O2 -ftree-vectorize` with GCC 13.3. The same source file, compiled without vectorization, is right (`lib/openfoam_repair`). A test on the grids of all our cases gives:
 - **Not affected:** all flat 2D cases and `paste_pipe`.
-- **Affected:** `bubble_bhaga1981` and `channel_moser1999`. All six bubbles have been repeated with the repair. They change by at most 2.6 % of the measured speed, and the slow one stays slow. The direct simulation of the channel is being repeated; **its stored numbers still come from the defective installation**, and so do those of the LES.
+- **Affected:** `bubble_bhaga1981` and `channel_moser1999`. All six bubbles have been repeated with the repair. They change by at most 2.6 % of the measured speed, and the slow one stays slow. The direct simulation of the channel changes a lot: its friction was 4.3 % too low for no known reason and is now 0.1 % off (uncertainty 0.9 %). The run with the short time step and the LES are being repeated; **their stored numbers still come from the defective installation**.
 
 ## Known differences without an explanation
 - `reaction_front`: with the flow, the measured fronts are about half as fast relative to the liquid as calculated.
@@ -24,6 +24,6 @@ OpenFOAM 2412 from conda-forge (build h946d6a9_1) gets one part of the friction 
 
 ## Next
 - Grains, the last topic without a benchmark.
-- `channel_moser1999` with the repaired OpenFOAM, LES as well.
+- `channel_moser1999`: LES and short time step with the repaired OpenFOAM.
 - More comparisons with experiments: grains, microwave heating.
 - The logo has not been checked against existing trademarks.
