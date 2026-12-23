@@ -11,7 +11,7 @@ Draft, 23 December 2026: 47 benchmarks, all but the two turbulence cases in two 
 - `channel_moser1999`: our direct simulation has 2.7 to 4.5 % too little friction in all seven runs. Grid, time step, solver accuracy and box size are not the reason. Other schemes and longer averaging are not tested.
 - `reaction_front`: with the flow, the measured fronts are about half as fast relative to the liquid as calculated.
 - `crack_injected`: the volume that we get from the published thickness profile is smaller than the injected volume. We may have misread the data; the authors have not been asked yet.
-- `bubble_bhaga1981`: the bubble in the thinnest liquid is about 9 % too slow.
+- `bubble_bhaga1981`: the bubble in the thinnest liquid is 15 % too slow, 14 % with a finer mesh.
 - `thread_anna2001`: the polymer threads break too early.
 
 - `rubber_balloon`: the sheet behaves as if it were about 10 % wider than stated in the paper.
