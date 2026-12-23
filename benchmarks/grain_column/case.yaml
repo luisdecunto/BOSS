@@ -24,7 +24,7 @@ checks:
 failures:
   - {tool: chrono, what: "First set-up: the floor was one block, 600 grains long. The collision search is not exact enough for that. Grains sank in a little and were thrown out, some fell through, and the heap ran only two thirds of the way. A floor of short blocks cures it. The solver also has to start fresh in every step (no warm start); otherwise the grains gain energy from nothing."}
 notes:
-  - "The heaps stop 7 to 19 % short of the published law, in both tools. The number of grains matters: measured in half widths, the middle column runs 3.5 with 300 grains, 5.1 with 1000 and 6.2 with 4000 (LAMMPS). So 4000 grains may still be too few. A run with 8000 is under way."
+  - "The heaps stop 7 to 19 % short of the published law, in both tools. The number of grains matters: measured in half widths, the middle column runs 3.5 with 300 grains, 5.1 with 1000 and 6.2 with 4000 (LAMMPS). The low column runs 2.07 with 4000 grains and 2.34 with 8000 (paper 2.52). So too few grains explain a good part of the gap. The other two columns are being repeated with 8000 grains."
   - LAMMPS treats the grains as stiff springs, Chrono as hard bodies like the paper. The two methods share no code, and their heaps differ by 1 to 5 % in length.
   - The distance is measured to the last grain that still touches the heap. Two LAMMPS runs with other random grains differ by 1 to 5 %.
   - Set-up as in the paper. Friction 1 between the grains, half of the speed lost in a collision, column filled to 81 to 82 %.
