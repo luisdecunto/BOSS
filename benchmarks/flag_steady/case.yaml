@@ -2,12 +2,13 @@ title: Flexible flag in a slow flow (FSI1)
 area: Fluid and structure together
 fields: [solids, flow]
 topics: [laminar flow, elasticity]
-about: An elastic beam behind a cylinder bends in a steady flow. Fluid, structure and moving mesh are solved in one system.
+about: An elastic beam behind a cylinder bends in a steady flow. FEniCSx and GetFEM each solve fluid, structure and moving mesh in one system. With preCICE the work is shared. FEniCSx calculates the liquid, GetFEM the beam, and they exchange forces and movement until both fit.
 compared_with: published calculation
 references: [turek2006, featflow]
 runs:
   fenicsx: {steps: [python flag.py fsi1 0.008 1000 3 fsi1_coarse], results: [flag_fsi1_coarse.json], cost: "35k unknowns, 8 s, 0.4 GB"}
   getfem: {steps: [python flag.py .005], results: [flag.json], cost: "52k unknowns, 48 s, 0.4 GB"}
+  precice: {steps: [{fenicsx: python mesh.py .004 .003}, {together: [{coupling_fenicsx: python liquid_fenicsx.py}, {coupling_getfem: python beam_getfem.py}]}], results: [liquid.json, beam.json], cost: "39k + 6k unknowns, 6 rounds, 50 s"}
 checks:
   - {quantity: "Tip displacement along the flow, m", tool: fenicsx, value: "r('flag_fsi1_coarse')['ux']['value']", reference: 2.2705e-5, source: "FeatFlow benchmark page, finest level"}
   - {quantity: "Tip displacement across the flow, m", tool: fenicsx, value: "r('flag_fsi1_coarse')['uy']['value']", reference: 8.2088e-4, source: "FeatFlow benchmark page, finest level"}
@@ -17,3 +18,10 @@ checks:
   - {quantity: "Tip displacement across the flow, m", tool: getfem, value: "r('flag')['uy']", reference: 8.2088e-4, source: "FeatFlow benchmark page, finest level"}
   - {quantity: "Drag, N/m", tool: getfem, value: "r('flag')['drag']", reference: 14.294, source: "FeatFlow benchmark page, finest level"}
   - {quantity: "Lift, N/m", tool: getfem, value: "r('flag')['lift']", reference: 0.76375, source: "FeatFlow benchmark page, finest level"}
+  - {quantity: "Tip displacement along the flow, m", tool: precice, value: "r('beam')['ux']", reference: 2.2705e-5, source: "FeatFlow benchmark page, finest level"}
+  - {quantity: "Tip displacement across the flow, m", tool: precice, value: "r('beam')['uy']", reference: 8.2088e-4, source: "FeatFlow benchmark page, finest level"}
+  - {quantity: "Drag, N/m", tool: precice, value: "r('liquid')['drag']", reference: 14.294, source: "FeatFlow benchmark page, finest level"}
+  - {quantity: "Lift, N/m", tool: precice, value: "r('liquid')['lift']", reference: 0.76375, source: "FeatFlow benchmark page, finest level"}
+notes:
+  - In the coupled version the two meshes do not match at the beam. The forces are passed on so that their sum stays the same; it does to 13 digits.
+  - The exchange settles in 6 rounds because the flow is steady and slow. A light beam that swings in a dense liquid is much harder to couple; not tested with preCICE.

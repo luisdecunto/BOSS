@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<precice-configuration>
+  <log><sink filter="%Severity% > warning"/></log>
+  <data:vector name="Force"/> <data:vector name="Movement"/>
+  <mesh name="Liquid-Mesh" dimensions="2"> <use-data name="Force"/> <use-data name="Movement"/> </mesh>
+  <mesh name="Beam-Mesh" dimensions="2"> <use-data name="Force"/> <use-data name="Movement"/> </mesh>
+  <participant name="Liquid"> <provide-mesh name="Liquid-Mesh"/> <receive-mesh name="Beam-Mesh" from="Beam"/>
+    <write-data name="Force" mesh="Liquid-Mesh"/> <read-data name="Movement" mesh="Liquid-Mesh"/>
+    <mapping:rbf-global-direct direction="write" from="Liquid-Mesh" to="Beam-Mesh" constraint="conservative"> <basis-function:thin-plate-splines/> </mapping:rbf-global-direct>
+    <mapping:rbf-global-direct direction="read" from="Beam-Mesh" to="Liquid-Mesh" constraint="consistent"> <basis-function:thin-plate-splines/> </mapping:rbf-global-direct> </participant>
+  <participant name="Beam"> <provide-mesh name="Beam-Mesh"/> <read-data name="Force" mesh="Beam-Mesh"/> <write-data name="Movement" mesh="Beam-Mesh"/> </participant>
+  <m2n:sockets acceptor="Liquid" connector="Beam" exchange-directory="."/>
+  <coupling-scheme:serial-implicit> <participants first="Liquid" second="Beam"/> <max-time value="1.0"/> <time-window-size value="1.0"/> <max-iterations value="60"/>
+    <exchange data="Force" mesh="Beam-Mesh" from="Liquid" to="Beam"/> <exchange data="Movement" mesh="Beam-Mesh" from="Beam" to="Liquid"/>
+    <relative-convergence-measure data="Movement" mesh="Beam-Mesh" limit="1e-7"/> <relative-convergence-measure data="Force" mesh="Beam-Mesh" limit="1e-7"/>
+    <acceleration:IQN-ILS> <data name="Movement" mesh="Beam-Mesh"/> <initial-relaxation value="0.5"/> <max-used-iterations value="30"/> <time-windows-reused value="0"/> <filter type="QR2" limit="1e-3"/> </acceleration:IQN-ILS>
+  </coupling-scheme:serial-implicit>
+</precice-configuration>

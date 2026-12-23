@@ -8,9 +8,10 @@ Fresh copy of the repository, all seven environments created from `envs/`, one o
 Tested on Linux only (x86-64). `boss.py report` was not part of this test.
 
 ## In progress (23 December 2026)
-- `cylinder_vortices`: second tool OpenFOAM done with 22k cells (lift 3 % low). Half the time step on this and on a finer grid is running, to see whether the rest goes away.
-- `reaction_front`: new and complete. Exact limits within 0.2 %, FEniCSx and MFEM the same to 0.001 %. Against the flow within 6 % of the measurements in the two wider tubes, 15 % in the thinnest; with the flow the measured fronts are only half as fast relative to the liquid, not explained. Not run on GitHub yet.
-- `radiation_fin`: new and complete, both tools within 0.06 %; not run on GitHub yet.
+- `cylinder_vortices`: second tool OpenFOAM done with 22k cells (lift 3 % low; GitHub gives the same). Half the time step on this and on a finer grid is running, to see whether the rest goes away.
+- `flag_steady`: now also coupled with preCICE (FEniCSx liquid, GetFEM beam), within 1.1 % of the published values. Not run on GitHub yet.
+- `reaction_front`: new and complete. Exact limits within 0.2 %, FEniCSx and MFEM the same to 0.001 %. Against the flow within 6 % of the measurements in the two wider tubes, 15 % in the thinnest; with the flow the measured fronts are only half as fast relative to the liquid, not explained. GitHub: 19 of 19 numbers the same, together with `radiation_fin`.
+- `radiation_fin`: new and complete, both tools within 0.06 %.
 - `drying_slice` and `magnet_wire` on GitHub: 22 of 22 numbers are the stored ones.
 - `magnet_wire`: new and complete, both tools within 0.06 %.
 - `drying_slice`: new and complete, both tools within 0.1 %.
