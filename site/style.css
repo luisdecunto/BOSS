@@ -101,3 +101,6 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.35em 1.1em}dt{colo
 @media(max-aspect-ratio:1/1){#four button{gap:.45em}#four h3{font-size:19px}.plate{padding:7px;margin-bottom:.35em}}
 @media(max-aspect-ratio:1/1) and (max-height:660px){#four{gap:10px 12px}#four h3{font-size:16px}#four .pic{aspect-ratio:1.9}}
 @media(max-height:560px) and (min-aspect-ratio:1/1){#four{align-content:start}#four button{height:auto;gap:.35em}#four h3{font-size:15px}#four .pic{aspect-ratio:1.8}}
+.lammps{--bg:#3c9a9b;--fg:#0c2730;--hi:#fff}.chrono{--bg:#ffb347;--fg:#0c2730;--hi:#c93f12}.lammps .plate .mark{--hi:#3c9a9b}.chrono .plate .mark{--hi:#c93f12}.marks .lammps,.marks .chrono{--fg:#0c2730}.marks .chrono{--hi:#c93f12}.mark .roll{animation:roll 3s ease-in-out infinite alternate;transform-origin:94px 65px}@keyframes roll{from{transform:none}to{transform:translateX(8px) rotate(60deg)}}
+@media(min-aspect-ratio:1/1){#mosaic{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-aspect-ratio:1/1){#mosaic{gap:8px;grid-template-rows:repeat(5,minmax(0,1fr))}#mosaic .tile b{font-size:19px}#mosaic .tile span{font-size:12.5px;line-height:1.2}}

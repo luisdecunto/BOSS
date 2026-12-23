@@ -1,0 +1,31 @@
+title: Column of grains that collapses
+area: Grains
+fields: [flow]
+topics: [grains]
+about: A column of 4000 round grains stands between two walls. The walls vanish, and the grains fall and run along the floor. How far do they get, and how high is the heap that stays? Every grain is calculated on its own, in 2D, for three columns from low to slender.
+compared_with: published calculation
+references: [staron2005]
+runs:
+  lammps: {steps: [bash all.sh, python average.py], results: [grains.json], cost: "4000 grains, 6 runs of 10 to 20 min"}
+  chrono: {steps: [bash all.sh, python average.py], results: [grains.json], cost: "4000 grains, 3 runs of 1.5 to 2 h"}
+checks:
+  - {quantity: "Distance the heap runs / half width, column 1 : 1", tool: lammps, value: "r('grains')['1']['spread']", reference: "r('grains')['1']['spread_paper']", source: "Staron and Hinch 2005, law through their calculations"}
+  - {quantity: "Distance the heap runs / half width, column 3 : 1", tool: lammps, value: "r('grains')['3']['spread']", reference: "r('grains')['3']['spread_paper']", source: "Staron and Hinch 2005, law through their calculations"}
+  - {quantity: "Distance the heap runs / half width, column 6 : 1", tool: lammps, value: "r('grains')['6']['spread']", reference: "r('grains')['6']['spread_paper']", source: "Staron and Hinch 2005, law through their calculations"}
+  - {quantity: "Height of the heap / half width, column 1 : 1", tool: lammps, value: "r('grains')['1']['height']", reference: "r('grains')['1']['height_paper']", source: "Staron and Hinch 2005, law through their calculations"}
+  - {quantity: "Height of the heap / half width, column 3 : 1", tool: lammps, value: "r('grains')['3']['height']", reference: "r('grains')['3']['height_paper']", source: "Staron and Hinch 2005, law through their calculations"}
+  - {quantity: "Height of the heap / half width, column 6 : 1", tool: lammps, value: "r('grains')['6']['height']", reference: "r('grains')['6']['height_paper']", source: "Staron and Hinch 2005, law through their calculations"}
+  - {quantity: "Distance the heap runs / half width, column 1 : 1", tool: chrono, value: "r('grains')['1']['spread']", reference: "r('grains')['1']['spread_paper']", source: "Staron and Hinch 2005, law through their calculations"}
+  - {quantity: "Distance the heap runs / half width, column 3 : 1", tool: chrono, value: "r('grains')['3']['spread']", reference: "r('grains')['3']['spread_paper']", source: "Staron and Hinch 2005, law through their calculations"}
+  - {quantity: "Distance the heap runs / half width, column 6 : 1", tool: chrono, value: "r('grains')['6']['spread']", reference: "r('grains')['6']['spread_paper']", source: "Staron and Hinch 2005, law through their calculations"}
+  - {quantity: "Height of the heap / half width, column 1 : 1", tool: chrono, value: "r('grains')['1']['height']", reference: "r('grains')['1']['height_paper']", source: "Staron and Hinch 2005, law through their calculations"}
+  - {quantity: "Height of the heap / half width, column 3 : 1", tool: chrono, value: "r('grains')['3']['height']", reference: "r('grains')['3']['height_paper']", source: "Staron and Hinch 2005, law through their calculations"}
+  - {quantity: "Height of the heap / half width, column 6 : 1", tool: chrono, value: "r('grains')['6']['height']", reference: "r('grains')['6']['height_paper']", source: "Staron and Hinch 2005, law through their calculations"}
+failures:
+  - {tool: chrono, what: "First set-up: the floor was one block, 600 grains long. The collision search is not exact enough for that. Grains sank in a little and were thrown out, some fell through, and the heap ran only two thirds of the way. A floor of short blocks cures it. The solver also has to start fresh in every step (no warm start); otherwise the grains gain energy from nothing."}
+notes:
+  - "The heaps stop 7 to 19 % short of the published law, in both tools. The number of grains matters: measured in half widths, the middle column runs 3.5 with 300 grains, 5.1 with 1000 and 6.2 with 4000 (LAMMPS). So 4000 grains may still be too few. A run with 8000 is under way."
+  - LAMMPS treats the grains as stiff springs, Chrono as hard bodies like the paper. The two methods share no code, and their heaps differ by 1 to 5 % in length.
+  - The distance is measured to the last grain that still touches the heap. Two LAMMPS runs with other random grains differ by 1 to 5 %.
+  - Set-up as in the paper. Friction 1 between the grains, half of the speed lost in a collision, column filled to 81 to 82 %.
+  - Discs in 2D roll more easily than sand. This compares calculations with each other, not with real sand.

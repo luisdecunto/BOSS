@@ -36,7 +36,8 @@ jobs:
             "bubbles": "bubble_bhaga1981 bubble_hysing2009 bubble_raft dambreak_martin1952/fenicsx",
             "flow, slow": "convection_cavity/openfoam cylinder_3d cylinder_vortices/openfoam flag_flapping paste_pipe step_driver1985",
             "foam, wax, threads, blast": "blast_sedov drying_slice/code_aster foam_rising_yazhgur2016 melting_wax thread_anna2001",
-            "turbulence": "channel_moser1999"}
+            "turbulence": "channel_moser1999",
+            "grains": "grain_column"}
           assert re.fullmatch(r"[\w /.-]+", what), "only names of benchmarks, please"
           g = quick if what == "quick" else {**quick, **slow} if what == "everything" else {"chosen": what}
           changed = subprocess.run(["git", "diff", "--name-only", "HEAD~1"], capture_output=True, text=True).stdout.split()

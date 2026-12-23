@@ -24,6 +24,5 @@ OpenFOAM 2412 from conda-forge (build h946d6a9_1) gets one part of the friction 
 
 ## Next
 - **Refinement:** `python boss.py refine` repeats a benchmark on a coarser grid (`benchmarks/grids.yaml`), `refine --finer` on a finer one (`grids_finer.yaml`), and stores how far every number moves (`grid.json`). The slow ones run on GitHub (`.github/workflows/grids.yml`, list in `.github/grids.txt`, results on the branch `grid-results`, taken over with `boss.py merge`). Mostly only the cells change, not the time steps. No other grid for `channel_moser1999` and the FEniCSx version of `dambreak_martin1952`.
-- Grains, the last topic without a benchmark.
-- More comparisons with experiments: grains, microwave heating.
+- More comparisons with experiments: sand, microwave heating.
 - The logo has not been checked against existing trademarks.
