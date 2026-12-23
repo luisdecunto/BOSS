@@ -99,3 +99,4 @@ flag_flapping/getfem: {grid: 'cells 1.4 times larger', swap: {'flag.py .005 .005
 melting_wax/fenicsx: {grid: '1.4 times larger cells and steps', swap: {'exact 320 .125': 'exact 230 0.18', 'flow 56 1': 'flow 40 1.4', 'flow 112 .5': 'flow 80 0.7', 'exact_320_0.125_': 'exact_230_0.18_', '[''56_1_': '[''40_1.4_', '[''112_0.5_': '[''80_0.7_'}}
 melting_wax/openfoam: {grid: '1.4 times larger cells and steps', swap: {'exact 320 .01': 'exact 230 .014', 'flow 56 .002': 'flow 40 .0028'}}
 thread_anna2001/fenicsx: {grid: '1.4 times fewer cells', swap: {'anna_oil 100 5': 'anna_oil 70 4', 'anna_sm1 240 5': 'anna_sm1 170 4', 'anna_sm2 240 5': 'anna_sm2 170 4'}}
+grain_column/lammps: {grid: 'half the grains', stored: true, swap: {'grains_8000': 'grains_4000'}}
