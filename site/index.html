@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>BOSS benchmarks</title>
-<meta name="claude:search" content="Interactive story and explorer for a set of physics benchmarks run in free simulation tools such as FEniCSx, OpenFOAM and GetFEM. It opens with why simulations and open tools matter, then one example in which two tools disagree and the visitor picks one, what BOSS does, a tile for each of the seven tools with its website, one of four cases with its result and verdict, all results with their misses, and a finder that shows what each tool has proved per topic. On a phone, details open in a sheet pulled up from below. Every benchmark has its own slide with moving fields, 3D bodies and charts. White, petrol and orange.">
+<meta name="claude:search" content="Interactive story and explorer for a set of physics benchmarks run in free simulation tools such as FEniCSx, OpenFOAM and GetFEM. It opens with why simulations and open tools matter, then one example in which two tools agree and the visitor says whether they are right, what BOSS does, a tile for each of the seven tools with its website, one of four cases with its result and verdict, all results with their misses, and a finder that shows what each tool has proved per topic. On a phone, details open in a sheet pulled up from below. Every benchmark has its own slide with moving fields, 3D bodies and charts. White, petrol and orange.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Outfit:wght@300;400&display=swap">
@@ -25,11 +25,13 @@
 <div class="row story"><a class="go" href="#duel">But are they right?</a></div>
 <p class="sm deep">The picture is a result: four metal bars, 23 mm long, hit a rigid wall. Colour shows how much the metal has been deformed. Commercial programs do such work too. They are often expensive, and nobody outside can look into them. Open programs can be read, checked and improved by everybody.</p></div></section>
 
-<section class="s" id="duel"><div class="head"><h2 id="dhead">Who is right?</h2><div><p id="dtext">Two open tools, one question: 50 bubbles rise in soapy water. Tap the one you believe.</p>
-<div class="q"><h2>What happened?</h2><p>Soap keeps bubbles apart, so a foam forms. Aphros has a model for this. The usual solver of OpenFOAM® has none, because it is made for liquids without soap: it joins every pair that touches, and hardly a bubble is left. It gives no error message.</p>
-<p>That does not make OpenFOAM a bad tool. In other cases here it is the one that gets it right. But a tool rarely tells you when it leaves its field. You have to test it.</p>
-<p class="sm">2D. The foam has not been compared with a photo or a measurement yet.</p><p>OPENFOAM® is a registered trade mark of OpenCFD Limited, producer and distributor of the OpenFOAM software via www.openfoam.com. This offering is not approved or endorsed by OpenCFD Limited, producer and distributor of the OpenFOAM software via www.openfoam.com, and owner of the OPENFOAM® and OpenCFD® trade marks.</p></div></div></div>
-<div id="dbox"><button type="button"><b></b><span></span></button><button type="button"><b></b><span></span></button></div>
+<section class="s" id="duel"><div class="head"><h2 id="dhead">They agree. Are they right?</h2><div><p id="dtext">A projectile hits a notched steel plate at 72 m/s. Two open tools calculate how it cracks.</p>
+<div class="q"><h2>What happened?</h2><p>Kalthoff shot at such plates and looked at them afterwards. At this speed the steel does not crack, it shears off along a narrow band, straight ahead of the notch.</p>
+<p>Both calculations leave out that steel flows and heats up when it is hit this hard. They share the same gap, so they agree, and both miss. Neither gives a warning. At 32 m/s, where the steel does crack, both are within 2 degrees of the experiment.</p>
+<p>So a second tool is a good check, but no proof. Only a known answer shows who is right.</p>
+<p class="sm">Upper half of the plate, 100 mm wide. Dark: moving fast. Orange: broken. Experiments: Kalthoff (2000), shot 956.</p></div></div></div>
+<div id="dbox"><div><span>FEniCSx</span><b>the real plate</b></div><div><span>GetFEM</span><b>the real plate</b></div></div>
+<div class="row" id="dask"><button type="button" class="go" data-a="1">Yes, probably</button><button type="button" class="go line" data-a="0">I doubt it</button></div>
 <div class="row story"><a class="go" href="#project">So we test them</a><button type="button" class="go line" data-pull>What happened?</button></div></section>
 
 <section class="s" id="project"><div class="head"><h2>BOSS puts them to the test</h2><div><p class="deep">Benchmarks for Open Source Simulation. Every question has an answer that is known already: an exact solution, a published calculation or an experiment. The same limits hold for every tool, and everything is public: input files, results and failed attempts. In the end this should become an open toolbox, where you, or an AI agent, find the tool that fits the problem.</p></div></div>
