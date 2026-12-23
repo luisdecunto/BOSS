@@ -2,14 +2,14 @@
 
 # BOSS: Benchmarks for Open Source Simulation
 
-How far can free simulation tools be pushed before they fail? This repository runs the same kind of problems in FEniCSx, GetFEM, code_aster, OpenFOAM, MFEM (with Laghos), preCICE and Aphros, and compares the results with exact solutions, published calculations and published experiments.
+How far can free simulation tools be pushed before they fail? This repository runs the same kind of problems in FEniCSx, GetFEM, code_aster, OpenFOAM®, MFEM (with Laghos), preCICE, Aphros, LAMMPS and Chrono, and compares the results with exact solutions, published calculations and published experiments.
 
 <table><tr><td width="50%"><img src="benchmarks/dambreak_martin1952/media/dambreak.gif" width="100%" alt="Dam break, with the measured front"><br>Dam break, with the measured front</td><td width="50%"><img src="benchmarks/impact_wilkins1973/media/impact.gif" width="100%" alt="Metal bars hit a wall, with the measured length"><br>Metal bars hit a wall, with the measured length</td></tr><tr><td width="50%"><img src="benchmarks/flag_flapping/media/flag.gif" width="100%" alt="Flag flapping in a flow"><br>Flag flapping in a flow</td><td width="50%"><img src="benchmarks/eddy_current_bar/media/induction.gif" width="100%" alt="Coil heating a steel bar"><br>Coil heating a steel bar</td></tr></table>
 
 **All pictures and videos: [gallery](media/README.md).** **Report: [`report/report.pdf`](report/report.pdf)**. It is built from the stored results, so the tables always match the data.
 
 ## First finding: a broken package
-OpenFOAM 2412 from conda-forge (build h946d6a9_1) gives wrong results in 3D without any warning. Slow flow through a square duct needs 23 % too much pressure. The cause is two compiler options, `-O2 -ftree-vectorize`; the same source code compiled without vectorization is right. We noticed it because a benchmark did not reach its published value. With the repair, our turbulent channel went from 4.3 % too little friction to 0.1 %. See [`duct_flow`](benchmarks/duct_flow/case.yaml) and check your own installation in 15 seconds with [`reproduce.sh`](benchmarks/duct_flow/reproduce.sh).
+OpenFOAM 2412 from conda-forge (build h946d6a9_1) gives wrong results in 3D without any warning. This package is built by conda-forge, not by OpenCFD Limited, and the source code of OpenFOAM is fine. Slow flow through a square duct needs 23 % too much pressure. The cause is two compiler options, `-O2 -ftree-vectorize`; the same source code compiled without vectorization is right. We noticed it because a benchmark did not reach its published value. With the repair, our turbulent channel went from 4.3 % too little friction to 0.1 %. See [`duct_flow`](benchmarks/duct_flow/case.yaml) and check your own installation in 15 seconds with [`reproduce.sh`](benchmarks/duct_flow/reproduce.sh).
 
 ## Which physics is covered
 <img src="media/venn.png" width="620" alt="Venn diagram of the benchmarks in flow, solids, heat and electromagnetics">
@@ -67,7 +67,7 @@ Copy a folder, change `case.yaml`, run `python boss.py run <name> --keep`, then 
 - Code (scripts, `boss.py`, `lib/`, `envs/`, `case.yaml`): MIT, see `LICENSE`.
 - Report, figures, stored results and our data tables: CC BY 4.0, see `LICENSE-CC-BY-4.0.txt`.
 - The measurements in `benchmarks/*/data/` come from the papers named in each file; please cite those papers. The simulation tools have their own licences and are not included.
-- The website shows three logos of other projects under their own licences: FEniCS by Mattias Schläger (CC BY-SA 4.0), preCICE (CC BY 4.0) and GetFEM (GNU FDL 1.3). All names belong to their owners. BOSS is not connected with these projects. OPENFOAM® is a registered trade mark of OpenCFD Limited. BOSS is not approved or endorsed by OpenCFD Limited.
+- The website shows three logos of other projects under their own licences: FEniCS by Mattias Schläger (CC BY-SA 4.0), preCICE (CC BY 4.0) and GetFEM (GNU FDL 1.3). All names belong to their owners. BOSS is not connected with these projects. OPENFOAM® is a registered trade mark of OpenCFD Limited, producer and distributor of the OpenFOAM software via www.openfoam.com. This offering is not approved or endorsed by OpenCFD Limited, producer and distributor of the OpenFOAM software via www.openfoam.com, and owner of the OPENFOAM® and OpenCFD® trade marks.
 
 ## How it was made, and how far to trust it
 Written with an AI assistant (Claude), which also ran the simulations; the project is directed by the owner of this repository. It has not been peer reviewed, and nobody else has repeated it from scratch yet. What speaks for the numbers: they are compared with references that can be looked up, most benchmarks run in two or more tools, and a fresh GitHub machine gives the same results. Some measurements were read off the figures of papers; each data file says so.
