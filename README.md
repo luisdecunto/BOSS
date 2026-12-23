@@ -65,5 +65,10 @@ Copy a folder, change `case.yaml`, run `python boss.py run <name> --keep`, then 
 - Report, figures, stored results and our data tables: CC BY 4.0, see `LICENSE-CC-BY-4.0.txt`.
 - The measurements in `benchmarks/*/data/` come from the papers named in each file; please cite those papers. The simulation tools have their own licences and are not included.
 
+## How it was made, and how far to trust it
+Written with an AI assistant (Claude), which also ran the simulations; the project is directed by the owner of this repository. It has not been peer reviewed, and nobody else has repeated it from scratch yet. What speaks for the numbers: they are compared with references that can be looked up, most benchmarks run in two or more tools, and a fresh GitHub machine gives the same results. Some measurements were read off the figures of papers; each data file says so.
+
+A disagreement with a paper is not a claim that the paper is wrong. Found a mistake, or know a better setting for a tool? Please open an issue.
+
 ## State
-See `STATUS.md`.
+Draft. See `STATUS.md`.
