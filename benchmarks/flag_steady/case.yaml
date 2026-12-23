@@ -25,3 +25,5 @@ checks:
 notes:
   - In the coupled version the two meshes do not match at the beam. The forces are passed on so that their sum stays the same; it does to 13 digits.
   - The exchange settles in 6 rounds because the flow is steady and slow. A light beam that swings in a dense liquid is much harder to couple; not tested with preCICE.
+failures:
+  - {tool: precice, what: "First version: GetFEM was asked for more accuracy than it can reach. It then stops trying and returns whatever it has, without an error. On one computer that was the right answer, on another the beam did not move at all, and the coupling still ended normally with a wrong result. Always read the second number that GetFEM's solver returns."}

@@ -8,7 +8,7 @@ p.initialize(); dt = p.get_max_time_step_size(); md = gf.Model("real"); md.add_f
 md.add_linear_term(mi, "(u-un)/dt*Test_u+Grad_u.Grad_Test_u-f*Test_u"); md.add_linear_term(mi, "q*Test_u", 1); md.add_Dirichlet_condition_with_simplification("u", 2, "b"); t, err = 0., 0.
 while p.is_coupling_ongoing():
     if p.requires_writing_checkpoint(): save, ts = md.variable("un").copy(), t
-    q = np.zeros(mf.nbdof()); q[I] = p.read_data("Right-Mesh", "Flux", ids, dt); md.set_variable("q", q); md.set_variable("b", ue(t+dt)); md.solve("max_res", 1e-11, "max_iter", 5); u = md.variable("u").copy(); p.write_data("Right-Mesh", "Temperature", ids, u[I]); p.advance(dt)
+    q = np.zeros(mf.nbdof()); q[I] = p.read_data("Right-Mesh", "Flux", ids, dt); md.set_variable("q", q); md.set_variable("b", ue(t+dt)); assert md.solve("max_res", 1e-11, "max_iter", 5)[1], "GetFEM found no solution"; u = md.variable("u").copy(); p.write_data("Right-Mesh", "Temperature", ids, u[I]); p.advance(dt)
     if p.requires_reading_checkpoint(): md.set_variable("un", save); t = ts
     else: md.set_variable("un", u); t += dt; err = max(err, np.abs(u-ue(t)).max())
 p.finalize(); np.savez(f"fields_right_{sys.argv[2]}.npz", x=mf.basic_dof_nodes().T, u=u); print("RESULT GetFEM", dict(max_error=float(err))); json.dump(dict(max_error=float(err)), open(f"right_{sys.argv[2]}.json", "w"))

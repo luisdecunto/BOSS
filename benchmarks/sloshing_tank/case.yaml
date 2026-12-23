@@ -10,7 +10,12 @@ runs:
     steps: ["cp -r $CONDA_PREFIX/tutorials/multiphase/interFoam/laminar/damBreak/damBreak base", {fenicsx: python make.py slosh 100 slosh100}, "cd slosh100 && blockMesh > mesh.log && interFoam > run.log", {fenicsx: python slosh_check.py 100}]
     results: [slosh100.json]
     cost: "8k cells, 55 s, 0.1 GB"
+  mfem: {steps: [python slosh.py 8 4 .02], results: [slosh.json], cost: "561 unknowns, 3 s"}
 checks:
   - {quantity: "Period, s", tool: openfoam, value: "r('slosh100')['period']", reference: "r('slosh100')['period_theory']", source: "Wave theory for small waves, two fluids"}
+  - {quantity: "Period, s", tool: mfem, value: "r('slosh')['period']", reference: "r('slosh')['period_theory']", source: "Wave theory for small waves, water only"}
+  - {quantity: "Change of the wave energy in 5 s", tool: mfem, value: "r('slosh')['energy_change']", error: true, source: "Without friction the energy stays"}
 notes:
-  - The period is right, the energy is not. The wave height grows by 2.4 to 2.8 % per second, although it should not.
+  - In OpenFOAM the period is right, the energy is not. The wave height grows by 2.4 to 2.8 % per second, although it should not.
+  - The MFEM version leaves out the air and all friction, and its mesh follows the surface. That works as long as the wave does not break; OpenFOAM can also calculate breaking waves.
+  - The theory is for tiny waves. In MFEM the period is 0.09 % shorter with a wave of 2 cm, 0.05 % with 1 cm and 0.01 % with 2 mm.

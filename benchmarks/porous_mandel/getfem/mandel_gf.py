@@ -10,7 +10,7 @@ md.add_Dirichlet_condition_with_simplification("p", 2)
 md.add_initialized_data("H1", np.array([[1., 0.], [0., 0.]])); md.add_initialized_data("H2", np.array([[0., 0.], [0., 1.]])); md.add_initialized_data("z", [0., 0.]); md.add_generalized_Dirichlet_condition_with_multipliers(mi, "u", mu, 1, "z", "H1"); md.add_generalized_Dirichlet_condition_with_multipliers(mi, "u", mu, 3, "z", "H2")
 X = mp.basic_dof_nodes(); line = np.where(X[1] < 1e-9)[0]; line = line[np.argsort(X[0, line])]; T = steps(ns); mid, pl, tt, prof = [], [], [], {}
 for s, h in zip(T[1:], np.diff(T)):
-    md.set_variable("dt", h); md.solve("max_res", 1e-9, "max_iter", 5); md.set_variable("u0", md.variable("u")); P = md.variable("p"); mid.append(float(P[line[0]])); pl.append(float(np.ravel(md.variable("U"))[0])); tt.append(s)
+    md.set_variable("dt", h); assert md.solve("max_res", 1e-9, "max_iter", 5)[1], "GetFEM found no solution"; md.set_variable("u0", md.variable("u")); P = md.variable("p"); mid.append(float(P[line[0]])); pl.append(float(np.ravel(md.variable("U"))[0])); tt.append(s)
     for z in SHOW:
         if abs(s-z) < 1e-12: prof[z] = (X[0, line].copy(), P[line].copy())
 r = dict(unknowns=int(mu.nbdof()+mp.nbdof()), steps=len(tt), wall=time.time()-t0, **evaluate(tt, mid, pl, prof)); json.dump(r, open(f"mandel_{n}.json", "w")); print("RESULT", {a: b for a, b in r.items() if not isinstance(b, (list, dict))})

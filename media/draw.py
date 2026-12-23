@@ -58,10 +58,10 @@ def bubble_bhaga1981():
 
 
 def sloshing_tank():
-    s = J(f"{W}sloshing_tank/openfoam/slosh100.json"); D = list(foam(f"{W}sloshing_tank/openfoam/slosh100")); fig, (x, y) = plt.subplots(2, 1, figsize=(7, 6.4), constrained_layout=True, gridspec_kw=dict(height_ratios=[2.6, 1])); film = Film("sloshing_tank", "sloshing"); p = s["period_theory"]
+    s = J(f"{W}sloshing_tank/openfoam/slosh100.json"); D = list(foam(f"{W}sloshing_tank/openfoam/slosh100")); fig, (x, y) = plt.subplots(2, 1, figsize=(7, 6.4), constrained_layout=True, gridspec_kw=dict(height_ratios=[2.6, 1])); film = Film("sloshing_tank", "sloshing"); p = s["period_theory"]; m = J(f"{W}sloshing_tank/mfem/slosh.json")
     for j, (t, al) in enumerate(D[:int(3*p/.02)+2]):
         x.clear(); x.imshow(al.reshape(80, 100), origin="lower", extent=(0, 1, 0, .8), cmap=WATER, vmin=0, vmax=1, interpolation="bilinear"); xx = np.linspace(0, 1, 99); x.plot(xx, .5+.02*np.cos(np.pi*xx)*np.cos(2*np.pi*t/p), color=ACC, lw=1.6, label="Wave theory"); x.set_ylim(.4, .6); x.set_aspect(2.2); x.set_xticks([0, .5, 1]); x.set_yticks([.4, .5, .6]); x.set_ylabel("Height [m]"); x.legend(loc="upper right"); x.set_title("Water swinging in a tank of 1 m (heights enlarged)")
-        y.clear(); k = np.array(s["t"]) <= t; y.plot(np.linspace(0, 3*p, 300), .5+.02*np.cos(2*np.pi*np.linspace(0, 3*p, 300)/p), color=ACC, lw=1.4); y.plot(np.array(s["t"])[k], np.array(s["h"])[k], color=MAIN, lw=2); y.set_xlim(0, 3*p); y.set_ylim(.474, .526); y.set_xlabel("Time [s]"); y.set_ylabel("At the left wall [m]"); film.add(fig)
+        y.clear(); k = np.array(s["t"]) <= t; y.plot(np.linspace(0, 3*p, 300), .5+.02*np.cos(2*np.pi*np.linspace(0, 3*p, 300)/p), color=ACC, lw=1.4); y.plot(np.array(s["t"])[k], np.array(s["h"])[k], color=MAIN, lw=2, label="OpenFOAM"); k = np.array(m["t"]) <= t; y.plot(np.array(m["t"])[k][::4], np.array(m["h"])[k][::4], "x", color="#7B5EA7", ms=5, label="MFEM, without air"); y.legend(loc="upper right", fontsize=8, ncol=2); y.set_xlim(0, 3*p); y.set_ylim(.474, .526); y.set_xlabel("Time [s]"); y.set_ylabel("At the left wall [m]"); film.add(fig)
         if j == 60: fig.savefig(film.f+".png", dpi=150)
     film.close()
 
@@ -339,7 +339,9 @@ def blast_sedov():
         g = np.r_[np.linspace(1e-3, Rs*.999999, 600), Rs*1.000001, 1.05]; y.plot(g, B(g, max(t, 1e-6))[1], color=ACC, lw=5, alpha=.5, label="Exact"); r = np.hypot(*P.reshape(-1, 2).T); y.plot(r, V.ravel(), ".", color=MAIN, ms=1.6, alpha=.35, label="Laghos, all points"); y.set_xlim(0, 1.02); y.set_ylim(0, 6.6); y.set_xlabel("Distance from the explosion"); y.set_ylabel("Density / density of the gas at rest"); y.legend(loc="upper left", markerscale=6); y.set_title(f"Blast wave          time {t:.2f}")
         if n == 0: fig.colorbar(im, ax=x, shrink=.7)
         film.add(fig, 3)
-    film.add(fig, 25); film.close(fig)
+    o = W+"blast_sedov/openfoam/blast.json"
+    if os.path.exists(o): q_ = J(o)["256"]; y.plot(q_["r"], [np.nan if v is None else v for v in q_["density"]], color="#7B5EA7", lw=2, label="OpenFOAM, 65k cells"); y.legend(loc="upper left", markerscale=6)
+    film.add(fig, 35); fig.savefig(film.f+".png", dpi=150); film.close()
 
 
 def rubber_rivlin():

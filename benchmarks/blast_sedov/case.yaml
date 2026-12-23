@@ -7,11 +7,14 @@ compared_with: exact
 references: [taylor1950, dobrev2012]
 runs:
   mfem: {steps: [{laghos: "for n in 16 32 64; do mkdir r$n; (cd r$n; $LAGHOS -dim 2 -nx $n -ny $n -nz 1 -rs 0 -rp 0 -ok 2 -ot 1 -p 1 -tf 0.8 -pa -print -vs 100000 -k blast > run.log); done; mkdir video; cd video; $LAGHOS -dim 2 -nx 32 -ny 32 -nz 1 -rs 0 -rp 0 -ok 2 -ot 1 -p 1 -tf 0.8 -pa -print -vs 25 -k blast > run.log"}, python read_blast.py 16 32 64], results: [blast.json], cost: "4096 cells, 11 min; 1024 cells, 1 min"}
-  openfoam: {steps: [{fenicsx: "for n in 64 128 256; do python make.py $n; done"}, "bash run.sh 64; bash run.sh 128; bash run.sh 256", {fenicsx: python read.py 64 128 256}], results: [blast.json], cost: "x"}
+  openfoam: {steps: [{fenicsx: "for n in 64 128 256; do python make.py $n; done"}, "bash run.sh 64; bash run.sh 128; bash run.sh 256", {fenicsx: python read.py 64 128 256}], results: [blast.json], cost: "65k cells, 10 min; 16k cells, 1 min"}
 checks:
   - {quantity: "Radius of the shock", tool: mfem, value: "r('blast')['64']['shock_radius']", reference: "r('blast')['64']['shock_radius_exact']", source: "Exact solution of Sedov and Taylor"}
   - {quantity: "Highest density", tool: mfem, value: "r('blast')['64']['density_peak']", reference: 6, source: "Exact solution of Sedov and Taylor"}
+  - {quantity: "Radius of the shock", tool: openfoam, value: "r('blast')['256']['shock_radius']", reference: "r('blast')['256']['shock_radius_exact']", source: "Exact solution of Sedov and Taylor"}
+  - {quantity: "Highest density", tool: openfoam, value: "r('blast')['256']['density_peak']", reference: 6, source: "Exact solution of Sedov and Taylor"}
 notes:
+  - OpenFOAM uses a fixed mesh, Laghos a mesh that moves with the gas and gathers at the shock. OpenFOAM needs far more cells. With 65k cells the mean error of the density is 8 %, with Laghos 2.8 % with 4k cells. OpenFOAM has the shock 0.3 to 0.5 % too far out, on all three grids.
   - The shock is at 0.8866, 0.8949 and 0.8980 on grids of 16, 32 and 64 cells per side (exact 0.8980). The mean error of the density over the gas falls from 15 to 6 to 2.8 %.
   - The exact density jumps from 1 to 6 at the shock and falls steeply behind it. The calculation spreads the jump over a few cells, so its peak (averaged over a ring of 0.005) stays lower, 5.3 with 32 and 5.5 with 64 cells.
   - Before use, the build was checked with a reference run of the authors of Laghos. Number of steps and final energy agree in all 11 digits.
