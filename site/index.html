@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>BOSS benchmarks</title>
-<meta name="claude:search" content="Interactive story and explorer for a set of physics benchmarks run in free simulation tools such as FEniCSx, OpenFOAM and GetFEM. It opens with a mosaic of the seven tools with links to their websites. Then two moving flows, of which one is right, with a slider that adds cells until the whirls appear, one of four cases with its result and verdict, all results with their misses, and a finder that shows what each tool has proved per topic. On a phone, details open in a sheet pulled up from below. Every benchmark has its own slide with moving fields, 3D bodies and charts. White, petrol and orange.">
+<meta name="claude:search" content="Interactive story and explorer for a set of physics benchmarks run in free simulation tools such as FEniCSx, OpenFOAM and GetFEM. It opens with a mosaic of the seven tools with links to their websites. Then three short rounds in which two tools answer the same question and the visitor says who is right, one of four cases with its result and verdict, all results with their misses, and a finder that shows what each tool has proved per topic. On a phone, details open in a sheet pulled up from below. Every benchmark has its own slide with moving fields, 3D bodies and charts. White, petrol and orange.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Outfit:wght@300;400&display=swap">
@@ -13,19 +13,26 @@
 <img id="logo" src="boss-logo.svg" alt="BOSS" width="308" height="104">
 <h1>How far can free simulation tools go?</h1>
 <p>Water, cracks, foam, heat: BOSS puts free tools to the test on <span data-n="cases"></span> physics problems and shows how close they get.</p>
-<div class="row"><a class="go" href="#tools">Meet the tools</a><a class="go line" href="#explore">See the results</a></div>
+<div class="row"><a class="go" href="#tools">Explore</a><a class="go line" href="#explore">All results</a></div>
 <p class="sm">Benchmarks for Open Source Simulation. Every picture is a computed result. Draft, <span data-n="date"></span>, not peer reviewed.</p></div></section>
 
 
 
-<section class="s" id="guess"><div class="head"><h2 id="ghead">Which flow is right?</h2><div>
-<p class="brief">Same water, same program. Tap one.</p><div class="q"><p>Water flows past a round pillar. For this speed the answer is known: whirls leave the pillar on both sides in turn, and shake it.</p>
-<p>A program cuts the water into small cells and calculates the physics in each of them. More cells show more, and cost more time. With 608 cells this program, OpenFOAM, finds a calm stream. It stays calm however long it runs, and there is no warning. Pictures are usually smoothed, so the cells do not show.</p>
-<p>That is why BOSS exists. Simulations replace tests that are slow, costly or dangerous. Free and open tools exist for nearly every kind of physics, but it is hard to find out what each can really do.</p>
-<p class="sm">Colour: rotation of the water. Both are 2D. Published value: Schäfer and Turek (1996).</p></div></div></div>
-<div id="gbox"><canvas id="gcan" aria-hidden="true"></canvas><button type="button" class="side1"><span></span></button><button type="button" class="side2"><span></span></button></div>
-<div id="gafter" hidden><div class="nums"><div><span class="num a" id="gnum"></span><span class="sm">of the published shaking of the pillar</span></div></div><div class="play one"><input type="range" id="gcells" min="0" max="7" step="1" value="1" aria-label="Number of cells"><output id="gcellsn"></output></div></div>
-<div class="row story"><a class="go" href="#pick">Pick a question</a><button type="button" class="go line" data-pull>What happened?</button></div></section>
+<section class="s" id="duel"><div class="head"><h2 id="dhead"></h2><div><p id="dtext"></p>
+<div class="q"><h2>Can you trust them?</h2><p>Sometimes. A tool can be right in one case and wrong in the next, and it rarely tells you. Two tools that agree are a good sign, but no proof: they can share the same wrong assumption.</p>
+<p>That is why BOSS exists. Free and open tools exist for nearly every kind of physics, but it is hard to find out what each can really do. So every tool here is compared with a known answer: an exact solution, a published calculation or an experiment.</p>
+<h3>Bubbles</h3><p>Soap keeps bubbles apart, so a foam should form. Aphros has a model for this. The usual solver of OpenFOAM has none. 2D; the foam has not been compared with a photo or a measurement yet.</p>
+<h3>Stream</h3><p>Published values: Schäfer and Turek (1996). FEniCSx lies inside their range. OpenFOAM is 3 % low in the sideways force, and up to 5 % is a pass.</p>
+<h3>Crack</h3><p>Kalthoff (2000) shot at notched steel plates. At 72 m/s the steel fails along a straight band. Our model leaves out that steel flows and heats up, in both tools. At 32 m/s both are right.</p></div></div></div>
+<div class="tabs" id="dtabs"></div>
+<div id="dbox"><button type="button"><b></b><span></span></button><button type="button"><b></b><span></span></button></div>
+<div class="row" id="dask"><button type="button" class="go line" data-a="both">Both</button><button type="button" class="go line" data-a="none">Neither</button><button type="button" class="go" id="dnext" hidden>Next one</button></div>
+<div class="row story"><a class="go" href="#pick">Pick a question</a><button type="button" class="go line" data-pull>Can you trust them?</button></div></section>
+
+<section class="s" id="cells"><div class="head"><h2>How small must the cells be?</h2><div>
+<p class="deep">Every simulation of this kind cuts the problem into cells. With too few, this stream stays calm, however long it runs, and there is no warning. With more cells the whirls appear and settle on the published value. That is true for any program. So nearly every number here is also calculated on a coarser or a finer grid.</p><p class="sm deep">OpenFOAM, eight runs. Colour: rotation of the water. Published value: Schäfer and Turek (1996).</p></div></div>
+<div id="gbox"><canvas id="gcan" aria-hidden="true"></canvas><span></span><span></span></div>
+<div id="gafter"><div class="nums"><div><span class="num a" id="gnum"></span><span class="sm">of the published shaking of the pillar</span></div></div><div class="play one"><input type="range" id="gcells" min="0" max="7" step="1" value="1" aria-label="Number of cells"><output id="gcellsn"></output></div></div></section>
 
 <section class="s" id="tools"><div class="head"><h2>The <span data-n="tools"></span> free tools</h2><div><p class="brief">Tap one.</p><p class="deep">All of them are free and open: everybody can read, check and change them. They come from universities, laboratories and companies, and each has its own strengths. The more benchmarks a tool has here, the larger its field. Every picture is one of them. Choose a tool to see what it is for.</p></div></div>
 <div id="mosaic"></div></section>
@@ -100,7 +107,7 @@
 <div class="tabs" id="topics"></div><div id="proof"></div></section>
 
 <section class="s" id="explore"><div class="head"><h2>All <span data-n="cases"></span> benchmarks</h2>
-<div class="row"><div class="tabs" id="group"></div><label class="pick"><span>Tool</span><select id="etool"></select></label></div><p class="deep links"><a href="#missing">What is still missing</a><a href="#trust">How far to trust it</a><a href="https://github.com/luisdecunto/BOSS">Code on GitHub</a><a href="https://github.com/luisdecunto/BOSS/blob/main/report/report.pdf">Report (PDF)</a></p></div>
+<div class="row"><div class="tabs" id="group"></div><label class="pick"><span>Tool</span><select id="etool"></select></label></div><p class="deep links"><a href="#missing">What is still missing</a><a href="#cells">How small must the cells be?</a><a href="#trust">How far to trust it</a><a href="https://github.com/luisdecunto/BOSS">Code on GitHub</a><a href="https://github.com/luisdecunto/BOSS/blob/main/report/report.pdf">Report (PDF)</a></p></div>
 <div id="list" hidden></div></section>
 
 <section class="s" id="missing"><div class="head"><h2>What comes next?</h2><div>
