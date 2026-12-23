@@ -3,3 +3,4 @@ finer bubble_hysing2009/aphros bubble_raft/aphros
 finer blast_sedov/mfem
 coarser bubble_raft/aphros
 finer melting_wax/fenicsx
+# second list: what failed in the first run
