@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>BOSS benchmarks</title>
+<meta name="claude:search" content="Interactive story and explorer for a set of physics benchmarks run in free simulation tools such as FEniCSx, OpenFOAM and GetFEM. Full-screen scenes with a moving wall of simulations, a dam break, vortices compared by a slider, metal bars and a rubber balloon in 3D, a crack and foam. A map of all checks shows which numbers miss, and every case opens with video, numbers and failures. White, petrol and orange.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Outfit:wght@300;400&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<section class="s side" id="start"><div class="t">
+<img id="logo" src="boss-logo.svg" alt="BOSS" width="308" height="104">
+<h1>How far can free simulation tools go?</h1>
+<p>Benchmarks for Open Source Simulation: <span data-n="cases"></span> physics problems, solved with <span data-n="tools"></span> free tools and compared with exact solutions, published calculations and experiments.</p>
+<p class="sm">Every picture on this wall is a computed result. Open one, or go on to the story.</p>
+<div class="row"><button class="go" id="begin">Start the story</button><a class="go line" href="#explore">See all benchmarks</a></div>
+<p class="sm">Draft, <span data-n="date"></span>. Not peer reviewed.</p></div></section>
+
+<section class="s top" id="dam-break"><div class="head"><h2>Does the water arrive on time?</h2><div>
+<p id="damtext"></p><div class="tabs" id="damwhich"></div></div></div>
+<div class="foot"><div class="play" id="damplay"></div><p class="sm">Orange marks: where the front was measured, Martin and Moyce (1952). They fill when the measured front has passed.</p></div></section>
+
+<section class="s top" id="vortices"><div class="head"><h2>Two tools, one flow. Can you find the seam?</h2><div>
+<p>Water passes a cylinder and sheds vortices in turn. FEniCSx works with triangles, OpenFOAM with four-sided cells. Drag the line to compare them.</p></div></div>
+<div class="foot"><div id="vnums" class="cmp"></div><p class="sm">Colour: rotation of the liquid. The two runs are shown at the same moments of one cycle. Published range: Schäfer and Turek (1996).</p></div>
+<div id="seam" role="slider" tabindex="0" aria-label="Line between FEniCSx and OpenFOAM" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i>FEniCSx</i><b></b><i>OpenFOAM</i></div></section>
+
+<section class="s side dark" id="impact"><div class="t">
+<h2>Metal bars hit a wall</h2>
+<p>Short metal bars fly into a rigid wall and squash. How long are they afterwards? Wilkins and Guinan (1973) measured it for 62 shots. The four here were 23 mm long. The rings mark the measured length.</p>
+<div class="chart" id="shots"></div>
+<div class="play" id="barplay"></div>
+<p class="sm">Cut open; colour is the plastic strain. FEniCSx. Drag to turn.</p></div></section>
+
+<section class="s side dark" id="balloon"><div class="t">
+<h2>Blow it up, and the pressure drops</h2>
+<p>A rubber sheet, 25 mm wide, becomes a balloon. The pressure rises, then falls while the balloon still grows. Move the slider and compare with the measurements of Treloar (1944).</p>
+<div class="nums" id="bnums"></div>
+<div class="chart" id="bchart"></div>
+<div class="play" id="bplay"></div>
+<div class="row"><div class="tabs" id="bwhat"></div><div class="tabs" id="blaw"></div></div>
+<p class="sm">Colour: stretch around the axis. The sheet is drawn thicker than it is. Drag to turn.</p></div></section>
+
+<section class="s side" id="crack"><div class="t">
+<h2>Right at one speed, wrong at another</h2>
+<p>A projectile hits a notched steel plate. Choose its speed.</p>
+<div class="tabs" id="cspeed"></div>
+<dl id="ctext"></dl>
+<div class="play" id="cplay"></div>
+<div class="row"><div class="tabs" id="ctool"></div></div>
+<p class="sm">Upper half of the plate, 100 mm wide. Dark: moving fast. Orange: broken. Dotted: the measured direction, about 70 degrees. Experiments: Kalthoff (2000).</p></div></section>
+
+<section class="s side" id="bubbles"><div class="t">
+<h2>Same bubbles, two answers</h2>
+<p>Fifty bubbles of 2 mm rise in soapy water. Soap keeps bubbles apart, so a foam should form.</p>
+<p>Aphros has a model for this. The usual solver of OpenFOAM joins every pair that touches, and hardly a bubble is left. It gives no error message.</p>
+<div class="chart" id="rchart"></div>
+<div class="play" id="rplay"></div>
+<p class="sm">2D. The foam has not been compared with a photo or a measurement yet.</p></div></section>
+
+<section class="s dark" id="misses"><div class="head"><h2><span data-n="outside"></span> of <span data-n="checks"></span> numbers miss their target</h2><div>
+<p>Each dot is one checked number. The further right, the larger the difference from the reference. The limit is the same for all benchmarks of a kind. Dots beyond it are orange, and they stay in.</p></div></div>
+<div class="row"><div class="tabs" id="mtool"></div></div>
+<div class="chart" id="swarm"></div>
+<div class="info" id="minfo"></div></section>
+
+<section class="s" id="explore"><div class="head"><h2>All <span data-n="cases"></span> benchmarks</h2>
+<div class="row"><div class="tabs" id="group"></div><label class="pick"><span>Tool</span><select id="etool"></select></label></div></div>
+<div id="list" hidden></div></section>
+
+<section class="s" id="status"><div class="page">
+<h2>Where it stands</h2>
+<div class="three"><div><h3>Why trust it</h3><ul><li>Every number is compared with a named reference, and the limits are the same for all.</li><li>Nearly all benchmarks run in two or more tools.</li><li>Fresh computers at GitHub repeat the runs and compare the numbers. A few that take hours have not been repeated there.</li></ul></div>
+<div><h3>Why doubt it</h3><ul><li>An AI assistant (Claude) wrote the code and ran the simulations, directed by the project owner.</li><li>No other person has repeated it yet, and nobody has peer reviewed it.</li><li>Some measurements were read from figures in papers.</li></ul></div>
+<div><h3>What is missing</h3><ul><li>Grains and metal fatigue; both are being worked on.</li><li>More food and more heat: microwave heating is planned.</li><li>Real 3D cases; many flows here are in 2D.</li></ul></div></div>
+<h3 class="wide">Differences that we cannot explain yet</h3>
+<div id="open" class="open"></div>
+<h3 class="wide">Take part</h3>
+<p>Know a better setting, a mistake or a missing case? Everything is open: the inputs, the numbers and the failures.</p>
+<div class="row"><a class="go" href="https://github.com/luisdecunto/BOSS">Open on GitHub</a><a class="go line" href="https://github.com/luisdecunto/BOSS/blob/main/report/report.pdf">Read the report (PDF)</a></div>
+<p class="sm">A difference from a paper does not mean that the paper is wrong. Text, figures and results: CC BY 4.0. Code: MIT.</p></div></section>
+
+<div id="case" role="dialog" aria-modal="true" aria-labelledby="ctitle" hidden></div>
+<nav id="nav" aria-label="Scenes"><button id="prev" aria-label="Previous">‹</button><div id="dots"></div><button id="next" aria-label="Next">›</button></nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="app.js"></script>
+</body></html>
