@@ -1,5 +1,5 @@
 """Writes the data of the website: site/data/ (numbers, fields) and site/clips/ (smaller copies of the videos, not in git).
-python site/build.py [part ...]      parts: cases wall clips dam vortices bars balloon crack raft (none given: all)
+python site/build.py [part ...]      parts: cases wall clips pillar finding dam vortices bars balloon crack raft (none given: all)
 "cases" and "clips" need only the repository, the others the fields of the last runs in work/. Needs numpy, scipy, matplotlib, pillow, pyyaml and ffmpeg.
 The page itself is index.html, style.css and app.js."""
 import glob, json, os, re, subprocess, sys
@@ -40,12 +40,6 @@ def cases():
         m = f"{R}/benchmarks/{c}/media/"; name = MAIN.get(c, TILE[c][0]); names = [name]+sorted({os.path.splitext(f)[0] for f in os.listdir(m)}-{name})
         out.append(dict(id=c, title=y["title"], area=y["area"], fields=y["fields"], topics=y["topics"], about=y["about"], kind=y["compared_with"], refs=[ref(k) for k in y["references"]], tools={t: v["cost"] for t, v in y["runs"].items()}, checks=q, failures=y.get("failures", []), notes=y.get("notes", []), media=[dict(f=f"{c}-{n}", video=os.path.exists(m+n+".mp4")) for n in names]))
     dump(out, "cases.json"); print("cases", len(out), "checks", sum(len(c["checks"]) for c in out), "outside", sum(not q["ok"] for c in out for q in c["checks"]), "failures", sum(len(c["failures"]) for c in out), "pictures", sum(len(c["media"]) for c in out))
-def guess():                                                 # cross-sections of a square pipe on three grids: speed, and difference from the exact speed, both / mean speed
-    sys.path.insert(0, R+"/benchmarks/duct_flow"); from duct import exact; w = R+"/work/duct_flow/openfoam/"; q_ = R+"/benchmarks/duct_flow/openfoam/results/"; at = lambda k, n: k if n == 20 else f"{k}_{n}"; out = dict(N=[10, 20, 40], drop=dict(delivered=[], repaired=[]), dropN=[10, 20, 40])
-    for k in ("delivered", "repaired"):
-        for n in out["dropN"]: q = json.load(open(f"{q_}duct_{at(k, n)}.json")); out["drop"][k].append(round(100*(q["drop"]/q["drop_exact"]-1), 1))
-        for n in out["N"]: c = (np.arange(n)+.5)/n; z, y = np.meshgrid(c, c, indexing="ij"); u = np.load(f"{w}fields_{at(k, n)}.npz")["u"][:, :, int(1.6*n)]; out[f"{k}{n}"] = dict(u=np.round(100*u).astype(int).ravel().tolist(), e=np.round(1000*(u-exact(y, z)[0])).astype(int).ravel().tolist())
-    dump(out, "guess.json")
 def finding():                                               # turbulent channel before and after the repair of OpenFOAM
     r = f"{R}/benchmarks/channel_moser1999/"; o, n = (json.load(open(r+f"openfoam/results/{f}.json"))["dns"] for f in ("channel_delivered", "channel")); M = np.loadtxt(r+"data/chan180.means"); i = np.unique(np.geomspace(5, len(M)-1, 22).astype(int)); q = lambda v: [float(f"{x:.4g}") for x in v]; y = np.array(n["y"])*178.12; k = y >= 1; assert np.allclose(o["y"], n["y"], atol=1e-4); dump(dict(y=q(y[k]), delivered=q(np.array(o["u"])[k]), repaired=q(np.array(n["u"])[k]), py=q(M[i, 1]), pu=q(M[i, 2])), "finding.json")
 def clips():
@@ -64,6 +58,35 @@ def wall(tw=240, th=160, cols=8, n=150):                    # all benchmarks in 
     k = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{cols*tw}x{rows*th}", "-r", "15", "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "24", "-preset", "slow", "-g", "30", "-movflags", "+faststart", D+"wall.mp4"], stdin=subprocess.PIPE); k.stdin.write(film.tobytes()); k.stdin.close(); assert k.wait() == 0; Image.fromarray(still).save(D+"wall.webp", quality=84); dump(dict(cols=cols, rows=rows, ids=ids), "wall.json")
 
 
+def pillar(L=1.25, w=600):                                   # flow past a pillar with more and more cells: whirls (colour), and coarse speeds for the drifting dots
+    import base64; from matplotlib import colormaps, colors; from scipy.interpolate import LinearNDInterpolator, NearestNDInterpolator; from scipy.spatial import Delaunay
+    H, r, c = .41, .05, .2; h = round(w*H/L); K = W+"pillar/"; cmap = colors.LinearSegmentedColormap.from_list("b", [[.04, .227, .278], [.043, .431, .498], [.49, .714, .737], [.957, .969, .969], [1, .753, .541], [1, .478, .239], [.722, .216, .05]]); runs, tiles = [], []; lim = 25; nx, ny = 50, 17
+    field = lambda f, vec: np.array(re.findall(r"\((\S+) (\S+) (\S+)\)", re.search(r"internalField.*?\n\(\n(.*?)\n\)\s*;", open(f).read(), re.S)[1]), float)
+    def corners(n):                                          # the grid of make.py: four blocks around the pillar, one for the wake; cells in the order of OpenFOAM
+        m, k = round(1.6*n), 3*n; g = (1-(1/20)**(np.arange(m+1)/(m-1)))/(1-(1/20)**(m/(m-1))); s = np.linspace(0, 1, n+1); C = [(0, 0), (H, 0), (H, H), (0, H)]; B = []
+        for i in range(4): a, b = np.array(C[i]), np.array(C[(i+1) % 4]); E = a+(b-a)*s[:, None]; th = -3*np.pi/4+i*np.pi/2+s*np.pi/2; I = c+r*np.c_[np.cos(th), np.sin(th)]; B.append(E[None]+(I-E)[None]*g[:, None, None])
+        v = 2**(np.arange(k+1)/(k-1)); x = H+(2.2-H)*(v-1)/(v[-1]-1); B.append(np.stack(np.meshgrid(x, H*s), -1)); return np.vstack([np.stack([b[:-1, :-1], b[:-1, 1:], b[1:, 1:], b[1:, :-1]], 2).reshape(-1, 4, 2) for b in B])
+    for n, d in [(6, "linear_6"), (8, "linear_8"), (10, "linear_10"), (12, "linear_12"), (16, "linear_16"), (20, "linear_20"), (28, "linear_28"), (48, "../cylinder_vortices/openfoam/grid48")]:
+        if not os.path.isdir(K+d): print("missing", d); continue
+        F = []
+        for f in glob.glob(K+d+"/postProcessing/forces/*/coefficient*.dat"): nm = [l for l in open(f) if l.startswith("# Time")][0][1:].split(); F.append(np.loadtxt(f)[:, [nm.index(k) for k in ("Time", "Cl")]])
+        F = np.vstack(F); F = F[np.argsort(F[:, 0])]; end = F[-1, 0]; q = F[F[:, 0] > end-1.4]; lift = np.ptp(q[:, 1])/2; Q = corners(n); X = Q.mean(1); T = sorted((float(a), a) for a in os.listdir(K+d) if re.fullmatch(r"[\d.]+", a) and end-1.4 < float(a) and os.path.exists(f"{K}{d}/{a}/vorticity")); shed = lift > .02
+        if shed: o = q[:, 1]-(q[:, 1].max()+q[:, 1].min())/2; i = np.where((o[:-1] < 0) & (o[1:] >= 0))[0]; up = q[i, 0]-o[i]*(q[i+1, 0]-q[i, 0])/(o[i+1]-o[i]); P = np.diff(up).mean(); nf = 20 if n == 48 else 12
+        else: P, nf, T = 0, 1, T[-1:]
+        V, U = (np.array([field(f"{K}{d}/{a}/{k}", 1) for _, a in T]) for k in ("vorticity", "U")); V, U = V[:, :, 2], U[:, :, :2]
+        if shed:                                             # sort the stored moments by their phase, then take evenly spaced ones
+            ph = np.array([((t-up[0])/P) % 1 for t, _ in T]); j = np.argsort(ph); ph = np.r_[ph[j][-1]-1, ph[j], ph[j][0]+1]; z = np.arange(nf)/nf; i = np.clip(np.searchsorted(ph, z), 1, len(ph)-1); a = (z-ph[i-1])/(ph[i]-ph[i-1]); V, U = ((lambda B: B[i-1]*(1-a.reshape(-1, *[1]*(B.ndim-1)))+B[i]*a.reshape(-1, *[1]*(B.ndim-1)))(np.concatenate([A[j][-1:], A[j], A[j][:1]])) for A in (V, U))
+        sees = Q[:, :, 0].min(1) < L; S2 = 2; px = np.stack([Q[sees][:, :, 0]/L*w*S2, (1-Q[sees][:, :, 1]/H)*h*S2], -1); rgb = lambda v: (cmap(np.clip(v/lim/2+.5, 0, 1))[..., :3]*255).astype("u1"); first = len(tiles)
+        for v in V:
+            im = Image.new("RGB", (w*S2, h*S2)); dr = ImageDraw.Draw(im)
+            for p, k in zip(px, rgb(v[sees])): dr.polygon([tuple(e) for e in p], fill=tuple(int(e) for e in k))
+            tiles.append(im.resize((w, h), Image.LANCZOS))
+        gx, gy = np.meshgrid((np.arange(w)+.5)/w*L, (h-.5-np.arange(h))/h*H); smooth = None
+        if not shed or n == 48:                              # the smooth pictures of the guess: averages of the cells around every grid point, as viewers do
+            _, i, back = np.unique(Q.reshape(-1, 2).round(6), axis=0, return_index=True, return_inverse=True); back = back.ravel(); XP = Q.reshape(-1, 2)[i]; tr = Delaunay(XP); near = NearestNDInterpolator(XP, np.arange(len(XP)))(gx, gy).astype(int); smooth = len(tiles)
+            for v in V: pv = np.bincount(back, np.repeat(v, 4))/np.bincount(back); e = LinearNDInterpolator(tr, pv)(gx, gy); tiles.append(Image.fromarray(rgb(np.where(np.isnan(e), pv[near], e))))
+        sx, sy = np.meshgrid((np.arange(nx)+.5)/nx*L, (np.arange(ny)+.5)/ny*H); near = NearestNDInterpolator(X, np.arange(len(X)))(sx, sy).astype(int); inside = np.hypot(sx-c, sy-c) < r; uv = np.array([np.where(inside[..., None], 0, u[near]) for u in U]); runs.append(dict(cells=len(Q), lift=round(float(lift), 3), n=nf, f=first, smooth=smooth, uv=base64.b64encode(np.clip(np.round(uv/2.2*127), -127, 127).astype("i1").tobytes()).decode())); print(d, len(Q), "lift", round(float(lift), 3), "frames", nf, "end", end)
+    cols = 10; rows = -(-len(tiles)//cols); A = Image.new("RGB", (cols*w, rows*h)); [A.paste(t, ((i % cols)*w, (i//cols)*h)) for i, t in enumerate(tiles)]; A.save(D+"pillar.webp", quality=74, method=6); print("picture", A.size, os.path.getsize(D+"pillar.webp")//1000, "kB"); dump(dict(file="pillar.webp", cols=cols, w=w, h=h, long=L, high=H, pole=[c, c, r], nx=nx, ny=ny, right=1.0, runs=runs), "pillar.json")
 def dam():
     import csv; sys.path.insert(0, R+"/media"); a = .05715; M = [r for r in csv.DictReader(l for l in open(R+"/benchmarks/dambreak_martin1952/data/front.csv") if l[0] != "#")]; out = {}; T = np.linspace(0, 6.2, 63)
     num = lambda s: np.array(re.search(r"internalField\s+nonuniform List<scalar>\s*\d+\s*\(([^)]*)\)", s)[1].split(), float)
@@ -131,4 +154,4 @@ def raft(s=9):
 
 
 if __name__ == "__main__":
-    for p in sys.argv[1:] or "cases wall clips guess finding dam vortices bars balloon crack raft".split(): globals()[p]()
+    for p in sys.argv[1:] or "cases wall clips pillar finding dam vortices bars balloon crack raft".split(): globals()[p]()
