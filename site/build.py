@@ -36,7 +36,7 @@ def cases():
     for c in sorted(boss.cases(), key=lambda c: order.index(c)):
         y = boss.load(c); q = []
         for k in y["checks"]:
-            e = boss.evaluate(y, k); q.append(dict(q=k["quantity"], tool=k["tool"], v=None if "error" in k else e["value"], ref=None if "error" in k else e["reference"], d=e["diff"], ok=e["ok"], kind=e["kind"], src=str(k["source"]), **(dict(mv=g_["moves"], grid=g_["grid"]) if (g_ := boss.moved(y, k)) else {})))
+            e = boss.evaluate(y, k); q.append(dict(q=k["quantity"], tool=k["tool"], v=None if "error" in k else e["value"], ref=None if "error" in k else e["reference"], d=e["diff"], ok=e["ok"], kind=e["kind"], src=str(k["source"]), **{n: [g_["moves"], g_["grid"]] for n, l in (("co", "coarser"), ("fi", "finer")) if (g_ := boss.moved(y, k, l))}))
         m = f"{R}/benchmarks/{c}/media/"; name = MAIN.get(c, TILE[c][0]); names = [name]+sorted({os.path.splitext(f)[0] for f in os.listdir(m)}-{name})
         out.append(dict(id=c, title=y["title"], area=y["area"], fields=y["fields"], topics=y["topics"], about=y["about"], kind=y["compared_with"], refs=[ref(k) for k in y["references"]], tools={t: v["cost"] for t, v in y["runs"].items()}, checks=q, failures=y.get("failures", []), notes=y.get("notes", []), media=[dict(f=f"{c}-{n}", video=os.path.exists(m+n+".mp4")) for n in names]))
     dump(out, "cases.json"); print("cases", len(out), "checks", sum(len(c["checks"]) for c in out), "outside", sum(not q["ok"] for c in out for q in c["checks"]), "failures", sum(len(c["failures"]) for c in out), "pictures", sum(len(c["media"]) for c in out))

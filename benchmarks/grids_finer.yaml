@@ -1,0 +1,100 @@
+# A finer grid for each benchmark, same layout as grids.yaml. python boss.py refine --finer [CASE/TOOL ...]   Many take hours; .github/workflows/grids.yml runs them on GitHub.
+beam_bending/code_aster: {grid: 'cells 1.2 times smaller', swap: {'mesh.py 0.2 0.125 0.09': 'mesh.py 0.075', 'N=0.2 run_aster beam.py': 'true', 'N=0.125 run_aster beam.py': 'true', 'N=0.09': 'N=0.075', 'beam_0.09': 'beam_0.075'}}
+beam_bending/getfem: {grid: 'cells 1.2 times smaller', swap: {'mesh.py 0.2 0.125 0.09': 'mesh.py 0.075', 'python beam.py 0.2': 'true', 'python beam.py 0.125': 'true', 'beam.py 0.09': 'beam.py 0.075', 'beam_0.09': 'beam_0.075'}}
+beam_bending/mfem: {grid: 'cells 1.2 times smaller', swap: {'mesh.py 0.2 0.125 0.09': 'mesh.py 0.075', 'python beam.py 0.2': 'true', 'python beam.py 0.125': 'true', 'beam.py 0.09': 'beam.py 0.075', 'beam_0.09': 'beam_0.075'}}
+blast_sedov/mfem: {grid: 'twice the cells in each direction', swap: {'for n in 16 32 64': 'for n in 128', 'read_blast.py 16 32 64': 'read_blast.py 128', '[''64'']': '[''128'']'}}
+blast_sedov/openfoam: {grid: 'twice the cells in each direction', swap: {'64 128 256': '512', 'bash run.sh 64; bash run.sh 128; bash run.sh 256': 'bash run.sh 512', '[''256'']': '[''512'']'}}
+bree_ratchet/code_aster: {grid: 'twice the cells in each direction', swap: {'mesh.py 20': 'mesh.py 40', 'N=20': 'N=40', 'bree_20': 'bree_40'}}
+bree_ratchet/fenicsx: {grid: 'twice the cells in each direction', swap: {'bree_fx.py 20': 'bree_fx.py 40', 'bree_20': 'bree_40'}}
+bubble_bhaga1981/fenicsx: {grid: '30 instead of 22 cells across the bubble', swap: {'b 22 .032': 'b 30 .0235', 'd 22 .032': 'd 30 .0235', 'fx_b_22': 'fx_b_30', 'fx_d_22': 'fx_d_30'}}
+bubble_bhaga1981/openfoam: {grid: '36 instead of 24 cells across the bubble', swap: {'$c 24': '$c 36', '_24': '_36', '${0}_24': '${0}_36'}}
+bubble_hysing2009/aphros: {grid: 'twice the cells across the bubble', swap: {'python bubble.py 40': 'true', 'bubble.py 80': 'bubble.py 160', 'aphros_80': 'aphros_160'}}
+bubble_hysing2009/fenicsx: {grid: '1.5 times the cells, thinner surface, smaller steps', swap: {'bubble.py 32 0.01 0.006': 'bubble.py 48 0.0067 0.004'}}
+bubble_raft/aphros: {grid: '12 instead of 8 cells across a bubble', swap: {'raft_conf.py 8 ap_8': 'raft_conf.py 12 ap_12', 'ap_8 8': 'ap_12 12', 'ap_8': 'ap_12', 'raft_8': 'raft_12'}}
+bubble_raft/openfoam: {grid: '12 instead of 8 cells across a bubble', swap: {'raft_case.py 8 of_8': 'raft_case.py 12 of_12', 'of_8 8': 'of_12 12', 'of_8': 'of_12', 'raft_8': 'raft_12'}}
+cavity_resonance/fenicsx: {grid: 'cells 1.5 times smaller', swap: {'cavity.py 12 2': 'cavity.py 18 2', 'cavity_12_2': 'cavity_18_2'}}
+cavity_resonance/mfem: {grid: 'cells 1.5 times smaller', swap: {'cavity.py 12 2': 'cavity.py 18 2', 'cavity_tet_12_2': 'cavity_tet_18_2', 'cavity.py 4 4': 'cavity.py 6 4', 'cavity_hex_4_4': 'cavity_hex_6_4', 'cavity.py 4 6': 'cavity.py 6 6', 'cavity_hex_4_6': 'cavity_hex_6_6'}}
+contact_hertz/code_aster: {grid: 'cells at the contact half as large', swap: {'hertz_mesh.py .0025': 'hertz_mesh.py .00125'}}
+contact_hertz/getfem: {grid: 'cells at the contact half as large', swap: {'hertz_mesh.py .0025': 'hertz_mesh.py .00125'}}
+convection_cavity/fenicsx: {grid: '1.5 times the cells in each direction', swap: {'python cavity.py': 'sed -i ''s/PR, N = 0.71, 48/PR, N = 0.71, 72/'' cavity.py && grep -q ''PR, N = 0.71, 72'' cavity.py && python cavity.py'}}
+convection_cavity/openfoam: {grid: '1.5 times the cells in each direction', swap: {'$a 120': '$a 180', 'read.py 120': 'read.py 180'}}
+copper_bar_impact/code_aster: {grid: '14 instead of 9 cells across', swap: {'python mesh.py': 'sed -i ''s/(6, 9)/(9, 14)/'' mesh.py && grep -q ''(9, 14)'' mesh.py && python mesh.py', 'N=9': 'N=14', 'bar_9': 'bar_14'}}
+copper_bar_impact/fenicsx: {grid: '9 instead of 6 cells across', swap: {'bar_fx.py 6': 'bar_fx.py 9', 'bar_6': 'bar_9'}}
+coupled_heat/precice: {grid: 'twice the cells in each direction', swap: {'left_fenicsx.py 8': 'left_fenicsx.py 16', 'right_getfem.py 11': 'right_getfem.py 22', 'left_fenicsx.py 16': 'left_fenicsx.py 32', 'right_getfem.py 22': 'right_getfem.py 44'}}
+crack_centre/code_aster: {grid: 'twice the cells in each direction', swap: {'python mesh.py': 'sed -i ''s/(10, 20)/(20, 40)/'' mesh.py && grep -q ''(20, 40)'' mesh.py && python mesh.py', 'N=20': 'N=40', 'crack_20': 'crack_40'}}
+crack_centre/getfem: {grid: 'twice the cells in each direction', swap: {'crack_gf.py 10': 'crack_gf.py 20', 'crack_gf.py 20': 'crack_gf.py 40', 'crack_20': 'crack_40'}}
+crack_injected/fenicsx: {grid: '1.5 times the cells', swap: {'solid_fx.py 32': 'solid_fx.py 48'}}
+crack_injected/getfem: {grid: '1.5 times the cells', swap: {'solid_gf.py 8': 'solid_gf.py 12'}}
+crack_kalthoff2000/fenicsx: {grid: 'cells 1.4 and 2 times smaller', swap: {'python plate.py 32.5 256': 'true', 'python plate.py 12.8 256': 'true', 'python plate.py 71.8 256': 'true', 'plate.py 22.4 256': 'plate.py 22.4 512', 'plate.py 32.5 512': 'plate.py 32.5 720', 'plate_32.5_512': 'plate_32.5_720', 'plate_22.4_256': 'plate_22.4_512'}}
+crack_kalthoff2000/getfem: {grid: 'cells 1.4 times smaller', swap: {' .35': ' .25', '_.35': '_.25'}}
+crack_porous/fenicsx: {grid: 'cells half as large', swap: {'porous_fx.py 1': 'porous_fx.py .5'}}
+crack_porous/getfem: {grid: 'cells half as large', swap: {'porous_gf.py 1': 'porous_gf.py .5'}}
+crack_wet_gel/fenicsx: {grid: 'twice the cells in each direction', swap: {'gel_fx.py 20': 'gel_fx.py 40'}}
+crack_wet_gel/getfem: {grid: 'twice the cells in each direction', swap: {'gel_gf.py 20': 'gel_gf.py 40'}}
+creep_tube/code_aster: {grid: 'twice the cells in each direction', swap: {'python mesh.py': 'sed -i ''s/(10, 20)/(20, 40)/'' mesh.py && grep -q ''(20, 40)'' mesh.py && python mesh.py', 'N=20': 'N=40', 'creep_20': 'creep_40'}}
+creep_tube/fenicsx: {grid: 'twice the cells in each direction', swap: {'creep.py 20': 'creep.py 40', 'creep_20': 'creep_40'}}
+cylinder_3d/fenicsx: {grid: '12 instead of 10 cells on a quarter circle', swap: {'3 4 6 8 10': '12', 'flow3d_10': 'flow3d_12'}}
+cylinder_3d/openfoam: {grid: '54 instead of 36 cells on a quarter circle', swap: {'12 16 24 36': '54', 'flow3d_36': 'flow3d_54'}}
+cylinder_vortices/fenicsx: {grid: 'cells at the cylinder 1.5 times smaller, steps too', swap: {'cylinder.py 0.006 0.004': 'cylinder.py 0.004 0.0027'}}
+cylinder_vortices/openfoam: {grid: '1.4 times the cells in each direction, smaller steps', swap: {'make.py 48 1e-3': 'make.py 68 7e-4', 'grid48': 'grid68'}}
+dambreak_martin1952/openfoam: {grid: '1.4 times the cells in each direction', swap: {'1 24 dam1_24': '1 34 dam1_34', '2 24 dam2_24': '2 34 dam2_34', 'dam1_24': 'dam1_34', 'dam2_24': 'dam2_34'}}
+drying_banana/fenicsx: {grid: 'twice the cells in each direction', swap: {'banana_fx.py 16': 'banana_fx.py 32'}}
+drying_banana/getfem: {grid: 'twice the cells in each direction', swap: {'banana_gf.py 16': 'banana_gf.py 32'}}
+drying_slice/code_aster: {grid: 'twice the cells in each direction', swap: {'mesh.py 40': 'mesh.py 80', 'N=40': 'N=80'}}
+drying_slice/fenicsx: {grid: 'twice the cells in each direction', swap: {'drying_fx.py 40': 'drying_fx.py 80'}}
+duct_flow/fenicsx: {grid: 'twice the cells in each direction', swap: {'duct_fx.py 5': 'duct_fx.py 10'}}
+duct_flow/openfoam: {grid: 'twice the cells in each direction', stored: true, swap: {'duct_delivered': 'duct_delivered_40', 'duct_repaired': 'duct_repaired_40', 'duct_ico': 'none'}}
+eddy_current_bar/fenicsx: {grid: 'cells 1.5 times smaller', swap: {'check 0.4': 'check 0.27', 'check_0.4': 'check_0.27'}}
+eddy_current_bar/mfem: {grid: 'cells 1.4 times smaller', swap: {'mesh.py 0.7': 'mesh.py 0.5'}}
+fatigue_virkler1979/fenicsx: {grid: '20 instead of 14 rings of cells', swap: {'fatigue_fx.py 14': 'fatigue_fx.py 20'}}
+fatigue_virkler1979/getfem: {grid: 'cells 1.5 times smaller', swap: {'fatigue_gf.py 1': 'fatigue_gf.py .65'}}
+flag_flapping/fenicsx: {grid: 'cells 1.4 times smaller', swap: {'fsi2 .005 .005': 'fsi2 .0035 .005'}}
+flag_flapping/getfem: {grid: 'cells 1.4 times smaller', swap: {'flag.py .005 .005': 'flag.py .0035 .005'}}
+flag_steady/fenicsx: {grid: 'cells 1.6 times smaller', swap: {'fsi1 0.008': 'fsi1 0.005'}}
+flag_steady/getfem: {grid: 'cells 1.4 times smaller', swap: {'flag.py .005': 'flag.py .0035'}}
+flag_steady/precice: {grid: 'cells 1.4 times smaller', swap: {'mesh.py .004 .003': 'mesh.py .0028 .0021'}}
+foam_drainage/fenicsx: {grid: 'twice the cells and steps', swap: {'python foam.py 100 .04': 'true', 'foam.py 400 .01': 'foam.py 800 .005', 'foam_400': 'foam_800'}}
+foam_drainage/getfem: {grid: 'twice the cells and steps', swap: {'python foam.py 100 .04': 'true', 'foam.py 400 .01': 'foam.py 800 .005', 'foam_400': 'foam_800'}}
+foam_rising_yazhgur2016/fenicsx: {grid: 'twice the cells', swap: {'rise.py 80': 'rise.py 160', 'rise.py 160': 'rise.py 320', 'python compare.py': 'mv rise_160_0.3.json rise_80_0.3.json; mv rise_320_3.json rise_160_3.json; python compare.py'}}
+foam_rising_yazhgur2016/getfem: {grid: 'twice the cells', swap: {'rise_gf.py 80': 'rise_gf.py 160', 'rise_gf.py 160': 'rise_gf.py 320', 'python compare.py': 'mv rise_160_0.3.json rise_80_0.3.json; mv rise_320_3.json rise_160_3.json; python compare.py'}}
+impact_wilkins1973/code_aster: {grid: '8 instead of 5 cells across', swap: {'bash all.sh': 'sed -i ''s/N=5 timeout 280/N=8 timeout 2400/'' all.sh && grep -q N=8 all.sh && bash all.sh'}}
+impact_wilkins1973/fenicsx: {grid: '9 instead of 6 cells across', swap: {'bash all.sh': 'sed -i ''s/timeout 300 python impact.py 6/timeout 3000 python impact.py 9/'' all.sh && grep -q ''impact.py 9'' all.sh && bash all.sh'}}
+magnet_wire/fenicsx: {grid: 'cells half as large', swap: {'magnet_fx.py': 'magnet_fx.py .5'}}
+magnet_wire/mfem: {grid: 'cells half as large', swap: {'python mesh.py': 'python mesh.py .5'}}
+melting_wax/fenicsx: {grid: '1.4 times the cells in each direction, smaller steps', swap: {'exact 320 .125': 'exact 450 0.09', 'flow 56 1': 'flow 80 0.7', 'flow 112 .5': 'flow 160 0.35', 'exact_320_0.125_': 'exact_450_0.09_', '[''56_1_': '[''80_0.7_', '[''112_0.5_': '[''160_0.35_'}}
+melting_wax/openfoam: {grid: '1.4 times the cells in each direction, smaller steps', swap: {'exact 320 .01': 'exact 450 .007', 'flow 56 .002': 'flow 80 .0014'}}
+paste_pipe/fenicsx: {grid: '18 instead of 12 rings of cells', swap: {'paste_fx.py 12': 'paste_fx.py 18', 'paste_12': 'paste_18'}}
+paste_pipe/openfoam: {grid: '1.4 times the cells in each direction', swap: {'make_all.sh 64': 'make_all.sh 90'}}
+plate_vibration_buckling/code_aster: {grid: 'twice the cells in each direction', swap: {'python mesh.py': 'sed -i ''s/(12, 24, 48)/(48, 96)/'' mesh.py && grep -q ''(48, 96)'' mesh.py && python mesh.py', 'N=48': 'N=96', 'N=24 run_aster buckling': 'N=48 run_aster buckling', 'shells_48': 'shells_96', 'buckling_24': 'buckling_48'}}
+plate_vibration_buckling/fenicsx: {grid: 'twice the cells in each direction', swap: {'plate_fx.py 16': 'plate_fx.py 32', 'plate_16': 'plate_32'}}
+pores_sangani1982/fenicsx: {grid: 'cells 1.7 times smaller', swap: {'python pores.py': 'sed -i ''s/, .04, max(.003, min(.02, (1-2\*a)\/6))/, .024, .6*max(.003, min(.02, (1-2*a)\/6))/'' pores.py && grep -q '' .6.max'' pores.py && python pores.py'}}
+pores_sangani1982/getfem: {grid: 'twice the cells in each direction', swap: {'pores_gf.py 48 10': 'pores_gf.py 96 20'}}
+porous_mandel/code_aster: {grid: 'twice the cells in each direction, and twice the steps', swap: {'mesh.py 16': 'mesh.py 32', 'N=16 SUB=4': 'N=32 SUB=8', 'mandel_16': 'mandel_32'}}
+porous_mandel/fenicsx: {grid: 'twice the cells in each direction, and twice the steps', swap: {'mandel_fx.py 16 4': 'mandel_fx.py 32 8', 'mandel_16': 'mandel_32'}}
+porous_mandel/getfem: {grid: 'twice the cells in each direction, and twice the steps', swap: {'mandel_gf.py 16 4': 'mandel_gf.py 32 8', 'mandel_16': 'mandel_32'}}
+radiation_fin/code_aster: {grid: 'twice the cells in each direction', swap: {'python mesh.py': 'sed -i ''s/, 150, 2,/, 300, 4,/; s/, 8, 8,/, 16, 16,/'' mesh.py && grep -q ''300, 4'' mesh.py && python mesh.py'}}
+radiation_fin/fenicsx: {grid: 'twice the cells in each direction', swap: {'python radiation_fx.py': 'sed -i ''s/\[150, 2\]/[300, 4]/; s/\[8, 12\]/[16, 24]/'' radiation_fx.py && grep -q ''300, 4'' radiation_fx.py && python radiation_fx.py'}}
+reaction_front/fenicsx: {grid: 'cells 1.5 times smaller', swap: {'python front_fx.py': 'sed -i ''s/2, 120)/3, 180)/; s/4, 200)/6, 300)/; s/max(8, round(A.2.5)), round(2.H\/.6)/max(12, round(A*3.75)), round(2*H\/.4)/'' front_fx.py && grep -q ''A.3.75'' front_fx.py && python front_fx.py'}}
+reaction_front/mfem: {grid: 'cells 1.5 times smaller', swap: {'python front_mf.py': 'sed -i ''s/2, 120, .02/3, 180, .02/; s/A, E, 3, 200/A, E, 5, 300/; s/22, round(2.box(A, E)\/.6)/33, round(2*box(A, E)\/.4)/'' front_mf.py && grep -q ''33, round'' front_mf.py && python front_mf.py'}}
+roof_scordelis/code_aster: {grid: 'twice the cells in each direction', swap: {'python mesh.py': 'sed -i ''s/(12, 24, 48)/(48, 96)/'' mesh.py && grep -q ''(48, 96)'' mesh.py && python mesh.py', 'N=12 run_aster shells.py': 'true', 'N=24 run_aster shells.py': 'true', 'N=48': 'N=96', 'shells_48': 'shells_96'}}
+roof_scordelis/fenicsx: {grid: 'twice the cells in each direction', swap: {'roof_fx.py 2 12 24 48': 'roof_fx.py 2 96'}}
+rubber_balloon/fenicsx: {grid: '70 instead of 45 cells', swap: {'balloon_fx.py 45': 'balloon_fx.py 70'}}
+rubber_balloon/getfem: {grid: '70 instead of 45 cells', swap: {'balloon_gf.py 45': 'balloon_gf.py 70'}}
+rubber_rivlin/code_aster: {grid: '1.5 times the cells in each direction', swap: {'rubber.py 4': 'rubber.py 6'}}
+rubber_rivlin/fenicsx: {grid: '1.5 times the cells in each direction', swap: {'rubber.py 4': 'rubber.py 6'}}
+rubber_rivlin/getfem: {grid: '1.5 times the cells in each direction', swap: {'rubber.py 4': 'rubber.py 6'}}
+sloshing_tank/mfem: {grid: 'twice the cells in each direction', swap: {'slosh.py 8': 'slosh.py 16'}}
+sloshing_tank/openfoam: {grid: 'twice the cells in each direction', swap: {'slosh 100': 'slosh 200', 'slosh_check.py 100': 'slosh_check.py 200', 'slosh100': 'slosh200'}}
+soft_contact_friction/code_aster: {grid: 'cells 1.5 times smaller', swap: {'mesh.py .06': 'mesh.py .04'}}
+soft_contact_friction/getfem: {grid: 'cells 1.5 times smaller', swap: {'mesh.py .06': 'mesh.py .04'}}
+sound_cylinder/fenicsx: {grid: 'cells half as large', swap: {' .3 .15': ' .3 .075'}}
+sound_cylinder/getfem: {grid: 'cells half as large', swap: {' .3 .15': ' .3 .075'}}
+step_driver1985/openfoam: {grid: '3/2 and 2 times the cells in each direction', swap: {'bash step.sh kOmegaSST fine': 'sed ''s/2[*]int/3*int/g; s/endTime 4000/endTime 8000/'' step.sh > step3.sh; bash step3.sh kOmegaSST fine', 'bash step.sh kOmegaSST': 'true', 'bash step.sh SpalartAllmaras': 'bash step.sh SpalartAllmaras fine', 'read_step.py kOmegaSST SpalartAllmaras kOmegaSSTfine': 'read_step.py SpalartAllmarasfine kOmegaSSTfine', '[''SpalartAllmaras'']': '[''SpalartAllmarasfine'']'}}
+strip_elastica/code_aster: {grid: 'twice the cells in each direction', swap: {'python mesh.py': 'sed -i ''s/(10, 20)/(20, 40)/'' mesh.py && grep -q ''(20, 40)'' mesh.py && python mesh.py', 'N=20': 'N=40', 'strip_20': 'strip_40'}}
+strip_elastica/getfem: {grid: 'twice the cells in each direction', swap: {'strip_gf.py 40': 'strip_gf.py 80', 'strip_40_2': 'strip_80_2'}}
+thread_anna2001/fenicsx: {grid: '1.4 times the cells', swap: {'anna_oil 100 5 oil 900': 'anna_oil 140 7 oil 5000', 'anna_sm1 240 5 sm1 14000': 'anna_sm1 340 7 sm1 19000', 'anna_sm2 240 5 sm2 14000': 'anna_sm2 340 7 sm2 19000'}}
+thread_anna2001/getfem: {grid: '1.5 times the cells', swap: {'oil_gf.py 60 3': 'oil_gf.py 90 4'}}
+tube_plastic_thermal/code_aster: {grid: 'twice the cells in each direction', swap: {'python mesh.py': 'sed -i ''s/(10, 20)/(20, 40)/'' mesh.py && grep -q ''(20, 40)'' mesh.py && python mesh.py', 'N=20': 'N=40', 'tube_20': 'tube_40'}}
+tube_plastic_thermal/fenicsx: {grid: 'twice the cells in each direction', swap: {'tube_fx.py 20': 'tube_fx.py 40', 'tube_20': 'tube_40'}}
+viscoelastic_cylinder/fenicsx: {grid: 'cells at the cylinder 1.5 times smaller', swap: {'log .03': 'log .02', 'log_h0.03': 'log_h0.02'}}
+viscoelastic_cylinder/getfem: {grid: 'cells at the cylinder 1.4 times smaller', swap: {'visco_gf.py .02': 'visco_gf.py .014'}}

@@ -12,6 +12,21 @@
     "other": 0.00423564880723748,
     "moves": 0.0031070019719341424
    }
+  },
+  "finer": {
+   "grid": "twice the cells in each direction",
+   "checks": {
+    "Collapse pressure, Pa": {
+     "stored": 199980504.6212176,
+     "other": 199980430.09198248,
+     "moves": 3.72682503555802e-07
+    },
+    "Largest error of the thermal stress": {
+     "stored": 0.0011286468353033374,
+     "other": 0.0002915227313162738,
+     "moves": 0.0008371241039870636
+    }
+   }
   }
  },
  "code_aster": {
@@ -26,6 +41,21 @@
     "stored": 0.001493302905163807,
     "other": 0.005565166558392676,
     "moves": 0.004071863653228869
+   }
+  },
+  "finer": {
+   "grid": "twice the cells in each direction",
+   "checks": {
+    "Collapse pressure, Pa": {
+     "stored": 199980436.23915935,
+     "other": 199980422.98222947,
+     "moves": 6.629113389154737e-08
+    },
+    "Largest error of the thermal stress": {
+     "stored": 0.001493302905163807,
+     "other": 0.00038716733943566783,
+     "moves": 0.001106135565728139
+    }
    }
   }
  }

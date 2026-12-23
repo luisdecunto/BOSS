@@ -1,26 +1,51 @@
 {
  "openfoam": {
-  "grid": "twice the cells",
+  "grid": "half the cells",
   "checks": {
    "Pressure drop, simpleFoam as delivered": {
     "stored": 35.027921722219055,
-    "other": 35.35607594084168,
-    "moves": 0.009368361081338882
+    "other": 33.916693925619754,
+    "moves": 0.03172405732237386
    },
    "Speed in the cross-section, simpleFoam as delivered, mean difference": {
     "stored": 0.020015138667134023,
-    "other": 0.01631995513463421,
-    "moves": 0.003695183532499813
+    "other": 0.03899579187146826,
+    "moves": 0.018980653204334237
    },
    "Pressure drop, simpleFoam repaired": {
     "stored": 28.22694783914597,
-    "other": 28.427135490370862,
-    "moves": 0.007092075713097977
+    "other": 27.47500645585124,
+    "moves": 0.026639131782144606
    },
    "Speed in the cross-section, simpleFoam repaired, mean difference": {
     "stored": 0.00646266247231853,
-    "other": 0.0017872514792702876,
-    "moves": 0.004675410993048242
+    "other": 0.024240932865649323,
+    "moves": 0.017778270393330794
+   }
+  },
+  "finer": {
+   "grid": "twice the cells in each direction",
+   "checks": {
+    "Pressure drop, simpleFoam as delivered": {
+     "stored": 35.027921722219055,
+     "other": 35.35607594084168,
+     "moves": 0.009368361081338882
+    },
+    "Speed in the cross-section, simpleFoam as delivered, mean difference": {
+     "stored": 0.020015138667134023,
+     "other": 0.01631995513463421,
+     "moves": 0.003695183532499813
+    },
+    "Pressure drop, simpleFoam repaired": {
+     "stored": 28.22694783914597,
+     "other": 28.427135490370862,
+     "moves": 0.007092075713097977
+    },
+    "Speed in the cross-section, simpleFoam repaired, mean difference": {
+     "stored": 0.00646266247231853,
+     "other": 0.0017872514792702876,
+     "moves": 0.004675410993048242
+    }
    }
   }
  },
@@ -36,6 +61,21 @@
     "stored": 0.0002703745419708924,
     "other": 0.00025088204324945877,
     "moves": 1.949249872143364e-05
+   }
+  },
+  "finer": {
+   "grid": "twice the cells in each direction",
+   "checks": {
+    "Pressure drop": {
+     "stored": 28.479258799245855,
+     "other": 28.483495440395757,
+     "moves": 0.00014876233892765255
+    },
+    "Speed in the cross-section, mean difference": {
+     "stored": 0.0002703745419708924,
+     "other": 0.00025088204324945877,
+     "moves": 1.949249872143364e-05
+    }
    }
   }
  }

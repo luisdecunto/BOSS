@@ -7,6 +7,26 @@
     "other": 0.0002445595947562218,
     "moves": 0.00015609380657855
    }
+  },
+  "finer": {
+   "grid": "twice the cells in each direction",
+   "checks": {
+    "Largest error, FEniCSx half, coarse": {
+     "stored": 0.0002445595947562218,
+     "other": 8.846578817767181e-05,
+     "moves": 0.00015609380657855
+    },
+    "Largest error, FEniCSx half, fine": {
+     "stored": 8.846578817767181e-05,
+     "other": 3.164394444254981e-05,
+     "moves": 5.6821843735122e-05
+    },
+    "Largest error, GetFEM half, coarse": {
+     "stored": 9.139924497603147e-05,
+     "other": 3.339557808068605e-05,
+     "moves": 5.800366689534542e-05
+    }
+   }
   }
  }
 }

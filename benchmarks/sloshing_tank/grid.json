@@ -12,6 +12,21 @@
     "other": 5.251843108844412e-06,
     "moves": 4.3235903746108306e-10
    }
+  },
+  "finer": {
+   "grid": "twice the cells in each direction",
+   "checks": {
+    "Period, s": {
+     "stored": 1.1807817585782492,
+     "other": 1.1807817711759856,
+     "moves": 1.0668979528250567e-08
+    },
+    "Change of the wave energy in 5 s": {
+     "stored": 5.252275467881873e-06,
+     "other": 5.252278999945403e-06,
+     "moves": 3.532063530542473e-12
+    }
+   }
   }
  },
  "openfoam": {

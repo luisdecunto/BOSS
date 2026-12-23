@@ -7,6 +7,16 @@
     "other": 0.295733379552308,
     "moves": 0.011933212426579664
    }
+  },
+  "finer": {
+   "grid": "twice the cells in each direction",
+   "checks": {
+    "Sag of the free edge, 48 cells": {
+     "stored": 0.2993050502978605,
+     "other": 0.300208073308774,
+     "moves": 0.003017065732819697
+    }
+   }
   }
  },
  "fenicsx": {
@@ -16,6 +26,16 @@
     "stored": 0.3018403631422443,
     "other": 0.3014417240657784,
     "moves": 0.0013206950598519068
+   }
+  },
+  "finer": {
+   "grid": "twice the cells in each direction",
+   "checks": {
+    "Sag of the free edge, 48 quadratic cells": {
+     "stored": 0.3018403631422443,
+     "other": 0.30199172689540454,
+     "moves": 0.0005014695569026356
+    }
    }
   }
  }

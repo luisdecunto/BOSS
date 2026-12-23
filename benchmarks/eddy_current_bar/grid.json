@@ -7,6 +7,16 @@
     "other": 401.35301993066327,
     "moves": 9.724818970650066e-05
    }
+  },
+  "finer": {
+   "grid": "cells 1.5 times smaller",
+   "checks": {
+    "Heating power, W": {
+     "stored": 401.31399287135264,
+     "other": 401.2895425552096,
+     "moves": 6.092565068088602e-05
+    }
+   }
   }
  },
  "mfem": {
@@ -26,6 +36,26 @@
     "stored": 1356.2274780362586,
     "other": 1356.2276403747733,
     "moves": 1.1969858838940106e-07
+   }
+  },
+  "finer": {
+   "grid": "cells 1.4 times smaller",
+   "checks": {
+    "Heating power at 500 Hz, W": {
+     "stored": 93.62760486853865,
+     "other": 93.62706301348514,
+     "moves": 5.787342891803919e-06
+    },
+    "Heating power at 5000 Hz, W": {
+     "stored": 401.28318930708207,
+     "other": 401.2831819833736,
+     "moves": 1.8250723350998956e-08
+    },
+    "Heating power at 50000 Hz, W": {
+     "stored": 1356.2274780362586,
+     "other": 1356.2274838163344,
+     "moves": 4.2618777799031154e-09
+    }
    }
   }
  }

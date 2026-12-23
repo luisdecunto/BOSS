@@ -17,6 +17,26 @@
     "other": 0.3594337424354463,
     "moves": 2.6712240825546938e-05
    }
+  },
+  "finer": {
+   "grid": "cells half as large",
+   "checks": {
+    "Largest error of the scattered wave": {
+     "stored": 0.0005733646958690687,
+     "other": 4.7934967544918735e-05,
+     "moves": 0.0005254297283241499
+    },
+    "Loudest point on the pillar / incoming wave": {
+     "stored": 1.980309445095745,
+     "other": 1.9805000031115798,
+     "moves": 9.622638335978449e-05
+    },
+    "Loudness behind the pillar / incoming wave": {
+     "stored": 0.3594433439726136,
+     "other": 0.35933742237576427,
+     "moves": 0.00029468231537882315
+    }
+   }
   }
  },
  "getfem": {
@@ -36,6 +56,26 @@
     "stored": 0.35944377664790794,
     "other": 0.35942067299078384,
     "moves": 6.42761361444652e-05
+   }
+  },
+  "finer": {
+   "grid": "cells half as large",
+   "checks": {
+    "Largest error of the scattered wave": {
+     "stored": 0.0005729961510732467,
+     "other": 4.7916932387920364e-05,
+     "moves": 0.0005250792186853263
+    },
+    "Loudest point on the pillar / incoming wave": {
+     "stored": 1.9802148632682361,
+     "other": 1.9804999669771326,
+     "moves": 0.00014397614833872233
+    },
+    "Loudness behind the pillar / incoming wave": {
+     "stored": 0.35944377664790794,
+     "other": 0.3593375669116896,
+     "moves": 0.0002954835863589585
+    }
    }
   }
  }

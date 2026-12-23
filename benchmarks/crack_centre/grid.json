@@ -7,6 +7,16 @@
     "other": 148623346.2647587,
     "moves": 0.0004159018109396986
    }
+  },
+  "finer": {
+   "grid": "twice the cells in each direction",
+   "checks": {
+    "Stress intensity, Pa m^0.5": {
+     "stored": 148685184.7023363,
+     "other": 149156709.59269455,
+     "moves": 0.0031712970683812204
+    }
+   }
   }
  },
  "code_aster": {
@@ -16,6 +26,16 @@
     "stored": 148669585.75008497,
     "other": 148591782.09071866,
     "moves": 0.0005233327245365327
+   }
+  },
+  "finer": {
+   "grid": "twice the cells in each direction",
+   "checks": {
+    "Stress intensity, Pa m^0.5": {
+     "stored": 148669585.75008497,
+     "other": 148699880.6747227,
+     "moves": 0.00020377351887332864
+    }
    }
   }
  }

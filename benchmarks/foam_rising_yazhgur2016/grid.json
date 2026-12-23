@@ -32,6 +32,41 @@
     "other": 0.30649453188536835,
     "moves": 0.0001509214850041185
    }
+  },
+  "finer": {
+   "grid": "twice the cells",
+   "checks": {
+    "Column of 3 m, soap, 10 ml/min / published calculation": {
+     "stored": 0.00977594808021262,
+     "other": 0.009710489748392337,
+     "moves": 6.545833182028393e-05
+    },
+    "Column of 3 m, soap, 30 ml/min / published calculation": {
+     "stored": 0.015687614697757056,
+     "other": 0.015767230396029053,
+     "moves": 7.961569827199741e-05
+    },
+    "Column of 3 m, soap with dodecanol / published calculation": {
+     "stored": 0.09009752268902055,
+     "other": 0.0901733648297193,
+     "moves": 7.584214069875084e-05
+    },
+    "Real column, soap, 10 ml/min": {
+     "stored": 0.24492031819260235,
+     "other": 0.24502163217032916,
+     "moves": 0.00010131397772680795
+    },
+    "Real column, soap, 30 ml/min": {
+     "stored": 0.22690778068356526,
+     "other": 0.22693534898914836,
+     "moves": 2.75683055830922e-05
+    },
+    "Real column, soap with dodecanol": {
+     "stored": 0.30664545337037247,
+     "other": 0.3066902038537008,
+     "moves": 4.4750483328359625e-05
+    }
+   }
   }
  },
  "getfem": {
@@ -71,6 +106,46 @@
     "stored": 11223.877926451893,
     "other": 11223.878321275895,
     "moves": 3.517714691694619e-08
+   }
+  },
+  "finer": {
+   "grid": "twice the cells",
+   "checks": {
+    "Column of 3 m, soap, 10 ml/min / published calculation": {
+     "stored": 0.009728658513829563,
+     "other": 0.009708118806274452,
+     "moves": 2.0539707555111697e-05
+    },
+    "Column of 3 m, soap, 30 ml/min / published calculation": {
+     "stored": 0.01567890614102734,
+     "other": 0.01578026583366976,
+     "moves": 0.00010135969264242137
+    },
+    "Column of 3 m, soap with dodecanol / published calculation": {
+     "stored": 0.09002293030129602,
+     "other": 0.09017823277574571,
+     "moves": 0.0001553024744496978
+    },
+    "Real column, soap, 10 ml/min": {
+     "stored": 0.2449768801945364,
+     "other": 0.2450204376281349,
+     "moves": 4.3557433598517825e-05
+    },
+    "Real column, soap, 30 ml/min": {
+     "stored": 0.2268819654166063,
+     "other": 0.22693875827211715,
+     "moves": 5.6792855510856555e-05
+    },
+    "Real column, soap with dodecanol": {
+     "stored": 0.306599046879915,
+     "other": 0.3066945712552906,
+     "moves": 9.552437537557745e-05
+    },
+    "Time until the foam reaches 3 m, soap, 10 ml/min, s / other tool": {
+     "stored": 11223.877926451893,
+     "other": 11223.87788669299,
+     "moves": 3.5423499006800105e-09
+    }
    }
   }
  }

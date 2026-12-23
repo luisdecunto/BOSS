@@ -12,6 +12,21 @@
     "other": 3.518341195496433e-05,
     "moves": 3.040735477011225e-05
    }
+  },
+  "finer": {
+   "grid": "twice the cells in each direction",
+   "checks": {
+    "Steady speed of the inner wall, 1/h": {
+     "stored": 0.0005189620597348591,
+     "other": 0.0005189621231613119,
+     "moves": 1.2221789935063984e-07
+    },
+    "Largest error of the steady hoop stress": {
+     "stored": 4.776057184852078e-06,
+     "other": 6.26309242912626e-07,
+     "moves": 4.149747941939452e-06
+    }
+   }
   }
  },
  "code_aster": {
@@ -26,6 +41,21 @@
     "stored": 0.0004346644442128067,
     "other": 0.0017033067074971875,
     "moves": 0.0012686422632843808
+   }
+  },
+  "finer": {
+   "grid": "twice the cells in each direction",
+   "checks": {
+    "Steady speed of the inner wall, 1/h": {
+     "stored": 0.0005189620732764538,
+     "other": 0.0005189621367637788,
+     "moves": 1.223351922200474e-07
+    },
+    "Largest error of the steady hoop stress": {
+     "stored": 0.0004346644442128067,
+     "other": 0.00010978397791494565,
+     "moves": 0.00032488046629786105
+    }
    }
   }
  }

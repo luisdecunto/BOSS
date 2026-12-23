@@ -22,6 +22,31 @@
     "other": 0.7627835331524676,
     "moves": 0.001738589395606803
    }
+  },
+  "finer": {
+   "grid": "cells 1.6 times smaller",
+   "checks": {
+    "Tip displacement along the flow, m": {
+     "stored": 2.267310280349047e-05,
+     "other": 2.267214551864745e-05,
+     "moves": 4.222116625659266e-05
+    },
+    "Tip displacement across the flow, m": {
+     "stored": 0.0008169385464891066,
+     "other": 0.0008155412502940185,
+     "moves": 0.0017104055147025862
+    },
+    "Drag, N/m": {
+     "stored": 14.26900748267589,
+     "other": 14.282879837484408,
+     "moves": 0.000972201803479346
+    },
+    "Lift, N/m": {
+     "stored": 0.7641120101904405,
+     "other": 0.764316082226633,
+     "moves": 0.0002670708397080258
+    }
+   }
   }
  },
  "getfem": {
@@ -47,6 +72,31 @@
     "other": 0.7655033668272438,
     "moves": 0.0008178208129178562
    }
+  },
+  "finer": {
+   "grid": "cells 1.4 times smaller",
+   "checks": {
+    "Tip displacement along the flow, m": {
+     "stored": 2.2662162962614476e-05,
+     "other": 2.2677828513303563e-05,
+     "moves": 0.0006912645855971605
+    },
+    "Tip displacement across the flow, m": {
+     "stored": 0.0008160143168999669,
+     "other": 0.0008156674425699075,
+     "moves": 0.0004250836325729037
+    },
+    "Drag, N/m": {
+     "stored": 14.29138771945448,
+     "other": 14.292542354306622,
+     "moves": 8.079235374534647e-05
+    },
+    "Lift, N/m": {
+     "stored": 0.7648778338154101,
+     "other": 0.7649226178585394,
+     "moves": 5.855058304665318e-05
+    }
+   }
   }
  },
  "precice": {
@@ -71,6 +121,31 @@
     "stored": 0.7633993440175008,
     "other": 0.7643226535013026,
     "moves": 0.0012094711516815878
+   }
+  },
+  "finer": {
+   "grid": "cells 1.4 times smaller",
+   "checks": {
+    "Tip displacement along the flow, m": {
+     "stored": 2.294270187160669e-05,
+     "other": 2.2526810009314757e-05,
+     "moves": 0.0181274143132475
+    },
+    "Tip displacement across the flow, m": {
+     "stored": 0.0008193233600375011,
+     "other": 0.0008286250990878725,
+     "moves": 0.01135295233123304
+    },
+    "Drag, N/m": {
+     "stored": 14.287048578499176,
+     "other": 14.290163268909314,
+     "moves": 0.00021800796665767352
+    },
+    "Lift, N/m": {
+     "stored": 0.7633993440175008,
+     "other": 0.7616823208873944,
+     "moves": 0.0022491807774817686
+    }
    }
   }
  }

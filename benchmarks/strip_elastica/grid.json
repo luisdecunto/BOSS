@@ -7,6 +7,16 @@
     "other": 0.002978293512247431,
     "moves": 0.0028560490014947846
    }
+  },
+  "finer": {
+   "grid": "twice the cells in each direction",
+   "checks": {
+    "Largest error of the tip position / length": {
+     "stored": 0.00012224451075264656,
+     "other": 7.660270297805661e-05,
+     "moves": 4.564180777458995e-05
+    }
+   }
   }
  },
  "code_aster": {
@@ -16,6 +26,16 @@
     "stored": 6.531522371903073e-05,
     "other": 5.817034148237829e-05,
     "moves": 7.144882236652444e-06
+   }
+  },
+  "finer": {
+   "grid": "twice the cells in each direction",
+   "checks": {
+    "Largest error of the tip position / length": {
+     "stored": 6.531522371903073e-05,
+     "other": 6.333926644795154e-05,
+     "moves": 1.9759572710791983e-06
+    }
    }
   }
  }

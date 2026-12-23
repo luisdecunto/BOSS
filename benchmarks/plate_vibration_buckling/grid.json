@@ -12,6 +12,21 @@
     "other": 759211.0656377827,
     "moves": 1.3246041154436578e-05
    }
+  },
+  "finer": {
+   "grid": "twice the cells in each direction",
+   "checks": {
+    "Largest error of six frequencies": {
+     "stored": 5.8094388535101515e-05,
+     "other": 3.6290235587710384e-06,
+     "moves": 5.446536497633048e-05
+    },
+    "Buckling load, N/m": {
+     "stored": 759201.0092299699,
+     "other": 759200.3866059049,
+     "moves": 8.201043695397726e-07
+    }
+   }
   }
  },
  "code_aster": {
@@ -26,6 +41,21 @@
     "stored": 759419.7980778624,
     "other": 760028.7438671438,
     "moves": 0.0008018566158304986
+   }
+  },
+  "finer": {
+   "grid": "twice the cells in each direction",
+   "checks": {
+    "Largest error of six frequencies": {
+     "stored": 0.0005645186954542636,
+     "other": 0.00014156959091893295,
+     "moves": 0.00042294910453533063
+    },
+    "Buckling load, N/m": {
+     "stored": 759419.7980778624,
+     "other": 759255.9319179149,
+     "moves": 0.00021577809844071464
+    }
    }
   }
  }

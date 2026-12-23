@@ -7,6 +7,16 @@
     "other": 0.0013288295013158535,
     "moves": 0.0012088777527865524
    }
+  },
+  "finer": {
+   "grid": "cells 1.5 times smaller",
+   "checks": {
+    "Largest error, order 2, 35k unknowns": {
+     "stored": 0.00011995174852930113,
+     "other": 1.8781455903393862e-05,
+     "moves": 0.00010117029262590727
+    }
+   }
   }
  },
  "mfem": {

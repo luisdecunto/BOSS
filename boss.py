@@ -6,7 +6,8 @@ python boss.py install [CASE ...]         create the environments that these ben
 python boss.py run CASE [TOOL] [--keep]   run a benchmark in work/CASE/TOOL (--keep: copy the results into the repository); several: run CASE/TOOL CASE ...
 python boss.py check [CASE] [--work]      compare the stored results (or the last run in work/) with the reference values
 python boss.py same [CASE]                compare the last run in work/ with the stored results: does this machine give the same numbers?
-python boss.py refine [CASE ...]          run on the second grid of benchmarks/grids.yaml and store how far the numbers move (--show: only print what is stored, --again: only read the last runs)
+python boss.py refine [CASE ...]          run on the coarser grid of benchmarks/grids.yaml and store how far the numbers move (--finer: the finer one of grids_finer.yaml; --show: only print what is stored; --again: only read the last runs)
+python boss.py merge FILE ...             add the results that refine wrote to work/new_grids.json on other machines
 python boss.py media [CASE]               draw the pictures and videos of the last run in work/
 python boss.py report                     write the tables and figures of the PDF, then build it
 
@@ -76,40 +77,50 @@ def swapped(x, sw):
     return re.sub("|".join(re.escape(k) for k in sorted(sw, key=len, reverse=True)), lambda m: sw[m[0]], x) if isinstance(x, str) else x
 
 
-def refine(names, show=False, again=False):
-    """How much does each checked number depend on the grid? Stored in benchmarks/CASE/grid.json, as a part of the number itself. again: only read the last runs again."""
-    G = yaml.safe_load(open(B+"/grids.yaml", encoding="utf-8")); N = dict(settled=0, moves=0, failed=0)
-    name = lambda k: k["quantity"]+(" / "+k["compared_with"] if "compared_with" in k else "")          # the same number can be compared with two things
+def refine(names, show=False, again=False, finer=False):
+    """How much does each checked number depend on the grid? Every benchmark has a coarser grid (grids.yaml) and a finer one (grids_finer.yaml, with --finer) next to the stored one.
+    Stored in benchmarks/CASE/grid.json as parts of the number itself: {tool: {grid, checks, finer: {grid, checks}}}. work/new_grids.json holds only what this machine did, for --merge. again: only read the last runs again."""
+    G = yaml.safe_load(open(B+("/grids_finer.yaml" if finer else "/grids.yaml"), encoding="utf-8")); N = dict(settled=0, moves=0, failed=0); W = "work/finer" if finer else "work/grid"; new = f"{ROOT}/work/new_grids.json"
     for case, tool in pairs(names):
-        g = G.get(f"{case}/{tool}"); f = f"{B}/{case}/grid.json"; J = json.load(open(f)) if os.path.exists(f) else {}
+        g = G.get(f"{case}/{tool}")
         if not g: continue
-        c = load(case); sw = {str(k): str(v) for k, v in g["swap"].items()}; K = [(k, dict(k, **{f: swapped(k[f], sw) for f in ("value", "reference") if f in k})) for k in c["checks"] if k["tool"] == tool]
+        c = load(case); sw = {str(k): str(v) for k, v in g["swap"].items()}; K = [k for k in c["checks"] if k["tool"] == tool]; value = lambda k, work=False: evaluate(c, dict(k, reference=None, error=True), work)["value"]
         if not show:
-            if not g.get("stored") and not again and not run(case, tool, grid=sw): print(f"  FAILED   {case}/{tool} on the second grid"); N["failed"] += 1; continue
-            q = {}
-            for k, k2 in K:
-                a, b = evaluate(c, k), evaluate(c, k2, False if g.get("stored") else "work/grid")
-                if a["diff"] is not None and b["diff"] is not None and np.isfinite(b["diff"]): q[name(k)] = dict(stored=a["value"], other=b["value"], moves=abs(b["value"]-a["value"])/(1 if "error" in k else abs(a["value"]) or 1))
+            if not g.get("stored") and not again and not run(case, tool, grid=sw, to=W): print(f"  FAILED   {case}/{tool} on the other grid"); N["failed"] += 1; continue
             if not K: continue                                       # only a reference for another tool
-            if not q: print(f"  FAILED   {case}/{tool}: no numbers on the second grid"); N["failed"] += 1; continue
-            J[tool] = dict(grid=g["grid"], checks=q); json.dump(J, open(f, "w"), indent=1)
-        for k, _ in K:
-            q = J.get(tool, {}).get("checks", {}).get(name(k))
-            if q: lim = LIMIT[k.get("compared_with", c["compared_with"])]; d = q["moves"]; w = "settled" if d <= lim else "moves"; N[w] += 1; print(f"  {w:<8} {case+'/'+tool:<36} {k['quantity'][:52]:<53} moves {100*d:.2g} % (limit {100*lim:g} %), {J[tool]['grid']}")
+            q = {}
+            for k in K:
+                a, b = value(k), value(dict(k, value=swapped(k["value"], sw)), False if g.get("stored") else W)
+                if None not in (a, b) and np.isfinite(b): q[check_name(k)] = dict(stored=a, other=b, moves=abs(b-a)/(1 if "error" in k else abs(a) or 1))
+            if not q: print(f"  FAILED   {case}/{tool}: no numbers on the other grid"); N["failed"] += 1; continue
+            e = dict(grid=g["grid"], checks=q); merge({case: {tool: dict(finer=e) if finer else e}}); os.makedirs(ROOT+"/work", exist_ok=True); L = json.load(open(new)) if os.path.exists(new) else []; L.append({case: {tool: dict(finer=e) if finer else e}}); json.dump(L, open(new, "w"))
+        for k in K:
+            q = moved(c, k, "finer" if finer else "coarser")
+            if q: lim = LIMIT[k.get("compared_with", c["compared_with"])]; w = "settled" if q["moves"] <= lim else "moves"; N[w] += 1; print(f"  {w:<8} {case+'/'+tool:<36} {k['quantity'][:52]:<53} moves {100*q['moves']:.2g} % (limit {100*lim:g} %), {q['grid']}", flush=True)
     print("\n"+", ".join(f"{v} {k}" for k, v in N.items())+"   (settled: moves by less than its limit)"); return N
 
 
-def moved(c, k):
-    """How far a checked number moves on the second grid: {moves, grid, stored, other}, or None if that was not tried."""
-    f = f"{B}/{c['id']}/grid.json"; J = json.load(open(f)).get(k["tool"], {}) if os.path.exists(f) else {}; q = J.get("checks", {}).get(k["quantity"]+(" / "+k["compared_with"] if "compared_with" in k else "")); return dict(q, grid=J["grid"]) if q else None
+def check_name(k): return k["quantity"]+(" / "+k["compared_with"] if "compared_with" in k else "")          # the same number can be compared with two things
 
 
-def run(case, only=None, keep=False, grid=None):
+def merge(new):
+    for case, T in new.items():
+        f = f"{B}/{case}/grid.json"; J = json.load(open(f)) if os.path.exists(f) else {}
+        for t, e in T.items(): J[t] = {**J.get(t, {}), **e}
+        json.dump(J, open(f, "w"), indent=1)
+
+
+def moved(c, k, level):
+    """How far a checked number moves on the coarser or finer grid: {moves, grid, stored, other}, or None if that was not tried."""
+    f = f"{B}/{c['id']}/grid.json"; J = json.load(open(f)).get(k["tool"], {}) if os.path.exists(f) else {}; J = J.get("finer", {}) if level == "finer" else J; q = J.get("checks", {}).get(check_name(k)); return dict(q, grid=J["grid"]) if q else None
+
+
+def run(case, only=None, keep=False, grid=None, to="work"):
     c, T, ok = load(case), tools(), True
     for tool, q in c["runs"].items():
         if only and tool != only: continue
         if grid: q = swapped(q, grid)
-        w = f"{ROOT}/work/{'grid/' if grid else ''}{case}/{tool}"; shutil.rmtree(w, ignore_errors=True); shutil.copytree(f"{B}/{case}/{tool}", w, ignore=shutil.ignore_patterns("results"))
+        w = f"{ROOT}/{to}/{case}/{tool}"; shutil.rmtree(w, ignore_errors=True); shutil.copytree(f"{B}/{case}/{tool}", w, ignore=shutil.ignore_patterns("results"))
         for f in os.listdir(f"{B}/{case}"):
             if f.endswith(".py"): shutil.copy(f"{B}/{case}/{f}", w)
         env = dict(os.environ, BOSS_LIB=f"{ROOT}/lib", BOSS_DATA=f"{B}/{case}/data", BOSS_OUT=w, HERE=w, OMP_NUM_THREADS="1", MPLBACKEND="Agg"); env.setdefault("UCX_TLS", "self,sm,tcp"); start = time.time()          # plain network only: on some cloud machines MPI picks a special network card and stops at the start
@@ -173,7 +184,8 @@ if __name__ == "__main__":
         todo = [f"{a[1]}/{a[2]}"] if len(a) == 3 and a[2] not in cases() and "/" not in a[2] else a[1:]; ok = [run(c, t, "--keep" in o) for c, t in pairs(todo)]; sys.exit(0 if all(ok) else 1)
     elif cmd == "check": n = check(a[1:] or cases(), "--work" in o); sys.exit(0)
     elif cmd == "same": n = same(a[1:] or cases()); sys.exit(1 if n["CHANGED"] else 0)
-    elif cmd == "refine": n = refine(a[1:], "--show" in o, "--again" in o); sys.exit(1 if n["failed"] else 0)
+    elif cmd == "refine": n = refine(a[1:], "--show" in o, "--again" in o, "--finer" in o); sys.exit(1 if n["failed"] else 0)
+    elif cmd == "merge": [merge(q) for f in a[1:] for q in json.load(open(f))]
     elif cmd == "media": q = subprocess.call(tools()["fenicsx"].split()+["python", f"{ROOT}/media/draw.py"]+a[1:]); subprocess.call([sys.executable, f"{ROOT}/media/gallery.py"]); sys.exit(q)
     elif cmd == "report": sys.exit(subprocess.call([sys.executable, f"{ROOT}/report/build.py"]))
     else: print(__doc__)
