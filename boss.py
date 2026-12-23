@@ -26,7 +26,7 @@ def tools():
     t = {}
     for f in ("tools.yaml", "tools.local.yaml"):
         if os.path.exists(f"{ROOT}/{f}"): t.update(yaml.safe_load(open(f"{ROOT}/{f}")) or {})
-    return t
+    return {k: v.replace("../../../envs/", ROOT+"/envs/") for k, v in t.items()}          # the start scripts are found from every folder
 
 
 def pairs(names):

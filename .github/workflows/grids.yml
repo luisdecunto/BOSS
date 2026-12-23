@@ -1,5 +1,5 @@
 # Does a number still move when the cells get smaller? Runs benchmarks on a coarser or a finer grid (benchmarks/grids.yaml, grids_finer.yaml)
-# and collects how far every number moves on the branch "grid-results" (new_grids.json). To take them over: python boss.py merge new_grids.json
+# and collects how far every number moves on the branch "grid-results" (new_grids_RUN.json). To take them over: python boss.py merge new_grids_RUN.json
 #   by a push: change .github/grids.txt, one line per machine: "coarser" or "finer", then names of benchmarks
 #   by hand:   Actions > Grids > Run workflow, with one such line
 name: Grids
@@ -79,9 +79,10 @@ jobs:
         run: |
           python3 - <<'PY'
           import glob, json
-          out = [q for f in sorted(glob.glob("parts/*/new_grids.json")) for q in json.load(open(f))]; json.dump(out, open("/tmp/new_grids.json", "w"), indent=1); print(len(out), "results")
-          open("/tmp/runs.txt", "w").write("\n".join(open(f, errors="replace").read() for f in sorted(glob.glob("parts/*/run.txt"))))
+          out = [q for f in sorted(glob.glob("parts/*/new_grids.json")) for q in json.load(open(f))]; json.dump(out, open("/tmp/new_grids_${{ github.run_id }}.json", "w"), indent=1); print(len(out), "results")
+          open("/tmp/runs_${{ github.run_id }}.txt", "w").write("\n".join(open(f, errors="replace").read() for f in sorted(glob.glob("parts/*/run.txt"))))
           PY
           mkdir /tmp/logs; for f in parts/*/work_*; do [ -f "$f" ] && tail -c 4000 "$f" > "/tmp/logs/$(basename "$f")"; done
-          git switch --orphan grid-results; cp /tmp/new_grids.json /tmp/runs.txt .; cp -r /tmp/logs .; git add new_grids.json runs.txt logs
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Numbers on other grids, run ${{ github.run_id }}"; git push -f origin grid-results
+          if git fetch origin grid-results; then git switch -c grid-results FETCH_HEAD; else git switch --orphan grid-results; fi          # every run adds its own files
+          cp /tmp/new_grids_*.json /tmp/runs_*.txt .; mkdir -p logs; cp -r /tmp/logs "logs/${{ github.run_id }}"; git add new_grids_*.json runs_*.txt logs
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Numbers on other grids, run ${{ github.run_id }}"; git push origin grid-results

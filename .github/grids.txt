@@ -1,24 +1,4 @@
 # Pushing a change of this file runs these grid checks on GitHub, one machine per line, at most 10 at once, 5.4 hours each (see workflows/grids.yml).
-finer flag_flapping/getfem
-finer thread_anna2001/fenicsx
-finer crack_kalthoff2000/fenicsx
-finer crack_kalthoff2000/getfem
-finer convection_cavity/openfoam
-finer step_driver1985
-finer blast_sedov/openfoam blast_sedov/mfem
-finer impact_wilkins1973
-finer bubble_bhaga1981/fenicsx bubble_hysing2009/fenicsx
-finer bubble_bhaga1981/openfoam
 finer bubble_hysing2009/aphros bubble_raft/aphros
-finer melting_wax
-finer cylinder_vortices cylinder_3d
-finer flag_flapping/fenicsx paste_pipe dambreak_martin1952/openfoam
-finer drying_slice drying_banana
-finer contact_hertz copper_bar_impact fatigue_virkler1979 bree_ratchet crack_injected
-finer rubber_rivlin rubber_balloon/getfem beam_bending/getfem beam_bending/code_aster beam_bending/mfem
-finer crack_porous crack_wet_gel porous_mandel soft_contact_friction thread_anna2001/getfem
-finer cavity_resonance/mfem sloshing_tank/openfoam convection_cavity/fenicsx viscoelastic_cylinder reaction_front
-coarser flag_flapping crack_kalthoff2000/getfem
-coarser thread_anna2001/fenicsx melting_wax
-coarser bubble_bhaga1981 bubble_raft/aphros dambreak_martin1952/openfoam cylinder_vortices/openfoam
-coarser impact_wilkins1973 paste_pipe bubble_hysing2009/fenicsx convection_cavity/openfoam soft_contact_friction
+finer blast_sedov/mfem
+coarser bubble_raft/aphros
