@@ -460,6 +460,21 @@ def bubble_two_tools():                                     # the same bubble in
     film.add(fig, 15); film.close(fig)
 
 
+def thread_anna2001():
+    w = f"{W}thread_anna2001/fenicsx/"; Q = (("oil", "Plain oil", 3.01, 1., 3.5, ACC), ("sm1", "Oil + polymer 1", 1.556, 2.64, 1.5, MAIN), ("sm2", "Oil + polymer 2", 1.83, 2.55, 1.5, "#7B5EA7")); S = {q[0]: np.load(f"{w}shape_{q[0]}.npz") for q in Q}; C = {q[0]: J(f"{w}compare_{q[0]}.json") for q in Q}; M = [l.strip().split(",") for l in open(R+"/benchmarks/thread_anna2001/data/curves.csv") if l[0] in "oS"]; fig, ax = plt.subplots(1, 4, figsize=(12, 5.2), constrained_layout=True, gridspec_kw=dict(width_ratios=[1, 1, 1, 1.9])); film = Film("thread_anna2001", "threads", fps=16)
+    tau = {k: (S[k]["t"]-1)/a/tc for k, _, tc, a, _, _ in Q}; end = max(t[-1] for t in tau.values()); T = np.r_[np.linspace(-.22, 0, 14), np.geomspace(.05, end, 110)]
+    for t in T:
+        for x, (k, n, tc, a, r0, col) in zip(ax, Q):
+            x.clear(); u = tau[k]; i = int(np.argmin(abs(u-(t if t > 0 else t*(1/a/tc)/.22)))); r, z = S[k]["r"][i]*1e3/r0, S[k]["z"][i]*1e3/r0; H = z.max(); broken = t > u[-1]; cut = 1 if not broken else 0; x.fill_betweenx(z, -r, r, color=col, alpha=.9, lw=0); [x.add_patch(plt.Rectangle((-1.15, y), 2.3, .12, color="#4A5F66")) for y in (-.12, H)]; x.set_xlim(-1.25, 1.25); x.set_ylim(-.25, 2.95); x.set_aspect("equal"); x.set_axis_off(); x.set_title(n+("\nbroken" if broken else f"\nthinnest {S[k]['r'][i].min()*2e3:.2g} mm"), fontsize=11, color="#C93F12" if broken else INK)
+            if broken: j = int(np.argmin(r)); x.plot([0], [z[j]], "o", color="white", ms=7, mec="#C93F12", mew=1.6)
+        x = ax[3]; x.clear()
+        for k, n, tc, a, r0, col in Q:
+            c = C[k]; u, m = np.array(c["t"]), np.array(c["mid"])/c["D1"]; q = (u >= 0) & (u <= max(t, 0)); x.semilogy(u[q], m[q], color=col, lw=2.2, label=n+", computed"); f = {"oil": "oil", "sm1": "SM-1", "sm2": "SM-2"}[k]; p = np.array([(float(l[1]), float(l[2])) for l in M if l[0] == f]); x.semilogy(*p.T, "o", color=col, mfc="none", ms=6, mew=1.5, label=n+", measured") if len(p) else None
+        x.set_xlim(0, end*1.03); x.set_ylim(.008, 1.3); x.set_xlabel("Time after the plates stop / capillary time"); x.set_title("Diameter in the middle / diameter at the stop", fontsize=11.5); x.legend(fontsize=9, loc="upper right"); film.add(fig)
+        if t <= 8 < t*1.06 and t > 0: fig.savefig(film.f+".png", dpi=150)
+    film.add(fig, 18); film.close()
+
+
 def own(case, tool, src, name):                             # videos that the script of the benchmark draws itself
     def go():
         import shutil
@@ -470,8 +485,8 @@ def own(case, tool, src, name):                             # videos that the sc
     return go
 
 
-ALL = {f.__name__: f for f in (dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools)}
-ALL.update(cylinder_vortices=own("cylinder_vortices", "fenicsx", "cylinder_cylinder", "vortices"), flag_flapping=own("flag_flapping", "fenicsx", "flag_fsi2_neo", "flag"), bubble_hysing2009=own("bubble_hysing2009", "fenicsx", "bubble_bubble", "bubble"), convection_cavity=own("convection_cavity", "fenicsx", "cavity_cavity", "convection"), thread_anna2001=own("thread_anna2001", "fenicsx", "thread_anna_pre8", "thread"))
+ALL = {f.__name__: f for f in (dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
+ALL.update(cylinder_vortices=own("cylinder_vortices", "fenicsx", "cylinder_cylinder", "vortices"), flag_flapping=own("flag_flapping", "fenicsx", "flag_fsi2_neo", "flag"), bubble_hysing2009=own("bubble_hysing2009", "fenicsx", "bubble_bubble", "bubble"), convection_cavity=own("convection_cavity", "fenicsx", "cavity_cavity", "convection"))
 if __name__ == "__main__":
     bad = False
     for c in sys.argv[1:] or ALL:
