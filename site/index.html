@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>BOSS benchmarks</title>
-<meta name="claude:search" content="Interactive story and explorer for a set of physics benchmarks run in free simulation tools such as FEniCSx, OpenFOAM and GetFEM. Full-screen scenes with a moving wall of simulations, a dam break, vortices compared by a slider, metal bars and a rubber balloon in 3D, a crack and foam. A map of all checks shows which numbers miss, and every case opens with video, numbers and failures. White, petrol and orange.">
+<meta name="claude:search" content="Interactive story and explorer for a set of physics benchmarks run in free simulation tools such as FEniCSx, OpenFOAM and GetFEM. Full-screen scenes with a moving wall of simulations, a dam break, vortices compared by a slider, metal bars and a rubber balloon in 3D, a crack and foam. A map of all checks shows which numbers miss, and every benchmark has its own slide with moving fields, 3D bodies and charts. White, petrol and orange.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Outfit:wght@300;400&display=swap">
@@ -13,7 +13,7 @@
 <img id="logo" src="boss-logo.svg" alt="BOSS" width="308" height="104">
 <h1>How far can free simulation tools go?</h1>
 <p>Benchmarks for Open Source Simulation: <span data-n="cases"></span> physics problems, solved with <span data-n="tools"></span> free tools and compared with exact solutions, published calculations and experiments.</p>
-<p class="sm">Every picture on this wall is a computed result. Open one, or go on to the story.</p>
+<p class="sm">Every picture on this wall is a computed result. Tap one to try it, or go on to the story.</p>
 <div class="row"><button class="go" id="begin">Start the story</button><a class="go line" href="#explore">See all benchmarks</a></div>
 <p class="sm">Draft, <span data-n="date"></span>. Not peer reviewed.</p></div></section>
 
@@ -69,20 +69,24 @@
 <div class="row"><div class="tabs" id="group"></div><label class="pick"><span>Tool</span><select id="etool"></select></label></div></div>
 <div id="list" hidden></div></section>
 
-<section class="s" id="status"><div class="page">
-<h2>Where it stands</h2>
+<section class="s" id="missing"><div class="head"><h2>What is still missing?</h2><div>
+<p><span data-n="cases"></span> problems are in. These places are still empty. Which one should be next?</p>
+<div class="row"><a class="go" href="https://github.com/luisdecunto/BOSS">Open on GitHub</a><a class="go line" href="https://github.com/luisdecunto/BOSS/blob/main/report/report.pdf">Report (PDF)</a><a class="go line" href="#trust">How far to trust it</a></div></div></div>
+<div id="gaps"></div></section>
+
+<section class="s side" id="slide"></section>
+<div id="bigchart" class="chart" hidden><div></div><div class="key"></div></div>
+<svg id="over" aria-hidden="true"></svg><canvas id="dust" aria-hidden="true" hidden></canvas>
+
+<template id="trust"><div class="page"><div class="bar"><button type="button" id="close">Close</button></div>
+<h2 id="ctitle">How far to trust it</h2>
 <div class="three"><div><h3>Why trust it</h3><ul><li>Every number is compared with a named reference, and the limits are the same for all.</li><li>Nearly all benchmarks run in two or more tools.</li><li>Fresh computers at GitHub repeat the runs and compare the numbers. A few that take hours have not been repeated there.</li></ul></div>
 <div><h3>Why doubt it</h3><ul><li>An AI assistant (Claude) wrote the code and ran the simulations, directed by the project owner.</li><li>No other person has repeated it yet, and nobody has peer reviewed it.</li><li>Some measurements were read from figures in papers.</li></ul></div>
-<div><h3>What is missing</h3><ul><li>Grains and metal fatigue; both are being worked on.</li><li>More food and more heat: microwave heating is planned.</li><li>Real 3D cases; many flows here are in 2D.</li></ul></div></div>
-<h3 class="wide">Differences that we cannot explain yet</h3>
-<div id="open" class="open"></div>
-<h3 class="wide">Take part</h3>
-<p>Know a better setting, a mistake or a missing case? Everything is open: the inputs, the numbers and the failures.</p>
-<div class="row"><a class="go" href="https://github.com/luisdecunto/BOSS">Open on GitHub</a><a class="go line" href="https://github.com/luisdecunto/BOSS/blob/main/report/report.pdf">Read the report (PDF)</a></div>
-<p class="sm">A difference from a paper does not mean that the paper is wrong. Text, figures and results: CC BY 4.0. Code: MIT.</p></div></section>
+<div><h3>What to keep in mind</h3><ul><li>Many flows here are in 2D.</li><li>A difference from a paper does not mean that the paper is wrong.</li><li>Text, figures and results: CC BY 4.0. Code: MIT.</li></ul></div></div>
+<h3 class="wide">Differences that we cannot explain yet, or only in part</h3><div id="open" class="open"></div></div></template>
 
 <div id="case" role="dialog" aria-modal="true" aria-labelledby="ctitle" hidden></div>
-<nav id="nav" aria-label="Scenes"><button id="prev" aria-label="Previous">‹</button><div id="dots"></div><button id="next" aria-label="Next">›</button></nav>
+<nav id="nav" aria-label="Scenes"><a id="all" href="#explore">All</a><button id="prev" aria-label="Previous">‹</button><div id="dots"></div><div id="strip"></div><button id="next" aria-label="Next">›</button></nav>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="app.js"></script>
 </body></html>
