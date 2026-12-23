@@ -1,0 +1,27 @@
+title: Reaction front in a tube
+area: Flow and heat
+fields: [flow]
+topics: [chemistry, laminar flow]
+about: A chemical reaction that feeds itself (iodate and arsenous acid) runs through a tube as a thin front, like a very slow flame. A flow in the tube bends the front and changes its speed. Liquid flowing against the front stretches it into a long cone.
+compared_with: experiment
+references: [leconte2003, aris1956]
+runs:
+  fenicsx: {steps: [python front_fx.py], results: [front.json], cost: "up to 55k unknowns, 110 flows, 3 min"}
+  mfem: {steps: [python front_mf.py], results: [front.json], cost: "up to 53k unknowns, 3 flows of 3000 steps, 4 min"}
+checks:
+  - {quantity: "Speed of the front in still liquid", tool: fenicsx, value: "r('front')['still']", reference: 1, source: "Exact", compared_with: exact}
+  - {quantity: "Front speed relative to the flow, thin tube and fast flow", tool: fenicsx, value: "r('front')['narrow']", reference: "r('front')['narrow_exact']", source: "Mixing by the flow, Aris 1956; for very thin tubes", compared_with: exact}
+  - {quantity: "Speed of the front in still liquid", tool: mfem, value: "r('front')['still']", reference: 1, source: "Exact", compared_with: exact}
+  - {quantity: "Front speed relative to the flow, thin tube and fast flow", tool: mfem, value: "r('front')['narrow']", reference: "r('front')['narrow_exact']", source: "Mixing by the flow, Aris 1956; for very thin tubes", compared_with: exact}
+  - {quantity: "Front speed relative to the mean flow, flow against the front, tube 8.8, mean of 33 points", tool: fenicsx, value: "r('front')['against_8.8']", reference: "r('front')['against_8.8_measured']", source: "Leconte et al. 2003, Fig. 1 (read from the figure)"}
+  - {quantity: "Front speed relative to the mean flow, flow against the front, tube 5.8, mean of 20 points", tool: fenicsx, value: "r('front')['against_5.8']", reference: "r('front')['against_5.8_measured']", source: "Leconte et al. 2003, Fig. 1 (read from the figure)"}
+  - {quantity: "Front speed relative to the mean flow, flow against the front, tube 3, mean of 11 points", tool: fenicsx, value: "r('front')['against_3']", reference: "r('front')['against_3_measured']", source: "Leconte et al. 2003, Fig. 1 (read from the figure)"}
+  - {quantity: "Front speed relative to the mean flow, flow with the front, tube 8.8, mean of 7 points", tool: fenicsx, value: "r('front')['with_8.8']", reference: "r('front')['with_8.8_measured']", source: "Leconte et al. 2003, Fig. 1 (read from the figure)"}
+  - {quantity: "Front speed, tube 8.8, flow -10", tool: mfem, value: "r('front')['front_8.8_-10']", reference: "r('front', 'fenicsx')['front_8.8_-10']", source: "FEniCSx, which solves for the steady front directly", compared_with: other tool}
+  - {quantity: "Front speed, tube 8.8, flow -5", tool: mfem, value: "r('front')['front_8.8_-5']", reference: "r('front', 'fenicsx')['front_8.8_-5']", source: "FEniCSx, which solves for the steady front directly", compared_with: other tool}
+  - {quantity: "Front speed, tube 8.8, flow 5", tool: mfem, value: "r('front')['front_8.8_5']", reference: "r('front', 'fenicsx')['front_8.8_5']", source: "FEniCSx, which solves for the steady front directly", compared_with: other tool}
+notes:
+  - FEniCSx looks for the steady front directly, with the speed as an unknown. MFEM follows the front in time until its speed settles. These are two independent ways.
+  - The tube size is given in widths of the front. The paper only says "about 0.1 mm" for this width, so the tube sizes 3, 5.8 and 8.8 are uncertain too.
+  - With the flow, the measured fronts are much slower than calculated. In the two smaller tubes most are even slower than the mean flow, which this model cannot give for any size. The authors point this out and mention that such small flow rates are hard to keep constant. Those nine points are not used as a check.
+  - Differences in density between the liquids are left out. The authors worked with fronts that are stable in this respect.

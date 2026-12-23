@@ -510,6 +510,25 @@ def radiation_fin():
     film.add(fig, 12); film.close()
 
 
+def reaction_front():
+    from matplotlib.tri import Triangulation as Tr, LinearTriInterpolator as LI
+    w = f"{W}reaction_front/"; f, g = (J(f"{w}{t}/front.json") for t in ("fenicsx", "mfem")); F = np.load(w+"mfem/fields_front.npz"); M = [[float(r[k]) for k in ("tube", "flow", "front")] for r in table("reaction_front/data/fronts.csv")]; film = Film("reaction_front", "front", fps=12); fig = plt.figure(figsize=(12, 6)); COL = {3.: "#7B5EA7", 5.8: ACC, 8.8: MAIN}; L_ = 45
+    zz, rr = np.linspace(-L_, L_, 541), np.linspace(-8.75, 8.75, 121); Z, Y = np.meshgrid(zz, rr); P = {}
+    for e in (-5, 5): x = F[f"C{e}_x"]; k = np.abs(x[:, 0]) < L_+3; tri = Tr(x[k, 0], np.round(x[k, 1], 9)); P[e] = [LI(tri, c[k])(Z, np.clip(np.abs(Y), 1e-6, 8.8-1e-6)).filled(0) for c in F[f"C{e}"]]
+    for j in range(0, 80):
+        t = (j+1)/2; fig.clear()
+        for i, (e, n) in enumerate(((-5, "Flow against the front"), (5, "Flow with the front"))):
+            a = fig.add_axes([.03, .55-.44*i, .48, .3]); a.imshow(P[e][j], origin="lower", extent=(-L_, L_, -8.8, 8.8), cmap=FLOW, vmin=0, vmax=1, aspect="auto", interpolation="bilinear"); a.contour(zz, rr, P[e][j], levels=[.5], colors=[ACC], linewidths=2); a.set_xticks([]); a.set_yticks([]); h = g["history"][str(e)]; v = np.interp(t, h["t"], h["front"]); a.set_title(f"{n}, 5 x as fast      front speed {v:5.2f}", fontsize=11.5); [s.set_visible(True) for s in a.spines.values()]
+            for y in (-6, -3, 0, 3, 6): q = 9*(1-(y/8.8)**2)*np.sign(e); a.annotate("", (-38+q+(9 if e < 0 else 0), y), (-38+(9 if e < 0 else 0), y), arrowprops=dict(arrowstyle="-|>", color="white", lw=1.6))
+        fig.text(.03, .045, "dark: reacted      orange line: half reacted      view moves with the front", color=MUTED, fontsize=9.5)
+        a = fig.add_axes([.58, .11, .4, .76]); a.axhline(0, color="#C9D3D6", lw=1); a.axvline(0, color="#C9D3D6", lw=1)
+        for A, c in COL.items(): q = f["tubes"][f"{A:g}"]; a.plot(q["flow"], q["front"], color=c, lw=2.2, label=f"Tube radius {A:g} front widths"); p = np.array([m[1:] for m in M if m[0] == A]); a.plot(p[:, 0], p[:, 1], "o", mfc="white", mec=c, ms=5.5, mew=1.5)
+        for e in (-10, -5, 5): a.plot(e, g[f"front_8.8_{e}"], "x", color=INK, ms=9, mew=2.4, label="MFEM" if e == 5 else None)
+        a.plot([], [], color=MUTED, lw=2.2, label="Lines: FEniCSx"); a.plot([], [], "o", mfc="white", mec=MUTED, mew=1.5, label="Measured, Leconte et al. 2003"); a.set_xlim(-11.6, 7); a.set_ylim(-7.5, 13); a.set_xlabel("Mean flow / front speed without flow (negative: against the front)"); a.set_title("Speed of the front / speed without flow", fontsize=11.5); a.legend(fontsize=9, loc="upper left"); fig.text(.03, .94, f"A chemical reaction runs through a tube      time {t:4.1f}", fontsize=13); film.add(fig)
+        if j == 60: fig.savefig(film.f+".png", dpi=150)
+    film.add(fig, 15); film.close()
+
+
 def bubble_two_tools():                                     # the same bubble in two tools, half each
     from matplotlib.tri import LinearTriInterpolator as LI, Triangulation as Tr
     n = 24; n1, nz = int(1.25*n), 9*n; D = .02609; T0 = np.sqrt(D/9.81); w = f"{W}bubble_bhaga1981/"; m = {q["case"]: float(q["Re"]) for q in table("bubble_bhaga1981/data/bubble.csv")}; fig, ax = plt.subplots(1, 3, figsize=(10.6, 6.6), constrained_layout=True, gridspec_kw=dict(width_ratios=[1, 1, 1.5])); film = Film("bubble_bhaga1981", "two_tools", fps=20); O = {c: list(foam(f"{w}openfoam/tank_{c}_24")) for c in "bd"}; F = {c: np.load(f"{w}fenicsx/fx_{c}_22.npz") for c in "bd"}; g, h = np.meshgrid(np.linspace(1e-4, 1.24, 160), np.linspace(.02, 7.9, 1000)); G = {c: [LI(Tr(*F[c]["x"].T), q)(g, h).filled(1) for q in F[c]["c"]] for c in "bd"}; U_ = dict(b=m["b"]*(266*(1/116)**3)**.25, d=m["d"]*(5.51*(1/116)**3)**.25); R_ = {c: (J(f"{w}openfoam/tank_{c}_24.json"), J(f"{w}fenicsx/fx_{c}_22.json")) for c in "bd"}
@@ -548,7 +567,7 @@ def own(case, tool, src, name):                             # videos that the sc
     return go
 
 
-ALL = {f.__name__: f for f in (radiation_fin, magnet_wire, drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
+ALL = {f.__name__: f for f in (reaction_front, radiation_fin, magnet_wire, drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
 ALL.update(cylinder_vortices=lambda: (own("cylinder_vortices", "fenicsx", "cylinder_cylinder", "vortices")(), cylinder_two_tools()), flag_flapping=own("flag_flapping", "fenicsx", "flag_fsi2_neo", "flag"), bubble_hysing2009=own("bubble_hysing2009", "fenicsx", "bubble_bubble", "bubble"), convection_cavity=own("convection_cavity", "fenicsx", "cavity_cavity", "convection"))
 if __name__ == "__main__":
     bad = False
