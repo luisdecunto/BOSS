@@ -1,0 +1,11 @@
+{
+ "fenicsx": {
+  "grid": "half the cells",
+  "checks": {
+   "Growth in the two cases where it should be zero": {
+    "stored": 2.3063012610791134e-09,
+    "other": 8.89022039318732e-08
+   }
+  }
+ }
+}
