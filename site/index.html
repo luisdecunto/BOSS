@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>BOSS benchmarks</title>
-<meta name="claude:search" content="Interactive story and explorer for a set of physics benchmarks run in free simulation tools such as FEniCSx, OpenFOAM and GetFEM. It opens with two moving flows, one of them wrong, and a slider that adds cells until the whirls appear. Then a mosaic of the seven tools with links to their websites, one of four cases with its result and verdict, all results with their misses, and a finder that shows what each tool has proved per topic. On a phone, details open in a sheet pulled up from below. Every benchmark has its own slide with moving fields, 3D bodies and charts. White, petrol and orange.">
+<meta name="claude:search" content="Interactive story and explorer for a set of physics benchmarks run in free simulation tools such as FEniCSx, OpenFOAM and GetFEM. It opens with a mosaic of the seven tools with links to their websites. Then two moving flows, of which one is right, with a slider that adds cells until the whirls appear, one of four cases with its result and verdict, all results with their misses, and a finder that shows what each tool has proved per topic. On a phone, details open in a sheet pulled up from below. Every benchmark has its own slide with moving fields, 3D bodies and charts. White, petrol and orange.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Outfit:wght@300;400&display=swap">
@@ -12,20 +12,20 @@
 <section class="s side" id="start"><div class="t">
 <img id="logo" src="boss-logo.svg" alt="BOSS" width="308" height="104">
 <h1>How far can free simulation tools go?</h1>
-<p><span data-n="cases"></span> physics problems with known answers. Good and bad results, all in the open.</p>
-<div class="row"><a class="go" href="#guess">Spot the mistake</a><a class="go line" href="#explore">All benchmarks</a></div>
+<p>Water, cracks, foam, heat: BOSS puts free tools to the test on <span data-n="cases"></span> physics problems and shows how close they get.</p>
+<div class="row"><a class="go" href="#tools">Meet the tools</a><a class="go line" href="#explore">See the results</a></div>
 <p class="sm">Benchmarks for Open Source Simulation. Every picture is a computed result. Draft, <span data-n="date"></span>, not peer reviewed.</p></div></section>
 
 
 
-<section class="s" id="guess"><div class="head"><h2 id="ghead">One of these is wrong. Tap it.</h2><div>
-<div class="q"><p>Water flows past a round pillar. For this speed the answer is known: whirls leave the pillar on both sides in turn, and shake it.</p>
+<section class="s" id="guess"><div class="head"><h2 id="ghead">Which flow is right?</h2><div>
+<p class="brief">Same water, same program. Tap one.</p><div class="q"><p>Water flows past a round pillar. For this speed the answer is known: whirls leave the pillar on both sides in turn, and shake it.</p>
 <p>A program cuts the water into small cells and calculates the physics in each of them. More cells show more, and cost more time. With 608 cells this program, OpenFOAM, finds a calm stream. It stays calm however long it runs, and there is no warning. Pictures are usually smoothed, so the cells do not show.</p>
-<p>That is the problem BOSS is about. Simulations replace tests that are slow, costly or dangerous. Free and open tools exist for nearly every kind of physics, but it is hard to find out what each can really do.</p>
+<p>That is why BOSS exists. Simulations replace tests that are slow, costly or dangerous. Free and open tools exist for nearly every kind of physics, but it is hard to find out what each can really do.</p>
 <p class="sm">Colour: rotation of the water. Both are 2D. Published value: Schäfer and Turek (1996).</p></div></div></div>
 <div id="gbox"><canvas id="gcan" aria-hidden="true"></canvas><button type="button" class="side1"><span></span></button><button type="button" class="side2"><span></span></button></div>
 <div id="gafter" hidden><div class="nums"><div><span class="num a" id="gnum"></span><span class="sm">of the published shaking of the pillar</span></div></div><div class="play one"><input type="range" id="gcells" min="0" max="7" step="1" value="1" aria-label="Number of cells"><output id="gcellsn"></output></div></div>
-<div class="row story"><a class="go" href="#tools">Meet the tools</a><button type="button" class="go line" data-pull>What went wrong?</button></div></section>
+<div class="row story"><a class="go" href="#pick">Pick a question</a><button type="button" class="go line" data-pull>What happened?</button></div></section>
 
 <section class="s" id="tools"><div class="head"><h2>The <span data-n="tools"></span> free tools</h2><div><p class="brief">Tap one.</p><p class="deep">All of them are free and open: everybody can read, check and change them. They come from universities, laboratories and companies, and each has its own strengths. The more benchmarks a tool has here, the larger its field. Every picture is one of them. Choose a tool to see what it is for.</p></div></div>
 <div id="mosaic"></div></section>
