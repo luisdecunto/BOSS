@@ -61,7 +61,7 @@ def evaluate(c, chk, work=False):
     def r(name, tool=chk["tool"]): return json.load(open(f"{ROOT}/{work if isinstance(work, str) else 'work'}/{c['id']}/{tool}/{name}.json" if work and not (isinstance(work, str) and tool != chk["tool"]) else f"{B}/{c['id']}/{tool}/results/{name}.json"))
     ev = lambda x: float(eval(x, {"r": r, "np": np})) if isinstance(x, str) else x          # value and reference may be short expressions on the result files
     try: v = ev(chk["value"]); ref = ev(chk.get("reference"))
-    except (FileNotFoundError, KeyError, TypeError): return dict(value=None, reference=None, diff=None, ok=None)      # shown as MISSING
+    except (FileNotFoundError, KeyError, TypeError, IndexError): return dict(value=None, reference=None, diff=None, ok=None)      # shown as MISSING
     kind = chk.get("compared_with", c["compared_with"]); lim = LIMIT[kind]
     if "error" in chk: diff = v                                             # the value itself is already a relative error
     elif isinstance(ref, list):                                # a published range: zero inside, else distance to the nearest end

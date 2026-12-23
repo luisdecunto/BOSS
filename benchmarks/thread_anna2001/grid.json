@@ -17,6 +17,26 @@
     "other": 3.363865523995551,
     "moves": 0.00019830938102879695
    }
+  },
+  "finer": {
+   "grid": "1.5 times the cells",
+   "checks": {
+    "Oil, thinning coefficient": {
+     "stored": 0.07557174456190932,
+     "other": 0.07552590794633358,
+     "moves": 0.0006065311293453967
+    },
+    "Oil, breaking time / other tool": {
+     "stored": 5.96802937117994,
+     "other": 5.97101693062157,
+     "moves": 0.0005005939575393397
+    },
+    "Oil, diameter when the plates stop, mm / other tool": {
+     "stored": 3.3645327424011477,
+     "other": 3.3649451795449186,
+     "moves": 0.0001225837806757305
+    }
+   }
   }
  }
 }

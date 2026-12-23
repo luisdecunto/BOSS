@@ -1,0 +1,32 @@
+{
+ "code_aster": {
+  "grid": "cells 1.5 times larger",
+  "checks": {
+   "Force after pressing, Poisson ratio 0.3": {
+    "stored": 0.16410002444012967,
+    "other": 0.1640645035840465,
+    "moves": 0.00021645856668424423
+   },
+   "Sideways force at drag 0.05, Poisson ratio 0.3": {
+    "stored": 0.01510441360025247,
+    "other": 0.015086962238984212,
+    "moves": 0.0011553815811801253
+   }
+  },
+  "finer": {
+   "grid": "cells 1.5 times smaller",
+   "checks": {
+    "Force after pressing, Poisson ratio 0.3": {
+     "stored": 0.16410002444012967,
+     "other": 0.16400139173108022,
+     "moves": 0.0006010523726974254
+    },
+    "Sideways force at drag 0.05, Poisson ratio 0.3": {
+     "stored": 0.01510441360025247,
+     "other": 0.015065350739449016,
+     "moves": 0.0025861885033922173
+    }
+   }
+  }
+ }
+}
