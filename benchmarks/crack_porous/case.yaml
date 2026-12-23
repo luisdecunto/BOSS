@@ -1,0 +1,21 @@
+title: Crack in a wet porous solid
+area: Fluid and structure together
+fields: [solids, flow]
+topics: [porous solid, porous media, fracture, elasticity]
+about: A disc-shaped crack in a solid full of liquid, such as a gel or wet rock. Pushed open suddenly, it opens only part of the way, because the trapped liquid cannot leave. It opens further while the liquid moves. Liquid under pressure in the crack leaks into the pores, fast at first and then at a constant rate.
+compared_with: exact
+references: [sneddon1946]
+runs:
+  fenicsx: {steps: [python porous_fx.py 1], results: [porous.json], cost: "25k unknowns, 1800 steps, 4 min"}
+  getfem: {steps: [python porous_gf.py 1], results: [porous.json], cost: "25k unknowns, 1800 steps, 1 min"}
+checks:
+  - {quantity: "Opening right after the push, liquid trapped", tool: fenicsx, value: "r('porous')['early']", reference: "r('porous')['early_exact']", source: "Sneddon 1946 with Poisson's ratio 1/2"}
+  - {quantity: "Opening after a long time, liquid at rest", tool: fenicsx, value: "r('porous')['late']", reference: "r('porous')['late_exact']", source: "Sneddon 1946 with Poisson's ratio 0.2"}
+  - {quantity: "Leak rate after a long time", tool: fenicsx, value: "r('porous')['flow_late']", reference: "r('porous')['flow_exact']", source: "Steady flow from a disc, 8 x permeability x pressure x radius / viscosity"}
+  - {quantity: "Opening right after the push, liquid trapped", tool: getfem, value: "r('porous')['early']", reference: "r('porous')['early_exact']", source: "Sneddon 1946 with Poisson's ratio 1/2"}
+  - {quantity: "Opening after a long time, liquid at rest", tool: getfem, value: "r('porous')['late']", reference: "r('porous')['late_exact']", source: "Sneddon 1946 with Poisson's ratio 0.2"}
+  - {quantity: "Leak rate after a long time", tool: getfem, value: "r('porous')['flow_late']", reference: "r('porous')['flow_exact']", source: "Steady flow from a disc, 8 x permeability x pressure x radius / viscosity"}
+notes:
+  - The leak rate starts close to the simple law for a flat wall (it falls with the square root of time). At the shortest time that the mesh resolves it is 3 % higher. This law is not a check, because it is exact only at time zero.
+  - Further out the pressure in the pores falls below zero for a while (to -5 % of the pressure in the crack). The wet layer at the crack swells and pulls the solid around it apart. Simple one-dimensional formulas miss this.
+  - Both tools use the same mesh and elements. GetFEM builds the matrices once, FEniCSx here for every step size, which makes it slower.

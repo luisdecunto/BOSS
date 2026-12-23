@@ -432,6 +432,20 @@ def sound_cylinder():
     film.close(fig)
 
 
+def crack_porous():
+    sys.path.insert(0, R+"/benchmarks/crack_porous"); import porous as ex
+    from matplotlib.tri import Triangulation as Tr, LinearTriInterpolator as LI
+    w = f"{W}crack_porous/"; f, g = (J(f"{w}{t}/porous.json") for t in ("fenicsx", "getfem")); F = np.load(w+"fenicsx/fields_porous.npz"); tri = Tr(F["x"], F["y"], F["cells"]); q = np.linspace(-3, 3, 361); v = np.linspace(0, 2.2, 133); X, Y = np.meshgrid(q, v); T = np.array(f["t"]); fig = plt.figure(figsize=(12, 5.6)); film = Film("crack_porous", "porous", fps=8); use = [i for i, t in enumerate(F["t"]) if 2e-5 < t < 400]; P = {}
+    for i in use:
+        for k in ("pull", "leak"): z = LI(tri, F[k][i])(np.abs(X), Y).filled(0); P[k, i] = np.vstack([z[:0:-1], z])
+    for i in use:
+        t = F["t"][i]; fig.clear()
+        for j, (k, n, lim) in enumerate((("leak", "Liquid under pressure leaks out of the crack", 1), ("pull", "Crack pushed open: suction in the pores", .6))): a = fig.add_axes([.02, .52-.47*j, .5, .4]); im = a.imshow(P[k, i], origin="lower", extent=(-3, 3, -2.2, 2.2), cmap=BOTH, vmin=-lim, vmax=lim, interpolation="bilinear", aspect="auto"); o = np.interp(t, T, f["w"] if k == "pull" else np.zeros(len(T))) if k == "pull" else .12; s = np.linspace(-1, 1, 200); a.fill_between(s, -o/4*np.sqrt(1-s**2), o/4*np.sqrt(1-s**2), color="white", ec=INK, lw=1); a.set_xticks([]); a.set_yticks([]); a.set_title(n, fontsize=11.5); fig.colorbar(im, ax=a, label="Pressure in the pores", pad=.015)
+        a = fig.add_axes([.62, .56, .36, .35]); a.axhline(f["early_exact"], color=ACC, lw=6, alpha=.4); a.axhline(f["late_exact"], color=ACC, lw=6, alpha=.4, label="Exact, start and end"); m = T <= t*1.001; a.semilogx(T[m], np.array(f["w"])[m], color=MAIN, lw=2.2, label="FEniCSx"); a.semilogx(np.array(g["t"])[m][::2], np.array(g["w"])[m][::2], "x", color=INK, ms=6, mew=1.5, label="GetFEM"); a.set_xlim(1e-6, 1e4); a.set_ylim(.55, 1.1); a.set_title("Opening of the crack when pushed", fontsize=11.5); a.legend(fontsize=9, loc="center left")
+        a = fig.add_axes([.62, .1, .36, .33]); u = np.geomspace(1e-5, 1e-1, 50); a.loglog(u, 2*np.pi*ex.KAP/np.sqrt(np.pi*ex.CV*u), color="#7B5EA7", lw=6, alpha=.3, label="Flat wall (only at the start)"); a.axhline(ex.FLOW, color=ACC, lw=6, alpha=.4, label="Exact, end"); m = (T <= t*1.001) & (T > 1e-5); a.loglog(T[m], np.array(f["q"])[m], color=MAIN, lw=2.2); a.loglog(np.array(g["t"])[m][::2], np.array(g["q"])[m][::2], "x", color=INK, ms=6, mew=1.5); a.set_xlim(1e-6, 1e4); a.set_ylim(4, 1500); a.set_xlabel("Time (1 = liquid has crossed one crack radius)"); a.set_title("Leak rate out of the crack", fontsize=11.5); a.legend(fontsize=9, loc="upper right"); fig.text(.02, .965, f"Crack in a wet porous solid      time {t:.1g}", fontsize=13); film.add(fig, 2)
+    film.add(fig, 12); film.close(fig)
+
+
 def own(case, tool, src, name):                             # videos that the script of the benchmark draws itself
     def go():
         import shutil
@@ -442,7 +456,7 @@ def own(case, tool, src, name):                             # videos that the sc
     return go
 
 
-ALL = {f.__name__: f for f in (dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder)}
+ALL = {f.__name__: f for f in (dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous)}
 ALL.update(cylinder_vortices=own("cylinder_vortices", "fenicsx", "cylinder_cylinder", "vortices"), flag_flapping=own("flag_flapping", "fenicsx", "flag_fsi2_neo", "flag"), bubble_hysing2009=own("bubble_hysing2009", "fenicsx", "bubble_bubble", "bubble"), convection_cavity=own("convection_cavity", "fenicsx", "cavity_cavity", "convection"), thread_anna2001=own("thread_anna2001", "fenicsx", "thread_anna_pre8", "thread"))
 if __name__ == "__main__":
     bad = False
