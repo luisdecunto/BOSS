@@ -447,6 +447,19 @@ def crack_porous():
     film.add(fig, 12); film.close()
 
 
+def bubble_two_tools():                                     # the same bubble in two tools, half each
+    from matplotlib.tri import LinearTriInterpolator as LI, Triangulation as Tr
+    n = 24; n1, nz = int(1.25*n), 9*n; D = .02609; T0 = np.sqrt(D/9.81); w = f"{W}bubble_bhaga1981/"; m = {q["case"]: float(q["Re"]) for q in table("bubble_bhaga1981/data/bubble.csv")}; fig, ax = plt.subplots(1, 3, figsize=(10.6, 6.6), constrained_layout=True, gridspec_kw=dict(width_ratios=[1, 1, 1.5])); film = Film("bubble_bhaga1981", "two_tools", fps=20); O = {c: list(foam(f"{w}openfoam/tank_{c}_24")) for c in "bd"}; F = {c: np.load(f"{w}fenicsx/fx_{c}_22.npz") for c in "bd"}; g, h = np.meshgrid(np.linspace(1e-4, 1.24, 160), np.linspace(.02, 7.9, 1000)); G = {c: [LI(Tr(*F[c]["x"].T), q)(g, h).filled(1) for q in F[c]["c"]] for c in "bd"}; U_ = dict(b=m["b"]*(266*(1/116)**3)**.25, d=m["d"]*(5.51*(1/116)**3)**.25); R_ = {c: (J(f"{w}openfoam/tank_{c}_24.json"), J(f"{w}fenicsx/fx_{c}_22.json")) for c in "bd"}
+    for t in np.linspace(0, min(max(F[c]["t"][-1] for c in "bd"), 9.), 110):
+        for x, c, col in zip(ax, "bd", (MAIN, MAIN)):
+            tt = np.array([p[0] for p in O[c]])/T0; al = O[c][int(np.argmin(abs(tt-t)))][1][:n1*nz].reshape(nz, n1); x.clear(); x.set_facecolor("#D9E8EA"); x.contourf(-(np.arange(n1)+.5)/n, (np.arange(nz)+.5)/n, al, levels=[-1, .5], colors=["#FFFFFF"]); x.contour(-(np.arange(n1)+.5)/n, (np.arange(nz)+.5)/n, al, levels=[.5], colors=[INK], linewidths=1.3); k = int(np.argmin(abs(F[c]["t"]-t))); x.contourf(g, h, G[c][k], levels=[-2, 0], colors=["#FFFFFF"]); x.contour(g, h, G[c][k], levels=[0], colors=[ACC], linewidths=1.6); x.axvline(0, color=MUTED, lw=.8, ls=":"); x.set_aspect("equal"); x.set_xlim(-1.2, 1.2); x.set_ylim(.6, 7.2); x.set_xticks([-.6, .6], ["OpenFOAM", "FEniCSx"]); x.set_yticks([]); x.set_title(f"Liquid {c} ({'thick' if c == 'b' else 'thinner'})", fontsize=12); [x.spines[q].set_visible(False) for q in ("left", "bottom")]
+        x = ax[2]; x.clear()
+        for c, ls in (("b", "--"), ("d", "-")):
+            o, f = R_[c]; x.axhline(m[c], color="#7B5EA7", lw=7, alpha=.3); x.text(.15, m[c]+.35, f"measured, liquid {c}", color="#7B5EA7", fontsize=10); to, vo = np.array(o["t"])/T0, np.array(o["v"])*float(o["Re"])/float(o["speed"]); q = to <= t; x.plot(to[q], vo[q], color=INK, ls=ls, lw=1.8, label=f"OpenFOAM, {c}"); tf, yf = np.array(f["t"]), np.array(f["y"]); s_ = 24; vf = (yf[s_:]-yf[:-s_])/(tf[s_:]-tf[:-s_]); tm = (tf[s_:]+tf[:-s_])/2; sc = f["Re_measured"]/U_[c]; q = tm <= t; x.plot(tm[q], vf[q]*sc, color=ACC, ls=ls, lw=2, label=f"FEniCSx, {c}")
+        x.set_xlim(0, 9); x.set_ylim(0, 16.5); x.set_xlabel("Time / time scale of the bubble"); x.set_title("Rise speed (Reynolds number)", fontsize=12); x.legend(fontsize=9, loc="lower right", bbox_to_anchor=(1, .3)); film.add(fig)
+    film.add(fig, 15); film.close(fig)
+
+
 def own(case, tool, src, name):                             # videos that the script of the benchmark draws itself
     def go():
         import shutil
@@ -457,7 +470,7 @@ def own(case, tool, src, name):                             # videos that the sc
     return go
 
 
-ALL = {f.__name__: f for f in (dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous)}
+ALL = {f.__name__: f for f in (dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools)}
 ALL.update(cylinder_vortices=own("cylinder_vortices", "fenicsx", "cylinder_cylinder", "vortices"), flag_flapping=own("flag_flapping", "fenicsx", "flag_fsi2_neo", "flag"), bubble_hysing2009=own("bubble_hysing2009", "fenicsx", "bubble_bubble", "bubble"), convection_cavity=own("convection_cavity", "fenicsx", "cavity_cavity", "convection"), thread_anna2001=own("thread_anna2001", "fenicsx", "thread_anna_pre8", "thread"))
 if __name__ == "__main__":
     bad = False
