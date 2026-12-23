@@ -28,11 +28,12 @@
 <div id="cellpic"><canvas aria-hidden="true"></canvas></div></section>
 
 <section class="s side" id="guess"><div class="t">
-<h2>One of these two is wrong. Which one?</h2>
-<p id="gtext">Liquid flows slowly through a square pipe. Both pictures show its speed in the cross-section, computed with OpenFOAM. Both runs finished without a warning. Tap the one you do not trust.</p>
-<div class="chart" id="gchart" hidden></div>
-<div class="row" id="gmore" hidden><button class="go" type="button" id="gnext">Meet the tools</button></div></div>
-<div id="pair"></div></section>
+<h2 id="ghead">One of these two is wrong. Which one?</h2>
+<p id="gtext">Liquid flows slowly through a square pipe. Both pictures show how fast it is across the pipe. Same question, same cells, same program, and no warning from either. Tap the one you do not trust.</p>
+<div id="gafter" hidden><div class="tabs" id="gview"></div><p>Are the cells just too large? Make them smaller: only the right one gets better.</p><div class="lbl"><span>Cells across</span><div class="tabs" id="gcells"></div></div>
+<div class="chart" id="gchart"></div>
+<div class="row"><a class="go" href="#tools">Meet the tools</a></div></div></div>
+<div id="pairbox"><div id="pair"></div><div id="gkey" hidden><span>too slow</span><i></i><span>too fast</span></div></div></section>
 
 <section class="s" id="tools"><div class="head"><h2>Meet the <span data-n="tools"></span> tools</h2><div>
 <p>All of them are free and open: everybody can read, check and change them. They come from universities, laboratories and companies, and each has its own strengths. The names lead to their websites.</p></div></div>
@@ -103,7 +104,7 @@
 <p>Remember the two pictures at the start? A miss is more than a bad mark. This one led to a defect that anybody who downloads the same package gets, without knowing it.</p>
 <div class="row"><a class="go" href="https://github.com/luisdecunto/BOSS/blob/main/benchmarks/duct_flow/reproduce.sh" target="_blank" rel="noopener">Test your own OpenFOAM</a><a class="go line" href="#duct-flow">The full case</a></div></div></div>
 <div id="fbody"><div><div class="chart" id="fchart"></div><p class="sm">Turbulent flow between two plates. Rings: published (Moser et al. 1999). Orange: the package as downloaded. Blue: repaired.</p></div>
-<div><h3>The clue</h3><p>Our flow around a cylinder in 3D did not reach the published value. Finer cells made it worse, not better.</p><h3>The cause</h3><p>One friction formula in the OpenFOAM 2412 package of conda-forge. The source code is not the problem as such: with two options of the compiler it comes out wrong, without them right.</p></div>
+<div><h3>The clue</h3><p>Our flow around a cylinder in 3D did not reach the published value. Finer cells did not help.</p><h3>The cause</h3><p>One friction formula in the OpenFOAM 2412 package of conda-forge. The source code is not the problem as such: with two options of the compiler it comes out wrong, without them right.</p></div>
 <div><h3>What it changed</h3><div class="nums"><div><span class="num a">4.3 %</span><span class="sm">friction missing before</span></div><div><span class="num">0.1 %</span><span class="sm">off after the repair</span></div></div><p>For seven runs we had searched our own work for this difference. A fresh computer at GitHub shows the same defect.</p></div></div></section>
 
 <section class="s" id="choose"><div class="head"><h2>The goal: know before you choose</h2><div>
@@ -126,7 +127,7 @@
 <template id="trust"><div class="page"><div class="bar"><button type="button" id="close">Close</button></div>
 <h2 id="ctitle">How far to trust it</h2>
 <div class="three"><div><h3>Why trust it</h3><ul><li>Every number is compared with a named reference, and the limits are the same for all.</li><li>Nearly all benchmarks run in two or more tools.</li><li>Fresh computers at GitHub repeat the runs and compare the numbers. A few that take hours have not been repeated there.</li></ul></div>
-<div><h3>Why doubt it</h3><ul><li>An AI assistant (Claude) wrote the code and ran the simulations, directed by the project owner.</li><li>No other person has repeated it yet, and nobody has peer reviewed it.</li><li>Some measurements were read from figures in papers.</li></ul></div>
+<div><h3>Why doubt it</h3><ul><li>An AI assistant (Claude) wrote the code and ran the simulations, directed by the project owner.</li><li>No other person has repeated it yet, and nobody has peer reviewed it.</li><li>Some measurements were read from figures in papers.</li><li>About half of the benchmarks have no check with finer cells on record yet.</li></ul></div>
 <div><h3>What to keep in mind</h3><ul><li>Many flows here are in 2D.</li><li>A difference from a paper does not mean that the paper is wrong.</li><li>Text, figures and results: CC BY 4.0. Code: MIT.</li></ul></div></div>
 <h3 class="wide">Differences that we cannot explain yet, or only in part</h3><div id="open" class="open"></div></div></template>
 

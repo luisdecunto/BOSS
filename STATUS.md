@@ -23,6 +23,7 @@ OpenFOAM 2412 from conda-forge (build h946d6a9_1) gets one part of the friction 
 - `drying_banana`: dries too fast at first and too slowly later, and the calculated slice cools down far too much at the start. The simple law of the paper for evaporation and the missing shrinkage are the likely reasons.
 
 ## Next
+- **Refinement:** repeat every benchmark on a coarser and a finer grid, and store how much the numbers move. About half of them say nothing about it yet.
 - Grains, the last topic without a benchmark.
 - `channel_moser1999`: LES and short time step with the repaired OpenFOAM.
 - More comparisons with experiments: grains, microwave heating.

@@ -40,9 +40,12 @@ def cases():
         m = f"{R}/benchmarks/{c}/media/"; name = MAIN.get(c, TILE[c][0]); names = [name]+sorted({os.path.splitext(f)[0] for f in os.listdir(m)}-{name})
         out.append(dict(id=c, title=y["title"], area=y["area"], fields=y["fields"], topics=y["topics"], about=y["about"], kind=y["compared_with"], refs=[ref(k) for k in y["references"]], tools={t: v["cost"] for t, v in y["runs"].items()}, checks=q, failures=y.get("failures", []), notes=y.get("notes", []), media=[dict(f=f"{c}-{n}", video=os.path.exists(m+n+".mp4")) for n in names]))
     dump(out, "cases.json"); print("cases", len(out), "checks", sum(len(c["checks"]) for c in out), "outside", sum(not q["ok"] for c in out for q in c["checks"]), "failures", sum(len(c["failures"]) for c in out), "pictures", sum(len(c["media"]) for c in out))
-def guess():                                                 # two cross-sections of a square duct for the start of the story, speed / mean speed x 100
-    F = {k: np.load(f"{R}/work/duct_flow/openfoam/fields_{k}.npz")["u"] for k in ("delivered", "repaired")}; m = F["repaired"].shape[2]; Q = {k: json.load(open(f"{R}/benchmarks/duct_flow/openfoam/results/duct_{k}.json")) for k in F}
-    dump(dict(n=20, frames=1, drop={k: round(100*(q["drop"]/q["drop_exact"]-1), None if k == "delivered" else 1) for k, q in Q.items()}, **{k: np.round(100*f[:, :, 30]).astype(int).ravel().tolist() for k, f in F.items()}), "guess.json")
+def guess():                                                 # cross-sections of a square pipe on three grids: speed, and difference from the exact speed, both / mean speed
+    sys.path.insert(0, R+"/benchmarks/duct_flow"); from duct import exact; w = R+"/work/duct_flow/openfoam/"; q_ = R+"/benchmarks/duct_flow/openfoam/results/"; at = lambda k, n: k if n == 20 else f"{k}_{n}"; out = dict(N=[10, 20, 40], drop=dict(delivered=[], repaired=[]), dropN=[10, 20, 40])
+    for k in ("delivered", "repaired"):
+        for n in out["dropN"]: q = json.load(open(f"{q_}duct_{at(k, n)}.json")); out["drop"][k].append(round(100*(q["drop"]/q["drop_exact"]-1), 1))
+        for n in out["N"]: c = (np.arange(n)+.5)/n; z, y = np.meshgrid(c, c, indexing="ij"); u = np.load(f"{w}fields_{at(k, n)}.npz")["u"][:, :, int(1.6*n)]; out[f"{k}{n}"] = dict(u=np.round(100*u).astype(int).ravel().tolist(), e=np.round(1000*(u-exact(y, z)[0])).astype(int).ravel().tolist())
+    dump(out, "guess.json")
 def finding():                                               # turbulent channel before and after the repair of OpenFOAM
     r = f"{R}/benchmarks/channel_moser1999/"; o, n = (json.load(open(r+f"openfoam/results/{f}.json"))["dns"] for f in ("channel_delivered", "channel")); M = np.loadtxt(r+"data/chan180.means"); i = np.unique(np.geomspace(5, len(M)-1, 22).astype(int)); q = lambda v: [float(f"{x:.4g}") for x in v]; y = np.array(n["y"])*178.12; k = y >= 1; assert np.allclose(o["y"], n["y"], atol=1e-4); dump(dict(y=q(y[k]), delivered=q(np.array(o["u"])[k]), repaired=q(np.array(n["u"])[k]), py=q(M[i, 1]), pu=q(M[i, 2])), "finding.json")
 def clips():

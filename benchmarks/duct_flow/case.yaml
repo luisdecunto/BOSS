@@ -7,7 +7,7 @@ compared_with: exact
 references: [shah1978]
 runs:
   fenicsx: {steps: [python duct_fx.py 5], results: [duct_fenicsx.json], cost: "8k unknowns, 5 s"}
-  openfoam: {steps: [{fenicsx: "python make.py 20 simpleFoam delivered; python make.py 20 simpleFoam repaired; python make.py 20 icoFoam ico"}, bash run.sh, {fenicsx: python read.py 20 delivered repaired ico}], results: ["duct_*.json"], cost: "16k cells, three solvers, 20 s"}
+  openfoam: {steps: [{fenicsx: "python make.py 20 simpleFoam delivered; python make.py 20 simpleFoam repaired; python make.py 20 icoFoam ico; for n in 10 40; do for v in delivered repaired; do python make.py $n simpleFoam ${v}_$n; done; done"}, bash run.sh, {fenicsx: "python read.py 20 delivered repaired ico; for n in 10 40; do python read.py $n delivered_$n repaired_$n; done"}], results: ["duct_*.json"], cost: "2k, 16k and 128k cells, 3 min"}
 checks:
   - {quantity: Pressure drop, tool: fenicsx, value: "r('duct_fenicsx')['drop']", reference: "r('duct_fenicsx')['drop_exact']", source: Exact solution (series)}
   - {quantity: "Speed in the cross-section, mean difference", tool: fenicsx, value: "r('duct_fenicsx')['speed_error']", error: true, source: Exact solution (series)}
@@ -20,6 +20,7 @@ checks:
 failures:
   - {tool: openfoam, what: "simpleFoam as delivered by conda-forge (OpenFOAM 2412, build h946d6a9_1) needs 23 % too much pressure, and next to two of the four walls every second cell is too fast. One part of the friction term, which should be zero here, is not zero in the installed library."}
 notes:
+  - "Finer cells do not cure it. With 10, 20 and 40 cells across the duct, the pressure drop of the delivered simpleFoam is 19.2, 23.1 and 24.3 % too high. The repaired one is 3.4, 0.8 and 0.1 % too low. So the error is not a matter of the grid."
   - We found the defect by accident, when a flow around a cylinder in 3D did not converge to the published value. No message appears, the grid passes all checks and the iterations converge.
   - "The defect comes from the way the file was compiled, not from the source code. GCC 13.3 with the options -O2 -ftree-vectorize (those of conda-forge) reproduces the wrong result digit by digit. With -O3 (the default of OpenFOAM) or without vectorization the same source file is right. 'Repaired' means compiled again without vectorization (lib/openfoam_repair). Whether the compiler or the source code is to blame is not known."
   - The solvers simpleFoam, pimpleFoam and interFoam use this term, icoFoam does not. With a test on the grids of all our cases, 2D flows on flat grids and the straight pipe are not affected. Flows in 3D and on wedge-shaped grids are.
