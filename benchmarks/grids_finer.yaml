@@ -13,7 +13,7 @@ bubble_hysing2009/fenicsx: {grid: '1.5 times the cells, thinner surface, smaller
 bubble_raft/aphros: {grid: '12 instead of 8 cells across a bubble', swap: {'raft_conf.py 8 ap_8': 'raft_conf.py 12 ap_12', 'ap_8 8': 'ap_12 12', 'ap_8': 'ap_12', 'raft_8': 'raft_12'}}
 bubble_raft/openfoam: {grid: '12 instead of 8 cells across a bubble', swap: {'raft_case.py 8 of_8': 'raft_case.py 12 of_12', 'of_8 8': 'of_12 12', 'of_8': 'of_12', 'raft_8': 'raft_12'}}
 cavity_resonance/fenicsx: {grid: 'cells 1.5 times smaller', swap: {'cavity.py 12 2': 'cavity.py 18 2', 'cavity_12_2': 'cavity_18_2'}}
-cavity_resonance/mfem: {grid: 'cells 1.5 times smaller', swap: {'cavity.py 12 2': 'cavity.py 18 2', 'cavity_tet_12_2': 'cavity_tet_18_2', 'cavity.py 4 4': 'cavity.py 6 4', 'cavity_hex_4_4': 'cavity_hex_6_4', 'cavity.py 4 6': 'cavity.py 6 6', 'cavity_hex_4_6': 'cavity_hex_6_6'}}
+cavity_resonance/mfem: {grid: 'cells 1.25 times smaller', swap: {'cavity.py 12 2': 'cavity.py 15 2', 'cavity_tet_12_2': 'cavity_tet_15_2', 'cavity.py 4 4': 'cavity.py 5 4', 'cavity_hex_4_4': 'cavity_hex_5_4', 'cavity.py 4 6': 'cavity.py 5 6', 'cavity_hex_4_6': 'cavity_hex_5_6'}}
 contact_hertz/code_aster: {grid: 'cells at the contact half as large', swap: {'hertz_mesh.py .0025': 'hertz_mesh.py .00125'}}
 contact_hertz/getfem: {grid: 'cells at the contact half as large', swap: {'hertz_mesh.py .0025': 'hertz_mesh.py .00125'}}
 convection_cavity/fenicsx: {grid: '1.5 times the cells in each direction', swap: {'python cavity.py': 'sed -i ''s/PR, N = 0.71, 48/PR, N = 0.71, 72/'' cavity.py && grep -q ''PR, N = 0.71, 72'' cavity.py && python cavity.py'}}
