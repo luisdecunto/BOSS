@@ -8,5 +8,15 @@
     "moves": 0.0004159018109396986
    }
   }
+ },
+ "code_aster": {
+  "grid": "half the cells",
+  "checks": {
+   "Stress intensity, Pa m^0.5": {
+    "stored": 148669585.75008497,
+    "other": 148591782.09071866,
+    "moves": 0.0005233327245365327
+   }
+  }
  }
 }

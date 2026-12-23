@@ -18,5 +18,25 @@
     "moves": 0.006153786029486966
    }
   }
+ },
+ "fenicsx": {
+  "grid": "cells twice as large",
+  "checks": {
+   "Opening right after the push, liquid trapped": {
+    "stored": 0.6379016568421059,
+    "other": 0.6388100499315997,
+    "moves": 0.0014240331244643727
+   },
+   "Opening after a long time, liquid at rest": {
+    "stored": 1.0184858353297823,
+    "other": 1.0182939831540871,
+    "moves": 0.00018836999891417428
+   },
+   "Leak rate after a long time": {
+    "stored": 8.049303359265528,
+    "other": 8.09883704982419,
+    "moves": 0.006153786029401525
+   }
+  }
  }
 }

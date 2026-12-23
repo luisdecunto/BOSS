@@ -1,0 +1,32 @@
+{
+ "fenicsx": {
+  "grid": "cells 1.5 times larger",
+  "checks": {
+   "Heating power, W": {
+    "stored": 401.31399287135264,
+    "other": 401.35301993066327,
+    "moves": 9.724818970650066e-05
+   }
+  }
+ },
+ "mfem": {
+  "grid": "cells 1.4 times larger",
+  "checks": {
+   "Heating power at 500 Hz, W": {
+    "stored": 93.62760486853865,
+    "other": 93.62903048189919,
+    "moves": 1.522642133738524e-05
+   },
+   "Heating power at 5000 Hz, W": {
+    "stored": 401.28318930708207,
+    "other": 401.28321949294775,
+    "moves": 7.522334971151091e-08
+   },
+   "Heating power at 50000 Hz, W": {
+    "stored": 1356.2274780362586,
+    "other": 1356.2276403747733,
+    "moves": 1.1969858838940106e-07
+   }
+  }
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "openfoam": {
+  "grid": "a quarter of the cells",
+  "checks": {
+   "Reattachment / step height, k-omega SST": {
+    "stored": 6.394467530093165,
+    "other": 6.405388611191337,
+    "moves": 0.0017078953089958442
+   }
+  }
+ }
+}

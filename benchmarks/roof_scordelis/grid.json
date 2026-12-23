@@ -8,5 +8,15 @@
     "moves": 0.011933212426579664
    }
   }
+ },
+ "fenicsx": {
+  "grid": "half the cells",
+  "checks": {
+   "Sag of the free edge, 48 quadratic cells": {
+    "stored": 0.3018403631422443,
+    "other": 0.3014417240657784,
+    "moves": 0.0013206950598519068
+   }
+  }
  }
 }

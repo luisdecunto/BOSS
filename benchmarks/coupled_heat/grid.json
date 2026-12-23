@@ -1,0 +1,12 @@
+{
+ "precice": {
+  "grid": "half the cells",
+  "checks": {
+   "Largest error, FEniCSx half, fine": {
+    "stored": 8.846578817767181e-05,
+    "other": 0.0002445595947562218,
+    "moves": 0.00015609380657855
+   }
+  }
+ }
+}

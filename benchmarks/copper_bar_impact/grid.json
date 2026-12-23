@@ -13,5 +13,20 @@
     "moves": 0.0036571328766043703
    }
   }
+ },
+ "code_aster": {
+  "grid": "6 instead of 9 cells across",
+  "checks": {
+   "Final length, mm": {
+    "stored": 21.41432463954314,
+    "other": 21.402865998043527,
+    "moves": 0.0005350923595532222
+   },
+   "Largest radius, mm": {
+    "stored": 7.234655347305932,
+    "other": 7.212799008318711,
+    "moves": 0.003021061534791703
+   }
+  }
  }
 }

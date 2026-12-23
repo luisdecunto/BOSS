@@ -8,5 +8,25 @@
     "moves": 0.0012088777527865524
    }
   }
+ },
+ "mfem": {
+  "grid": "6 instead of 12 cells and 3 instead of 4",
+  "checks": {
+   "Largest error, order 2, 35k unknowns": {
+    "stored": 0.0001199517484644641,
+    "other": 0.0013288295013142992,
+    "moves": 0.0012088777528498351
+   },
+   "Largest error, order 4, 5k unknowns": {
+    "stored": 1.1163126092395004e-05,
+    "other": 1.2692009665915549e-05,
+    "moves": 1.5288835735205453e-06
+   },
+   "Largest error, order 6, 17k unknowns": {
+    "stored": 9.841887305128694e-10,
+    "other": 2.960809819541055e-09,
+    "moves": 1.9766210890281855e-09
+   }
+  }
  }
 }

@@ -13,5 +13,20 @@
     "moves": 3.040735477011225e-05
    }
   }
+ },
+ "code_aster": {
+  "grid": "half the cells",
+  "checks": {
+   "Steady speed of the inner wall, 1/h": {
+    "stored": 0.0005189620732764538,
+    "other": 0.0005189610632882973,
+    "moves": 1.9461694957783353e-06
+   },
+   "Largest error of the steady hoop stress": {
+    "stored": 0.0004346644442128067,
+    "other": 0.0017033067074971875,
+    "moves": 0.0012686422632843808
+   }
+  }
  }
 }

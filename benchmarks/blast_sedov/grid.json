@@ -1,0 +1,32 @@
+{
+ "mfem": {
+  "grid": "half the cells",
+  "checks": {
+   "Radius of the shock": {
+    "stored": 0.8979587828655903,
+    "other": 0.8949471234577535,
+    "moves": 0.003353894928479763
+   },
+   "Highest density": {
+    "stored": 5.4937757484427845,
+    "other": 5.31190012547375,
+    "moves": 0.03310576028164003
+   }
+  }
+ },
+ "openfoam": {
+  "grid": "half the cells",
+  "checks": {
+   "Radius of the shock": {
+    "stored": 0.9020454520757926,
+    "other": 0.9025641231812307,
+    "moves": 0.0005749944243325651
+   },
+   "Highest density": {
+    "stored": 5.252266596855986,
+    "other": 4.7721918169294,
+    "moves": 0.09140335340440622
+   }
+  }
+ }
+}

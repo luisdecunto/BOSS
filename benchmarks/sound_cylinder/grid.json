@@ -1,0 +1,42 @@
+{
+ "fenicsx": {
+  "grid": "cells twice as large",
+  "checks": {
+   "Largest error of the scattered wave": {
+    "stored": 0.0005733646958690687,
+    "other": 0.006113091720370639,
+    "moves": 0.00553972702450157
+   },
+   "Loudest point on the pillar / incoming wave": {
+    "stored": 1.980309445095745,
+    "other": 1.9818536175066437,
+    "moves": 0.0007797631904058309
+   },
+   "Loudness behind the pillar / incoming wave": {
+    "stored": 0.3594433439726136,
+    "other": 0.3594337424354463,
+    "moves": 2.6712240825546938e-05
+   }
+  }
+ },
+ "getfem": {
+  "grid": "cells twice as large",
+  "checks": {
+   "Largest error of the scattered wave": {
+    "stored": 0.0005729961510732467,
+    "other": 0.006161585602447187,
+    "moves": 0.0055885894513739405
+   },
+   "Loudest point on the pillar / incoming wave": {
+    "stored": 1.9802148632682361,
+    "other": 1.9818885781090096,
+    "moves": 0.0008452188052013328
+   },
+   "Loudness behind the pillar / incoming wave": {
+    "stored": 0.35944377664790794,
+    "other": 0.35942067299078384,
+    "moves": 6.42761361444652e-05
+   }
+  }
+ }
+}

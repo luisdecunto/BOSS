@@ -1,0 +1,37 @@
+{
+ "fenicsx": {
+  "grid": "half the cells",
+  "checks": {
+   "Nusselt number, Ra 1e3": {
+    "stored": 1.1177897707566227,
+    "other": 1.1177904695751997,
+    "moves": 6.2517889793546e-07
+   },
+   "Nusselt number, Ra 1e4": {
+    "stored": 2.2448171346247157,
+    "other": 2.244833580480371,
+    "moves": 7.32614492372532e-06
+   },
+   "Nusselt number, Ra 1e5": {
+    "stored": 4.521634286807943,
+    "other": 4.521550256002738,
+    "moves": 1.8584166669749474e-05
+   },
+   "Nusselt number, Ra 1e6": {
+    "stored": 8.82500104337774,
+    "other": 8.821074828459523,
+    "moves": 0.00044489682198558254
+   },
+   "Nusselt number, Ra 1e7": {
+    "stored": 16.51943219584543,
+    "other": 16.467853655347504,
+    "moves": 0.0031222949969731137
+   },
+   "Nusselt number, Ra 1e8": {
+    "stored": 30.175923784427333,
+    "other": 29.78380735950616,
+    "moves": 0.012994347007316148
+   }
+  }
+ }
+}

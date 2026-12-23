@@ -13,5 +13,20 @@
     "moves": 0.0031070019719341424
    }
   }
+ },
+ "code_aster": {
+  "grid": "half the cells",
+  "checks": {
+   "Collapse pressure, Pa": {
+    "stored": 199980436.23915935,
+    "other": 199980461.75901487,
+    "moves": 1.2761176047516147e-07
+   },
+   "Largest error of the thermal stress": {
+    "stored": 0.001493302905163807,
+    "other": 0.005565166558392676,
+    "moves": 0.004071863653228869
+   }
+  }
  }
 }

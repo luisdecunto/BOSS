@@ -1,0 +1,37 @@
+{
+ "fenicsx": {
+  "grid": "cells 1.5 times larger",
+  "checks": {
+   "Speed of the front in still liquid / exact": {
+    "stored": 1.0000012168553025,
+    "other": 1.0000061747872575,
+    "moves": 4.957925921906837e-06
+   },
+   "Front speed relative to the flow, thin tube and fast flow / exact": {
+    "stored": 2.0032443507146027,
+    "other": 2.001535780385261,
+    "moves": 0.0008529016086990639
+   },
+   "Front speed relative to the mean flow, flow against the front, tube 8.8, mean of 33 points": {
+    "stored": 3.880690720560685,
+    "other": 3.8805864927029425,
+    "moves": 2.6858068639717566e-05
+   },
+   "Front speed relative to the mean flow, flow against the front, tube 5.8, mean of 20 points": {
+    "stored": 2.761536774360759,
+    "other": 2.7614255111937394,
+    "moves": 4.029030793749222e-05
+   },
+   "Front speed relative to the mean flow, flow against the front, tube 3, mean of 11 points": {
+    "stored": 2.1053251204085495,
+    "other": 2.105164155793114,
+    "moves": 7.645594206582784e-05
+   },
+   "Front speed relative to the mean flow, flow with the front, tube 8.8, mean of 7 points": {
+    "stored": 3.539770110207567,
+    "other": 3.5397832958683098,
+    "moves": 3.725004825821096e-06
+   }
+  }
+ }
+}

@@ -33,5 +33,45 @@
     "moves": 0.0001509214850041185
    }
   }
+ },
+ "getfem": {
+  "grid": "half the cells",
+  "checks": {
+   "Column of 3 m, soap, 10 ml/min / published calculation": {
+    "stored": 0.009728658513829563,
+    "other": 0.009878872348449697,
+    "moves": 0.00015021383462013316
+   },
+   "Column of 3 m, soap, 30 ml/min / published calculation": {
+    "stored": 0.01567890614102734,
+    "other": 0.015235390469971067,
+    "moves": 0.00044351567105627154
+   },
+   "Column of 3 m, soap with dodecanol / published calculation": {
+    "stored": 0.09002293030129602,
+    "other": 0.08966563562900787,
+    "moves": 0.0003572946722881498
+   },
+   "Real column, soap, 10 ml/min": {
+    "stored": 0.2449768801945364,
+    "other": 0.24486736767577108,
+    "moves": 0.00010951251876531454
+   },
+   "Real column, soap, 30 ml/min": {
+    "stored": 0.2268819654166063,
+    "other": 0.22674113253516956,
+    "moves": 0.00014083288143673656
+   },
+   "Real column, soap with dodecanol": {
+    "stored": 0.306599046879915,
+    "other": 0.30611542575416956,
+    "moves": 0.00048362112574545923
+   },
+   "Time until the foam reaches 3 m, soap, 10 ml/min, s / other tool": {
+    "stored": 11223.877926451893,
+    "other": 11223.878321275895,
+    "moves": 3.517714691694619e-08
+   }
+  }
  }
 }

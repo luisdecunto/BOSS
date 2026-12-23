@@ -90,12 +90,18 @@ def refine(names, show=False, again=False):
             for k, k2 in K:
                 a, b = evaluate(c, k), evaluate(c, k2, False if g.get("stored") else "work/grid")
                 if a["diff"] is not None and b["diff"] is not None and np.isfinite(b["diff"]): q[name(k)] = dict(stored=a["value"], other=b["value"], moves=abs(b["value"]-a["value"])/(1 if "error" in k else abs(a["value"]) or 1))
+            if not K: continue                                       # only a reference for another tool
             if not q: print(f"  FAILED   {case}/{tool}: no numbers on the second grid"); N["failed"] += 1; continue
             J[tool] = dict(grid=g["grid"], checks=q); json.dump(J, open(f, "w"), indent=1)
         for k, _ in K:
             q = J.get(tool, {}).get("checks", {}).get(name(k))
             if q: lim = LIMIT[k.get("compared_with", c["compared_with"])]; d = q["moves"]; w = "settled" if d <= lim else "moves"; N[w] += 1; print(f"  {w:<8} {case+'/'+tool:<36} {k['quantity'][:52]:<53} moves {100*d:.2g} % (limit {100*lim:g} %), {J[tool]['grid']}")
     print("\n"+", ".join(f"{v} {k}" for k, v in N.items())+"   (settled: moves by less than its limit)"); return N
+
+
+def moved(c, k):
+    """How far a checked number moves on the second grid: {moves, grid, stored, other}, or None if that was not tried."""
+    f = f"{B}/{c['id']}/grid.json"; J = json.load(open(f)).get(k["tool"], {}) if os.path.exists(f) else {}; q = J.get("checks", {}).get(k["quantity"]+(" / "+k["compared_with"] if "compared_with" in k else "")); return dict(q, grid=J["grid"]) if q else None
 
 
 def run(case, only=None, keep=False, grid=None):

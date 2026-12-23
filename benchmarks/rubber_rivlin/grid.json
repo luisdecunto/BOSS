@@ -38,5 +38,25 @@
     "moves": 0.009886903542533965
    }
   }
+ },
+ "code_aster": {
+  "grid": "half the cells",
+  "checks": {
+   "Pressure in the sphere, blown up 3 times": {
+    "stored": 1.1121454542957334,
+    "other": 1.1107741679175518,
+    "moves": 0.0012330099204964085
+   },
+   "Torque at 2 radians": {
+    "stored": 0.0005579101583412793,
+    "other": 0.027881645324628,
+    "moves": 0.027323735166286722
+   },
+   "Force on the ends at 2 radians": {
+    "stored": 0.00039172683393884355,
+    "other": 0.01818140704500859,
+    "moves": 0.017789680211069747
+   }
+  }
  }
 }

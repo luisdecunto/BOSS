@@ -48,5 +48,30 @@
     "moves": 0.0008178208129178562
    }
   }
+ },
+ "precice": {
+  "grid": "cells 1.5 times larger",
+  "checks": {
+   "Tip displacement along the flow, m": {
+    "stored": 2.294270187160669e-05,
+    "other": 2.2688246222609027e-05,
+    "moves": 0.011090919039163873
+   },
+   "Tip displacement across the flow, m": {
+    "stored": 0.0008193233600375011,
+    "other": 0.0008179155921764157,
+    "moves": 0.0017182078892770398
+   },
+   "Drag, N/m": {
+    "stored": 14.287048578499176,
+    "other": 14.279453079898301,
+    "moves": 0.0005316352470660176
+   },
+   "Lift, N/m": {
+    "stored": 0.7633993440175008,
+    "other": 0.7643226535013026,
+    "moves": 0.0012094711516815878
+   }
+  }
  }
 }

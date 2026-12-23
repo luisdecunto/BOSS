@@ -28,5 +28,35 @@
     "moves": 0.001025622716536372
    }
   }
+ },
+ "code_aster": {
+  "grid": "half the cells",
+  "checks": {
+   "Water left after 1 hour": {
+    "stored": 0.7471346700475098,
+    "other": 0.7469791615506844,
+    "moves": 0.00020813984822233033
+   },
+   "Water left after 8 hours": {
+    "stored": 0.1559546725878,
+    "other": 0.15591736801693537,
+    "moves": 0.00023920136694602386
+   },
+   "Edge of the spot at the end, along the axis": {
+    "stored": 2.0002720465852253,
+    "other": 2.002257505026615,
+    "moves": 0.0009925942047628613
+   },
+   "Edge of the spot at the end, across the cells": {
+    "stored": 1.9999952822955938,
+    "other": 2.00237407092456,
+    "moves": 0.001189397120095189
+   },
+   "Water in the middle of the spot at the end": {
+    "stored": 0.012512146403005242,
+    "other": 0.012525407497147742,
+    "moves": 0.0010598576547437733
+   }
+  }
  }
 }

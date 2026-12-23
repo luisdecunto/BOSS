@@ -8,5 +8,15 @@
     "moves": 0.0028560490014947846
    }
   }
+ },
+ "code_aster": {
+  "grid": "half the cells",
+  "checks": {
+   "Largest error of the tip position / length": {
+    "stored": 6.531522371903073e-05,
+    "other": 5.817034148237829e-05,
+    "moves": 7.144882236652444e-06
+   }
+  }
  }
 }

@@ -33,5 +33,40 @@
     "moves": 0.0012881473775358048
    }
   }
+ },
+ "mfem": {
+  "grid": "cells twice as large",
+  "checks": {
+   "Pull on the wire, close to strong iron": {
+    "stored": 0.06353478696602127,
+    "other": 0.0635348209767716,
+    "moves": 5.35309110981227e-07
+   },
+   "Pull on the wire, one radius above strong iron": {
+    "stored": 0.03970924764152934,
+    "other": 0.03970934703787183,
+    "moves": 2.503103140792271e-06
+   },
+   "Pull on the wire, close to weak iron": {
+    "stored": 0.03183209464748846,
+    "other": 0.03183211149432428,
+    "moves": 5.292405670681569e-07
+   },
+   "Largest error of the pull on the wire, six cases": {
+    "stored": 0.00035596953925298713,
+    "other": 0.00036533609294497893,
+    "moves": 9.366553691991797e-06
+   },
+   "Largest error of the pull on the iron, six cases": {
+    "stored": 0.0005816911075556819,
+    "other": 0.000544747292202219,
+    "moves": 3.6943815353462917e-05
+   },
+   "Largest error of the field in the gap, six cases": {
+    "stored": 0.00029344846330210303,
+    "other": 0.001581595835781424,
+    "moves": 0.001288147372479321
+   }
+  }
  }
 }

@@ -50,3 +50,48 @@ viscoelastic_cylinder/fenicsx: {grid: cells at the cylinder 1.5 times larger, sw
 viscoelastic_cylinder/getfem: {grid: cells at the cylinder 1.5 times larger, swap: {visco_gf.py .02: visco_gf.py .03}}
 bubble_hysing2009/aphros: {grid: half the cells across the bubble, stored: true, swap: {aphros_80: aphros_40}}
 crack_kalthoff2000/fenicsx: {grid: cells twice as large, stored: true, swap: {plate_32.5_512: plate_32.5_256, plate_22.4_256: none}}
+blast_sedov/mfem: {grid: half the cells, stored: true, swap: {"['64']": "['32']"}}
+blast_sedov/openfoam: {grid: half the cells, stored: true, swap: {"['256']": "['128']"}}
+cavity_resonance/mfem: {grid: 6 instead of 12 cells and 3 instead of 4, swap: {cavity.py 12 2: cavity.py 6 2, cavity_tet_12_2: cavity_tet_6_2, cavity.py 4 4: cavity.py 3 4, cavity_hex_4_4: cavity_hex_3_4, cavity.py 4 6: cavity.py 3 6, cavity_hex_4_6: cavity_hex_3_6}}
+copper_bar_impact/code_aster: {grid: 6 instead of 9 cells across, swap: {N=9: N=6, bar_9: bar_6}}
+coupled_heat/precice: {grid: half the cells, stored: true, swap: {left_different: none, right_different: none, left_fine: left_different}}
+crack_centre/code_aster: {grid: half the cells, swap: {N=20: N=10, crack_20: crack_10}}
+crack_porous/fenicsx: {grid: cells twice as large, swap: {porous_fx.py 1: porous_fx.py 2}}
+creep_tube/code_aster: {grid: half the cells, swap: {N=20: N=10, creep_20: creep_10}}
+drying_banana/getfem: {grid: half the cells, swap: {banana_gf.py 16: banana_gf.py 8}}
+drying_slice/code_aster: {grid: half the cells, swap: {mesh.py 40: mesh.py 20, N=40: N=20}}
+eddy_current_bar/fenicsx: {grid: cells 1.5 times larger, swap: {check 0.4: check 0.6, check_0.4: check_0.6}}
+eddy_current_bar/mfem: {grid: cells 1.4 times larger, swap: {mesh.py 0.7: mesh.py 1.0}}
+flag_steady/precice: {grid: cells 1.5 times larger, swap: {mesh.py .004 .003: mesh.py .006 .0045}}
+foam_rising_yazhgur2016/getfem: {grid: half the cells, swap: {rise_gf.py 80: rise_gf.py 40, rise_gf.py 160: rise_gf.py 80, python compare.py: mv rise_40_0.3.json rise_80_0.3.json; mv rise_80_3.json rise_160_3.json; python compare.py}}
+magnet_wire/mfem: {grid: cells twice as large, swap: {python mesh.py: python mesh.py 2}}
+pores_sangani1982/fenicsx: {grid: cells 1.6 times larger, swap: {python pores.py: "sed -i 's/, .04, max(.003, min(.02, (1-2\\*a)\\/6))/, .064, 1.6*max(.003, min(.02, (1-2*a)\\/6))/' pores.py && grep -q 1.6.max pores.py && python pores.py"}}
+porous_mandel/code_aster: {grid: half the cells and steps, swap: {mesh.py 16: mesh.py 8, N=16 SUB=4: N=8 SUB=2, mandel_16: mandel_8}}
+radiation_fin/fenicsx: {grid: half the cells, swap: {python radiation_fx.py: "sed -i 's/\\[150, 2\\]/[75, 1]/; s/\\[8, 12\\]/[4, 6]/' radiation_fx.py && grep -q '75, 1' radiation_fx.py && python radiation_fx.py"}}
+radiation_fin/code_aster: {grid: half the cells, swap: {python mesh.py: "sed -i 's/, 150, 2,/, 75, 1,/; s/, 8, 8,/, 4, 4,/' mesh.py && grep -q '75, 1' mesh.py && python mesh.py"}}
+roof_scordelis/fenicsx: {grid: half the cells, stored: true, swap: {"['sag']": "['runs'][1]['sag']"}}
+rubber_rivlin/code_aster: {grid: half the cells, swap: {rubber.py 4: rubber.py 2}}
+sound_cylinder/fenicsx: {grid: cells twice as large, stored: true, swap: {"[-1]": "[0]"}}
+sound_cylinder/getfem: {grid: cells twice as large, stored: true, swap: {"[-1]": "[0]"}}
+step_driver1985/openfoam: {grid: a quarter of the cells, stored: true, swap: {kOmegaSSTfine: kOmegaSST, SpalartAllmaras: none}}
+strip_elastica/code_aster: {grid: half the cells, swap: {N=20: N=10, strip_20: strip_10}}
+tube_plastic_thermal/code_aster: {grid: half the cells, swap: {N=20: N=10, tube_20: tube_10}}
+convection_cavity/fenicsx: {grid: half the cells, swap: {python cavity.py: "sed -i 's/PR, N = 0.71, 48/PR, N = 0.71, 24/' cavity.py && grep -q '0.71, 24' cavity.py && python cavity.py"}}
+reaction_front/fenicsx: {grid: cells 1.5 times larger, swap: {python front_fx.py: "sed -i 's/2, 120)/2, 80)/; s/4, 200)/3, 133)/; s/max(8, round(A.2.5)), round(2.H\\/.6)/max(6, round(A*1.7)), round(2*H\\/.9)/' front_fx.py && grep -q 'A.1.7' front_fx.py && python front_fx.py"}}
+reaction_front/mfem: {grid: cells 1.5 times larger, swap: {python front_mf.py: "sed -i 's/2, 120, .02/2, 80, .02/; s/A, E, 3, 200/A, E, 2, 133/; s/22, round(2.box(A, E)\\/.6)/15, round(2*box(A, E)\\/.9)/' front_mf.py && grep -q '15, round' front_mf.py && python front_mf.py"}}
+bubble_bhaga1981/openfoam: {grid: 16 instead of 24 cells across the bubble, swap: {$c 24: $c 16, "_24": "_16", "${0}_24": "${0}_16"}}
+bubble_bhaga1981/fenicsx: {grid: 16 instead of 22 cells across the bubble, swap: {b 22 .032: b 16 .044, d 22 .032: d 16 .044, fx_b_22: fx_b_16, fx_d_22: fx_d_16}}
+bubble_hysing2009/fenicsx: {grid: cells 1.33 times larger and steps to match, swap: {bubble.py 32 0.01 0.006: bubble.py 24 0.0133 0.008}}
+bubble_raft/aphros: {grid: 6 instead of 8 cells across a bubble, swap: {raft_conf.py 8 ap_8: raft_conf.py 6 ap_6, ap_8 8: ap_6 6, ap_8: ap_6, raft_8: raft_6}}
+bubble_raft/openfoam: {grid: 6 instead of 8 cells across a bubble, swap: {raft_case.py 8 of_8: raft_case.py 6 of_6, of_8 8: of_6 6, of_8: of_6, raft_8: raft_6}}
+convection_cavity/openfoam: {grid: 80 instead of 120 cells across, swap: {$a 120: $a 80, read.py 120: read.py 80}}
+crack_kalthoff2000/getfem: {grid: cells 1.4 times larger, swap: {" .35": " .5", "_.35": "_.5"}}
+cylinder_vortices/openfoam: {grid: half the cells, swap: {make.py 48: make.py 34, grid48: grid34}}
+dambreak_martin1952/openfoam: {grid: half the cells, swap: {1 24 dam1_24: 1 17 dam1_17, 2 24 dam2_24: 2 17 dam2_17, dam1_24: dam1_17, dam2_24: dam2_17}}
+impact_wilkins1973/code_aster: {grid: 8 instead of 5 cells across, swap: {bash all.sh: "sed -i 's/N=5/N=8/' all.sh && bash all.sh"}}
+impact_wilkins1973/fenicsx: {grid: 4 instead of 6 cells across, swap: {bash all.sh: "sed -i 's/impact.py 6/impact.py 4/' all.sh && bash all.sh"}}
+paste_pipe/fenicsx: {grid: 8 instead of 12 rings of cells, swap: {paste_fx.py 12: paste_fx.py 8, paste_12: paste_8}}
+paste_pipe/openfoam: {grid: half the cells, swap: {make_all.sh 64: make_all.sh 45}}
+soft_contact_friction/getfem: {grid: cells 1.5 times smaller, swap: {mesh.py .06: mesh.py .04}}
+soft_contact_friction/code_aster: {grid: cells 1.5 times smaller, swap: {mesh.py .06: mesh.py .04}}
+thread_anna2001/getfem: {grid: half the cells, swap: {oil_gf.py 60 3: oil_gf.py 40 2}}

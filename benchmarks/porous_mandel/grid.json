@@ -38,5 +38,25 @@
     "moves": 0.0003903047659167269
    }
   }
+ },
+ "code_aster": {
+  "grid": "half the cells and steps",
+  "checks": {
+   "Highest pressure in the middle": {
+    "stored": 0.5528217855579116,
+    "other": 0.5517935265490651,
+    "moves": 0.0018600189712291897
+   },
+   "Largest error of the pressure in the middle": {
+    "stored": 0.0039381714334401526,
+    "other": 0.009775213108206627,
+    "moves": 0.005837041674766475
+   },
+   "Largest error of the plate movement": {
+    "stored": 0.0010290492562160525,
+    "other": 0.002368385082235136,
+    "moves": 0.0013393358260190835
+   }
+  }
  }
 }

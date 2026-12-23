@@ -1,0 +1,52 @@
+{
+ "fenicsx": {
+  "grid": "half the cells",
+  "checks": {
+   "Heat given off by the fin, W per m of width": {
+    "stored": 363.083605548479,
+    "other": 363.08361689778343,
+    "moves": 3.125810214548814e-08
+   },
+   "Temperature at the end of the fin, K": {
+    "stored": 293.2151838539488,
+    "other": 293.21518387739854,
+    "moves": 7.997447117597845e-11
+   },
+   "Temperature of the ball after 10 min, K": {
+    "stored": 498.0284264664295,
+    "other": 498.0283536571607,
+    "moves": 1.4619500595353478e-07
+   },
+   "Largest error of the temperature of the ball": {
+    "stored": 0.000597856324417334,
+    "other": 0.0005978556245118671,
+    "moves": 6.999054669165616e-10
+   }
+  }
+ },
+ "code_aster": {
+  "grid": "half the cells",
+  "checks": {
+   "Heat given off by the fin, W per m of width": {
+    "stored": 363.0836068953446,
+    "other": 363.0836267553307,
+    "moves": 5.4698107438669703e-08
+   },
+   "Temperature at the end of the fin, K": {
+    "stored": 293.2151838542782,
+    "other": 293.215183882529,
+    "moves": 9.634828898877761e-11
+   },
+   "Temperature of the ball after 10 min, K": {
+    "stored": 498.0282167523533,
+    "other": 498.02606810767355,
+    "moves": 4.314303100600471e-06
+   },
+   "Largest error of the temperature of the ball": {
+    "stored": 0.0005978580413515955,
+    "other": 0.00059872079583001,
+    "moves": 8.627544784145513e-07
+   }
+  }
+ }
+}
