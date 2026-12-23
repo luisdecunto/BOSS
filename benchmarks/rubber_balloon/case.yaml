@@ -1,0 +1,32 @@
+title: Rubber sheet blown up like a balloon
+area: Against experiments
+fields: [solids]
+topics: [rubber, large deformation, soft matter]
+about: A round rubber sheet, held at its edge, is blown up until it is stretched to more than four times its size in every direction. The pressure first rises, then falls although the balloon still grows, as everybody knows from blowing up a balloon. Pressure, curvature and stretch at the top were measured in 1944.
+compared_with: experiment
+references: [treloar1944, ogden1972]
+runs:
+  fenicsx: {steps: [python balloon_fx.py 45], results: [balloon.json], cost: "1k unknowns, 6 s"}
+  getfem: {steps: [python balloon_gf.py 45], results: [balloon.json], cost: "1k unknowns, 38 s"}
+checks:
+  - {quantity: "Highest pressure, mm of mercury, three-term law", tool: fenicsx, value: "r('balloon')['ogden_top']", reference: "r('balloon')['top']", source: "Treloar 1944, Table I"}
+  - {quantity: "Smallest radius at the pole, cm, three-term law", tool: fenicsx, value: "r('balloon')['ogden_radius_least']", reference: "r('balloon')['radius_least']", source: "Treloar 1944, Table I"}
+  - {quantity: "Pressure at 16 stages, mean difference, three-term law", tool: fenicsx, value: "r('balloon')['ogden_pressure_error']", error: true, source: "Treloar 1944, Table I"}
+  - {quantity: "Radius at 16 stages, mean difference, three-term law", tool: fenicsx, value: "r('balloon')['ogden_radius_error']", error: true, source: "Treloar 1944, Table I"}
+  - {quantity: "Pressure x radius (tension of the rubber), mean difference", tool: fenicsx, value: "r('balloon')['ogden_tension_error']", error: true, source: "Treloar 1944, Table I"}
+  - {quantity: "Pressure at 16 stages, mean difference, one-number law", tool: fenicsx, value: "r('balloon')['neo_pressure_error']", error: true, source: "Treloar 1944, Table I"}
+  - {quantity: "Highest pressure, mm of mercury, three-term law", tool: getfem, value: "r('balloon')['ogden_top']", reference: "r('balloon')['top']", source: "Treloar 1944, Table I"}
+  - {quantity: "Smallest radius at the pole, cm, three-term law", tool: getfem, value: "r('balloon')['ogden_radius_least']", reference: "r('balloon')['radius_least']", source: "Treloar 1944, Table I"}
+  - {quantity: "Pressure at 16 stages, mean difference, three-term law", tool: getfem, value: "r('balloon')['ogden_pressure_error']", error: true, source: "Treloar 1944, Table I"}
+  - {quantity: "Radius at 16 stages, mean difference, three-term law", tool: getfem, value: "r('balloon')['ogden_radius_error']", error: true, source: "Treloar 1944, Table I"}
+  - {quantity: "Pressure x radius (tension of the rubber), mean difference", tool: getfem, value: "r('balloon')['ogden_tension_error']", error: true, source: "Treloar 1944, Table I"}
+  - {quantity: "Pressure at 16 stages, mean difference, one-number law", tool: getfem, value: "r('balloon')['neo_pressure_error']", error: true, source: "Treloar 1944, Table I"}
+  - {quantity: "Highest pressure, three-term law", tool: getfem, compared_with: other tool, value: "r('balloon')['ogden_top']", reference: "r('balloon', 'fenicsx')['ogden_top']", source: FEniCSx}
+notes:
+  - The three-term law uses the numbers that Ogden (1972) found for this rubber. He used Treloar's stress curves for them, also the one derived from this balloon. The size and shape of the balloon and the pressure in it are not part of that fit. We have not seen Ogden's paper itself and use the numbers as they are commonly quoted. Checked here directly against the tension in Treloar's Table I, the law is 4 % off on average.
+  - The pressure is about 11 % too high and the radius 8 % too small. Their product, the tension of the rubber, fits better (6 %). So the rubber law is good, and the sheet behaves as if it were 8 to 12 % wider than the stated 25 mm. Why is not known. It may have slipped in its clamp.
+  - How the edge is held matters a little. Here it can turn like a hinge. Clamped over the full thickness, the highest pressure is 397 instead of 384 mm. That calculation often finds no balance, because the strain at the sharp corner has no limit.
+  - The simple law with one number (Treloar's own) gives the pressure as well as the other one, but beyond a stretch of 3 it misses the stiffening. The radius then comes out up to 33 % too small.
+  - Three meshes (30, 45, 60 cells) give the same highest pressure within 0.03 %.
+failures:
+  - {tool: fenicsx, what: "The law written directly in the stretches, with the pressure in the rubber carrying the rest, found no balance beyond a height of 2 to 4 mm. Separating change of shape from change of volume solved it, with two iterations per step."}

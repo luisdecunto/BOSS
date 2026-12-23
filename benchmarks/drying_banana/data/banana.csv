@@ -1,0 +1,27 @@
+# Drying of banana slices, 4 mm thick and about 36 mm wide, in air of 60 degrees C.
+# Kumar, Millar, Karim (2015), Drying Technology 33, 227-237, doi 10.1080/07373937.2014.947512. Read from the figures by us.
+# water = kg water per kg dry banana, air speed 0.7 m/s (Fig. 3, points "Experimental", reading error about 0.02; error bars of the paper: 0.25 in the first 80 min, 0.1 later)
+# comsol = the paper's calculation with a diffusion that depends on temperature (Fig. 3)
+# temperature = degrees C, air speed 0.5 m/s (Fig. 4, points "Experimental", reading error about 0.5)
+minutes,water,comsol,temperature
+0,3.88,3.96,38
+20,3.18,3.18,42
+40,2.74,2.65,46
+60,2.09,2.22,48
+75,1.77,1.94,49
+110,1.24,1.43,51
+145,0.93,1.1,52
+175,0.77,0.91,53
+200,0.72,0.79,54
+225,0.5,0.69,54.5
+250,0.45,0.61,55.5
+275,0.4,0.55,56
+300,0.34,0.5,56.5
+325,0.31,0.45,57
+350,0.3,0.42,57.5
+375,0.29,0.38,57.5
+400,0.28,0.36,58
+425,0.27,0.33,58
+450,0.25,0.31,58
+475,0.24,0.3,58.5
+500,0.24,0.28,59

@@ -594,6 +594,36 @@ def flag_two_tools():
     film.add(fig, 12); film.close()
 
 
+def drying_banana():
+    w = f"{W}drying_banana/"; f, g = (J(f"{w}{t}/banana.json")["runs"] for t in ("fenicsx", "getfem")); F = np.load(w+"fenicsx/fields_banana.npz"); R_ = table("drying_banana/data/banana.csv"); m, wa, co, te = (np.array([float(r[k]) for r in R_]) for k in ("minutes", "water", "comsol", "temperature")); X = F["x"]*1e3; ix = np.lexsort((X[:, 0].round(7), X[:, 1].round(7))); nx = len(np.unique(X[:, 0].round(7))); r, z = X[ix, 0].reshape(-1, nx)[0], X[ix, 1].reshape(-1, nx)[:, 0]; full = lambda a: (lambda q: np.vstack([q[:0:-1], q]))((lambda q: np.hstack([q[:, :0:-1], q]))(a[ix].reshape(-1, nx))); rr, zz = np.r_[-r[:0:-1], r], np.r_[-z[:0:-1], z]
+    fig = plt.figure(figsize=(12, 6)); film = Film("drying_banana", "banana", fps=12); WET = LSC.from_list("wet", ["#F6E7D3", "#9CC7CC", "#0B6E7F", "#0A3A47"]); t = F["t0.7"]; use = sorted({int(np.argmin(abs(t-q))) for q in np.r_[np.linspace(0, 1800, 25), np.linspace(1900, 30000, 75)]})
+    for i in use:
+        fig.clear(); q = t[i]/60
+        for k, (key, n, cm, lim, lab) in enumerate((("M0.7", "Water", WET, (0, 4), "kg / kg dry"), ("T0.7", "Temperature", HEAT, (10, 60), "degrees C"))): a = fig.add_axes([.04, .56-.45*k, .42, .26]); im = a.pcolormesh(rr, zz, full(F[key][i]), cmap=cm, vmin=lim[0], vmax=lim[1], shading="gouraud"); a.set_aspect(2.2); a.set_xlabel("mm"); a.set_yticks([-2, 0, 2]); a.set_title(n+" in the slice (height enlarged)", fontsize=11.5); fig.colorbar(im, ax=a, label=lab, shrink=.9, pad=.02)
+        for k, (v, y, d, n) in enumerate(((".7", "water", wa, "Water, kg per kg dry banana"), (".5", "temp", te, "Temperature, degrees C"))):
+            a = fig.add_axes([.56, .56-.45*k, .42, .33]); u = f["0"+v]; h = np.array(u["t"])/60; s = h <= q+1e-9; a.plot(m, d, "o", mfc="white", mec=ACC, mew=1.7, ms=6, label="Measured, Kumar et al."); k == 0 and a.plot(m, co, ":", color=MUTED, lw=1.8, label="Their COMSOL calculation"); a.plot(h[s], np.array(u[y])[s], color=MAIN, lw=2.2, label="FEniCSx"); o = g["0"+v]; hg = np.array(o["t"])/60; sg = [int(np.argmin(abs(hg-b))) for b in np.arange(10, 500, 35) if b <= q]; a.plot(hg[sg], np.array(o[y])[sg], "x", color=INK, ms=6, mew=1.5, label="GetFEM"); a.set_xlim(-5, 510); a.set_ylim(*((0, 4.2) if k == 0 else (8, 62))); a.set_title(n, fontsize=11.5); a.set_xlabel("Minutes"); k == 0 and a.legend(fontsize=9)
+        fig.text(.04, .945, f"Banana slices dry in air of 60 degrees          {q:5.0f} min", fontsize=13); film.add(fig)
+        if 60 < q < 68: fig.savefig(film.f+".png", dpi=150)
+    film.add(fig, 12); film.close()
+
+
+def rubber_balloon():
+    from matplotlib.tri import Triangulation as Tr
+    w = f"{W}rubber_balloon/"; f, g = (J(f"{w}{t}/balloon.json")["runs"] for t in ("fenicsx", "getfem")); F = np.load(w+"fenicsx/fields_balloon.npz"); D = table("rubber_balloon/data/treloar1944.csv"); P, R_, L = (np.array([float(r[k]) for r in D]) for k in ("pressure", "radius", "stretch")); X, U = F["x"], F["ogden"]; o = np.lexsort((X[:, 0].round(6), X[:, 1].round(6))); nx = len(np.unique(X[:, 0].round(6))); g_ = X[o].reshape(-1, nx, 2); q = {k: np.array(v) for k, v in f["ogden"].items()}; mm = 735.56; fig = plt.figure(figsize=(12, 6.2)); film = Film("rubber_balloon", "balloon", fps=10)
+    for i in list(range(0, len(U), 1)):
+        fig.clear(); Y = g_+U[i][o].reshape(-1, nx, 2); s = 1+U[i][o].reshape(-1, nx, 2)[..., 0]/np.maximum(g_[..., 0], 1e-9); s[:, 0] = s[:, 1]; a = fig.add_axes([.01, .06, .46, .8])
+        import matplotlib.collections as mc
+        mrow = Y[len(Y)//2]; sm = s[len(Y)//2]
+        for e in (1, -1):
+            p = np.c_[e*mrow[:, 0], mrow[:, 1]]; a.plot(p[:, 0], p[:, 1], color=INK, lw=8, solid_capstyle="butt"); im = mc.LineCollection(np.stack([p[:-1], p[1:]], 1), array=(sm[1:]+sm[:-1])/2, cmap=HEAT, norm=plt.Normalize(1, 4.6), lw=5.5); a.add_collection(im); a.add_patch(plt.Rectangle((12 if e > 0 else -17, -2.6), 5, 5.4, color="#B9C2C6", zorder=5))
+        a.annotate("", (0, max(2, .55*Y[-1, 0, 1])), (0, -4), arrowprops=dict(arrowstyle="-|>", color=MAIN, lw=2)); a.text(1, -3.6, "air", color=MAIN); a.set_xlim(-27, 27); a.set_ylim(-5, 42); a.set_aspect("equal"); a.set_axis_off(); fig.colorbar(im, ax=a, label="Stretch around the axis", shrink=.7, pad=.01)
+        for k, (d, y, h, n) in enumerate(((P, "pressure", mm, "Pressure, mm of mercury"), (R_, "radius", .1, "Radius of curvature at the top, cm"))):
+            a = fig.add_axes([.57, .57-.46*k, .41, .33]); a.plot(L, d, "o", mfc="white", mec=ACC, mew=1.8, ms=7, label="Measured, Treloar 1944"); u = q["stretch"][1:i+2]; a.plot(u, h*q[y][1:i+2], color=MAIN, lw=2.3, label="FEniCSx, three-term law"); z = np.array(f["neo"]["stretch"][1:]); a.plot(z, h*np.array(f["neo"][y][1:]), ":", color=MUTED, lw=1.6, label="One-number law"); z = np.array(g["ogden"]["stretch"]); c = (z <= u[-1]+1e-9) & (z > 1.02); a.plot(z[c][::4], h*np.array(g["ogden"][y])[c][::4], "x", color=INK, ms=6, mew=1.5, label="GetFEM"); a.set_xlim(.95, 4.7); a.set_ylim(*((0, 430) if k == 0 else (1, 4))); a.set_title(n, fontsize=11.5); a.set_xlabel("Stretch of the rubber at the top") if k else None; k == 0 and a.legend(fontsize=8.5, loc="lower right")
+        fig.text(.03, .94, "A rubber sheet, 25 mm wide, is blown up like a balloon", fontsize=13); film.add(fig)
+        if abs(q["stretch"][i+1]-3) < .06: fig.savefig(film.f+".png", dpi=150)
+    film.add(fig, 12); film.close()
+
+
 def bubble_two_tools():                                     # the same bubble in two tools, half each
     from matplotlib.tri import LinearTriInterpolator as LI, Triangulation as Tr
     n = 24; n1, nz = int(1.25*n), 9*n; D = .02609; T0 = np.sqrt(D/9.81); w = f"{W}bubble_bhaga1981/"; m = {q["case"]: float(q["Re"]) for q in table("bubble_bhaga1981/data/bubble.csv")}; fig, ax = plt.subplots(1, 3, figsize=(10.6, 6.6), constrained_layout=True, gridspec_kw=dict(width_ratios=[1, 1, 1.5])); film = Film("bubble_bhaga1981", "two_tools", fps=20); O = {c: list(foam(f"{w}openfoam/tank_{c}_24")) for c in "bd"}; F = {c: np.load(f"{w}fenicsx/fx_{c}_22.npz") for c in "bd"}; g, h = np.meshgrid(np.linspace(1e-4, 1.24, 160), np.linspace(.02, 7.9, 1000)); G = {c: [LI(Tr(*F[c]["x"].T), q)(g, h).filled(1) for q in F[c]["c"]] for c in "bd"}; U_ = dict(b=m["b"]*(266*(1/116)**3)**.25, d=m["d"]*(5.51*(1/116)**3)**.25); R_ = {c: (J(f"{w}openfoam/tank_{c}_24.json"), J(f"{w}fenicsx/fx_{c}_22.json")) for c in "bd"}
@@ -632,7 +662,7 @@ def own(case, tool, src, name):                             # videos that the sc
     return go
 
 
-ALL = {f.__name__: f for f in (crack_wet_gel, reaction_front, radiation_fin, magnet_wire, drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
+ALL = {f.__name__: f for f in (rubber_balloon, drying_banana, crack_wet_gel, reaction_front, radiation_fin, magnet_wire, drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
 ALL.update(crack_kalthoff2000=lambda f=crack_kalthoff2000: (f(), crack_two_tools()))
 ALL.update(melting_wax=lambda f=melting_wax: (f(), melting_two_tools()))
 ALL.update(viscoelastic_cylinder=lambda f=viscoelastic_cylinder: (f(), viscoelastic_drag()))
