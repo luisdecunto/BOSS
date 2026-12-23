@@ -7,6 +7,7 @@ compared_with: published calculation
 references: [turek2006, featflow]
 runs:
   fenicsx: {steps: [MESH=neo python flag.py fsi2 .005 .005 15 fsi2_neo], results: [flag_fsi2_neo.json], cost: "52k unknowns, 22 min"}
+  getfem: {steps: [python flag.py .005 .005 15], results: [flag.json], cost: "x"}
 checks:
   - {quantity: "Swing across the flow, mm", tool: fenicsx, value: "r('flag_fsi2_neo')['uy_mm'][1]", reference: 81.6, source: "FeatFlow benchmark page, finest level"}
   - {quantity: "Swing along the flow, mm", tool: fenicsx, value: "r('flag_fsi2_neo')['ux_mm'][1]", reference: 12.7, source: "FeatFlow benchmark page, finest level"}

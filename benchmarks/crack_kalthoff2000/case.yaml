@@ -10,6 +10,10 @@ runs:
     steps: [{together: [python plate.py 32.5 256, python plate.py 12.8 256, python plate.py 22.4 256, python plate.py 71.8 256]}, python plate.py 32.5 512]
     results: ["plate_*.json"]
     cost: "66k cells 5 min per shot; 262k cells 37 min"
+  getfem:
+    steps: [{together: [python plate_gf.py 32.5 .35, python plate_gf.py 12.8 .35, python plate_gf.py 22.4 .35, python plate_gf.py 71.8 .35]}]
+    results: ["plate_*.json"]
+    cost: "53k nodes, 6200 steps, x"
 checks:
   - {quantity: "Direction of the crack at 32.5 m/s, degrees", tool: fenicsx, value: "r('plate_32.5_512')['angle_start']", reference: 70, source: "Kalthoff, shot 912 and text"}
   - {quantity: "Direction of the crack at 22.4 m/s, degrees", tool: fenicsx, value: "r('plate_22.4_256')['angle_start']", reference: 70, source: "Kalthoff, shot 962 and text"}

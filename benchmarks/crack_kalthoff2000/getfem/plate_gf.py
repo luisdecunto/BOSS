@@ -1,0 +1,33 @@
+"""GetFEM: the notched plate of ../fenicsx/plate.py on an irregular mesh of triangles, explicit time steps, same material and crack model (Zhou, Rabczuk and Zhuang 2018).
+Different: triangles with one integration point, fine only where cracks can go, and a lumped reaction term in the equation of the crack field. python plate_gf.py PROJECTILE_SPEED CELL_MM [TIME_US]"""
+import json, sys, time
+import getfem as gf, gmsh, numpy as np, scipy.sparse as sp
+gf.util("trace level", 0); gf.util("warning level", 0); VP, hm, tend = float(sys.argv[1]), float(sys.argv[2])*1e-3, float((sys.argv+["90"])[3 if len(sys.argv) > 3 else -1])*1e-6; t0 = time.time(); E, nu, rho, Gc, l0, k0, t_up = 190e9, .3, 8000., 2.213e4, 3.9e-4, 1e-9, 1e-6; la, mu = E*nu/(1+nu)/(1-2*nu), E/2/(1+nu); cd = np.sqrt((la+2*mu)/rho); vR, v0 = 2803., VP/2; name = f"plate_{VP:g}_{sys.argv[2]}"
+gmsh.initialize(); gmsh.option.setNumber("General.Terminal", 0); g = gmsh.model.geo; s = 1.95e-4; pt = [g.addPoint(*q, 0) for q in ((0, 0), (.1, 0), (.1, .1), (0, .1), (0, .025+s), (.05, .025+s), (.05, .025-s), (0, .025-s))]; g.addPlaneSurface([g.addCurveLoop([g.addLine(pt[i], pt[(i+1) % 8]) for i in range(8)])], 1); g.synchronize(); F = gmsh.model.mesh.field
+F.add("Box", 1); [F.setNumber(1, k, v) for k, v in dict(VIn=hm, VOut=2.5*hm, XMin=.045, XMax=.1, YMin=.021, YMax=.1, Thickness=.008).items()]; F.setAsBackgroundMesh(1); [gmsh.option.setNumber("Mesh."+k, 0) for k in ("MeshSizeExtendFromBoundary", "MeshSizeFromPoints", "MeshSizeFromCurvature")]; gmsh.option.setNumber("Mesh.Algorithm", 6); gmsh.option.setNumber("Mesh.MshFileVersion", 2.2); gmsh.model.addPhysicalGroup(2, [1], 1); gmsh.model.mesh.generate(2); gmsh.write(name+".msh"); gmsh.finalize(); m = gf.Mesh("import", "gmsh", name+".msh")
+mu_, mq, mi = gf.MeshFem(m, 2), gf.MeshFem(m, 1), gf.MeshIm(m, 1); [q.set_classical_fem(1) for q in (mu_, mq)]; ih = gf.MeshImData(mi, -1); Z = mq.basic_dof_nodes().T; N = len(Z); md = gf.Model("real"); md.add_fem_variable("u", mu_); md.add_fem_data("d", mq); md.add_im_data("H", ih); H = np.zeros(ih.nbpts()); u, v, d = np.zeros(2*N), np.zeros(2*N), np.zeros(N)
+e11, e22, e12 = "Grad_u(1,1)", "Grad_u(2,2)", "((Grad_u(1,2)+Grad_u(2,1))/2)"; tr = f"({e11}+{e22})"; R = f"sqrt(sqr(({e11}-{e22})/2)+sqr({e12})+1e-22)"; e1, e2 = f"({tr}/2+{R})", f"({tr}/2-{R})"; P1, P2 = f"pos_part({e1})", f"pos_part({e2})"; psi = f"({la/2}*sqr(pos_part({tr}))+{mu}*(sqr({P1})+sqr({P2})))"          # energy of the stretched part, plane strain
+a = f"(({P1}-{P2})/(2*{R}))"; iso = f"({la}*pos_part({tr})+{2*mu}*({P2}-{a}*{e2}))"; sp_ = (f"({iso}+{2*mu}*{a}*{e11})", f"({iso}+{2*mu}*{a}*{e22})", f"({2*mu}*{a}*{e12})"); red = f"({1-k0}*sqr(1-d)+{k0}-1)"
+force = f"(({red}*{sp_[0]}+{la}*{tr}+{2*mu}*{e11})*Grad_Test_u(1,1)+({red}*{sp_[1]}+{la}*{tr}+{2*mu}*{e22})*Grad_Test_u(2,2)+({red}*{sp_[2]}+{2*mu}*{e12})*(Grad_Test_u(1,2)+Grad_Test_u(2,1)))"
+w = np.ravel(gf.asm("generic", mi, 1, "Test_q", -1, "q", 1, mq, np.zeros(N))); M = rho*np.repeat(w, 2)
+def csc(T): jc, ir = T.csc_ind(); return sp.csc_matrix((np.ravel(T.csc_val()), ir, jc), shape=(N, N)).tocsr()
+K = Gc*l0*csc(gf.asm("generic", mi, 2, "Grad_q.Grad_Test_q", -1, "q", 1, mq, np.zeros(N)))+sp.diags(Gc/l0*w); tri = np.array([mq.basic_dof_from_cvid(int(c))[0] for c in m.cvid()]); edges = np.vstack([tri[:, [0, 1]], tri[:, [1, 2]], tri[:, [2, 0]]]); ed_ = np.hypot(*(Z[edges[:, 0]]-Z[edges[:, 1]]).T); X = Z[tri]; area = np.abs((X[:, 1, 0]-X[:, 0, 0])*(X[:, 2, 1]-X[:, 0, 1])-(X[:, 1, 1]-X[:, 0, 1])*(X[:, 2, 0]-X[:, 0, 0]))/2; high = 2*area/ed_.reshape(3, -1).max(0); dt = .7*high.min()/cd; steps = int(np.ceil(tend/dt))
+hit = np.where((Z[:, 0] < 1e-9) & (Z[:, 1] < .025))[0]*2; sym = np.where(Z[:, 1] < 1e-9)[0]*2+1; tip0 = np.array([.05, .025]); T, tip, frames, start, on, its = [], [], [], None, False, 0; print("nodes", N, "steps", steps, "dt", dt, round(time.time()-t0), "s", flush=True)
+def crack(d, f):                                            # (K + diag(2 H w)) d = 2 H w, conjugate gradients from the last crack field
+    global its
+    A = lambda x: K@x+f*x; D = K.diagonal()+f; r = f-A(d); z = r/D; p = z.copy(); rz = r@z; r0 = np.sqrt((f*f/D).sum())
+    for _ in range(500):
+        if np.sqrt(abs(rz)) < 1e-6*r0: break
+        q = A(p); al = rz/(p@q); d = d+al*p; r -= al*q; z = r/D; new = r@z; p = z+new/rz*p; rz = new; its += 1
+    return d
+at = np.zeros((len(H), 3), int); ce = md.interpolation("X(1)", ih), md.interpolation("X(2)", ih); from scipy.spatial import cKDTree; order = cKDTree(X.mean(1)).query(np.c_[ce[0], ce[1]])[1]; vol = area[order]          # cell of every integration point
+B = sp.csr_matrix((np.repeat(vol/3, 3), (tri[order].ravel(), np.repeat(np.arange(len(H)), 3))), shape=(N, len(H)))          # integral of (value at the points) x (shape function)
+for k in range(steps+1):
+    t = k*dt; md.set_variable("u", u); md.set_variable("d", d); f = -np.ravel(gf.asm("generic", mi, 1, force, -1, md))[:2*N]; v += dt*f/M; v[hit] = v0*min(1, (t+dt/2)/t_up); v[sym] = 0; u += dt*v; md.set_variable("u", u); H = np.maximum(H, np.ravel(md.interpolation(psi, ih)))
+    if on or H.max() > .02*Gc/l0: on = True; d = crack(d, B@(2*H))
+    if k % max(1, steps//300) == 0 or k == steps: c = d > .75; c &= np.hypot(*(Z-tip0).T) > 2*l0; T.append(t); tip.append((Z[c][np.argmax(np.hypot(*(Z[c]-tip0).T))] if c.any() else tip0).tolist()); start = t if start is None and c.any() else start
+    if k % max(1, steps//90) == 0: frames.append((t, d.astype("f4"), np.hypot(v[0::2], v[1::2]).astype("f4")))
+    if k % max(1, steps//20) == 0: print(f"t {t*1e6:.0f} us  crack tip {tip[-1][0]*1e3:.1f} {tip[-1][1]*1e3:.1f} mm  iterations {its}  {time.time()-t0:.0f} s", flush=True)
+c = (d > .9) & (np.hypot(*(Z-tip0).T) > 2e-3); main = Z[c]-tip0; L_ = float(np.hypot(*main.T).max())*1e3 if c.any() else 0.; angle = a0 = None
+if L_ > 5: p = main[main[:, 1] > 0]; q = p[np.argmax(np.hypot(*p.T))]; angle = float(np.degrees(np.arctan2(q[1], q[0]))); q = p[np.hypot(*p.T) < 1.5e-2]; wq = w[np.where(c)[0][main[:, 1] > 0]][np.hypot(*p.T) < 1.5e-2]; q = (q*wq[:, None]).sum(0); a0 = float(np.degrees(np.arctan2(q[1], q[0])))
+S = np.array([np.hypot(*(np.array(y)-np.array(x))) for x, y in zip(tip[:-20], tip[20:])])/(np.array(T[20:])-np.array(T[:-20])); r = dict(projectile=VP, cell_mm=hm*1e3, nodes=N, steps=steps, start_us=start*1e6 if start else None, crack_mm=L_, angle=angle, angle_start=a0, fastest_over_rayleigh=float(S.max()/vR), t=T, tip=tip, wall=time.time()-t0); json.dump(r, open(name+".json", "w")); np.savez_compressed("fields_"+name+".npz", x=Z.astype("f4"), tri=tri, t=[q[0] for q in frames], d=[q[1] for q in frames], v=[q[2] for q in frames]); print("RESULT", {a: b for a, b in r.items() if not isinstance(b, list)})
