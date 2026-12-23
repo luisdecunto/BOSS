@@ -1,0 +1,26 @@
+title: Flow through a square duct
+area: Flow and heat
+fields: [flow]
+topics: [laminar flow, 3D flow]
+about: The simplest flow that is really three-dimensional. Fluid runs slowly through a straight square duct, and the exact solution is known. The questions are the speed in the cross-section and the pressure needed.
+compared_with: exact
+references: [shah1978]
+runs:
+  fenicsx: {steps: [python duct_fx.py 5], results: [duct_fenicsx.json], cost: "8k unknowns, 5 s"}
+  openfoam: {steps: [{fenicsx: "python make.py 20 simpleFoam delivered; python make.py 20 simpleFoam repaired; python make.py 20 icoFoam ico"}, bash run.sh, {fenicsx: python read.py 20 delivered repaired ico}], results: ["duct_*.json"], cost: "16k cells, three solvers, 20 s"}
+checks:
+  - {quantity: Pressure drop, tool: fenicsx, value: "r('duct_fenicsx')['drop']", reference: "r('duct_fenicsx')['drop_exact']", source: Exact solution (series)}
+  - {quantity: "Speed in the cross-section, mean difference", tool: fenicsx, value: "r('duct_fenicsx')['speed_error']", error: true, source: Exact solution (series)}
+  - {quantity: "Pressure drop, simpleFoam as delivered", tool: openfoam, value: "r('duct_delivered')['drop']", reference: "r('duct_delivered')['drop_exact']", source: Exact solution (series)}
+  - {quantity: "Speed in the cross-section, simpleFoam as delivered, mean difference", tool: openfoam, value: "r('duct_delivered')['speed_error']", error: true, source: Exact solution (series)}
+  - {quantity: "Pressure drop, simpleFoam repaired", tool: openfoam, value: "r('duct_repaired')['drop']", reference: "r('duct_repaired')['drop_exact']", source: Exact solution (series)}
+  - {quantity: "Speed in the cross-section, simpleFoam repaired, mean difference", tool: openfoam, value: "r('duct_repaired')['speed_error']", error: true, source: Exact solution (series)}
+  - {quantity: "Pressure drop, icoFoam", tool: openfoam, value: "r('duct_ico')['drop']", reference: "r('duct_ico')['drop_exact']", source: Exact solution (series)}
+  - {quantity: "Speed in the cross-section, icoFoam, mean difference", tool: openfoam, value: "r('duct_ico')['speed_error']", error: true, source: Exact solution (series)}
+failures:
+  - {tool: openfoam, what: "simpleFoam as delivered by conda-forge (OpenFOAM 2412, build h946d6a9_1) needs 23 % too much pressure, and next to two of the four walls every second cell is too fast. One part of the friction term, which should be zero here, is not zero in the installed library."}
+notes:
+  - We found the defect by accident, when a flow around a cylinder in 3D did not converge to the published value. No message appears, the grid passes all checks and the iterations converge.
+  - "The defect is in the installed file, not in the source code: the same source file, compiled again without any change, gives the right result. That is what 'repaired' means here (lib/openfoam_repair)."
+  - The solvers simpleFoam, pimpleFoam and interFoam use this term, icoFoam does not. With a test on the grids of all our cases, 2D flows on flat grids and the straight pipe are not affected. Flows in 3D and on wedge-shaped grids are.
+  - After the repair, simpleFoam and icoFoam agree to 0.002 %. Both are 0.8 % below the exact pressure drop on this grid of 20 x 20 cells.

@@ -1,0 +1,22 @@
+title: Flow around a cylinder in a square channel, in 3D
+area: Flow and heat
+fields: [flow]
+topics: [laminar flow, 3D flow]
+about: Fluid runs through a square channel with a cylinder across it. The walls slow the fluid, so the flow differs from place to place along the cylinder. The questions are the force along the flow (drag) and the much smaller force across it (lift).
+compared_with: published calculation
+references: [bayraktar2012, braack2006, schaefer1996]
+runs:
+  fenicsx: {steps: ["for n in 3 4 6 8 10; do python flow3d_fx.py $n; done"], results: ["flow3d_*.json"], cost: "7k to 204k unknowns, 5 min for all five grids"}
+  openfoam: {steps: [{fenicsx: "for n in 12 16 24 36; do python make.py $n c$n; done"}, "for n in 12 16 24 36; do bash run.sh c$n; done", {fenicsx: "for n in 12 16 24 36; do python read.py c$n $n; done"}], results: ["flow3d_*.json"], cost: "13k to 356k cells, 10 min for all four grids"}
+checks:
+  - {quantity: "Drag coefficient", tool: fenicsx, value: "r('flow3d_10')['cd']", reference: 6.18533, source: "Braack and Richter 2006, quoted by Bayraktar et al. 2012"}
+  - {quantity: "Lift coefficient (650 times smaller)", tool: fenicsx, value: "r('flow3d_10')['cl']", reference: 0.009401, source: "Braack and Richter 2006, quoted by Bayraktar et al. 2012"}
+  - {quantity: "Drag coefficient", tool: openfoam, value: "r('flow3d_36')['cd']", reference: 6.18533, source: "Braack and Richter 2006, quoted by Bayraktar et al. 2012"}
+  - {quantity: "Lift coefficient (650 times smaller)", tool: openfoam, value: "r('flow3d_36')['cl']", reference: 0.009401, source: "Braack and Richter 2006, quoted by Bayraktar et al. 2012"}
+failures:
+  - {tool: openfoam, what: "With simpleFoam as delivered by conda-forge the drag moved away from the published value on finer grids (6.10, 6.19, 6.25 against 6.185), and the lift changed by up to 20 % with the way the grid was split between two processors. One part of the friction term is wrong in that installation. See the benchmark duct_flow."}
+notes:
+  - The flow is symmetric to the middle of the channel, so only half of it is computed.
+  - FEniCSx (quadratic elements) reaches 0.004 % in drag with 50 000 unknowns. OpenFOAM (linear) needs 1.4 million for 0.1 %. The published OpenFOAM runs show the same order, 0.13 % with 1.6 million unknowns.
+  - The lift is so small because the cylinder sits only slightly off the middle. It is the harder test of the two.
+  - The same grid layout is used in both tools, but the first layer of cells at the cylinder is thinner in OpenFOAM.

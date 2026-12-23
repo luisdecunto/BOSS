@@ -1,7 +1,7 @@
 """Pictures and videos of the benchmarks, drawn from the fields of the last run in work/.
 python media/draw.py [case ...]     writes benchmarks/<case>/media/: <name>.mp4 (video), <name>.png (picture), <name>.gif (small preview for the README)
 Run the benchmark first: python boss.py run CASE. Needs numpy, scipy, matplotlib and ffmpeg (all in envs/fenicsx.yml). Where an experiment exists, the measurement is drawn on top."""
-import csv, json, os, re, subprocess, sys
+import csv, glob, json, os, re, subprocess, sys
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt, numpy as np
 from matplotlib.colors import LinearSegmentedColormap as LSC
@@ -634,6 +634,40 @@ def fatigue_virkler1979():
     film.add(fig, 14); film.close()
 
 
+def duct_flow():
+    w = f"{W}duct_flow/openfoam/"; F = {k: np.load(f"{w}fields_{k}.npz")["u"] for k in ("delivered", "repaired", "ico")}; R = {k: J(f"{w}duct_{k}.json") for k in F}; nx, ny = F["ico"].shape[2], F["ico"].shape[1]; film = Film("duct_flow", "duct", fps=10); fig = plt.figure(figsize=(12, 5)); Yc = (np.arange(ny)+.5)/ny
+    for q, i in enumerate(np.linspace(0, nx-3, 38).astype(int)):
+        fig.clear()
+        for j, (k, t) in enumerate((("delivered", "simpleFoam as delivered"), ("repaired", "simpleFoam repaired"))): x = fig.add_axes([.02+.25*j, .1, .235, .62]); im = x.imshow(F[k][:, :, i], origin="lower", extent=(0, 1, 0, 1), cmap=HEAT, vmin=0, vmax=2.1); x.set_xticks([]); x.set_yticks([]); r = R[k]; x.set_title(f"{t}\npressure drop {100*(r['drop']/r['drop_exact']-1):+.1f} %", fontsize=11.5); [s.set_visible(False) for s in x.spines.values()]
+        c = fig.colorbar(im, cax=fig.add_axes([.52, .17, .01, .48])); c.set_label("Speed / mean speed", fontsize=9.5); y = fig.add_axes([.645, .15, .34, .57]); y.plot(Yc, F["delivered"][0, :, i], "-o", color=ACC, ms=5, lw=1.8, label="simpleFoam as delivered"); y.plot(Yc, F["repaired"][0, :, i], "-", color=MAIN, lw=2.4, label="simpleFoam repaired"); y.plot(Yc, F["ico"][0, :, i], "x", color=INK, ms=6, mew=1.5, label="icoFoam"); y.set_ylim(0, .62); y.set_xlabel("Across the duct"); y.set_title("Speed in the lowest row of cells", fontsize=11.5); y.legend(fontsize=9.5, loc="upper left", ncol=2)
+        fig.text(.02, .92, f"Cross-section of a square duct, {2*(i+.5)/nx:.2f} side lengths behind the inlet", fontsize=13.5); film.add(fig)
+        if q == 30: fig.savefig(film.f+".png", dpi=150)
+    film.add(fig, 12); film.close()
+
+
+def cylinder_3d():
+    from scipy.interpolate import RegularGridInterpolator as RG; from scipy.spatial import cKDTree; w = f"{W}cylinder_3d/"; d = np.load(w+"fenicsx/fields_flow3d.npz"); tree = cKDTree(d["x"]); LN = lambda x: (lambda a, i: ((1/(a+1e-6)**3)[..., None]*d["u"][i]).sum(-2)/(1/(a+1e-6)**3).sum(-1)[..., None])(*tree.query(x, k=8)); X, Y, Z = np.linspace(0, 2.5, 251), np.linspace(0, .41, 42), np.linspace(0, .205, 21); G = np.stack(np.meshgrid(X, Y, Z, indexing="ij"), -1); u = LN(G); u[np.hypot(G[..., 0]-.5, G[..., 1]-.2) < .05] = 0; I = RG((X, Y, Z), u, bounds_error=False, fill_value=0)
+    def vel(p): z = p[:, 2]; m = z > .205; q = p.copy(); q[m, 2] = .41-z[m]; v = I(q); v[m, 2] *= -1; return v
+    r = np.random.default_rng(3); n = 2600; new = lambda k: np.c_[np.zeros(k), .41*r.random((k, 2))]; p = np.c_[1.5*r.random(n), .41*r.random((n, 2))]; p = p[np.hypot(p[:, 0]-.5, p[:, 1]-.2) > .055]; n = len(p); T = np.repeat(p[None], 9, 0); view = lambda q: np.c_[q[:, 0]+.42*q[:, 2], q[:, 1]+.33*q[:, 2]]; fig = plt.figure(figsize=(12, 6.4)); film = Film("cylinder_3d", "flow", fps=20); S = {t: sorted([J(g) for g in glob.glob(f"{w}{t}/flow3d_*.json")], key=lambda q: q["unknowns"]) for t in ("fenicsx", "openfoam")}; th = np.linspace(0, 2*np.pi, 60); ring = lambda z: view(np.c_[.5+.05*np.cos(th), .2+.05*np.sin(th), 0*th+z]); from matplotlib.collections import LineCollection
+    for i in range(150):
+        for _ in range(2): k = vel(p); p = p+.02*vel(p+.01*k)
+        out = (p[:, 0] > 1.5) | (np.abs(k).sum(1) < 2e-3); p[out] = new(out.sum()); T = np.roll(T, 1, 0); T[0] = p; T[:, out] = p[out]
+        if i < 20: continue
+        fig.clear(); x = fig.add_axes([.01, .36, .98, .56]); s = np.linalg.norm(k, axis=1)
+        E = [((0, 0, 0), (1.5, 0, 0)), ((0, 0, 0), (0, .41, 0)), ((0, .41, 0), (1.5, .41, 0)), ((0, 0, .41), (0, .41, .41)), ((0, .41, .41), (1.5, .41, .41)), ((0, 0, 0), (0, 0, .41)), ((0, .41, 0), (0, .41, .41)), ((1.5, .41, 0), (1.5, .41, .41)), ((1.5, 0, 0), (1.5, 0, .41)), ((1.5, 0, 0), (1.5, .41, 0)), ((1.5, 0, .41), (1.5, .41, .41)), ((0, 0, .41), (1.5, 0, .41))]
+        for a, b in E: q = view(np.array([a, b], float)); x.plot(*q.T, color="#B9C2C6", lw=.9, zorder=0)
+        far = p[:, 2] > .205; vT = np.stack([view(t) for t in T], 1); col = lambda m: dict(array=s[m], cmap=FLOW, norm=plt.Normalize(0, .42))
+        x.add_collection(LineCollection(vT[far], lw=1.1, alpha=.55, zorder=1, **col(far))); a, b = ring(.41), ring(0); body = np.vstack([a, b]); from scipy.spatial import ConvexHull; x.fill(*body[ConvexHull(body).vertices].T, color="#D5DEE0", ec=INK, lw=1, zorder=2); x.fill(*b.T, color="#F3F6F6", ec=INK, lw=1, zorder=5); L = LineCollection(vT[~far], lw=1.5, zorder=4, **col(~far)); x.add_collection(L); x.set_xlim(-.02, 1.7); x.set_ylim(-.02, .57); x.set_aspect("equal"); x.axis("off")
+        fig.text(.03, .94, "Water-like flow through a square channel with a cylinder across it, in 3D", fontsize=13.5); c = fig.colorbar(L, cax=fig.add_axes([.05, .2, .26, .022]), orientation="horizontal", label="Speed [m/s]")
+        for j, (key, t) in enumerate((("cd_error", "Drag, difference from the published value [%]"), ("cl_error", "Lift [%]"))):
+            y = fig.add_axes([.42+.31*j, .1, .24, .2])
+            for t_, m, c_ in (("fenicsx", "o", MAIN), ("openfoam", "s", ACC)): y.loglog([q["unknowns"] for q in S[t_]], [abs(100*q[key]) for q in S[t_]], "-"+m, color=c_, ms=6, lw=1.8, label=dict(fenicsx="FEniCSx", openfoam="OpenFOAM")[t_])
+            y.set_title(t, fontsize=10.5); y.set_xlabel("Unknowns", fontsize=9.5); y.tick_params(labelsize=9); j or y.legend(fontsize=9)
+        film.add(fig)
+        if i == 110: fig.savefig(film.f+".png", dpi=150)
+    film.close()
+
+
 def bubble_two_tools():                                     # the same bubble in two tools, half each
     from matplotlib.tri import LinearTriInterpolator as LI, Triangulation as Tr
     n = 24; n1, nz = int(1.25*n), 9*n; D = .02609; T0 = np.sqrt(D/9.81); w = f"{W}bubble_bhaga1981/"; m = {q["case"]: float(q["Re"]) for q in table("bubble_bhaga1981/data/bubble.csv")}; fig, ax = plt.subplots(1, 3, figsize=(10.6, 6.6), constrained_layout=True, gridspec_kw=dict(width_ratios=[1, 1, 1.5])); film = Film("bubble_bhaga1981", "two_tools", fps=20); O = {c: list(foam(f"{w}openfoam/tank_{c}_24")) for c in "bd"}; F = {c: np.load(f"{w}fenicsx/fx_{c}_22.npz") for c in "bd"}; g, h = np.meshgrid(np.linspace(1e-4, 1.24, 160), np.linspace(.02, 7.9, 1000)); G = {c: [LI(Tr(*F[c]["x"].T), q)(g, h).filled(1) for q in F[c]["c"]] for c in "bd"}; U_ = dict(b=m["b"]*(266*(1/116)**3)**.25, d=m["d"]*(5.51*(1/116)**3)**.25); R_ = {c: (J(f"{w}openfoam/tank_{c}_24.json"), J(f"{w}fenicsx/fx_{c}_22.json")) for c in "bd"}
@@ -672,7 +706,7 @@ def own(case, tool, src, name):                             # videos that the sc
     return go
 
 
-ALL = {f.__name__: f for f in (fatigue_virkler1979, rubber_balloon, drying_banana, crack_wet_gel, reaction_front, radiation_fin, magnet_wire, drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
+ALL = {f.__name__: f for f in (duct_flow, cylinder_3d, fatigue_virkler1979, rubber_balloon, drying_banana, crack_wet_gel, reaction_front, radiation_fin, magnet_wire, drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
 ALL.update(crack_kalthoff2000=lambda f=crack_kalthoff2000: (f(), crack_two_tools()))
 ALL.update(melting_wax=lambda f=melting_wax: (f(), melting_two_tools()))
 ALL.update(viscoelastic_cylinder=lambda f=viscoelastic_cylinder: (f(), viscoelastic_drag()))

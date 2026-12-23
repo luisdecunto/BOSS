@@ -1,9 +1,9 @@
 # Website
 
-An interactive story and an explorer for all benchmarks: `index.html`, `style.css`, `app.js` (plain script, three.js r128 from a CDN) and `data/`. `build.py` writes the numbers, the wall of tiles and the scenes of the story, `slides.py` one interactive slide per benchmark (`data/s/`).
+An interactive story and an explorer for all benchmarks: `index.html`, `style.css`, `app.js` (plain script, three.js r128 from a CDN) and `data/`. The story (start, guess, experiment, second program, count, reasons, choose, explore, next) is about how to trust a free simulation tool; single cases live in their slides. `build.py` writes the numbers, the wall of tiles and the scenes of the story, `slides.py` one interactive slide per benchmark (`data/s/`).
 
 ```
-python site/build.py cases wall clips     # after a new or changed benchmark; needs only the repository
+python site/build.py cases wall clips guess  # after a new or changed benchmark; needs only the repository
 python site/build.py                      # everything; needs the last runs in work/
 python site/slides.py [case ...]          # the slides; needs work/ too
 python site/fields_again.py               # reruns five cases whose fields are not kept in a normal run (15 min)

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>BOSS benchmarks</title>
-<meta name="claude:search" content="Interactive story and explorer for a set of physics benchmarks run in free simulation tools such as FEniCSx, OpenFOAM and GetFEM. Full-screen scenes with a moving wall of simulations, a dam break, vortices compared by a slider, metal bars and a rubber balloon in 3D, a crack and foam. A map of all checks shows which numbers miss, and every benchmark has its own slide with moving fields, 3D bodies and charts. White, petrol and orange.">
+<meta name="claude:search" content="Interactive story and explorer for a set of physics benchmarks run in free simulation tools such as FEniCSx, OpenFOAM and GetFEM. The story asks how to trust a free simulation tool: guess which of two results is wrong, compare with an experiment and with a second program, count the misses, learn their reasons, then pick a topic and see what each tool has proved. Every benchmark has its own slide with moving fields, 3D bodies and charts. White, petrol and orange.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Outfit:wght@300;400&display=swap">
@@ -12,17 +12,24 @@
 <section class="s side" id="start"><div class="t">
 <img id="logo" src="boss-logo.svg" alt="BOSS" width="308" height="104">
 <h1>How far can free simulation tools go?</h1>
-<p>Benchmarks for Open Source Simulation: <span data-n="cases"></span> physics problems, solved with <span data-n="tools"></span> free tools and compared with exact solutions, published calculations and experiments.</p>
-<p class="sm">Every picture on this wall is a computed result. Tap one to try it, or go on to the story.</p>
+<p>There are free programs for flow, solids, heat and magnets. What is hard to find is proof of what they can do. BOSS collects that proof in the open: <span data-n="cases"></span> physics problems with known answers, solved with <span data-n="tools"></span> free tools.</p>
+<p class="sm">Benchmarks for Open Source Simulation. Every picture on this wall is a computed result.</p>
 <div class="row"><button class="go" id="begin">Start the story</button><a class="go line" href="#explore">See all benchmarks</a></div>
 <p class="sm">Draft, <span data-n="date"></span>. Not peer reviewed.</p></div></section>
 
-<section class="s top" id="dam-break"><div class="head"><h2>Does the water arrive on time?</h2><div>
-<p id="damtext"></p><div class="tabs" id="damwhich"></div></div></div>
-<div class="foot"><div class="play" id="damplay"></div><p class="sm">Orange marks: where the front was measured, Martin and Moyce (1952). They fill when the measured front has passed.</p></div></section>
+<section class="s side" id="guess"><div class="t">
+<h2>One of these two is wrong. Which one?</h2>
+<p id="gtext">Liquid flows slowly through a square pipe. Both pictures show its speed in the cross-section, computed with OpenFOAM. Both runs finished without a warning. Tap the one you do not trust.</p>
+<div class="chart" id="gchart" hidden></div>
+<div class="row" id="gmore" hidden><button class="go" type="button" id="gnext">So how do we know?</button><a class="go line" href="#duct-flow">The full case</a></div></div>
+<div id="pair"></div></section>
 
-<section class="s top" id="vortices"><div class="head"><h2>Two tools, one flow. Can you find the seam?</h2><div>
-<p>Water passes a cylinder and sheds vortices in turn. FEniCSx works with triangles, OpenFOAM with four-sided cells. Drag the line to compare them.</p></div></div>
+<section class="s top" id="dam-break"><div class="head"><h2>The first judge is an experiment</h2><div>
+<p id="damtext"></p><div class="tabs" id="damwhich"></div></div></div>
+<div class="foot"><div class="play" id="damplay"></div><p class="sm">Orange marks: where the front was measured, Martin and Moyce (1952). They fill when the measured front has passed. Where nobody has measured, an exact formula or a careful published calculation is the judge.</p></div></section>
+
+<section class="s top" id="vortices"><div class="head"><h2>The second judge is another program</h2><div>
+<p>FEniCSx works with triangles, OpenFOAM with four-sided cells. If two programs this different agree, a mistake in one of them is unlikely. Drag the line and look for the seam.</p></div></div>
 <div class="foot"><div id="vnums" class="cmp"></div><p class="sm">Colour: rotation of the liquid. The two runs are shown at the same moments of one cycle. Published range: Schäfer and Turek (1996).</p></div>
 <div id="seam" role="slider" tabindex="0" aria-label="Line between FEniCSx and OpenFOAM" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i>FEniCSx</i><b></b><i>OpenFOAM</i></div></section>
 
@@ -59,17 +66,25 @@
 <div class="play" id="rplay"></div>
 <p class="sm">2D. The foam has not been compared with a photo or a measurement yet.</p></div></section>
 
-<section class="s dark" id="misses"><div class="head"><h2><span data-n="outside"></span> of <span data-n="checks"></span> numbers miss their target</h2><div>
-<p>Each dot is one checked number. The further right, the larger the difference from the reference. The limit is the same for all benchmarks of a kind. Dots beyond it are orange, and they stay in.</p></div></div>
+<section class="s dark" id="misses"><div class="head"><h2>Then we count, and the misses stay in</h2><div>
+<p><span data-n="outside"></span> of <span data-n="checks"></span> numbers miss their target. Each dot is one number. The further right, the larger the difference from the reference. The limit is the same for all benchmarks of a kind, and dots beyond it are orange.</p></div></div>
 <div class="row"><div class="tabs" id="mtool"></div></div>
 <div class="chart" id="swarm"></div>
 <div class="info" id="minfo"></div></section>
+
+<section class="s top" id="reasons"><div class="head"><h2>Every miss has a reason. Finding it is the point.</h2><div>
+<p>A miss shows where a tool, a model or our own work ends. That is worth more to the next person than another perfect result.</p></div></div>
+<div id="why"></div></section>
+
+<section class="s" id="choose"><div class="head"><h2>So, what do you want to simulate?</h2><div>
+<p>This is the goal: an open toolbox where you see what each tool has proved before you pick it. Later an AI agent could make that choice for you. That part does not exist yet.</p></div></div>
+<div class="tabs" id="topics"></div><div id="proof"></div></section>
 
 <section class="s" id="explore"><div class="head"><h2>All <span data-n="cases"></span> benchmarks</h2>
 <div class="row"><div class="tabs" id="group"></div><label class="pick"><span>Tool</span><select id="etool"></select></label></div></div>
 <div id="list" hidden></div></section>
 
-<section class="s" id="missing"><div class="head"><h2>What is still missing?</h2><div>
+<section class="s" id="missing"><div class="head"><h2>What comes next?</h2><div>
 <p><span data-n="cases"></span> problems are in. These places are still empty. Which one should be next?</p>
 <div class="row"><a class="go" href="https://github.com/luisdecunto/BOSS">Open on GitHub</a><a class="go line" href="https://github.com/luisdecunto/BOSS/blob/main/report/report.pdf">Report (PDF)</a><a class="go line" href="#trust">How far to trust it</a></div></div></div>
 <div id="gaps"></div></section>

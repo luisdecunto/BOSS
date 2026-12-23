@@ -30,11 +30,11 @@ jobs:
           what = os.environ["WHAT"].strip()
           quick = {
             "solids": "bree_ratchet contact_hertz copper_bar_impact crack_centre crack_wet_gel creep_tube plate_vibration_buckling porous_mandel radiation_fin fatigue_virkler1979 roof_scordelis rubber_balloon rubber_rivlin soft_contact_friction strip_elastica tube_plastic_thermal",
-            "flow, heat, fields": "cavity_resonance/fenicsx convection_cavity/fenicsx coupled_heat cylinder_vortices/fenicsx dambreak_martin1952/openfoam eddy_current_bar flag_steady drying_banana drying_slice/fenicsx foam_drainage magnet_wire pores_sangani1982 reaction_front sloshing_tank viscoelastic_cylinder"}
+            "flow, heat, fields": "cavity_resonance/fenicsx convection_cavity/fenicsx coupled_heat cylinder_vortices/fenicsx dambreak_martin1952/openfoam eddy_current_bar flag_steady drying_banana drying_slice/fenicsx duct_flow foam_drainage magnet_wire pores_sangani1982 reaction_front sloshing_tank viscoelastic_cylinder"}
           slow = {
             "solids, slow": "beam_bending cavity_resonance/mfem crack_kalthoff2000 impact_wilkins1973",
             "bubbles": "bubble_bhaga1981 bubble_hysing2009 bubble_raft dambreak_martin1952/fenicsx",
-            "flow, slow": "convection_cavity/openfoam cylinder_vortices/openfoam flag_flapping paste_pipe step_driver1985",
+            "flow, slow": "convection_cavity/openfoam cylinder_3d cylinder_vortices/openfoam flag_flapping paste_pipe step_driver1985",
             "foam, wax, threads, blast": "blast_sedov drying_slice/code_aster foam_rising_yazhgur2016 melting_wax thread_anna2001",
             "turbulence": "channel_moser1999"}
           assert re.fullmatch(r"[\w /.-]+", what), "only names of benchmarks, please"

@@ -19,8 +19,8 @@ def video(f):
 # one picture section per benchmark: file, x, y, width, height in a frame that is scaled to fit 600 x 400; then the part of the video that is used
 TILE = """beam_bending beam 108 38 378 252|blast_sedov blast 24 58 259 173 .1 1|bree_ratchet ratchet 31 60 145 97|bubble_bhaga1981 bubbles 5 33 473 315 0 .7|bubble_hysing2009 bubble 28 145 169 113 .35 1|bubble_raft raft 2 145 295 197 .25 .9|cavity_resonance resonances 408 210 183 122
 channel_moser1999 dns 2 215 262 174|contact_hertz hertz 340 60 240 160|convection_cavity convection 2 50 171 114|copper_bar_impact bar 84 257 162 108 0 .85|coupled_heat coupled 2 37 387 258|crack_centre crack 246 108 272 181|crack_injected gelatin 16 84 246 164 .1 .8
-crack_kalthoff2000 crack 417 70 112 75 .3 .88|crack_porous porous 57 33 160 107|crack_wet_gel gel 60 38 182 121|creep_tube creep 3 60 215 143|cylinder_vortices two_tools 40 26 152 101|dambreak_martin1952 dambreak 16 181 168 112 0 .7|drying_banana banana 24 68 77 51 0 .7
-drying_slice drying 96 182 120 80|eddy_current_bar induction 3 92 318 212|fatigue_virkler1979 fatigue 60 100 150 100|flag_flapping two_tools 46 36 181 121|flag_steady flag_steady 2 26 210 140|foam_drainage drainage 49 90 128 85 .25 .75|foam_rising_yazhgur2016 rising 30 190 172 115|impact_wilkins1973 impact 35 85 255 170 0 .75
+crack_kalthoff2000 crack 417 70 112 75 .3 .88|crack_porous porous 57 33 160 107|crack_wet_gel gel 60 38 182 121|creep_tube creep 3 60 215 143|cylinder_3d flow 40 58 330 220|cylinder_vortices two_tools 40 26 152 101|dambreak_martin1952 dambreak 16 181 168 112 0 .7|drying_banana banana 24 68 77 51 0 .7
+drying_slice drying 96 182 120 80|duct_flow duct 14 78 130 87|eddy_current_bar induction 3 92 318 212|fatigue_virkler1979 fatigue 60 100 150 100|flag_flapping two_tools 46 36 181 121|flag_steady flag_steady 2 26 210 140|foam_drainage drainage 49 90 128 85 .25 .75|foam_rising_yazhgur2016 rising 30 190 172 115|impact_wilkins1973 impact 35 85 255 170 0 .75
 magnet_wire pull 204 85 174 116|melting_wax melting 23 90 217 145 0 .9|paste_pipe paste 10 50 173 115 0 .7|plate_vibration_buckling plate 235 225 140 93|pores_sangani1982 pores 267 56 128 85|porous_mandel mandel 20 40 180 120|radiation_fin radiation 95 165 96 64|reaction_front front 110 176 135 91
 roof_scordelis roof 110 72 356 237|rubber_balloon balloon 2 95 236 157 0 .9|rubber_rivlin rubber 30 250 175 117|sloshing_tank sloshing 43 60 236 157|soft_contact_friction contact 100 50 297 198|sound_cylinder sound 33 40 230 153|step_driver1985 step 38 60 160 107|strip_elastica strip 40 90 330 220
 thread_anna2001 threads 5 55 205 137 0 .8|tube_plastic_thermal tube 40 30 250 167|viscoelastic_cylinder viscoelastic 60 28 297 198""".replace("\n", "|").split("|")
@@ -40,6 +40,9 @@ def cases():
         m = f"{R}/benchmarks/{c}/media/"; name = MAIN.get(c, TILE[c][0]); names = [name]+sorted({os.path.splitext(f)[0] for f in os.listdir(m)}-{name})
         out.append(dict(id=c, title=y["title"], area=y["area"], fields=y["fields"], topics=y["topics"], about=y["about"], kind=y["compared_with"], refs=[ref(k) for k in y["references"]], tools={t: v["cost"] for t, v in y["runs"].items()}, checks=q, failures=y.get("failures", []), notes=y.get("notes", []), media=[dict(f=f"{c}-{n}", video=os.path.exists(m+n+".mp4")) for n in names]))
     dump(out, "cases.json"); print("cases", len(out), "checks", sum(len(c["checks"]) for c in out), "outside", sum(not q["ok"] for c in out for q in c["checks"]), "failures", sum(len(c["failures"]) for c in out), "pictures", sum(len(c["media"]) for c in out))
+def guess():                                                 # two cross-sections of a square duct for the start of the story, speed / mean speed x 100
+    F = {k: np.load(f"{R}/work/duct_flow/openfoam/fields_{k}.npz")["u"] for k in ("delivered", "repaired")}; m = F["repaired"].shape[2]; Q = {k: json.load(open(f"{R}/benchmarks/duct_flow/openfoam/results/duct_{k}.json")) for k in F}
+    dump(dict(n=20, frames=1, drop={k: round(100*(q["drop"]/q["drop_exact"]-1), None if k == "delivered" else 1) for k, q in Q.items()}, **{k: np.round(100*f[:, :, 30]).astype(int).ravel().tolist() for k, f in F.items()}), "guess.json")
 def clips():
     P = []
     for f in sorted(glob.glob(R+"/benchmarks/*/media/*.png")):
@@ -123,4 +126,4 @@ def raft(s=9):
 
 
 if __name__ == "__main__":
-    for p in sys.argv[1:] or "cases wall clips dam vortices bars balloon crack raft".split(): globals()[p]()
+    for p in sys.argv[1:] or "cases wall clips guess dam vortices bars balloon crack raft".split(): globals()[p]()
