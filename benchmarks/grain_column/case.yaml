@@ -1,0 +1,10 @@
+title: Column of grains that collapses
+area: Free surfaces
+fields: [flow]
+topics: [grains]
+about: A column of round grains is set free and spreads on a flat floor. How far it goes depends on how slender it was. Every grain is calculated on its own, in 2D.
+compared_with: published calculation
+references: []
+runs:
+  lammps: {steps: [bash all.sh, python average.py], results: [grains.json], cost: "4000 grains, runs going"}
+checks: []
