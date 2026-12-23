@@ -1,0 +1,17 @@
+{
+ "fenicsx": {
+  "grid": "half the cells",
+  "checks": {
+   "Collapse pressure, Pa": {
+    "stored": 199980504.6212176,
+    "other": 199981687.7857414,
+    "moves": 5.916399331131671e-06
+   },
+   "Largest error of the thermal stress": {
+    "stored": 0.0011286468353033374,
+    "other": 0.00423564880723748,
+    "moves": 0.0031070019719341424
+   }
+  }
+ }
+}

@@ -6,7 +6,7 @@ python boss.py install [CASE ...]         create the environments that these ben
 python boss.py run CASE [TOOL] [--keep]   run a benchmark in work/CASE/TOOL (--keep: copy the results into the repository); several: run CASE/TOOL CASE ...
 python boss.py check [CASE] [--work]      compare the stored results (or the last run in work/) with the reference values
 python boss.py same [CASE]                compare the last run in work/ with the stored results: does this machine give the same numbers?
-python boss.py refine [CASE ...]          run on the second grid of benchmarks/grids.yaml and store how far the numbers move (--show: only print what is stored)
+python boss.py refine [CASE ...]          run on the second grid of benchmarks/grids.yaml and store how far the numbers move (--show: only print what is stored, --again: only read the last runs)
 python boss.py media [CASE]               draw the pictures and videos of the last run in work/
 python boss.py report                     write the tables and figures of the PDF, then build it
 
@@ -76,24 +76,25 @@ def swapped(x, sw):
     return re.sub("|".join(re.escape(k) for k in sorted(sw, key=len, reverse=True)), lambda m: sw[m[0]], x) if isinstance(x, str) else x
 
 
-def refine(names, show=False):
-    """How much does each checked number depend on the grid? Stored in benchmarks/CASE/grid.json, as a part of the reference value, like the differences in check()."""
+def refine(names, show=False, again=False):
+    """How much does each checked number depend on the grid? Stored in benchmarks/CASE/grid.json, as a part of the number itself. again: only read the last runs again."""
     G = yaml.safe_load(open(B+"/grids.yaml", encoding="utf-8")); N = dict(settled=0, moves=0, failed=0)
+    name = lambda k: k["quantity"]+(" / "+k["compared_with"] if "compared_with" in k else "")          # the same number can be compared with two things
     for case, tool in pairs(names):
         g = G.get(f"{case}/{tool}"); f = f"{B}/{case}/grid.json"; J = json.load(open(f)) if os.path.exists(f) else {}
         if not g: continue
-        c = load(case); sw = {str(k): str(v) for k, v in g["swap"].items()}; K = [(k, dict(k, value=swapped(k["value"], sw))) for k in c["checks"] if k["tool"] == tool]
+        c = load(case); sw = {str(k): str(v) for k, v in g["swap"].items()}; K = [(k, dict(k, **{f: swapped(k[f], sw) for f in ("value", "reference") if f in k})) for k in c["checks"] if k["tool"] == tool]
         if not show:
-            if not g.get("stored") and not run(case, tool, grid=sw): print(f"  FAILED   {case}/{tool} on the second grid"); N["failed"] += 1; continue
+            if not g.get("stored") and not again and not run(case, tool, grid=sw): print(f"  FAILED   {case}/{tool} on the second grid"); N["failed"] += 1; continue
             q = {}
             for k, k2 in K:
                 a, b = evaluate(c, k), evaluate(c, k2, False if g.get("stored") else "work/grid")
-                if a["diff"] is not None and b["diff"] is not None: q[k["quantity"]] = dict(stored=a["diff"], other=b["diff"])
+                if a["diff"] is not None and b["diff"] is not None and np.isfinite(b["diff"]): q[name(k)] = dict(stored=a["value"], other=b["value"], moves=abs(b["value"]-a["value"])/(1 if "error" in k else abs(a["value"]) or 1))
             if not q: print(f"  FAILED   {case}/{tool}: no numbers on the second grid"); N["failed"] += 1; continue
             J[tool] = dict(grid=g["grid"], checks=q); json.dump(J, open(f, "w"), indent=1)
         for k, _ in K:
-            q = J.get(tool, {}).get("checks", {}).get(k["quantity"])
-            if q: lim = LIMIT[k.get("compared_with", c["compared_with"])]; d = abs(q["other"]-q["stored"]); w = "settled" if d <= lim else "moves"; N[w] += 1; print(f"  {w:<8} {case+'/'+tool:<36} {k['quantity'][:52]:<53} moves {100*d:.2g} % (limit {100*lim:g} %), {J[tool]['grid']}")
+            q = J.get(tool, {}).get("checks", {}).get(name(k))
+            if q: lim = LIMIT[k.get("compared_with", c["compared_with"])]; d = q["moves"]; w = "settled" if d <= lim else "moves"; N[w] += 1; print(f"  {w:<8} {case+'/'+tool:<36} {k['quantity'][:52]:<53} moves {100*d:.2g} % (limit {100*lim:g} %), {J[tool]['grid']}")
     print("\n"+", ".join(f"{v} {k}" for k, v in N.items())+"   (settled: moves by less than its limit)"); return N
 
 
@@ -166,7 +167,7 @@ if __name__ == "__main__":
         todo = [f"{a[1]}/{a[2]}"] if len(a) == 3 and a[2] not in cases() and "/" not in a[2] else a[1:]; ok = [run(c, t, "--keep" in o) for c, t in pairs(todo)]; sys.exit(0 if all(ok) else 1)
     elif cmd == "check": n = check(a[1:] or cases(), "--work" in o); sys.exit(0)
     elif cmd == "same": n = same(a[1:] or cases()); sys.exit(1 if n["CHANGED"] else 0)
-    elif cmd == "refine": n = refine(a[1:], "--show" in o); sys.exit(1 if n["failed"] else 0)
+    elif cmd == "refine": n = refine(a[1:], "--show" in o, "--again" in o); sys.exit(1 if n["failed"] else 0)
     elif cmd == "media": q = subprocess.call(tools()["fenicsx"].split()+["python", f"{ROOT}/media/draw.py"]+a[1:]); subprocess.call([sys.executable, f"{ROOT}/media/gallery.py"]); sys.exit(q)
     elif cmd == "report": sys.exit(subprocess.call([sys.executable, f"{ROOT}/report/build.py"]))
     else: print(__doc__)

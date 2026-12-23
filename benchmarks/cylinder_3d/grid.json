@@ -3,12 +3,14 @@
   "grid": "8 instead of 10 cells on a quarter circle",
   "checks": {
    "Drag coefficient": {
-    "stored": -4.1602158426967684e-05,
-    "other": -8.787992793501953e-05
+    "stored": 6.1850726769214175,
+    "other": 6.184786433645346,
+    "moves": 4.6279694843258033e-05
    },
    "Lift coefficient (650 times smaller)": {
-    "stored": 0.00981459446332833,
-    "other": 0.0196245767026757
+    "stored": 0.009493267002549748,
+    "other": 0.009585490645581854,
+    "moves": 0.009714637016670422
    }
   }
  },
@@ -16,12 +18,14 @@
   "grid": "24 instead of 36 cells on a quarter circle",
   "checks": {
    "Drag coefficient": {
-    "stored": -0.00080724081011041,
-    "other": -0.004170782933166084
+    "stored": 6.1803369492,
+    "other": 6.1595323312,
+    "moves": 0.0033662595051055706
    },
    "Lift coefficient (650 times smaller)": {
-    "stored": 0.030111255026060935,
-    "other": 0.09284329635145205
+    "stored": 0.0096840759085,
+    "other": 0.010273819829,
+    "moves": 0.06089831658407029
    }
   }
  }

@@ -1,0 +1,102 @@
+{
+ "getfem": {
+  "grid": "half the cells",
+  "checks": {
+   "Opening under uniform pressure, largest error": {
+    "stored": 0.0006664541150916605,
+    "other": 0.0007041096521539993,
+    "moves": 3.7655537062338765e-05
+   },
+   "Stress intensity under uniform pressure": {
+    "stored": 1.128586923556298,
+    "other": 1.1285393504384613,
+    "moves": 4.2152816804526074e-05
+   },
+   "Growth with very thin liquid, radius": {
+    "stored": 0.5373281467076758,
+    "other": 0.5376022926427787,
+    "moves": 0.0005102020744355904
+   },
+   "Growth in a porous solid, 99 % leaks away, radius": {
+    "stored": 0.141669683967001,
+    "other": 0.14158390460697787,
+    "moves": 0.0006054884688181487
+   },
+   "Growth with very thick liquid, radius": {
+    "stored": 0.6963172446918202,
+    "other": 0.696857948386398,
+    "moves": 0.0007765191781472006
+   },
+   "Gelatin, volume from the thickness profile: final radius, mm / experiment": {
+    "stored": 24.976536361694947,
+    "other": 24.989280560238374,
+    "moves": 0.0005102468316212054
+   },
+   "Gelatin, volume from the thickness profile: final thickness, mm / experiment": {
+    "stored": 1.47269905987213,
+    "other": 1.4729609677694024,
+    "moves": 0.0001778421025781604
+   },
+   "Gelatin, volume from the thickness profile: radius after 5 s, mean error / experiment": {
+    "stored": 0.10709198820773028,
+    "other": 0.10716467546130419,
+    "moves": 7.26872535739137e-05
+   },
+   "Gelatin, injected volume: final radius of 11 cracks, mean error / experiment": {
+    "stored": 0.45367355432835005,
+    "other": 0.4544152719513118,
+    "moves": 0.0007417176229617684
+   }
+  }
+ },
+ "fenicsx": {
+  "grid": "1.5 times the cells",
+  "checks": {
+   "Opening under uniform pressure, largest error": {
+    "stored": 0.0007607372210753103,
+    "other": 0.0007713985814869229,
+    "moves": 1.066136041161258e-05
+   },
+   "Stress intensity under uniform pressure": {
+    "stored": 1.128076877326535,
+    "other": 1.1282320766917326,
+    "moves": 0.00013757871322156784
+   },
+   "Growth with very thin liquid, radius": {
+    "stored": 0.5375327602817184,
+    "other": 0.5373307319362918,
+    "moves": 0.0003758437817273032
+   },
+   "Growth in a porous solid, 99 % leaks away, radius": {
+    "stored": 0.14169978049137938,
+    "other": 0.1417278629540749,
+    "moves": 0.0001981828242651501
+   },
+   "Growth with very thick liquid, radius": {
+    "stored": 0.6976512539598079,
+    "other": 0.6967468595638281,
+    "moves": 0.0012963416762265037
+   },
+   "Gelatin, volume from the thickness profile: final radius, mm / experiment": {
+    "stored": 24.98604886000925,
+    "other": 24.976657920805195,
+    "moves": 0.0003758473080986787
+   },
+   "Gelatin, volume from the thickness profile: final thickness, mm / experiment": {
+    "stored": 1.473606854962287,
+    "other": 1.4731688134828969,
+    "moves": 0.0002972580358967547
+   },
+   "Gelatin, volume from the thickness profile: radius after 5 s, mean error / experiment": {
+    "stored": 0.10737752407937663,
+    "other": 0.10720326450510823,
+    "moves": 0.00017425957426840666
+   },
+   "Gelatin, injected volume: final radius of 11 cracks, mean error / experiment": {
+    "stored": 0.45422721794667775,
+    "other": 0.4536806187818939,
+    "moves": 0.0005465991647838342
+   }
+  }
+ }
+}

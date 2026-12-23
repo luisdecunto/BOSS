@@ -1,0 +1,22 @@
+{
+ "fenicsx": {
+  "grid": "cells at the cylinder 1.7 times larger",
+  "checks": {
+   "Largest drag coefficient": {
+    "stored": 3.2310741144094632,
+    "other": 3.2329397262419763,
+    "moves": 0.0005773967932809481
+   },
+   "Largest lift coefficient": {
+    "stored": 0.9959032977161877,
+    "other": 0.9781939874585441,
+    "moves": 0.01778215846684579
+   },
+   "Strouhal number": {
+    "stored": 0.30231925683740535,
+    "other": 0.3020136073645014,
+    "moves": 0.001011015560508416
+   }
+  }
+ }
+}

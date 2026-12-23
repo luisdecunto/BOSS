@@ -1,0 +1,37 @@
+{
+ "fenicsx": {
+  "grid": "half the cells",
+  "checks": {
+   "Column of 3 m, soap, 10 ml/min / published calculation": {
+    "stored": 0.00977594808021262,
+    "other": 0.010104842173483619,
+    "moves": 0.0003288940932709983
+   },
+   "Column of 3 m, soap, 30 ml/min / published calculation": {
+    "stored": 0.015687614697757056,
+    "other": 0.01535801148216014,
+    "moves": 0.00032960321559691655
+   },
+   "Column of 3 m, soap with dodecanol / published calculation": {
+    "stored": 0.09009752268902055,
+    "other": 0.08978522672520012,
+    "moves": 0.00031229596382043034
+   },
+   "Real column, soap, 10 ml/min": {
+    "stored": 0.24492031819260235,
+    "other": 0.24455793420976482,
+    "moves": 0.0003623839828375275
+   },
+   "Real column, soap, 30 ml/min": {
+    "stored": 0.22690778068356526,
+    "other": 0.22659369582076722,
+    "moves": 0.0003140848627980475
+   },
+   "Real column, soap with dodecanol": {
+    "stored": 0.30664545337037247,
+    "other": 0.30649453188536835,
+    "moves": 0.0001509214850041185
+   }
+  }
+ }
+}

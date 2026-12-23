@@ -3,16 +3,19 @@
   "grid": "half the cells",
   "checks": {
    "Pressure in the sphere, blown up 3 times": {
-    "stored": -0.0012806044453221865,
-    "other": -0.0016530269083325777
+    "stored": 1.1122607253235655,
+    "other": 1.111845963298638,
+    "moves": 0.00037290000040850126
    },
    "Torque at 2 radians": {
     "stored": 2.0779583186580908e-05,
-    "other": 0.002336379793343557
+    "other": 0.002336379793343557,
+    "moves": 0.002315600210156976
    },
    "Force on the ends at 2 radians": {
     "stored": 0.0003572951231036736,
-    "other": 0.010284944325784418
+    "other": 0.010284944325784418,
+    "moves": 0.009927649202680744
    }
   }
  },
@@ -20,16 +23,19 @@
   "grid": "half the cells",
   "checks": {
    "Pressure in the sphere, blown up 3 times": {
-    "stored": -0.0012496447948174838,
-    "other": -0.0006629760371901217
+    "stored": 1.1122952046813104,
+    "other": 1.1129485700017274,
+    "moves": 0.0005874028024819564
    },
    "Torque at 2 radians": {
     "stored": 2.4345476925757836e-05,
-    "other": 0.0023961147862250343
+    "other": 0.0023961147862250343,
+    "moves": 0.0023717693092992764
    },
    "Force on the ends at 2 radians": {
     "stored": 0.0005250332471244956,
-    "other": 0.01041193678965846
+    "other": 0.01041193678965846,
+    "moves": 0.009886903542533965
    }
   }
  }

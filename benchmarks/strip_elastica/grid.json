@@ -4,7 +4,8 @@
   "checks": {
    "Largest error of the tip position / length": {
     "stored": 0.00012224451075264656,
-    "other": 0.002978293512247431
+    "other": 0.002978293512247431,
+    "moves": 0.0028560490014947846
    }
   }
  }

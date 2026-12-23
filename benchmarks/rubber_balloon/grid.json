@@ -1,0 +1,77 @@
+{
+ "fenicsx": {
+  "grid": "30 instead of 45 cells",
+  "checks": {
+   "Highest pressure, mm of mercury, three-term law": {
+    "stored": 383.84660769231976,
+    "other": 383.7532472168536,
+    "moves": 0.0002432233960004282
+   },
+   "Smallest radius at the pole, cm, three-term law": {
+    "stored": 1.311334832429782,
+    "other": 1.3115193103026803,
+    "moves": 0.00014067945755433416
+   },
+   "Pressure at 16 stages, mean difference, three-term law": {
+    "stored": 0.10636730630283477,
+    "other": 0.10599949610180816,
+    "moves": 0.0003678102010266082
+   },
+   "Radius at 16 stages, mean difference, three-term law": {
+    "stored": 0.07749577626125842,
+    "other": 0.07708557834102564,
+    "moves": 0.0004101979202327799
+   },
+   "Pressure x radius (tension of the rubber), mean difference": {
+    "stored": 0.05760188377063634,
+    "other": 0.05734827467201778,
+    "moves": 0.0002536090986185596
+   },
+   "Pressure at 16 stages, mean difference, one-number law": {
+    "stored": 0.08227527113565113,
+    "other": 0.08188135520898536,
+    "moves": 0.0003939159266657666
+   }
+  }
+ },
+ "getfem": {
+  "grid": "30 instead of 45 cells",
+  "checks": {
+   "Highest pressure, mm of mercury, three-term law": {
+    "stored": 384.7105395154559,
+    "other": 384.8196401371875,
+    "moves": 0.0002835914551990857
+   },
+   "Smallest radius at the pole, cm, three-term law": {
+    "stored": 1.3081441481038083,
+    "other": 1.3075304677989226,
+    "moves": 0.0004691228453494823
+   },
+   "Pressure at 16 stages, mean difference, three-term law": {
+    "stored": 0.11059017859734516,
+    "other": 0.11140818060086266,
+    "moves": 0.000818002003517504
+   },
+   "Radius at 16 stages, mean difference, three-term law": {
+    "stored": 0.08062054335508416,
+    "other": 0.08102842866914887,
+    "moves": 0.0004078853140647154
+   },
+   "Pressure x radius (tension of the rubber), mean difference": {
+    "stored": 0.05731445401433257,
+    "other": 0.05696310391222409,
+    "moves": 0.00035135010210848167
+   },
+   "Pressure at 16 stages, mean difference, one-number law": {
+    "stored": 0.08719618123336319,
+    "other": 0.08775626579109262,
+    "moves": 0.0005600845577294344
+   },
+   "Highest pressure, three-term law / other tool": {
+    "stored": 384.7105395154559,
+    "other": 384.8196401371875,
+    "moves": 0.0002835914551990857
+   }
+  }
+ }
+}

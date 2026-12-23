@@ -1,0 +1,17 @@
+{
+ "aphros": {
+  "grid": "half the cells across the bubble",
+  "checks": {
+   "Highest rise speed": {
+    "stored": 0.2452140546849068,
+    "other": 0.2455407829714878,
+    "moves": 0.0013324207170784571
+   },
+   "Height at time 3": {
+    "stored": 1.0834993778044495,
+    "other": 1.0830873727346022,
+    "moves": 0.0003802540899304942
+   }
+  }
+ }
+}

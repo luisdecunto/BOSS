@@ -1,0 +1,12 @@
+{
+ "fenicsx": {
+  "grid": "cells twice as large",
+  "checks": {
+   "Largest error, order 2, 35k unknowns": {
+    "stored": 0.00011995174852930113,
+    "other": 0.0013288295013158535,
+    "moves": 0.0012088777527865524
+   }
+  }
+ }
+}

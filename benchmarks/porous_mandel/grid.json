@@ -1,0 +1,42 @@
+{
+ "fenicsx": {
+  "grid": "half the cells and steps",
+  "checks": {
+   "Highest pressure in the middle": {
+    "stored": 0.553879149441218,
+    "other": 0.5560177276333376,
+    "moves": 0.0038610917097657653
+   },
+   "Largest error of the pressure in the middle": {
+    "stored": 0.0028223163551888714,
+    "other": 0.005192010775177769,
+    "moves": 0.0023696944199888973
+   },
+   "Largest error of the plate movement": {
+    "stored": 0.0007135638174177172,
+    "other": 0.0011038685833316686,
+    "moves": 0.00039030476591395136
+   }
+  }
+ },
+ "getfem": {
+  "grid": "half the cells and steps",
+  "checks": {
+   "Highest pressure in the middle": {
+    "stored": 0.5538791494410511,
+    "other": 0.5560177276333218,
+    "moves": 0.003861091710039734
+   },
+   "Largest error of the pressure in the middle": {
+    "stored": 0.002822316354994087,
+    "other": 0.00519201077513143,
+    "moves": 0.0023696944201373428
+   },
+   "Largest error of the plate movement": {
+    "stored": 0.0007135638173978442,
+    "other": 0.0011038685833145712,
+    "moves": 0.0003903047659167269
+   }
+  }
+ }
+}

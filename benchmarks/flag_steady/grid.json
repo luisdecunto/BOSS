@@ -1,0 +1,52 @@
+{
+ "fenicsx": {
+  "grid": "cells 1.5 times larger",
+  "checks": {
+   "Tip displacement along the flow, m": {
+    "stored": 2.267310280349047e-05,
+    "other": 2.269017576690168e-05,
+    "moves": 0.0007530051603074109
+   },
+   "Tip displacement across the flow, m": {
+    "stored": 0.0008169385464891066,
+    "other": 0.0008068233116031864,
+    "moves": 0.012381879799149679
+   },
+   "Drag, N/m": {
+    "stored": 14.26900748267589,
+    "other": 14.241753423608731,
+    "moves": 0.0019100178551485541
+   },
+   "Lift, N/m": {
+    "stored": 0.7641120101904405,
+    "other": 0.7627835331524676,
+    "moves": 0.001738589395606803
+   }
+  }
+ },
+ "getfem": {
+  "grid": "cells 1.6 times larger",
+  "checks": {
+   "Tip displacement along the flow, m": {
+    "stored": 2.2662162962614476e-05,
+    "other": 2.264911458512101e-05,
+    "moves": 0.0005757781159279496
+   },
+   "Tip displacement across the flow, m": {
+    "stored": 0.0008160143168999669,
+    "other": 0.0008179380813698384,
+    "moves": 0.002357513134303719
+   },
+   "Drag, N/m": {
+    "stored": 14.29138771945448,
+    "other": 14.290224866446538,
+    "moves": 8.13673962787692e-05
+   },
+   "Lift, N/m": {
+    "stored": 0.7648778338154101,
+    "other": 0.7655033668272438,
+    "moves": 0.0008178208129178562
+   }
+  }
+ }
+}

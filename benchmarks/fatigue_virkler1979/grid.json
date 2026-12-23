@@ -1,0 +1,47 @@
+{
+ "fenicsx": {
+  "grid": "10 instead of 14 rings of cells",
+  "checks": {
+   "Life at 14 crack lengths, mean difference from 68 tests": {
+    "stored": 0.11740172742338559,
+    "other": 0.11634426801580429,
+    "moves": 0.0010574594075812987
+   },
+   "Cycles from 9 to 36.2 mm": {
+    "stored": 199706.1659789349,
+    "other": 199932.62087846012,
+    "moves": 0.0011339404490349999
+   },
+   "Stress intensity, largest error over 9 to 49.8 mm / exact": {
+    "stored": 0.00021836011366527242,
+    "other": 0.0006123412676382056,
+    "moves": 0.0003939811539729332
+   }
+  }
+ },
+ "getfem": {
+  "grid": "cells 1.6 times larger",
+  "checks": {
+   "Life at 14 crack lengths, mean difference from 68 tests": {
+    "stored": 0.11571382701066546,
+    "other": 0.10252819774272656,
+    "moves": 0.013185629267938898
+   },
+   "Cycles from 9 to 36.2 mm": {
+    "stored": 200684.8366395877,
+    "other": 202915.99974246352,
+    "moves": 0.011117746314250863
+   },
+   "Stress intensity, largest error over 9 to 49.8 mm / exact": {
+    "stored": 0.0034355544071008604,
+    "other": 0.011560241527061255,
+    "moves": 0.008124687119960394
+   },
+   "Cycles from 9 to 36.2 mm / other tool": {
+    "stored": 200684.8366395877,
+    "other": 202915.99974246352,
+    "moves": 0.011117746314250863
+   }
+  }
+ }
+}

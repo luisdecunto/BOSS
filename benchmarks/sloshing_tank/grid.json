@@ -1,0 +1,27 @@
+{
+ "mfem": {
+  "grid": "half the cells",
+  "checks": {
+   "Period, s": {
+    "stored": 1.1807817585782492,
+    "other": 1.18078161593976,
+    "moves": 1.2080004472120072e-07
+   },
+   "Change of the wave energy in 5 s": {
+    "stored": 5.252275467881873e-06,
+    "other": 5.251843108844412e-06,
+    "moves": 4.3235903746108306e-10
+   }
+  }
+ },
+ "openfoam": {
+  "grid": "half the cells",
+  "checks": {
+   "Period, s": {
+    "stored": 1.181158020234312,
+    "other": 1.1815292728531492,
+    "moves": 0.0003143124056878149
+   }
+  }
+ }
+}

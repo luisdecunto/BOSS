@@ -2,9 +2,40 @@
  "fenicsx": {
   "grid": "half the cells",
   "checks": {
+   "Growth per cycle, pull 0.8, heat 2": {
+    "stored": 1.470542811785867,
+    "other": 1.470286342872214,
+    "moves": 0.0001744042482799865
+   },
+   "Growth per cycle, pull 0.5, heat 3": {
+    "stored": 0.9998841215678578,
+    "other": 0.9998868423192642,
+    "moves": 2.721066719338354e-06
+   },
    "Growth in the two cases where it should be zero": {
     "stored": 2.3063012610791134e-09,
-    "other": 8.89022039318732e-08
+    "other": 8.89022039318732e-08,
+    "moves": 8.659590267079409e-08
+   }
+  }
+ },
+ "code_aster": {
+  "grid": "half the cells",
+  "checks": {
+   "Growth per cycle, pull 0.8, heat 2": {
+    "stored": 1.4706047387744778,
+    "other": 1.4703471839099418,
+    "moves": 0.0001751353424514865
+   },
+   "Growth per cycle, pull 0.5, heat 3": {
+    "stored": 0.9999984193770102,
+    "other": 1.0000004071011528,
+    "moves": 1.9877272844632753e-06
+   },
+   "Growth in the two cases where it should be zero": {
+    "stored": 2.3983892649681593e-09,
+    "other": 8.496437564620152e-08,
+    "moves": 8.256598638123336e-08
    }
   }
  }

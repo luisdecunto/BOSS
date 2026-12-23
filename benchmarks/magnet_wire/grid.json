@@ -1,0 +1,37 @@
+{
+ "fenicsx": {
+  "grid": "cells twice as large",
+  "checks": {
+   "Pull on the wire, close to strong iron": {
+    "stored": 0.06353478696780661,
+    "other": 0.06353482128228005,
+    "moves": 5.400895333237151e-07
+   },
+   "Pull on the wire, one radius above strong iron": {
+    "stored": 0.03970924764228558,
+    "other": 0.03970934722103607,
+    "moves": 2.5076967306325595e-06
+   },
+   "Pull on the wire, close to weak iron": {
+    "stored": 0.03183209464978658,
+    "other": 0.031832111891670394,
+    "moves": 5.416509345745094e-07
+   },
+   "Largest error of the pull on the wire, six cases": {
+    "stored": 0.00035596957761230286,
+    "other": 0.0003653458009369448,
+    "moves": 9.376223324641941e-06
+   },
+   "Largest error of the pull on the iron, six cases": {
+    "stored": 0.0005816909878770815,
+    "other": 0.0005447432123034668,
+    "moves": 3.694777557361473e-05
+   },
+   "Largest error of the field in the gap, six cases": {
+    "stored": 0.00029344845799963087,
+    "other": 0.0015815958355354356,
+    "moves": 0.0012881473775358048
+   }
+  }
+ }
+}

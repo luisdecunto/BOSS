@@ -1,0 +1,17 @@
+{
+ "fenicsx": {
+  "grid": "half the cells",
+  "checks": {
+   "Water in the slices over 500 min, mean difference": {
+    "stored": 0.1538710749279571,
+    "other": 0.15387247435079865,
+    "moves": 1.3994228415525889e-06
+   },
+   "Temperature of the slices, mean difference / (60 - 38 degrees)": {
+    "stored": 0.11694945983401776,
+    "other": 0.11694636231397187,
+    "moves": 3.097520045888813e-06
+   }
+  }
+ }
+}

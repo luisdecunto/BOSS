@@ -2,9 +2,15 @@
  "fenicsx": {
   "grid": "half the cells",
   "checks": {
+   "Steady speed of the inner wall, 1/h": {
+    "stored": 0.0005189620597348591,
+    "other": 0.0005189610497446378,
+    "moves": 1.9461735251843712e-06
+   },
    "Largest error of the steady hoop stress": {
     "stored": 4.776057184852078e-06,
-    "other": 3.518341195496433e-05
+    "other": 3.518341195496433e-05,
+    "moves": 3.040735477011225e-05
    }
   }
  }

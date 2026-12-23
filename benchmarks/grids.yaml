@@ -11,7 +11,7 @@ contact_hertz/getfem: {grid: cells at the contact twice as large, swap: {hertz_m
 contact_hertz/code_aster: {grid: cells at the contact twice as large, swap: {hertz_mesh.py .0025: hertz_mesh.py .005}}
 copper_bar_impact/fenicsx: {grid: 4 instead of 6 cells across, swap: {bar_fx.py 6: bar_fx.py 4, bar_6: bar_4}}
 crack_centre/getfem: {grid: half the cells, stored: true, swap: {crack_20: crack_10}}
-crack_injected/fenicsx: {grid: half the cells, swap: {solid_fx.py 32: solid_fx.py 16}}
+crack_injected/fenicsx: {grid: 1.5 times the cells, swap: {solid_fx.py 32: solid_fx.py 48}}
 crack_injected/getfem: {grid: half the cells, swap: {solid_gf.py 8: solid_gf.py 4}}
 crack_porous/getfem: {grid: cells twice as large, swap: {porous_gf.py 1: porous_gf.py 2}}
 crack_wet_gel/fenicsx: {grid: half the cells, swap: {gel_fx.py 20: gel_fx.py 10}}
@@ -22,7 +22,7 @@ cylinder_3d/openfoam: {grid: 24 instead of 36 cells on a quarter circle, stored:
 cylinder_vortices/fenicsx: {grid: cells at the cylinder 1.7 times larger, swap: {"cylinder.py 0.006": "cylinder.py 0.01"}}
 drying_banana/fenicsx: {grid: half the cells, swap: {banana_fx.py 16: banana_fx.py 8}}
 drying_slice/fenicsx: {grid: half the cells, swap: {drying_fx.py 40: drying_fx.py 20}}
-duct_flow/fenicsx: {grid: 3 instead of 5 cells across, swap: {duct_fx.py 5: duct_fx.py 3}}
+duct_flow/fenicsx: {grid: twice the cells, swap: {duct_fx.py 5: duct_fx.py 10}}
 duct_flow/openfoam: {grid: twice the cells, stored: true, swap: {duct_delivered: duct_delivered_40, duct_repaired: duct_repaired_40, duct_ico: none}}
 fatigue_virkler1979/fenicsx: {grid: 10 instead of 14 rings of cells, swap: {fatigue_fx.py 14: fatigue_fx.py 10}}
 fatigue_virkler1979/getfem: {grid: cells 1.6 times larger, swap: {fatigue_gf.py 1: fatigue_gf.py 1.6}}
@@ -30,7 +30,7 @@ flag_steady/fenicsx: {grid: cells 1.5 times larger, swap: {fsi1 0.008: fsi1 0.01
 flag_steady/getfem: {grid: cells 1.6 times larger, swap: {flag.py .005: flag.py .008}}
 foam_drainage/fenicsx: {grid: a quarter of the cells and steps, stored: true, swap: {foam_400: foam_100}}
 foam_drainage/getfem: {grid: a quarter of the cells and steps, stored: true, swap: {foam_400: foam_100}}
-foam_rising_yazhgur2016/fenicsx: {grid: half the cells, swap: {rise.py 80: rise.py 40, rise.py 160: rise.py 80}}
+foam_rising_yazhgur2016/fenicsx: {grid: half the cells, swap: {rise.py 80: rise.py 40, rise.py 160: rise.py 80, python compare.py: mv rise_40_0.3.json rise_80_0.3.json; mv rise_80_3.json rise_160_3.json; python compare.py}}
 magnet_wire/fenicsx: {grid: cells twice as large, swap: {magnet_fx.py: magnet_fx.py 2}}
 plate_vibration_buckling/code_aster: {grid: half the cells, swap: {N=48: N=24, N=24 run_aster buckling: N=12 run_aster buckling, shells_48: shells_24, buckling_24: buckling_12}}
 plate_vibration_buckling/fenicsx: {grid: half the cells, swap: {plate_fx.py 16: plate_fx.py 8, plate_16: plate_8}}
@@ -42,9 +42,11 @@ rubber_balloon/fenicsx: {grid: 30 instead of 45 cells, swap: {balloon_fx.py 45: 
 rubber_balloon/getfem: {grid: 30 instead of 45 cells, swap: {balloon_gf.py 45: balloon_gf.py 30}}
 rubber_rivlin/fenicsx: {grid: half the cells, stored: true, swap: {rivlin_n4: rivlin_n2}}
 rubber_rivlin/getfem: {grid: half the cells, stored: true, swap: {rivlin_n4: rivlin_n2}}
-sloshing_tank/openfoam: {grid: half the cells, swap: {slosh 100: slosh 50, slosh100: slosh50}}
+sloshing_tank/openfoam: {grid: half the cells, swap: {slosh 100: slosh 50, slosh_check.py 100: slosh_check.py 50, slosh100: slosh50}}
 sloshing_tank/mfem: {grid: half the cells, swap: {slosh.py 8: slosh.py 4}}
 strip_elastica/getfem: {grid: half the cells, stored: true, swap: {strip_40_2: strip_20_2}}
 tube_plastic_thermal/fenicsx: {grid: half the cells, swap: {tube_fx.py 20: tube_fx.py 10, tube_20: tube_10}}
 viscoelastic_cylinder/fenicsx: {grid: cells at the cylinder 1.5 times larger, swap: {log .03: log .045, log_h0.03: log_h0.045}}
 viscoelastic_cylinder/getfem: {grid: cells at the cylinder 1.5 times larger, swap: {visco_gf.py .02: visco_gf.py .03}}
+bubble_hysing2009/aphros: {grid: half the cells across the bubble, stored: true, swap: {aphros_80: aphros_40}}
+crack_kalthoff2000/fenicsx: {grid: cells twice as large, stored: true, swap: {plate_32.5_512: plate_32.5_256, plate_22.4_256: none}}

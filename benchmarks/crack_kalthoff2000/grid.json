@@ -1,0 +1,22 @@
+{
+ "fenicsx": {
+  "grid": "cells twice as large",
+  "checks": {
+   "Direction of the crack at 32.5 m/s, degrees": {
+    "stored": 70.2227180881505,
+    "other": 69.4812457506896,
+    "moves": 0.010558866954283028
+   },
+   "Start of the crack at 32.5 m/s, microseconds / published calculation": {
+    "stored": 25.07768855902286,
+    "other": 25.533646532823276,
+    "moves": 0.0181818181818182
+   },
+   "Crack speed / speed of surface waves / published calculation": {
+    "stored": 0.5581114989404246,
+    "other": 0.5272211739818813,
+    "moves": 0.055347945736987314
+   }
+  }
+ }
+}

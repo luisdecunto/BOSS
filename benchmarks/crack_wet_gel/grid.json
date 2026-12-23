@@ -1,0 +1,92 @@
+{
+ "fenicsx": {
+  "grid": "half the cells",
+  "checks": {
+   "Growing crack, load far away / load at the tip, stiffness ratio 1 / published calculation": {
+    "stored": 1.7518807078039929,
+    "other": 1.7525565780485417,
+    "moves": 0.0003857969561158427
+   },
+   "Growing crack, load far away / load at the tip, stiffness ratio 2 / published calculation": {
+    "stored": 1.4299353607180485,
+    "other": 1.4306522239832715,
+    "moves": 0.0005013256437431172
+   },
+   "Growing crack, load far away / load at the tip, stiffness ratio 10 / published calculation": {
+    "stored": 1.0975886373949042,
+    "other": 1.098319521807721,
+    "moves": 0.000665900126801251
+   },
+   "Growing crack, load far away / load at the tip, stiffness ratio 50 / published calculation": {
+    "stored": 1.0204505329434688,
+    "other": 1.0208883473120949,
+    "moves": 0.00042904026652153715
+   },
+   "Standing crack, load far away / load at the tip, stiffness ratio 1": {
+    "stored": 1.3248454114814252,
+    "other": 1.3246763539001403,
+    "moves": 0.0001276055151943343
+   },
+   "Standing crack, load far away / load at the tip, stiffness ratio 2": {
+    "stored": 1.1966078426843192,
+    "other": 1.196550611441551,
+    "moves": 4.782790211357425e-05
+   },
+   "Standing crack, load far away / load at the tip, stiffness ratio 10": {
+    "stored": 1.0479641617526743,
+    "other": 1.0480422043301776,
+    "moves": 7.447065496285725e-05
+   },
+   "Standing crack, load far away / load at the tip, stiffness ratio 50": {
+    "stored": 1.0104024058770884,
+    "other": 1.0105203537614893,
+    "moves": 0.00011673357438070165
+   }
+  }
+ },
+ "getfem": {
+  "grid": "half the cells",
+  "checks": {
+   "Growing crack, load far away / load at the tip, stiffness ratio 1 / published calculation": {
+    "stored": 1.751880707774419,
+    "other": 1.7525565780405692,
+    "moves": 0.00038579696845275396
+   },
+   "Growing crack, load far away / load at the tip, stiffness ratio 2 / published calculation": {
+    "stored": 1.4299353606898355,
+    "other": 1.4306522239760027,
+    "moves": 0.0005013256583999191
+   },
+   "Growing crack, load far away / load at the tip, stiffness ratio 10 / published calculation": {
+    "stored": 1.0975886373431945,
+    "other": 1.0983195217939663,
+    "moves": 0.0006659001614129486
+   },
+   "Growing crack, load far away / load at the tip, stiffness ratio 50 / published calculation": {
+    "stored": 1.02045053276117,
+    "other": 1.0208883472650316,
+    "moves": 0.000429040399123569
+   },
+   "Standing crack, load far away / load at the tip, stiffness ratio 1": {
+    "stored": 1.3248492392590363,
+    "other": 1.324703638964887,
+    "moves": 0.00010989951900547647
+   },
+   "Standing crack, load far away / load at the tip, stiffness ratio 2": {
+    "stored": 1.196609649528336,
+    "other": 1.1965694152125608,
+    "moves": 3.362359294956896e-05
+   },
+   "Standing crack, load far away / load at the tip, stiffness ratio 10": {
+    "stored": 1.0479643594270023,
+    "other": 1.0480486595029017,
+    "moves": 8.044173939801535e-05
+   },
+   "Standing crack, load far away / load at the tip, stiffness ratio 50": {
+    "stored": 1.0104024387721184,
+    "other": 1.0105219959706722,
+    "moves": 0.0001183263162933495
+   }
+  }
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "fenicsx": {
+  "grid": "half the cells",
+  "checks": {
+   "Water left after 1 hour": {
+    "stored": 0.7471863815804615,
+    "other": 0.7471863691249185,
+    "moves": 1.6669927661212804e-08
+   },
+   "Water left after 8 hours": {
+    "stored": 0.15596705371719446,
+    "other": 0.15596705439465042,
+    "moves": 4.343583701179209e-09
+   },
+   "Edge of the spot at the end, along the axis": {
+    "stored": 2.0002837629683836,
+    "other": 2.002268249754288,
+    "moves": 0.0009921026319582261
+   },
+   "Edge of the spot at the end, across the cells": {
+    "stored": 1.9999873022743664,
+    "other": 2.002196641049198,
+    "moves": 0.0011046764008546392
+   },
+   "Water in the middle of the spot at the end": {
+    "stored": 0.012512084946411567,
+    "other": 0.01252491762496384,
+    "moves": 0.001025622716536372
+   }
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "fenicsx": {
+  "grid": "4 instead of 6 cells across",
+  "checks": {
+   "Final length, mm": {
+    "stored": 21.45288782791404,
+    "other": 21.469948015303814,
+    "moves": 0.0007952396678071201
+   },
+   "Largest radius, mm": {
+    "stored": 7.191388635848229,
+    "other": 7.1650887720396295,
+    "moves": 0.0036571328766043703
+   }
+  }
+ }
+}

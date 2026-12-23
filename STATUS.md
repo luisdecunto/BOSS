@@ -23,7 +23,7 @@ OpenFOAM 2412 from conda-forge (build h946d6a9_1) gets one part of the friction 
 - `drying_banana`: dries too fast at first and too slowly later, and the calculated slice cools down far too much at the start. The simple law of the paper for evaporation and the missing shrinkage are the likely reasons.
 
 ## Next
-- **Refinement:** repeat every benchmark on a coarser and a finer grid, and store how much the numbers move. About half of them say nothing about it yet.
+- **Refinement:** `python boss.py refine` repeats a benchmark on a second grid (`benchmarks/grids.yaml`) and stores how far every number moves (`grid.json`). Done for 32 of 50 benchmarks, at least in one tool. Still open: the slow ones and those whose scripts do not take a cell size. Only the cells are tested, mostly not the time step.
 - Grains, the last topic without a benchmark.
 - `channel_moser1999`: short time step with the repaired OpenFOAM.
 - More comparisons with experiments: grains, microwave heating.

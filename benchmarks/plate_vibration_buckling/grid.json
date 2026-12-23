@@ -4,7 +4,28 @@
   "checks": {
    "Largest error of six frequencies": {
     "stored": 5.8094388535101515e-05,
-    "other": 0.0009294775397719057
+    "other": 0.0009294775397719057,
+    "moves": 0.0008713831512368042
+   },
+   "Buckling load, N/m": {
+    "stored": 759201.0092299699,
+    "other": 759211.0656377827,
+    "moves": 1.3246041154436578e-05
+   }
+  }
+ },
+ "code_aster": {
+  "grid": "half the cells",
+  "checks": {
+   "Largest error of six frequencies": {
+    "stored": 0.0005645186954542636,
+    "other": 0.0022312583409980213,
+    "moves": 0.0016667396455437578
+   },
+   "Buckling load, N/m": {
+    "stored": 759419.7980778624,
+    "other": 760028.7438671438,
+    "moves": 0.0008018566158304986
    }
   }
  }
