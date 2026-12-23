@@ -1,0 +1,27 @@
+title: Fatigue crack in an aluminium panel
+area: Against experiments
+fields: [solids]
+topics: [fatigue, fracture]
+about: A panel of aluminium with a crack in the middle is pulled again and again. With every load cycle the crack grows by less than a thousandth of a millimetre, then faster and faster. The same test was done 68 times. The question is how many cycles it takes until the crack has a given length.
+compared_with: experiment
+references: [virkler1979]
+input_from: [hudson1969]
+runs:
+  fenicsx: {steps: [python fatigue_fx.py 14], results: [fatigue.json], cost: "6k unknowns, 69 crack lengths, 7 s"}
+  getfem: {steps: [python fatigue_gf.py 1], results: [fatigue.json], cost: "34k unknowns, 35 crack lengths, 3 min"}
+checks:
+  - {quantity: "Life at 14 crack lengths, mean difference from 68 tests", tool: fenicsx, value: "r('fatigue')['mean_error']", error: true, source: "Virkler et al. 1979, Table 4"}
+  - {quantity: "Cycles from 9 to 36.2 mm", tool: fenicsx, value: "r('fatigue')['life']", reference: 234573, source: "Virkler et al. 1979, Table 4 (mean of 68 tests)"}
+  - {quantity: "Stress intensity, largest error over 9 to 49.8 mm", tool: fenicsx, compared_with: exact, value: "r('fatigue')['K_error']", error: true, source: "Formula of Tada (accuracy 0.1 %)"}
+  - {quantity: "Life at 14 crack lengths, mean difference from 68 tests", tool: getfem, value: "r('fatigue')['mean_error']", error: true, source: "Virkler et al. 1979, Table 4"}
+  - {quantity: "Cycles from 9 to 36.2 mm", tool: getfem, value: "r('fatigue')['life']", reference: 234573, source: "Virkler et al. 1979, Table 4 (mean of 68 tests)"}
+  - {quantity: "Stress intensity, largest error over 9 to 49.8 mm", tool: getfem, compared_with: exact, value: "r('fatigue')['K_error']", error: true, source: "Formula of Tada (accuracy 0.1 %)"}
+  - {quantity: "Cycles from 9 to 36.2 mm", tool: getfem, compared_with: other tool, value: "r('fatigue')['life']", reference: "r('fatigue', 'fenicsx')['life']", source: FEniCSx}
+notes:
+  - Nothing is fitted to the 68 tests. The growth law comes from other sheets of the same alloy, measured ten years earlier (NASA TN D-5390, equation 6). The simulation gives the load at the crack tip, the law turns it into growth.
+  - The predicted lives are too short at every crack length, by 9 to 16 %. The 68 equal panels themselves scatter by 6 % (standard deviation, mean over the crack lengths). The slowest panel lived 1.4 times as long as the fastest (read from Fig. 2 of the paper).
+  - "The other law in the same report (equation 8) gives nearly the same: 12.3 % instead of 11.7 %. So the choice of the formula is not the reason. Other possible reasons: another batch of metal, thinner sheet (2.3 instead of 2.5 mm), and dry air at the crack in the tests of 1979."
+  - "A trap: the report defines its stress intensity without the factor sqrt(pi). With today's definition the constants give lives that are almost nine times too short."
+  - FEniCSx makes a new mesh for every crack length. In GetFEM the mesh stays the same and the crack cuts through its triangles (XFEM).
+failures:
+  - {tool: getfem, what: "With even cells of 3 mm and a small zone with special functions at the tip, the stress intensity of the short crack was 8 % too low. As the growth goes with its power of 3.4, the life would be 30 % off. Finer rows along the crack and a larger zone solved it (now 0.3 % at most)."}

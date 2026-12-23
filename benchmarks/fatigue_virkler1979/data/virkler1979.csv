@@ -1,0 +1,17 @@
+# Virkler, Hillberry and Goel (1979), J. Eng. Mater. Technol. 101(2), 148-153. Table 4, columns "actual": 68 tests of 2024-T3 panels, load 4.67 to 23.35 kN (1.05 to 5.25 kip)
+# a_mm: half crack length; cycles since a = 9.00 mm: mean and standard deviation of the 68 tests
+a_mm,cycles,sd
+11,55681,6556
+13,90126,5832
+15,117486,6719
+17,139352,10903
+19,156382,11849
+21,170786,12489
+23,182198,8204
+25,192978,8547
+27,202538,8944
+29,211030,9123
+31,218688,9325
+33,225459,9637
+35,231416,10037
+36.2,234573,10191

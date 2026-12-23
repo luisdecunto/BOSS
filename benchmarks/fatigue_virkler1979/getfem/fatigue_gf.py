@@ -1,0 +1,14 @@
+"""GetFEM: one mesh for the whole life, the crack cuts through its triangles (XFEM). Extra functions make the two sides of the crack independent and give the right shape of the opening at the tip. Right half of the panel. python fatigue_gf.py [CELL_MM]"""
+import sys, time
+import getfem as gf, numpy as np, scipy.sparse as sp
+from scipy.sparse.linalg import spsolve
+from fatigue import *
+gf.util("trace level", 0); gf.util("warning level", 0); h = float(sys.argv[1]) if len(sys.argv) > 1 else 1.; t0 = time.time(); size = [0]; keep = {}
+half = np.r_[np.arange(.5, 9)*h, 8.5*h+np.cumsum(h*1.22**np.arange(1, 40))]; half = np.r_[half[half < .8*LONG], LONG]; y = np.r_[-half[::-1], half]; x = np.linspace(0, HALF, int(round(HALF/h))+1)          # y = 0 lies in the middle of a row of cells
+m = gf.Mesh("regular simplices", x, y); f = m.outer_faces(); no = np.array([m.normal_of_face(int(c), int(k)) for c, k in f.T]); m.set_region(1, f[:, no[:, 0] < -.9]); m.set_region(2, f[:, no[:, 1] < -.9]); m.set_region(3, f[:, no[:, 1] > .9])
+def solve(a):
+    ls = gf.LevelSet(m, 1, "y", f"x-{a}"); cut = gf.MeshLevelSet(m); cut.add(ls); cut.adapt(); pre = gf.MeshFem(m, 1); pre.set_classical_fem(2); both = gf.MeshFem("levelset", cut, pre); r = min(20., .8*a, .8*(HALF-a)); off = gf.GlobalFunction("cutoff", 2, .4*r, .5*r, r); tip = gf.MeshFem("global function", m, ls, [gf.GlobalFunction("product", gf.GlobalFunction("crack", i), off) for i in range(4)], 1); mf = gf.MeshFem("sum", tip, both); mf.set_qdim(2)
+    mi = gf.MeshIm("levelset", cut, "all", gf.Integ("IM_STRUCTURED_COMPOSITE(IM_TRIANGLE(6),3)"), gf.Integ("IM_STRUCTURED_COMPOSITE(IM_GAUSS_PARALLELEPIPED(2,6),9)")); mi.set_integ(gf.Integ("IM_TRIANGLE(8)")); md = gf.Model("real"); md.add_fem_variable("u", mf); s = f"({E*NU/(1-NU**2)}*Trace(Grad_u)*Id(2)+{E/(1+NU)}*Sym(Grad_u))"; md.add_linear_term(mi, s+":Grad_Test_u")
+    md.add_linear_term(mi, f"{1e5*E}*u(1)*Test_u(1)", 1); md.add_linear_term(mi, f"{1e5*E}*u(2)*Test_u(2)", 2); md.add_linear_term(mi, f"-{SMAX}*Test_u(2)", 3); md.assembly("build_all"); T = md.tangent_matrix(); jc, ir = T.csc_ind(); n = len(jc)-1; K = sp.csc_matrix((np.ravel(T.csc_val()), ir, jc), shape=(n, n)); b = np.ravel(md.rhs()); d = np.sqrt(np.maximum(K.diagonal(), 1e-300)); D = sp.diags(1/d); U = spsolve((D@K@D).tocsc(), b/d)/d; bad = np.abs(K@U-b).max()/np.abs(b).max(); assert bad < 1e-6, bad; md.set_variable("u", U); size[0] = n
+    q = gf.MeshFem(m, 1); q.set_classical_fem(1); X = q.basic_dof_nodes(); r1 = .8*min(a, HALF-a); r0 = max(.3*r1, 1.6*h) if r1 > 4*h else .3*r1; md.add_fem_data("q", q); md.set_variable("q", np.clip((r1-np.hypot(X[0]-a, X[1]))/(r1-r0), 0, 1)); G = float(np.ravel(gf.asm("generic", mi, 0, f"({s}*(Grad_u*[1;0])).Grad_q-({s}:Grad_u)/2*Grad_q(1)", -1, md))[0]); return np.sqrt(G*E)
+if __name__ == "__main__": r = grow(solve, 2.4); judge(r, time.time()-t0, size[0])

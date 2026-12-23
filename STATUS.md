@@ -1,6 +1,6 @@
 # Status
 
-Draft, 23 December 2026: 47 benchmarks, all but the two turbulence cases in two or more tools.
+Draft, 23 December 2026: 48 benchmarks, all but the two turbulence cases in two or more tools.
 
 ## Repeated elsewhere
 - **Clean copy, same machine:** all environments created from `envs/`, every benchmark of 22 December run again, all numbers the same. Tested on Linux only (x86-64).
@@ -15,10 +15,12 @@ Draft, 23 December 2026: 47 benchmarks, all but the two turbulence cases in two 
 - `thread_anna2001`: the polymer threads break too early.
 
 - `rubber_balloon`: the sheet behaves as if it were about 10 % wider than stated in the paper.
+- `fatigue_virkler1979`: the crack grows 9 to 16 % too early. The growth law comes from other sheets of the same alloy.
 - `drying_banana`: dries too fast at first and too slowly later, and the calculated slice cools down far too much at the start. The simple law of the paper for evaporation and the missing shrinkage are the likely reasons.
 
 ## Next
-- Grains and fatigue, the two topics without a benchmark.
-- More comparisons with experiments: fatigue, grains, microwave heating.
+- Grains, the last topic without a benchmark.
+- A real 3D flow around a cylinder.
+- More comparisons with experiments: grains, microwave heating.
 - A finer mesh for `flag_flapping`.
 - The logo has not been checked against existing trademarks.
