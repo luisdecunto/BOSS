@@ -1,4 +1,5 @@
 """The air bubble of Bhaga and Weber (1981) in Aphros, in 3D: a quarter of the bubble, two planes of symmetry. Square tank with walls, same cross-section as the round one of the experiment (radius 146 mm).
+The gas is only 100 times lighter and thinner than the liquid: with real air the solution blows up.
 python bubble3d.py LIQUID CELLS_PER_DIAMETER [END: part of the full time]"""
 import csv, json, os, shutil, subprocess, sys, time
 import numpy as np
@@ -37,9 +38,9 @@ set double cfl .5
 set double cfla .5
 set double cflst .5
 set double rho1 {rho}
-set double rho2 1.2
+set double rho2 {rho/100}
 set double mu1 {mu:.8g}
-set double mu2 1.8e-5
+set double mu2 {mu/100:.8g}
 set double sigma {sig:.8g}
 set vect gravity 0 0 -{g}
 set int max_iter 1
@@ -54,6 +55,7 @@ set double dump_field_dt 1e10
 set double dump_traj_dt {tend/50:.8g}
 set int dumppoly 0
 set int dumppolymarch 1
+set int stat_step_every 1
 ''')
 code = subprocess.call([os.environ.get("APHROS", "ap.mfer"), "a.conf"], cwd=d, stdout=open(d+"/run.log", "w"), stderr=subprocess.STDOUT); assert code == 0, open(d+"/run.log").read()[-800:]
 L = [l.split() for l in open(d+"/stat.dat")]; s = {k: np.array([float(r[i]) for r in L[1:]]) for i, k in enumerate(L[0])}; t, z, v = s["t"], s["c2.z"], s["v2.z"]; w = (t > .6*t[-1]) & (z < 7.5*D); u = float(np.polyfit(t[w], z[w], 1)[0]) if w.sum() > 3 else float(v[-1]); j = max(1, len(t)//300)
