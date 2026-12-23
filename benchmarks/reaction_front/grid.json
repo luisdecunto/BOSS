@@ -33,5 +33,35 @@
     "moves": 3.725004825821096e-06
    }
   }
+ },
+ "mfem": {
+  "grid": "cells 1.5 times larger",
+  "checks": {
+   "Speed of the front in still liquid / exact": {
+    "stored": 1.000094161745393,
+    "other": 1.0002203147674145,
+    "moves": 0.000126141144351251
+   },
+   "Front speed relative to the flow, thin tube and fast flow / exact": {
+    "stored": 2.0014273624029713,
+    "other": 1.9921478239230836,
+    "moves": 0.0046364602853966805
+   },
+   "Front speed, tube 8.8, flow -10 / other tool": {
+    "stored": -2.5136502730321713,
+    "other": -2.5139240231021747,
+    "moves": 0.00010890539266355029
+   },
+   "Front speed, tube 8.8, flow -5 / other tool": {
+    "stored": -1.0466587554541547,
+    "other": -1.0467626412668638,
+    "moves": 9.925471140216182e-05
+   },
+   "Front speed, tube 8.8, flow 5 / other tool": {
+    "stored": 9.958578984669394,
+    "other": 9.958574015536993,
+    "moves": 4.989800662529428e-07
+   }
+  }
  }
 }

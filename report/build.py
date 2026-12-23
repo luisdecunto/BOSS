@@ -30,7 +30,7 @@ for c in C:
     for t in c["runs"]: per.setdefault(t, dict(cases=set(), ok=0, n=0, fail=0))["cases"].add(c["id"])
     for f in c.get("failures", []): per[f["tool"]]["fail"] += 1
     good = [e for _, e in E if e["ok"] is not None]; w = max((abs(e["diff"]) for e in good), default=0); no = sum(not e["ok"] for e in good); summ.append(rf"\hyperref[sec:{c['id']}]{{{tex(c['title'])}}} & {', '.join(NAME[t] for t in c['runs'])} & {KIND[c['compared_with']]} & {pct(w, False)} & {len(good)-no}/{len(good)}{' *' if c.get('failures') else ''} \\")
-    s = [rf"\needspace{{{len(E)+13}\baselineskip}}\subsection{{{tex(c['title'])}}}\label{{sec:{c['id']}}}", tex(c["about"])+r"\par\smallskip", rf"\textbf{{Checked against:}} {KIND[c['compared_with']]}"+(rf" \citep{{{','.join(c['references'])}}}" if c["references"] else "")+r".\par\medskip", r"\noindent\begin{tabularx}{\linewidth}{@{}Xlrrrlr@{}}\toprule Quantity & Tool & Result & Reference & Difference & & Moves \\ \midrule"]
+    s = [rf"\needspace{{{min(len(E)+15, 34)}\baselineskip}}\subsection{{{tex(c['title'])}}}\label{{sec:{c['id']}}}", tex(c["about"])+r"\par\smallskip", rf"\textbf{{Checked against:}} {KIND[c['compared_with']]}"+(rf" \citep{{{','.join(c['references'])}}}" if c["references"] else "")+r".\par\medskip", r"\noindent\begin{tabularx}{\linewidth}{@{}Xlrrrlr@{}}\toprule Quantity & Tool & Result & Reference & Difference & & Moves \\ \midrule"]
     for k, e in E:
         v = "" if "error" in k else num(e["value"]); ref = "" if "error" in k else num(e["reference"]); s.append(rf"{tex(k['quantity'])} & {NAME[k['tool']]} & {v} & {ref} & {'--' if e['diff'] is None else pct(e['diff']) if 'error' not in k or e['diff'] < 0 else pct(e['diff'], False)} & {r'\agree' if e['ok'] else r'not run' if e['ok'] is None else r'\outside'} & {moves(c, k)} \\")
     s.append(r"\bottomrule\end{tabularx}\par\smallskip"); src = list(dict.fromkeys(str(k["source"]) for k in c["checks"])); s.append(r"{\footnotesize\color{muted}Reference values: "+tex("; ".join(src))+r".\par}")
@@ -50,5 +50,5 @@ g.write("\\newcommand{\\summaryrows}{"+"\n".join(summ)+"}\n\\newcommand{\\toolro
 last = None
 for a, s in out:
     n = int(re.search(r"needspace\{(\d+)", s)[1])+6          # keep the title of a section together with its first benchmark
-    g.write((rf"\needspace{{{n}\baselineskip}}\section{{{a}}}"+"\n" if a != last else "")+s+"\n\n"); last = a
+    g.write((rf"\needspace{{{n}\baselineskip}}\section{{{a}}}"+"\n" if a != last else "")+(re.sub(r"^\\needspace\{\d+\\baselineskip\}", "", s) if a != last else s)+"\n\n"); last = a          # the second needspace would leave the title alone on a page
 g.write("}\n"); g.close(); print("checks", tot, "failures", nf); sys.exit(subprocess.call(["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", "-quiet", "report.tex"], cwd=R+"/report"))

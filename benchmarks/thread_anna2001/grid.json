@@ -1,0 +1,22 @@
+{
+ "getfem": {
+  "grid": "half the cells",
+  "checks": {
+   "Oil, thinning coefficient": {
+    "stored": 0.07557174456190932,
+    "other": 0.07562391701633372,
+    "moves": 0.0006903698561790334
+   },
+   "Oil, breaking time / other tool": {
+    "stored": 5.96802937117994,
+    "other": 5.888143885856513,
+    "moves": 0.013385571744871054
+   },
+   "Oil, diameter when the plates stop, mm / other tool": {
+    "stored": 3.3645327424011477,
+    "other": 3.363865523995551,
+    "moves": 0.00019830938102879695
+   }
+  }
+ }
+}
