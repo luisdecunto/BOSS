@@ -8,12 +8,16 @@ references: [anna2001]
 runs:
   fenicsx:
     steps:
-      - python thread.py anna_oil 100 5 oil 900
+      - DT_FACTOR=.25 python thread.py anna_oil 100 5 oil 900
       - together: ["LMAX=88 GMOD=.771 GRADE=1.5 python thread.py anna_sm1 240 5 sm1 14000", "LMAX=164 GRADE=1.5 python thread.py anna_sm2 240 5 sm2 14000"]
       - "python thread_read.py oil:oil sm1:SM-1 sm2:SM-2"
     results: ["compare_*.json"]
-    cost: "5k to 24k unknowns, 20 s (oil), 50 min or more (polymer)"
+    cost: "5k to 24k unknowns, 1 min (oil), 50 min or more (polymer)"
+  getfem: {steps: [python oil_gf.py 60 3 .01], results: [compare_oil.json], cost: "oil only: 2k unknowns, 50 s"}
 checks:
+  - {quantity: "Oil, thinning coefficient", tool: getfem, value: "r('compare_oil')['alpha']", reference: [0.062, 0.088], source: "Anna and McKinley, Table III, 0.075 +- 0.013"}
+  - {quantity: "Oil, breaking time", tool: getfem, value: "r('compare_oil')['t_end']", reference: "r('compare_oil', 'fenicsx')['t_end']", compared_with: other tool, source: FEniCSx}
+  - {quantity: "Oil, diameter when the plates stop, mm", tool: getfem, value: "r('compare_oil')['D1']", reference: "r('compare_oil', 'fenicsx')['D1']", compared_with: other tool, source: FEniCSx}
   - {quantity: "Oil, thinning coefficient", tool: fenicsx, value: "r('compare_oil')['alpha']", reference: [0.062, 0.088], source: "Anna and McKinley, Table III, 0.075 +- 0.013"}
   - {quantity: "Oil, diameter when the plates stop, mm", tool: fenicsx, value: "r('compare_oil')['D1']", reference: 3.042, source: "Table II"}
   - {quantity: Breaking time of the oil thread, tool: fenicsx, value: "r('compare_oil')['t_end']", reference: 4.9, source: "Fig. 4 (read by us, error about 0.1)"}
@@ -24,7 +28,11 @@ checks:
   - {quantity: "Polymer 2, relaxation time from the thinning, s", tool: fenicsx, value: "r('compare_sm2')['lambda_fit']", reference: 27.8, source: "Table III"}
   - {quantity: "Polymer 2, diameter when the plates stop, mm", tool: fenicsx, value: "r('compare_sm2')['D1']", reference: 1.364, source: "Table II"}
   - {quantity: "Polymer 2, breaking time / relaxation time", tool: fenicsx, value: "r('compare_sm2')['t_end_over_lambda']", reference: 16.0, source: "Table III"}
+failures:
+  - {tool: getfem, what: "With a mesh that moves with the thread, GetFEM made some nodes double and the cells came apart, without a warning. It works on a fixed mesh with the shape of the thread in the equations."}
 notes:
+  - The oil thread was written twice, independently, in FEniCSx and GetFEM. Both break at the same time within 0.3 % and thin at the measured rate. So the late breaking (6.0 instead of 4.9) comes from the model or from the way the test was described, not from the tools. In both, the thread is 10 % thicker than the real one when the plates stop.
+  - The breaking time of the oil needs short time steps. With steps four times longer it is 5 % later in both tools.
   - Nothing is fitted. The polymer starts at rest.
   - "The paper gives a starting aspect ratio of 1 but does not say whether of height to radius or to diameter. We use the radius. With the diameter the relaxation time of polymer 1 comes out as 3.63 s instead of 3.18 s (measured 3.19 s), and the oil thread is 3.52 mm thick at the stop instead of 3.36 mm (formula of the paper: 3.30 mm). An earlier version of this benchmark used the diameter and needed a fitted starting stretch of the polymer."
   - The measured curve was read from Fig. 4 by us, with an error of about 0.01 in the scaled diameter.
