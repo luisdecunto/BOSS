@@ -16,7 +16,7 @@
 \begin{itemize}
 \item \nOk{} of \nChecks{} compared numbers agree with their reference; \nOut{} do not.
 \item \nFail{} further attempts did not finish or gave impossible results. They are described with their benchmark.
-\item All but \nExOut{} of the \nExN{} numbers compared with an exact solution agree, and all but \nPubOut{} of the \nPubN{} compared with a published calculation. The other differences appear against experiments: rising foam, thinning threads and bubbles.
+\item All but \nExOut{} of the \nExN{} numbers compared with an exact solution agree, and all but \nPubOut{} of the \nPubN{} compared with a published calculation. The other differences appear against experiments: rising foam, thinning threads, a crack in gelatin and one bubble.
 \end{itemize}
 
 \begin{center}\includegraphics{figures/overview.pdf}\end{center}
@@ -65,6 +65,9 @@ The counts do not rank the tools: each was given the problems it is known for, a
 \item FEniCSx, water and air (density ratio 1000): the solver blew up until a grad-div term was added to the momentum equation.
 \item Rubber with linear cells and displacement only: the calculation finishes without a warning, with a torque 66 times too high. FEniCSx and GetFEM give the same wrong number. A pressure as extra unknown (FEniCSx, GetFEM) or reduced integration (code\_aster) solves it.
 \item FEniCSx, 9-node cells with $2\times2$ integration points: some movements cost no energy, and the thermal stress in a tube came out 165 times too high, without a warning. Use $3\times3$ points.
+\item GetFEM finds shared nodes by their position. In very long thin cells it merged neighbouring nodes (opening of a crack wrong by up to 150\,\%), and in a mesh that had moved it made some nodes double, so the cells came apart. There was no warning. Compare the number of unknowns with the expected one.
+\item FEniCSx, bubbles with the Cahn-Hilliard equation: with a mobility that is too weak the bubble slowly dissolves and gets slower. The volume of the gas as a whole stays right, so the usual check does not show it. Check the volume inside the surface instead.
+\item FEniCSx on cloud machines: the communication library MPI may pick a special network card and stop at the start. Set \texttt{UCX\_TLS=self,sm,tcp}.
 \end{itemize}
 
 \benchmarks

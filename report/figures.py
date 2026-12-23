@@ -16,14 +16,14 @@ def overview():
         c = boss.load(x)
         for k in c["checks"]:
             e = boss.evaluate(c, k)
-            if e["value"] is not None: rows.setdefault((c["compared_with"], c["title"]), {}).setdefault(k["tool"], []).append(abs(e["diff"]))
+            if e["value"] is not None: rows.setdefault((e["kind"], c["title"]), {}).setdefault(k["tool"], []).append(abs(e["diff"]))
     kinds = ["exact", "published calculation", "other tool", "experiment"]; mk = dict(fenicsx=("o", BLUE, "FEniCSx"), code_aster=("s", ORANGE, "code_aster"), openfoam=("^", AQUA, "OpenFOAM"), getfem=("D", VIOLET, "GetFEM"), mfem=("v", INK, "MFEM"), precice=("P", MUTED, "preCICE"), aphros=("*", "#C93F12", "Aphros"))
-    G = [[k for k in rows if k[0] == q] for q in kinds]; fig, ax = plt.subplots(4, 1, figsize=(6.5, 5.75), sharex=True, constrained_layout=True, gridspec_kw=dict(height_ratios=[len(g)+.6 for g in G]))
+    G = [[k for k in rows if k[0] == q] for q in kinds]; fig, ax = plt.subplots(4, 1, figsize=(6.5, 6.6), sharex=True, constrained_layout=True, gridspec_kw=dict(height_ratios=[len(g)+.6 for g in G]))
     for a, q, g in zip(ax, kinds, G):
         a.axvspan(100*boss.LIMIT[q], 200, color="#f6f6f6", lw=0); a.axvline(100*boss.LIMIT[q], color=MUTED, lw=1)
         for i, k in enumerate(g):
-            for t, d in rows[k].items(): m, col, _ = mk[t]; a.plot(max(100*max(d), 1.2e-3), i, m, color=col, ms=7, mec="white", mew=.8)
-        a.set_yticks(range(len(g)), [k[1] for k in g], color=INK, fontsize=8); a.set_ylim(len(g)-.4, -.6); a.set_xscale("log"); a.set_xlim(1e-3, 150); a.set_title(dict(exact="Exact solution (limit 1 %)", experiment="Experiment (limit 10 %)").get(q, "Published calculation (limit 5 %)" if q[0] == "p" else "Another tool (limit 1 %)"), fontsize=9)
+            for t, d in rows[k].items(): m, col, _ = mk[t]; a.plot(max(100*max(d), 1.2e-3), i, m, color=col, ms=6, mec="white", mew=.8)
+        a.set_yticks(range(len(g)), [k[1] for k in g], color=INK, fontsize=7); a.set_ylim(len(g)-.4, -.6); a.set_xscale("log"); a.set_xlim(1e-3, 150); a.set_title(dict(exact="Exact solution (limit 1 %)", experiment="Experiment (limit 10 %)").get(q, "Published calculation (limit 5 %)" if q[0] == "p" else "Another tool (limit 1 %)"), fontsize=9)
     ax[-1].set_xlabel("Largest difference in the benchmark [%]"); ax[-1].set_xticks([.001, .01, .1, 1, 10, 100], ["0.001", "0.01", "0.1", "1", "10", "100"])
     fig.legend([plt.Line2D([], [], marker=m, color=c, ls="", ms=6) for m, c, _ in mk.values()], [l for *_, l in mk.values()], loc="outside upper center", ncol=7, fontsize=8, columnspacing=1, handletextpad=.2); out(fig, "overview")
 
@@ -47,17 +47,18 @@ def dam():
 
 def bubble():
     q = rd("bubble_bhaga1981/data/bubble.csv"); fig, a = plt.subplots(figsize=(4.9, 3.1), constrained_layout=True); a.loglog([float(r["M"]) for r in q], [float(r["Re"]) for r in q], "o", mfc="none", color=INK, ms=6, label="Measured")
-    for t, p, col, m, l in (("openfoam", "tank_%s_24", AQUA, "^", "OpenFOAM"), ("fenicsx", "fx_%s_22", BLUE, "x", "FEniCSx, at the end of the run")): z = [(float(r["M"]), J("bubble_bhaga1981", t, p % r["case"])["Re"]) for r in q if has("bubble_bhaga1981", t, p % r["case"])]; a.loglog(*zip(*z), color=col, marker=m, ms=5, lw=1.4 if t == "openfoam" else 0, mew=1.4, label=l)
+    for t, p, col, m, l in (("openfoam", "tank_%s_24", AQUA, "^", "OpenFOAM"), ("fenicsx", "fx_%s_22", BLUE, "x", "FEniCSx")): z = [(float(r["M"]), J("bubble_bhaga1981", t, p % r["case"])["Re"]) for r in q if has("bubble_bhaga1981", t, p % r["case"])]; a.loglog(*zip(*z), color=col, marker=m, ms=5, lw=1.4 if t == "openfoam" else 0, mew=1.4, label=l)
     a.set_xlim(2e3, 5e-4); a.set_ylim(1.5, 250); a.set_xlabel("Morton number (thick liquids on the left)"); a.set_ylabel("Reynolds number (rise speed)"); a.legend(loc="upper left"); out(fig, "bubble_bhaga1981")
 
 
 def thread():
     fig, ax = plt.subplots(1, 2, figsize=(6.7, 2.9), constrained_layout=True, gridspec_kw=dict(width_ratios=[1, 1.7])); D = rd("thread_anna2001/data/curves.csv")
-    for a, fl, d, runs in ((ax[0], "oil", 3.042, (("oil", "-", "FEniCSx"),)), (ax[1], "SM-1", 1.564, (("pre8", "-", "FEniCSx, polymer stretched beforehand (fitted)"), ("pre1", "--", "FEniCSx, polymer at rest")))):
+    for a, fl, d, runs in ((ax[0], "oil", 3.042, (("oil", "-", "FEniCSx"),)), (ax[1], "SM-1", 1.564, (("sm1", "-", "FEniCSx, polymer at rest at the start"),))):
         q = [list(r.values()) for r in D if list(r.values())[0] == fl]; a.semilogy([float(r[1]) for r in q], [float(r[2])*d for r in q], "o", mfc="none", color=INK, ms=4.5, label="Measured", zorder=5)
-        for f, ls, l in runs: r = J("thread_anna2001", "fenicsx", "compare_anna_"+f); t = np.array(r["t"]); k = t >= 0; a.semilogy(t[k], np.array(r["mid"])[k], color=BLUE, ls=ls, lw=1.5, label=l)
+        for f, ls, l in runs: r = J("thread_anna2001", "fenicsx", "compare_"+f); t = np.array(r["t"]); k = t >= 0; a.semilogy(t[k], np.array(r["mid"])[k], color=BLUE, ls=ls, lw=1.5, label=l)
+        if fl == "oil": r = J("thread_anna2001", "getfem", "compare_oil"); t = np.array(r["t"]); k = np.where((t >= 0) & (t < 5.9))[0][::110]; a.semilogy(t[k], np.array(r["mid"])[k], "x", color=AQUA, ms=5, mew=1.4, label="GetFEM")
         a.set_xlabel("Time / capillary time"); a.legend(loc="lower left"); a.set_ylim(.012, 6)
-    ax[0].set_title("Oil"); ax[1].set_title("Polymer solution SM-1"); ax[0].set_ylabel("Diameter at mid-height [mm]"); ax[0].set_xlim(0, 5.5); ax[1].set_xlim(0, 28); out(fig, "thread_anna2001")
+    ax[0].set_title("Oil"); ax[1].set_title("Polymer solution SM-1"); ax[0].set_ylabel("Diameter at mid-height [mm]"); ax[0].set_xlim(0, 6.5); ax[1].set_xlim(0, 28); out(fig, "thread_anna2001")
 
 
 def beam():
