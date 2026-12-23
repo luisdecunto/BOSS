@@ -1,3 +1,2 @@
 # Pushing a change of this file runs these benchmarks on GitHub, one machine per line (see workflows/rerun.yml).
-duct_flow
-cylinder_3d
+duct_flow/openfoam

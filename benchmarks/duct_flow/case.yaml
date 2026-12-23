@@ -21,6 +21,6 @@ failures:
   - {tool: openfoam, what: "simpleFoam as delivered by conda-forge (OpenFOAM 2412, build h946d6a9_1) needs 23 % too much pressure, and next to two of the four walls every second cell is too fast. One part of the friction term, which should be zero here, is not zero in the installed library."}
 notes:
   - We found the defect by accident, when a flow around a cylinder in 3D did not converge to the published value. No message appears, the grid passes all checks and the iterations converge.
-  - "The defect is in the installed file, not in the source code: the same source file, compiled again without any change, gives the right result. That is what 'repaired' means here (lib/openfoam_repair)."
+  - "The defect comes from the way the file was compiled, not from the source code. GCC 13.3 with the options -O2 -ftree-vectorize (those of conda-forge) reproduces the wrong result digit by digit. With -O3 (the default of OpenFOAM) or without vectorization the same source file is right. 'Repaired' means compiled again without vectorization (lib/openfoam_repair). Whether the compiler or the source code is to blame is not known."
   - The solvers simpleFoam, pimpleFoam and interFoam use this term, icoFoam does not. With a test on the grids of all our cases, 2D flows on flat grids and the straight pipe are not affected. Flows in 3D and on wedge-shaped grids are.
   - After the repair, simpleFoam and icoFoam agree to 0.002 %. Both are 0.8 % below the exact pressure drop on this grid of 20 x 20 cells.

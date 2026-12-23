@@ -8,7 +8,7 @@ Draft, 23 December 2026: 50 benchmarks, all but the two turbulence cases in two 
 - **By another person:** not yet.
 
 ## A defect in our OpenFOAM installation, found on 23 December
-OpenFOAM 2412 from conda-forge (build h946d6a9_1) gets one part of the friction term wrong in 3D and on wedge-shaped grids. In a plain square duct the pressure drop is 23 % too high (`duct_flow`). The same source file, compiled again, is right (`lib/openfoam_repair`). A test on the grids of all our cases gives:
+OpenFOAM 2412 from conda-forge (build h946d6a9_1) gets one part of the friction term wrong in 3D and on wedge-shaped grids. In a plain square duct the pressure drop is 23 % too high (`duct_flow`). The cause is the compiler options `-O2 -ftree-vectorize` with GCC 13.3. The same source file, compiled without vectorization, is right (`lib/openfoam_repair`). A test on the grids of all our cases gives:
 - **Not affected:** all flat 2D cases and `paste_pipe`.
 - **Affected:** `bubble_bhaga1981` and `channel_moser1999`. Two of the six bubbles have been repeated with the repair and change by 0.6 and 1.6 %, the others are running. The direct simulation of the channel is being repeated; **its stored numbers still come from the defective installation**, and so do those of the LES.
 
