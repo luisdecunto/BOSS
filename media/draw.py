@@ -419,6 +419,19 @@ def crack_injected():
     film.add(fig, 18); film.close(fig)
 
 
+def sound_cylinder():
+    sys.path.insert(0, R+"/benchmarks/sound_cylinder")
+    from scipy.interpolate import LinearNDInterpolator as LN
+    from scipy.special import h1vp, hankel1, jvp
+    d, g = (np.load(f"{W}sound_cylinder/{t}/fields_sound.npz") for t in ("fenicsx", "getfem")); k = float(d["k"]); q = np.linspace(-2.1, 2.1, 420); X, Y = np.meshgrid(q, q); r = np.hypot(X, Y); f = LN(np.c_[d["x"], d["y"]], d["u"])(X, np.abs(Y)+1e-9); T = np.where(r > 1, f+np.exp(1j*k*X), np.nan); th = np.linspace(0, np.pi, 361); ex = np.exp(1j*k*np.cos(th))
+    for n in range(int(k)+40): ex = ex-(1 if n == 0 else 2)*1j**n*jvp(n, k)/h1vp(n, k)*hankel1(n, k)*np.cos(n*th)
+    def rim(e): b = np.abs(np.hypot(e["x"], e["y"])-1) < 1e-3; a = np.arctan2(e["y"][b], e["x"][b]); o = np.argsort(a); return np.degrees(a[o]), np.abs(e["u"][b]+np.exp(1j*k*e["x"][b]))[o]
+    fig, ax = plt.subplots(1, 2, figsize=(11.6, 5.2), constrained_layout=True, gridspec_kw=dict(width_ratios=[1.12, 1])); film = Film("sound_cylinder", "sound", fps=20); im = ax[0].imshow(T.real, origin="lower", extent=(-2.1, 2.1)*2, cmap=BOTH, vmin=-2, vmax=2, interpolation="bilinear"); ax[0].add_patch(plt.Circle((0, 0), 1, color="#C9D3D6")); ax[0].set_xticks([]); ax[0].set_yticks([]); ax[0].set_title("Sound pressure (wave comes from the left)", fontsize=11.5); fig.colorbar(im, ax=ax[0], shrink=.85, label="Pressure / incoming wave")
+    ax[1].plot(np.degrees(th), np.abs(ex), color=ACC, lw=6, alpha=.45, label="Exact"); u, v = rim(d); ax[1].plot(u[::3], v[::3], "o", color=MAIN, mfc="none", ms=6, mew=1.4, label="FEniCSx"); u, v = rim(g); ax[1].plot(u[1::3], v[1::3], "x", color=INK, ms=5, mew=1.4, label="GetFEM"); ax[1].set_xticks([0, 45, 90, 135, 180], ["behind", "45", "90", "135", "in front"]); ax[1].set_ylim(0, 2.25); ax[1].set_xlim(0, 180); ax[1].set_xlabel("Position on the pillar [degrees]"); ax[1].set_title("Loudness on the pillar / incoming wave", fontsize=11.5); ax[1].legend(loc="lower right")
+    for p in np.linspace(0, 6*np.pi, 91)[:-1]: im.set_data((T*np.exp(-1j*p)).real); film.add(fig)
+    film.close(fig)
+
+
 def own(case, tool, src, name):                             # videos that the script of the benchmark draws itself
     def go():
         import shutil
@@ -429,7 +442,7 @@ def own(case, tool, src, name):                             # videos that the sc
     return go
 
 
-ALL = {f.__name__: f for f in (dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected)}
+ALL = {f.__name__: f for f in (dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder)}
 ALL.update(cylinder_vortices=own("cylinder_vortices", "fenicsx", "cylinder_cylinder", "vortices"), flag_flapping=own("flag_flapping", "fenicsx", "flag_fsi2_neo", "flag"), bubble_hysing2009=own("bubble_hysing2009", "fenicsx", "bubble_bubble", "bubble"), convection_cavity=own("convection_cavity", "fenicsx", "cavity_cavity", "convection"), thread_anna2001=own("thread_anna2001", "fenicsx", "thread_anna_pre8", "thread"))
 if __name__ == "__main__":
     bad = False

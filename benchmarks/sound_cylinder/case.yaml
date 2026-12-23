@@ -1,0 +1,20 @@
+title: Sound wave hits a cylinder
+area: Flow and heat
+fields: [flow]
+topics: [sound]
+about: A plane sound wave meets a hard round pillar, which throws it back and leaves a shadow. The outside is endless, so a layer around the model has to swallow the outgoing waves without an echo.
+compared_with: exact
+references: []
+runs:
+  fenicsx: {steps: [python sound_fx.py 8 .3 .15], results: [sound.json], cost: "24k unknowns, 4 s"}
+  getfem: {steps: [python sound_gf.py 8 .3 .15], results: [sound.json], cost: "24k unknowns, 2 s"}
+checks:
+  - {quantity: "Largest error of the scattered wave", tool: fenicsx, value: "r('sound')[-1]['largest_error']", error: true, source: Exact series}
+  - {quantity: "Loudest point on the pillar / incoming wave", tool: fenicsx, value: "r('sound')[-1]['loudest']", reference: "r('sound')[-1]['loudest_exact']", source: Exact series}
+  - {quantity: "Loudness behind the pillar / incoming wave", tool: fenicsx, value: "r('sound')[-1]['behind']", reference: "r('sound')[-1]['behind_exact']", source: Exact series}
+  - {quantity: "Largest error of the scattered wave", tool: getfem, value: "r('sound')[-1]['largest_error']", error: true, source: Exact series}
+  - {quantity: "Loudest point on the pillar / incoming wave", tool: getfem, value: "r('sound')[-1]['loudest']", reference: "r('sound')[-1]['loudest_exact']", source: Exact series}
+  - {quantity: "Loudness behind the pillar / incoming wave", tool: getfem, value: "r('sound')[-1]['behind']", reference: "r('sound')[-1]['behind_exact']", source: Exact series}
+notes:
+  - The pillar is 2.5 wavelengths wide. With cells twice as large the error is 0.6 %.
+  - Both tools use the same mesh and elements, and the same layer around it.

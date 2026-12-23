@@ -1,6 +1,3 @@
 # Pushing a change of this file runs these benchmarks on GitHub, one machine per line (see workflows/rerun.yml).
-crack_kalthoff2000 bubble_hysing2009/fenicsx
-beam_bending cavity_resonance/mfem impact_wilkins1973 foam_rising_yazhgur2016 melting_wax
-convection_cavity/openfoam flag_flapping paste_pipe
-blast_sedov bubble_hysing2009/aphros bubble_raft
-dambreak_martin1952 step_driver1985
+beam_bending/fenicsx melting_wax foam_rising_yazhgur2016 dambreak_martin1952/fenicsx crack_injected sound_cylinder
+blast_sedov
