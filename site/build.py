@@ -70,7 +70,7 @@ def pillar(L=1.25, w=600):                                   # flow past a pilla
         if not os.path.isdir(K+d): print("missing", d); continue
         F = []
         for f in glob.glob(K+d+"/postProcessing/forces/*/coefficient*.dat"): nm = [l for l in open(f) if l.startswith("# Time")][0][1:].split(); F.append(np.loadtxt(f)[:, [nm.index(k) for k in ("Time", "Cl")]])
-        F = np.vstack(F); F = F[np.argsort(F[:, 0])]; end = F[-1, 0]; q = F[F[:, 0] > end-1.4]; lift = np.ptp(q[:, 1])/2; Q = corners(n); X = Q.mean(1); T = sorted((float(a), a) for a in os.listdir(K+d) if re.fullmatch(r"[\d.]+", a) and end-1.4 < float(a) and os.path.exists(f"{K}{d}/{a}/vorticity")); shed = lift > .02
+        F = np.vstack(F); F = F[np.argsort(F[:, 0])]; end = F[-1, 0]; q = F[F[:, 0] > end-1.4]; lift = max(q[:, 1].max(), 0); Q = corners(n); X = Q.mean(1); T = sorted((float(a), a) for a in os.listdir(K+d) if re.fullmatch(r"[\d.]+", a) and end-1.4 < float(a) and os.path.exists(f"{K}{d}/{a}/vorticity")); shed = np.ptp(q[:, 1])/2 > .02
         if shed: o = q[:, 1]-(q[:, 1].max()+q[:, 1].min())/2; i = np.where((o[:-1] < 0) & (o[1:] >= 0))[0]; up = q[i, 0]-o[i]*(q[i+1, 0]-q[i, 0])/(o[i+1]-o[i]); P = np.diff(up).mean(); nf = 20 if n == 48 else 12
         else: P, nf, T = 0, 1, T[-1:]
         V, U = (np.array([field(f"{K}{d}/{a}/{k}", 1) for _, a in T]) for k in ("vorticity", "U")); V, U = V[:, :, 2], U[:, :, :2]
