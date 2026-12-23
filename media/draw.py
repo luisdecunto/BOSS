@@ -467,6 +467,23 @@ def drying_slice():
     film.add(fig, 12); film.close()
 
 
+def cylinder_two_tools():                                   # both tools at the same moment of the lift cycle
+    w = f"{W}cylinder_vortices/"; G = "grid96" if os.path.exists(w+"openfoam/grid96.json") else "grid48"; q = J(f"{w}openfoam/{G}.json"); h = np.load(w+"fenicsx/cylinder_fine.npy"); n = int(G[4:]); m, k = round(.8*n), 3*n; T = sorted((float(a), a) for a in os.listdir(f"{w}openfoam/{G}") if re.fullmatch(r"[\d.]+", a) and float(a) > 5.4)
+    H, r, c = .41, .05, .2; g = (1-.125**(1/(m-1)*(np.arange(m+1))))/(1-.125**(m/(m-1))); s = np.linspace(0, 1, n+1); C = [(0, 0), (H, 0), (H, H), (0, H)]; blocks = []
+    for i in range(4): a, b = np.array(C[i]), np.array(C[(i+1) % 4]); A = a+(b-a)*s[:, None]; th = -3*np.pi/4+i*np.pi/2+s*np.pi/2; I = c+r*np.c_[np.cos(th), np.sin(th)]; blocks.append(A[None]+(I-A)[None]*g[:, None, None])
+    v = 2**(1/(k-1)*np.arange(k+1)); x = H+(2.2-H)*(v-1)/(v[-1]-1); blocks.append(np.stack(np.meshgrid(x, H*s), -1)); vort = lambda t: np.array(re.findall(r"\(\S+ \S+ (\S+)\)", re.search(r"internalField.*?\n\(\n(.*?)\n\)\s*;", open(f"{w}openfoam/{G}/{t}/vorticity").read(), re.S)[1]), float)
+    up = lambda t, l: t[1:][(l[:-1] < 0) & (l[1:] >= 0)]; t, l, dr = (np.array(q[z]) for z in ("t", "cl", "cd")); t0, t1 = up(t, l)[0], up(h[h[:, 0] > 5.4, 0], h[h[:, 0] > 5.4, 2])[0]; fig, ax = plt.subplots(3, 1, figsize=(10, 7), constrained_layout=True, gridspec_kw=dict(height_ratios=[1.6, 1, 1])); film = Film("cylinder_vortices", "two_tools", fps=12); V = {}
+    for j, (z, name) in enumerate(T):
+        o = vort(name); p = 0; a = ax[0]; a.clear()
+        for b in blocks: e = (b.shape[0]-1)*(b.shape[1]-1); im = a.pcolormesh(b[..., 0], b[..., 1], o[p:p+e].reshape(b.shape[0]-1, b.shape[1]-1), cmap=BOTH, vmin=-25, vmax=25, rasterized=True); p += e
+        a.set_aspect("equal"); a.set_axis_off(); a.set_title("Rotation of the flow behind the cylinder, OpenFOAM")
+        for a, col, band, y, name_, lim in ((ax[1], 2, (.99, 1.01), l, "Lift", (-1.3, 1.6)), (ax[2], 1, (3.22, 3.24), dr, "Drag", (3.1, 3.3))):
+            a.clear(); a.axhspan(*band, color=ACC, alpha=.45, lw=0, label="Published range of the maximum"); a.plot(h[:, 0]-t1, h[:, col], color=MAIN, lw=2.2, label="FEniCSx"); a.plot(t-t0, y, "--", color=INK, lw=1.6, label="OpenFOAM"); a.axvline(z-t0, color=MUTED, lw=1); a.set_xlim(0, t[-1]-t0); a.set_ylim(*lim); a.set_title(name_+" coefficient")
+        ax[1].legend(fontsize=9, ncol=3, loc="upper right"); ax[1].set_xticklabels([]); ax[2].set_xlabel("Time [s]"); film.add(fig)
+        if j == len(T)//2: fig.savefig(film.f+".png", dpi=150)
+    film.close()
+
+
 def bubble_two_tools():                                     # the same bubble in two tools, half each
     from matplotlib.tri import LinearTriInterpolator as LI, Triangulation as Tr
     n = 24; n1, nz = int(1.25*n), 9*n; D = .02609; T0 = np.sqrt(D/9.81); w = f"{W}bubble_bhaga1981/"; m = {q["case"]: float(q["Re"]) for q in table("bubble_bhaga1981/data/bubble.csv")}; fig, ax = plt.subplots(1, 3, figsize=(10.6, 6.6), constrained_layout=True, gridspec_kw=dict(width_ratios=[1, 1, 1.5])); film = Film("bubble_bhaga1981", "two_tools", fps=20); O = {c: list(foam(f"{w}openfoam/tank_{c}_24")) for c in "bd"}; F = {c: np.load(f"{w}fenicsx/fx_{c}_22.npz") for c in "bd"}; g, h = np.meshgrid(np.linspace(1e-4, 1.24, 160), np.linspace(.02, 7.9, 1000)); G = {c: [LI(Tr(*F[c]["x"].T), q)(g, h).filled(1) for q in F[c]["c"]] for c in "bd"}; U_ = dict(b=m["b"]*(266*(1/116)**3)**.25, d=m["d"]*(5.51*(1/116)**3)**.25); R_ = {c: (J(f"{w}openfoam/tank_{c}_24.json"), J(f"{w}fenicsx/fx_{c}_22.json")) for c in "bd"}
@@ -506,7 +523,7 @@ def own(case, tool, src, name):                             # videos that the sc
 
 
 ALL = {f.__name__: f for f in (drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
-ALL.update(cylinder_vortices=own("cylinder_vortices", "fenicsx", "cylinder_cylinder", "vortices"), flag_flapping=own("flag_flapping", "fenicsx", "flag_fsi2_neo", "flag"), bubble_hysing2009=own("bubble_hysing2009", "fenicsx", "bubble_bubble", "bubble"), convection_cavity=own("convection_cavity", "fenicsx", "cavity_cavity", "convection"))
+ALL.update(cylinder_vortices=lambda: (own("cylinder_vortices", "fenicsx", "cylinder_cylinder", "vortices")(), cylinder_two_tools()), flag_flapping=own("flag_flapping", "fenicsx", "flag_fsi2_neo", "flag"), bubble_hysing2009=own("bubble_hysing2009", "fenicsx", "bubble_bubble", "bubble"), convection_cavity=own("convection_cavity", "fenicsx", "cavity_cavity", "convection"))
 if __name__ == "__main__":
     bad = False
     for c in sys.argv[1:] or ALL:

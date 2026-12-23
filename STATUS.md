@@ -8,6 +8,7 @@ Fresh copy of the repository, all seven environments created from `envs/`, one o
 Tested on Linux only (x86-64). `boss.py report` was not part of this test.
 
 ## In progress (23 December 2026)
+- `cylinder_vortices`: second tool OpenFOAM, in progress. Coarse grids give too much lift (1.28 with 3.5k cells, 1.16 with 14k cells, published 0.99 to 1.01); 57k cells are running, results missing until then.
 - `drying_slice`: new and complete, both tools within 0.1 %.
 - GitHub reran `bubble_bhaga1981`, `thread_anna2001`, `crack_porous` and `crack_injected`: 43 of 43 numbers are the stored ones (two moved by less than a tenth of the limit). Only `channel_moser1999` has never run there: it takes too long.
 - `crack_porous`: new, exact limits. Next step: papers on cracks in porous solids (Carrier and Granet 2012, Lai et al. 2015).

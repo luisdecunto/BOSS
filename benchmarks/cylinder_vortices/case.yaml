@@ -7,7 +7,11 @@ compared_with: published calculation
 references: [schaefer1996]
 runs:
   fenicsx: {steps: [python cylinder.py 0.006 0.004 7 fine], results: [cylinder_fine.json], cost: "29k unknowns, 4 min, 0.3 GB"}
+  openfoam: {steps: [{fenicsx: "python make.py 48 1e-3 grid48; python make.py 96 5e-4 grid96"}, bash run.sh grid48, bash run.sh grid96, {fenicsx: "python read.py grid48 grid96"}], results: [grid48.json, grid96.json], cost: "57k cells, 14 000 steps, about 1 h"}
 checks:
   - {quantity: Largest drag coefficient, tool: fenicsx, value: "r('cylinder_fine')['cd_max']", reference: [3.22, 3.24], source: "Schäfer and Turek, Table 4 (range)"}
   - {quantity: Largest lift coefficient, tool: fenicsx, value: "r('cylinder_fine')['cl_max']", reference: [0.99, 1.01], source: "Schäfer and Turek, Table 4 (range)"}
   - {quantity: Strouhal number, tool: fenicsx, value: "r('cylinder_fine')['St']", reference: [0.295, 0.305], source: "Schäfer and Turek, Table 4 (range)"}
+  - {quantity: Largest drag coefficient, tool: openfoam, value: "r('grid96')['cd_max']", reference: [3.22, 3.24], source: "Schäfer and Turek, Table 4 (range)"}
+  - {quantity: Largest lift coefficient, tool: openfoam, value: "r('grid96')['cl_max']", reference: [0.99, 1.01], source: "Schäfer and Turek, Table 4 (range)"}
+  - {quantity: Strouhal number, tool: openfoam, value: "r('grid96')['St']", reference: [0.295, 0.305], source: "Schäfer and Turek, Table 4 (range)"}
