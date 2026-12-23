@@ -565,6 +565,22 @@ def melting_two_tools():
     x.set_xlim(0, 15); x.set_ylim(0, 15); x.set_aspect("equal"); x.set_xlabel("Distance from the hot wall [mm]"); x.set_ylabel("Height [mm]"); x.set_title("Melt front of the wax, two tools and experiment"); x.legend(fontsize=9, loc="lower right"); picture("melting_wax", "two_tools", fig)
 
 
+def crack_two_tools():
+    from matplotlib.tri import Triangulation as Tr, LinearTriInterpolator as LI
+    w = f"{W}crack_kalthoff2000/"; a, b = np.load(w+"fenicsx/fields_plate_32.5_256.npz"), np.load(w+"getfem/fields_plate_32.5_.35.npz"); q = np.linspace(.05, 99.95, 500); X, Y = np.meshgrid(q, q); fig, ax = plt.subplots(1, 2, figsize=(10, 5.2), constrained_layout=True); film = Film("crack_kalthoff2000", "two_tools", fps=12); oa = np.lexsort((a["x"][:, 0].round(6), a["x"][:, 1].round(6))); mm = int(len(oa)**.5); tb = Tr(b["x"][:, 0]*1e3, b["x"][:, 1]*1e3, b["tri"]); sq = np.linspace(0, 100, mm)
+    for i, t in enumerate(a["t"]):
+        j = int(np.argmin(abs(b["t"]-t)))
+        for x, n in zip(ax, ("FEniCSx, square cells", "GetFEM, irregular triangles")):
+            x.clear()
+            if n[0] == "F": im = x.imshow(a["v"][i][oa].reshape(mm, mm)/32.5, origin="lower", extent=(0, 100, 0, 100), cmap=FLOW, vmin=0, vmax=1, interpolation="bilinear"); D = a["d"][i][oa].reshape(mm, mm); D.max() > .75 and x.contourf(sq, sq, D, levels=[.75, 1.5], colors=[ACC])
+            else: x.tripcolor(tb, b["v"][j]/32.5, cmap=FLOW, vmin=0, vmax=1, shading="gouraud"); b["d"][j].max() > .75 and x.tricontourf(tb, b["d"][j], levels=[.75, 1.5], colors=[ACC])
+            x.plot([0, 50], [25.2, 25.2], color=INK, lw=2); x.plot([50, 50+75*np.cos(np.radians(70))], [25.2, 25.2+75*np.sin(np.radians(70))], ":", color=INK, lw=1.3); x.text(62, 86, "about 70 degrees\n(measured)", fontsize=9, ha="right"); x.annotate("", (0, 12), (-9, 12), arrowprops=dict(arrowstyle="-|>", color=INK, lw=2)); x.set_xlim(-10, 100.5); x.set_ylim(-.5, 100.5); x.set_aspect("equal"); x.set_axis_off(); x.set_title(n)
+        fig.suptitle(f"Steel plate hit at 32.5 m/s, two tools          {t*1e6:3.0f} microseconds", x=.01, ha="left", fontsize=12.5)
+        if i == 0: fig.colorbar(im, ax=ax, label="Speed / projectile speed", shrink=.7)
+        film.add(fig)
+    fig.savefig(film.f+".png", dpi=150); film.add(fig, 15); film.close()
+
+
 def bubble_two_tools():                                     # the same bubble in two tools, half each
     from matplotlib.tri import LinearTriInterpolator as LI, Triangulation as Tr
     n = 24; n1, nz = int(1.25*n), 9*n; D = .02609; T0 = np.sqrt(D/9.81); w = f"{W}bubble_bhaga1981/"; m = {q["case"]: float(q["Re"]) for q in table("bubble_bhaga1981/data/bubble.csv")}; fig, ax = plt.subplots(1, 3, figsize=(10.6, 6.6), constrained_layout=True, gridspec_kw=dict(width_ratios=[1, 1, 1.5])); film = Film("bubble_bhaga1981", "two_tools", fps=20); O = {c: list(foam(f"{w}openfoam/tank_{c}_24")) for c in "bd"}; F = {c: np.load(f"{w}fenicsx/fx_{c}_22.npz") for c in "bd"}; g, h = np.meshgrid(np.linspace(1e-4, 1.24, 160), np.linspace(.02, 7.9, 1000)); G = {c: [LI(Tr(*F[c]["x"].T), q)(g, h).filled(1) for q in F[c]["c"]] for c in "bd"}; U_ = dict(b=m["b"]*(266*(1/116)**3)**.25, d=m["d"]*(5.51*(1/116)**3)**.25); R_ = {c: (J(f"{w}openfoam/tank_{c}_24.json"), J(f"{w}fenicsx/fx_{c}_22.json")) for c in "bd"}
@@ -604,6 +620,7 @@ def own(case, tool, src, name):                             # videos that the sc
 
 
 ALL = {f.__name__: f for f in (crack_wet_gel, reaction_front, radiation_fin, magnet_wire, drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
+ALL.update(crack_kalthoff2000=lambda f=crack_kalthoff2000: (f(), crack_two_tools()))
 ALL.update(melting_wax=lambda f=melting_wax: (f(), melting_two_tools()))
 ALL.update(viscoelastic_cylinder=lambda f=viscoelastic_cylinder: (f(), viscoelastic_drag()))
 ALL.update(flag_steady=lambda f=flag_steady: (f(), flag_coupled()))

@@ -13,15 +13,21 @@ runs:
   getfem:
     steps: [{together: [python plate_gf.py 32.5 .35, python plate_gf.py 12.8 .35, python plate_gf.py 22.4 .35, python plate_gf.py 71.8 .35]}]
     results: ["plate_*.json"]
-    cost: "53k nodes, 6200 steps, x"
+    cost: "53k nodes, 6200 steps, 36 min for the four shots together"
 checks:
   - {quantity: "Direction of the crack at 32.5 m/s, degrees", tool: fenicsx, value: "r('plate_32.5_512')['angle_start']", reference: 70, source: "Kalthoff, shot 912 and text"}
   - {quantity: "Direction of the crack at 22.4 m/s, degrees", tool: fenicsx, value: "r('plate_22.4_256')['angle_start']", reference: 70, source: "Kalthoff, shot 962 and text"}
   - {quantity: "Start of the crack at 32.5 m/s, microseconds", tool: fenicsx, compared_with: published calculation, value: "r('plate_32.5_512')['start_us']", reference: 26, source: "Zhou et al., calculated in COMSOL"}
   - {quantity: "Crack speed / speed of surface waves", tool: fenicsx, compared_with: published calculation, value: "r('plate_32.5_512')['fastest_over_rayleigh']", reference: 0.6, source: "Zhou et al., calculated in COMSOL"}
+  - {quantity: "Direction of the crack at 32.5 m/s, degrees", tool: getfem, value: "r('plate_32.5_.35')['angle_start']", reference: 70, source: "Kalthoff, shot 912 and text"}
+  - {quantity: "Direction of the crack at 22.4 m/s, degrees", tool: getfem, value: "r('plate_22.4_.35')['angle_start']", reference: 70, source: "Kalthoff, shot 962 and text"}
+  - {quantity: "Start of the crack at 32.5 m/s, microseconds", tool: getfem, compared_with: published calculation, value: "r('plate_32.5_.35')['start_us']", reference: 26, source: "Zhou et al., calculated in COMSOL"}
+  - {quantity: "Crack speed / speed of surface waves", tool: getfem, compared_with: published calculation, value: "r('plate_32.5_.35')['fastest_over_rayleigh']", reference: 0.6, source: "Zhou et al., calculated in COMSOL"}
 failures:
   - {tool: fenicsx, what: "At 71.8 m/s the real plate (shot 956) fails by a shear band of 47 mm in line with the notch. The model still gives cracks that leave at 72 degrees and then branch. It is elastic up to fracture and knows neither plastic flow nor heating, which make the shear band."}
 notes:
+  - FEniCSx uses regular square cells, GetFEM an irregular mesh of triangles. The crack leaves at 70 and 72 degrees and starts at 25.1 and 25.5 microseconds. So the direction does not come from the shape of the cells.
+  - Both tools give the same picture for the other shots as well. No crack at 12.8 m/s, a short one at 22.4 m/s (11 mm in FEniCSx, 18 mm in GetFEM after 90 microseconds), and the wrong kind of failure at 71.8 m/s.
   - With 66k and 262k cells the crack at 32.5 m/s leaves at 69.5 and 70.2 degrees and starts at 25.5 and 25.1 microseconds. The crack speed is the highest average over 6 microseconds.
   - At 12.8 m/s the model gives no crack, and neither did the four shots at 12.0 to 12.9 m/s.
   - At 22.4 m/s the crack is only 11 mm long after 90 microseconds, when the calculation ends. The real plate broke completely; when is not known.
