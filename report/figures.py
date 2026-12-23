@@ -17,7 +17,7 @@ def overview():
         for k in c["checks"]:
             e = boss.evaluate(c, k)
             if e["value"] is not None: rows.setdefault((e["kind"], c["title"]), {}).setdefault(k["tool"], []).append(abs(e["diff"]))
-    kinds = ["exact", "published calculation", "other tool", "experiment"]; mk = dict(fenicsx=("o", BLUE, "FEniCSx"), code_aster=("s", ORANGE, "code_aster"), openfoam=("^", AQUA, "OpenFOAM"), getfem=("D", VIOLET, "GetFEM"), mfem=("v", INK, "MFEM"), precice=("P", MUTED, "preCICE"), aphros=("*", "#C93F12", "Aphros"))
+    kinds = ["exact", "published calculation", "other tool", "experiment"]; mk = dict(fenicsx=("o", BLUE, "FEniCSx"), code_aster=("s", ORANGE, "code_aster"), openfoam=("^", AQUA, "OpenFOAM"), getfem=("D", VIOLET, "GetFEM"), mfem=("v", INK, "MFEM"), precice=("P", MUTED, "preCICE"), aphros=("*", "#C93F12", "Aphros"), lammps=("P", "#3C9A9B", "LAMMPS"), chrono=("X", "#FFB347", "Chrono"))
     G = [[k for k in rows if k[0] == q] for q in kinds]; fig, ax = plt.subplots(4, 1, figsize=(6.5, 8.7), sharex=True, constrained_layout=True, gridspec_kw=dict(height_ratios=[len(g)+.6 for g in G]))
     for a, q, g in zip(ax, kinds, G):
         a.axvspan(100*boss.LIMIT[q], 200, color="#f6f6f6", lw=0); a.axvline(100*boss.LIMIT[q], color=MUTED, lw=1)
