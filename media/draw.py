@@ -581,6 +581,19 @@ def crack_two_tools():
     fig.savefig(film.f+".png", dpi=150); film.add(fig, 15); film.close()
 
 
+def flag_two_tools():
+    from matplotlib.tri import Triangulation as Tr
+    w = f"{W}flag_flapping/"; h = np.load(w+"fenicsx/flag_fsi2_neo.npy"); more = w+("more/" if os.path.exists(w+"more/fields_flag.npz") else "getfem/"); d = np.load(more+"fields_flag.npz"); g = J(more+"flag.json"); t1 = float(d["shots"][-1][0]); X, S, nv, T = d["x"], d["shots"], int(d["nv"]), d["tri"]; sub = lambda t: np.vstack([t[:, k] for k in ([0, 1, 3], [1, 2, 4], [3, 4, 5], [1, 4, 3])]); Tl, Tb = sub(T[~d["solid"]]), sub(T[d["solid"]]); fig, (x, y) = plt.subplots(2, 1, figsize=(10, 5.6), constrained_layout=True, gridspec_kw=dict(height_ratios=[1.7, 1])); film = Film("flag_flapping", "two_tools", fps=12); tg, ug = np.array(g["t"]), 1e3*np.array(g["uy"])
+    for i, s in enumerate(S):
+        t, v, u = float(s[0]), s[1:1+nv].reshape(-1, 2), s[1+nv:1+2*nv].reshape(-1, 2); P = X+u; x.clear(); y.clear(); im = x.tripcolor(Tr(P[:, 0], P[:, 1], Tl), np.hypot(*v.T), cmap=FLOW, vmin=0, vmax=2.4, shading="gouraud"); x.tripcolor(Tr(P[:, 0], P[:, 1], Tb), np.zeros(len(X)), cmap=LSC.from_list("o", [ACC, ACC])); x.add_patch(plt.Circle((.2, .2), .05, color="#C9D3D6", zorder=3)); x.set_xlim(0, 1.6); x.set_ylim(0, .41); x.set_aspect("equal"); x.set_axis_off(); x.set_title(f"Flapping flag, GetFEM          {t:5.2f} s")
+        for r in (81.6+1.27, -81.6+1.27): y.axhline(r, color=ACC, lw=5, alpha=.4, label="Published swing" if r > 0 else None)
+        y.plot(h[:, 0], 1e3*h[:, 2], color=MAIN, lw=2.2, label="FEniCSx"); k = (tg > 13) & (tg <= t+1e-6); y.plot(tg[k][::4], ug[k][::4], "x", color=INK, ms=5, mew=1.4, label="GetFEM"); y.set_xlim(13, t1); y.set_ylim(-105, 125); y.set_ylabel("Tip [mm]"); y.set_xlabel("Time [s]"); y.legend(loc="upper right", ncol=3, fontsize=9)
+        if i == 0: fig.colorbar(im, ax=x, label="Speed [m/s]", shrink=.8)
+        film.add(fig)
+        if i == int(.8*len(S)): fig.savefig(film.f+".png", dpi=150)
+    film.add(fig, 12); film.close()
+
+
 def bubble_two_tools():                                     # the same bubble in two tools, half each
     from matplotlib.tri import LinearTriInterpolator as LI, Triangulation as Tr
     n = 24; n1, nz = int(1.25*n), 9*n; D = .02609; T0 = np.sqrt(D/9.81); w = f"{W}bubble_bhaga1981/"; m = {q["case"]: float(q["Re"]) for q in table("bubble_bhaga1981/data/bubble.csv")}; fig, ax = plt.subplots(1, 3, figsize=(10.6, 6.6), constrained_layout=True, gridspec_kw=dict(width_ratios=[1, 1, 1.5])); film = Film("bubble_bhaga1981", "two_tools", fps=20); O = {c: list(foam(f"{w}openfoam/tank_{c}_24")) for c in "bd"}; F = {c: np.load(f"{w}fenicsx/fx_{c}_22.npz") for c in "bd"}; g, h = np.meshgrid(np.linspace(1e-4, 1.24, 160), np.linspace(.02, 7.9, 1000)); G = {c: [LI(Tr(*F[c]["x"].T), q)(g, h).filled(1) for q in F[c]["c"]] for c in "bd"}; U_ = dict(b=m["b"]*(266*(1/116)**3)**.25, d=m["d"]*(5.51*(1/116)**3)**.25); R_ = {c: (J(f"{w}openfoam/tank_{c}_24.json"), J(f"{w}fenicsx/fx_{c}_22.json")) for c in "bd"}
@@ -625,6 +638,7 @@ ALL.update(melting_wax=lambda f=melting_wax: (f(), melting_two_tools()))
 ALL.update(viscoelastic_cylinder=lambda f=viscoelastic_cylinder: (f(), viscoelastic_drag()))
 ALL.update(flag_steady=lambda f=flag_steady: (f(), flag_coupled()))
 ALL.update(cylinder_vortices=lambda: (own("cylinder_vortices", "fenicsx", "cylinder_cylinder", "vortices")(), cylinder_two_tools()), flag_flapping=own("flag_flapping", "fenicsx", "flag_fsi2_neo", "flag"), bubble_hysing2009=own("bubble_hysing2009", "fenicsx", "bubble_bubble", "bubble"), convection_cavity=own("convection_cavity", "fenicsx", "cavity_cavity", "convection"))
+ALL.update(flag_flapping=lambda f=ALL["flag_flapping"]: (f(), flag_two_tools()))
 if __name__ == "__main__":
     bad = False
     for c in sys.argv[1:] or ALL:

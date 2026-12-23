@@ -7,7 +7,7 @@ compared_with: published calculation
 references: [turek2006, featflow]
 runs:
   fenicsx: {steps: [MESH=neo python flag.py fsi2 .005 .005 15 fsi2_neo], results: [flag_fsi2_neo.json], cost: "52k unknowns, 22 min"}
-  getfem: {steps: [python flag.py .005 .005 15], results: [flag.json], cost: "x"}
+  getfem: {steps: [python flag.py .005 .005 15], results: [flag.json], cost: "52k unknowns, 96 min"}
 checks:
   - {quantity: "Swing across the flow, mm", tool: fenicsx, value: "r('flag_fsi2_neo')['uy_mm'][1]", reference: 81.6, source: "FeatFlow benchmark page, finest level"}
   - {quantity: "Swing along the flow, mm", tool: fenicsx, value: "r('flag_fsi2_neo')['ux_mm'][1]", reference: 12.7, source: "FeatFlow benchmark page, finest level"}
@@ -15,5 +15,13 @@ checks:
   - {quantity: "Drag swing, N/m", tool: fenicsx, value: "r('flag_fsi2_neo')['drag'][1]", reference: 77.65, source: "FeatFlow benchmark page, finest level"}
   - {quantity: "Lift swing, N/m", tool: fenicsx, value: "r('flag_fsi2_neo')['lift'][1]", reference: 237.8, source: "FeatFlow benchmark page, finest level"}
   - {quantity: "Frequency, Hz", tool: fenicsx, value: "r('flag_fsi2_neo')['freq']", reference: 1.93, source: "FeatFlow benchmark page, finest level"}
+  - {quantity: "Swing across the flow, mm", tool: getfem, value: "r('flag')['uy_mm'][1]", reference: 81.6, source: "FeatFlow benchmark page, finest level"}
+  - {quantity: "Swing along the flow, mm", tool: getfem, value: "r('flag')['ux_mm'][1]", reference: 12.7, source: "FeatFlow benchmark page, finest level"}
+  - {quantity: "Mean drag, N/m", tool: getfem, value: "r('flag')['drag'][0]", reference: 215.1, source: "FeatFlow benchmark page, finest level"}
+  - {quantity: "Drag swing, N/m", tool: getfem, value: "r('flag')['drag'][1]", reference: 77.65, source: "FeatFlow benchmark page, finest level"}
+  - {quantity: "Lift swing, N/m", tool: getfem, value: "r('flag')['lift'][1]", reference: 237.8, source: "FeatFlow benchmark page, finest level"}
+  - {quantity: "Frequency, Hz", tool: getfem, value: "r('flag')['freq']", reference: 1.93, source: "FeatFlow benchmark page, finest level"}
 notes:
+  - Both tools use a mesh of the same size, the same elements and the same time steps, and their results agree to 3 to 4 digits. This checks the programs, not the mesh. The difference of up to 5 % from the published values therefore probably comes from the mesh and the time step, which are coarser than on the finest published level; not tested with a finer mesh.
+  - GetFEM keeps its matrix over several steps and rebuilds it only when the iterations get slow, 983 times in 3000 steps. With the smooth start that saves most of the time, with the strong swings less.
   - With a simpler law for the moving mesh and a coarser mesh the run stopped after 10 s because a cell folded. A rubber-like mesh law (MESH=neo) and a finer mesh solved it. Both were changed together.

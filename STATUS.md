@@ -12,7 +12,7 @@ Tested on Linux only (x86-64). `boss.py report` was not part of this test.
 - `foam_rising_yazhgur2016`: second tool GetFEM done, same numbers as FEniCSx, so the gap to the experiment is the model's.
 - `melting_wax`: second tool OpenFOAM done, 7 to 8 % behind the experiment like FEniCSx.
 - `crack_kalthoff2000`: second tool GetFEM done, crack leaves at 72 degrees on an irregular mesh. Not run on GitHub (over an hour there).
-- `flag_flapping`: second tool GetFEM running, result missing until then.
+- `flag_flapping`: second tool GetFEM done, same as FEniCSx to 3 to 4 digits. Not run on GitHub (hours there).
 - With one tool: `step_driver1985` and `channel_moser1999` stay with OpenFOAM.
 - `blast_sedov`: second tool OpenFOAM done. Shock 0.4 % too far out, peak 12.5 % too low.
 - `viscoelastic_cylinder`: second tool GetFEM done, within 0.02 %.

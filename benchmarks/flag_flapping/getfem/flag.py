@@ -39,7 +39,7 @@ if os.path.exists("state.npz"): d = np.load("state.npz", allow_pickle=True); x, 
 print("cells", len(m.cvid()), "unknowns", n, flush=True); N = int(round(END/dt)); before = hist[-1][5] if hist else 0.
 for k in range(k0+1, N+1):
     t = k*dt; md.set_variable("v0", x[iv[0]:iv[0]+nv]); md.set_variable("u0", x[iu[0]:iu[0]+nv]); new = 2*x-xp; xp = x; x = new; s_ = .5*(1-np.cos(np.pi*t/2)) if t < 2 else 1.; x[iv[0]:iv[0]+nv][on(inl)] = (g*s_)[on(inl)]; S.step(x); fx, fy = forces(); hist.append([t, x[iu[0]+tip], x[iu[0]+tip+1], fx, fy, before+time.time()-t0])
-    if t > END-1.1 and k % max(1, round(.02/dt)) == 0: shots.append(np.r_[t, x[:iv[1]+iu[1]]].astype("f4"))
+    if t > END-1.1 and k % max(1, round(.02/dt)) == 0: shots.append(np.r_[t, x[iv[0]:iv[0]+nv], x[iu[0]:iu[0]+nv]].astype("f4"))
     if k % 100 == 0 or k == N: np.savez("state_new.npz", x=x, xp=xp, hist=np.array(hist), k=k); os.replace("state_new.npz", "state.npz"); np.save("shots.npy", np.array(shots))
     if k % 20 == 0: print(f"t {t:.2f} tip {1e3*hist[-1][2]:.2f} mm drag {fx:.1f} lift {fy:.1f} iterations {S.its} matrices {S.made} {time.time()-t0:.0f} s", flush=True)
 h = np.array(hist); L = h[h[:, 0] > h[-1, 0]-1.5]; ma = lambda c: ((L[:, c].max()+L[:, c].min())/2, (L[:, c].max()-L[:, c].min())/2); q = L[:, 2]-ma(2)[0]; w = np.where((q[:-1] < 0) & (q[1:] >= 0))[0]; zc = L[w, 0]-q[w]*dt/(q[w+1]-q[w])
