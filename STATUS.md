@@ -8,7 +8,7 @@ Fresh copy of the repository, all seven environments created from `envs/`, one o
 Tested on Linux only (x86-64). `boss.py report` was not part of this test.
 
 ## In progress (23 December 2026)
-- `cylinder_vortices`: second tool OpenFOAM, final runs going. The lift error came from solving each time step only once.
+- `cylinder_vortices`: second tool OpenFOAM done with 22k cells (lift 3 % low). Half the time step on this and on a finer grid is running, to see whether the rest goes away.
 - `reaction_front`: new and complete. Exact limits within 0.2 %, FEniCSx and MFEM the same to 0.001 %. Against the flow within 6 % of the measurements in the two wider tubes, 15 % in the thinnest; with the flow the measured fronts are only half as fast relative to the liquid, not explained. Not run on GitHub yet.
 - `radiation_fin`: new and complete, both tools within 0.06 %; not run on GitHub yet.
 - `drying_slice` and `magnet_wire` on GitHub: 22 of 22 numbers are the stored ones.

@@ -33,7 +33,7 @@ def grid(ax):                                               # one row per benchm
     W = x-.6
     for i, c in enumerate(rows):
         ax.text(-.9, i, c["title"], ha="right", va="center", fontsize=8.8, color=INK); ax.plot([-.6, W-.4], [i+.5]*2, color="#EEF2F3", lw=.8)
-        if i and (len(c["fields"]) > 1) != (len(rows[i-1]["fields"]) > 1) or i and len(c["fields"]) == 1 and c["fields"] != rows[i-1]["fields"]: ax.plot([-13, W-.4], [i-.5]*2, color="#9FB0B6", lw=1)
+        if i and (len(c["fields"]) > 1) != (len(rows[i-1]["fields"]) > 1) or i and len(c["fields"]) == 1 and c["fields"] != rows[i-1]["fields"]: ax.plot([-16.8, W-.4], [i-.5]*2, color="#9FB0B6", lw=1)
         for t in sorted({t for p in c["checks"] for t in p.get("topics", c["topics"])}):
             q = [w for k, _, w in KIND if any(p.get("compared_with", c["compared_with"]) == k and t in p.get("topics", c["topics"]) for p in c["checks"])]; used[t] = used.get(t, 0)+1
             for m, w in enumerate(q): ax.add_patch(plt.Rectangle((X[t]-.38+.76*m/len(q), i-.36), .76/len(q), .72, fc=w, lw=0))
@@ -42,9 +42,9 @@ def grid(ax):                                               # one row per benchm
         if g: ax.add_patch(plt.Rectangle((a-.45, -.6), .9, n+.15, fc="#FDEEE6", lw=0, zorder=0))
     ax.text(-.9, n+.1, "Benchmarks", ha="right", va="center", fontsize=9, weight="bold")
     for m, (_, l, w) in enumerate(KIND): ax.add_patch(plt.Rectangle((m*7.3, n+1.35), .76, .72, fc=w, lw=0)); ax.text(m*7.3+1.05, n+1.72, l, va="center", fontsize=9, color=MUTED)
-    ax.set_xlim(-13.2, W); ax.set_ylim(n+2.3, -10.6); ax.set_axis_off(); return [(t, used.get(t, 0)) for t in X]
+    ax.set_xlim(-17, W); ax.set_ylim(n+2.3, -10.6); ax.set_axis_off(); return [(t, used.get(t, 0)) for t in X]
 
 
 if __name__ == "__main__":
     plt.rcParams.update({"font.family": "sans-serif", "text.color": INK}); fig, ax = plt.subplots(figsize=(7.4, 4.7)); fig.subplots_adjust(0, 0, 1, 1); venn(ax); fig.savefig(R+"/report/figures/venn.pdf"); fig.savefig(R+"/media/venn.png", dpi=170); plt.close(fig)
-    fig, ax = plt.subplots(figsize=(12.2, 9.9)); fig.subplots_adjust(.005, .005, .995, .995); rows = grid(ax); fig.savefig(R+"/report/figures/topics.pdf"); fig.savefig(R+"/media/topics.png", dpi=170); print(len(C), "benchmarks; topics without one:", ", ".join(t for t, n in rows if not n))
+    fig, ax = plt.subplots(figsize=(13, 10.8)); fig.subplots_adjust(.005, .005, .995, .995); rows = grid(ax); fig.savefig(R+"/report/figures/topics.pdf"); fig.savefig(R+"/media/topics.png", dpi=170); print(len(C), "benchmarks; topics without one:", ", ".join(t for t, n in rows if not n))

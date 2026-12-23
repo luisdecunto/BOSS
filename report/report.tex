@@ -16,9 +16,15 @@
 \begin{itemize}
 \item \nOk{} of \nChecks{} compared numbers agree with their reference; \nOut{} do not.
 \item \nFail{} further attempts did not finish or gave impossible results. They are described with their benchmark.
-\item All but \nExOut{} of the \nExN{} numbers compared with an exact solution agree, and all but \nPubOut{} of the \nPubN{} compared with a published calculation. The other differences appear against experiments: rising foam, thinning threads, a crack in gelatin and one bubble.
+\item All but \nExOut{} of the \nExN{} numbers compared with an exact solution agree, and all but \nPubOut{} of the \nPubN{} compared with a published calculation. The other differences appear against experiments: rising foam, thinning threads, a crack in gelatin, a reaction front and one bubble.
 \end{itemize}
 
+\begin{center}\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}ccc@{}}
+\parbox[c]{.315\linewidth}{\centering\includegraphics[width=\linewidth,height=.19\textheight,keepaspectratio]{../benchmarks/crack_injected/media/gelatin.png}} & \parbox[c]{.315\linewidth}{\centering\includegraphics[width=\linewidth,height=.19\textheight,keepaspectratio]{../benchmarks/bubble_bhaga1981/media/bubbles.png}} & \parbox[c]{.315\linewidth}{\centering\includegraphics[width=\linewidth,height=.19\textheight,keepaspectratio]{../benchmarks/reaction_front/media/front.png}} \\[6pt]
+\parbox[c]{.315\linewidth}{\centering\includegraphics[width=\linewidth,height=.19\textheight,keepaspectratio]{../benchmarks/cylinder_vortices/media/two_tools.png}} & \parbox[c]{.315\linewidth}{\centering\includegraphics[width=\linewidth,height=.19\textheight,keepaspectratio]{../benchmarks/impact_wilkins1973/media/impact.png}} & \parbox[c]{.315\linewidth}{\centering\includegraphics[width=\linewidth,height=.19\textheight,keepaspectratio]{../benchmarks/dambreak_martin1952/media/dambreak.png}} \\[6pt]
+\parbox[c]{.315\linewidth}{\centering\includegraphics[width=\linewidth,height=.19\textheight,keepaspectratio]{../benchmarks/magnet_wire/media/pull.png}} & \parbox[c]{.315\linewidth}{\centering\includegraphics[width=\linewidth,height=.19\textheight,keepaspectratio]{../benchmarks/rubber_rivlin/media/rubber.png}} & \parbox[c]{.315\linewidth}{\centering\includegraphics[width=\linewidth,height=.19\textheight,keepaspectratio]{../benchmarks/bubble_raft/media/raft.png}}
+\end{tabular}\end{center}
+\clearpage
 \begin{center}\includegraphics{figures/overview.pdf}\end{center}
 {\footnotesize\color{muted}Each mark is the largest difference of one tool in one benchmark; marks in the grey area are outside the limit. Differences below 0.001\,\% are drawn at the left edge. Attempts that did not finish are not shown.\par}
 
@@ -67,16 +73,18 @@ The counts do not rank the tools: each was given the problems it is known for, a
 \item FEniCSx, 9-node cells with $2\times2$ integration points: some movements cost no energy, and the thermal stress in a tube came out 165 times too high, without a warning. Use $3\times3$ points.
 \item GetFEM finds shared nodes by their position. In very long thin cells it merged neighbouring nodes (opening of a crack wrong by up to 150\,\%), and in a mesh that had moved it made some nodes double, so the cells came apart. There was no warning. Compare the number of unknowns with the expected one.
 \item FEniCSx, bubbles with the Cahn-Hilliard equation: with a mobility that is too weak the bubble slowly dissolves and gets slower. The volume of the gas as a whole stays right, so the usual check does not show it. Check the volume inside the surface instead.
+\item OpenFOAM, vortices behind a cylinder: with the standard method (PISO, each time step solved once) the lift is up to 28\,\% too high, because the flow is carried along with the speed of the step before. Solving each step three times brings it within 4\,\%.
+\item OpenFOAM, same case, finer grid with too long a time step: the forces were nonsense while the picture of the vortices still looked right. Look at the largest Courant number, not only at the picture.
 \item FEniCSx on cloud machines: the communication library MPI may pick a special network card and stop at the start. Set \texttt{UCX\_TLS=self,sm,tcp}.
 \end{itemize}
 
 \benchmarks
 
 \section{How to repeat this}
-Everything is in the repository: \texttt{python boss.py run <benchmark>} runs one benchmark, \texttt{python boss.py check} compares, \texttt{python boss.py report} builds this document. The versions used are in \texttt{envs/}. All runs used one processor core per simulation on a cloud machine with 15\,GB of memory. Run times were taken once and change with the load of the machine.
+Everything is in the repository: \texttt{python boss.py run <benchmark>} runs one benchmark, \texttt{python boss.py check} compares, \texttt{python boss.py report} builds this document. The versions used are in \texttt{envs/}. The runs used one processor core per simulation, some OpenFOAM runs two, on a cloud machine with 15\,GB of memory. Run times were taken once and change with the load of the machine.
 
 \section{Not covered yet}
-Turbulence with every eddy resolved at high Reynolds numbers, bubble swarms in 3D, melting of metals, slow crack growth and fatigue in metals, shear bands, contact in 3D, magnetic forces, liquids that thin when sheared or have a yield stress, drying and other mass transport, large models on many cores or GPUs.
+Turbulence with every eddy resolved at high Reynolds numbers, bubble swarms in 3D, melting of metals, slow crack growth and fatigue in metals, shear bands, contact in 3D, iron that saturates in a magnetic field, heat radiation between surfaces and in hot gas, drying of real food with shrinkage, grains and powders, large models on many cores or GPUs.
 
 \bibliographystyle{plainnat}\bibliography{references}
 \end{document}

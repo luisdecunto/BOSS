@@ -468,7 +468,7 @@ def drying_slice():
 
 
 def cylinder_two_tools():                                   # both tools at the same moment of the lift cycle
-    w = f"{W}cylinder_vortices/"; G = "grid72" if os.path.exists(w+"openfoam/grid72.json") else "grid48"; q = J(f"{w}openfoam/{G}.json"); h = np.load(w+"fenicsx/cylinder_fine.npy"); n = int(G[4:]); m, k = round(1.6*n), 3*n; T = sorted((float(a), a) for a in os.listdir(f"{w}openfoam/{G}") if re.fullmatch(r"[\d.]+", a) and float(a) > 5.4)
+    w = f"{W}cylinder_vortices/"; G = "grid96" if os.path.exists(w+"openfoam/grid96.json") else "grid48"; q = J(f"{w}openfoam/{G}.json"); h = np.load(w+"fenicsx/cylinder_fine.npy"); n = int(G[4:]); m, k = round(1.6*n), 3*n; T = sorted((float(a), a) for a in os.listdir(f"{w}openfoam/{G}") if re.fullmatch(r"[\d.]+", a) and float(a) > 5.4)
     H, r, c = .41, .05, .2; g = (1-(1/20)**(1/(m-1)*(np.arange(m+1))))/(1-(1/20)**(m/(m-1))); s = np.linspace(0, 1, n+1); C = [(0, 0), (H, 0), (H, H), (0, H)]; blocks = []
     for i in range(4): a, b = np.array(C[i]), np.array(C[(i+1) % 4]); A = a+(b-a)*s[:, None]; th = -3*np.pi/4+i*np.pi/2+s*np.pi/2; I = c+r*np.c_[np.cos(th), np.sin(th)]; blocks.append(A[None]+(I-A)[None]*g[:, None, None])
     v = 2**(1/(k-1)*np.arange(k+1)); x = H+(2.2-H)*(v-1)/(v[-1]-1); blocks.append(np.stack(np.meshgrid(x, H*s), -1)); vort = lambda t: np.array(re.findall(r"\(\S+ \S+ (\S+)\)", re.search(r"internalField.*?\n\(\n(.*?)\n\)\s*;", open(f"{w}openfoam/{G}/{t}/vorticity").read(), re.S)[1]), float)

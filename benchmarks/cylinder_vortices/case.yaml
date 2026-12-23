@@ -7,13 +7,14 @@ compared_with: published calculation
 references: [schaefer1996]
 runs:
   fenicsx: {steps: [python cylinder.py 0.006 0.004 7 fine], results: [cylinder_fine.json], cost: "29k unknowns, 4 min, 0.3 GB"}
-  openfoam: {steps: [{fenicsx: "python make.py 48 1e-3 grid48; python make.py 72 1e-3 grid72"}, "bash run.sh grid48 & bash run.sh grid72; wait", {fenicsx: "python read.py grid48 grid72"}], results: [grid48.json, grid72.json], cost: "49k cells, 7000 steps, x"}
+  openfoam: {steps: [{fenicsx: "python make.py 48 1e-3 grid48"}, bash run.sh grid48, {fenicsx: "python read.py grid48"}], results: [grid48.json], cost: "22k cells, 7000 steps, 17 min on 2 processors"}
 checks:
   - {quantity: Largest drag coefficient, tool: fenicsx, value: "r('cylinder_fine')['cd_max']", reference: [3.22, 3.24], source: "Schäfer and Turek, Table 4 (range)"}
   - {quantity: Largest lift coefficient, tool: fenicsx, value: "r('cylinder_fine')['cl_max']", reference: [0.99, 1.01], source: "Schäfer and Turek, Table 4 (range)"}
   - {quantity: Strouhal number, tool: fenicsx, value: "r('cylinder_fine')['St']", reference: [0.295, 0.305], source: "Schäfer and Turek, Table 4 (range)"}
-  - {quantity: Largest drag coefficient, tool: openfoam, value: "r('grid72')['cd_max']", reference: [3.22, 3.24], source: "Schäfer and Turek, Table 4 (range)"}
-  - {quantity: Largest lift coefficient, tool: openfoam, value: "r('grid72')['cl_max']", reference: [0.99, 1.01], source: "Schäfer and Turek, Table 4 (range)"}
-  - {quantity: Strouhal number, tool: openfoam, value: "r('grid72')['St']", reference: [0.295, 0.305], source: "Schäfer and Turek, Table 4 (range)"}
+  - {quantity: Largest drag coefficient, tool: openfoam, value: "r('grid48')['cd_max']", reference: [3.22, 3.24], source: "Schäfer and Turek, Table 4 (range)"}
+  - {quantity: Largest lift coefficient, tool: openfoam, value: "r('grid48')['cl_max']", reference: [0.99, 1.01], source: "Schäfer and Turek, Table 4 (range)"}
+  - {quantity: Strouhal number, tool: openfoam, value: "r('grid48')['St']", reference: [0.295, 0.305], source: "Schäfer and Turek, Table 4 (range)"}
 failures:
   - {tool: openfoam, what: "The standard way (PISO, each time step solved once) gives too much lift: 1.28 with 3.5k cells, 1.16 with 14k and still 1.06 with 57k (published 0.99 to 1.01). It carries the flow along with the speed of the step before. Solving each step three times (PIMPLE) removes most of the error: 1.10 instead of 1.28 with 3.5k cells and the same time step."}
+  - {tool: openfoam, what: "With three solutions per step, the finer grid (49k cells) and the same time step went wrong from the start. The forces jumped between -100 and 200, while the vortices further behind still looked right. The only sign in the output is a largest Courant number of 30 to 45 instead of 1.5. A shorter time step is being tested."}
