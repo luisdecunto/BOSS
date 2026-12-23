@@ -8,7 +8,9 @@ Fresh copy of the repository, all seven environments created from `envs/`, one o
 Tested on Linux only (x86-64). `boss.py report` was not part of this test.
 
 ## In progress (23 December 2026)
-- `cylinder_vortices`: second tool OpenFOAM done with 22k cells (lift 3 % low; GitHub gives the same). Half the time step does not change it (0.960 instead of 0.956). A finer grid with half the time step is running.
+- `cylinder_vortices`: second tool OpenFOAM done. Lift 3.4 % low with 22k cells, 1.7 % with 49k cells and half the time step.
+- `melting_wax` and `blast_sedov`: OpenFOAM as second tool, runs going; results missing until then.
+- `eddy_current_bar`: second tool MFEM, within 0.001 %.
 - `crack_wet_gel`: new and complete, growing crack within 0.8 % of Noselli et al. 2016, standing crack within 0.15 % of the exact value, both tools nearly identical. Open: which case Hui et al. 2013 solve (their factor differs from ours; paper not accessible).
 - `flag_steady`: now also coupled with preCICE (FEniCSx liquid, GetFEM beam), within 1.1 % of the published values. Not run on GitHub yet.
 - `reaction_front`: new and complete. Exact limits within 0.2 %, FEniCSx and MFEM the same to 0.001 %. Against the flow within 6 % of the measurements in the two wider tubes, 15 % in the thinnest; with the flow the measured fronts are only half as fast relative to the liquid, not explained. GitHub: 19 of 19 numbers the same, together with `radiation_fin`.

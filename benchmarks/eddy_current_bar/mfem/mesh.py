@@ -1,0 +1,5 @@
+"""Round cross-section of the bar (a quarter), cells small at the surface, curved sides. python mesh.py CELL/SKIN_DEPTH FREQUENCY"""
+import sys
+import gmsh, numpy as np
+h, f = float(sys.argv[1]), float(sys.argv[2]); R = .02; dl = np.sqrt(1/(np.pi*f*4e-7*np.pi*4e6)); gmsh.initialize(); gmsh.option.setNumber("General.Terminal", 0); o = gmsh.model.occ; p = [o.addPoint(*q, 0) for q in ((0, 0), (R, 0), (0, R))]; l = [o.addLine(p[0], p[1]), o.addCircleArc(p[1], p[0], p[2]), o.addLine(p[2], p[0])]; o.addPlaneSurface([o.addCurveLoop(l)], 1); o.synchronize(); gmsh.model.addPhysicalGroup(2, [1], 1); gmsh.model.addPhysicalGroup(1, [l[1]], 1); gmsh.model.addPhysicalGroup(1, [l[0], l[2]], 2)
+F = gmsh.model.mesh.field; F.add("MathEval", 1); F.setString(1, "F", f"{h*dl}+0.25*({R}-Sqrt(x^2+y^2))"); F.setAsBackgroundMesh(1); [gmsh.option.setNumber("Mesh."+k, 0) for k in ("MeshSizeExtendFromBoundary", "MeshSizeFromPoints", "MeshSizeFromCurvature")]; gmsh.option.setNumber("Mesh.MshFileVersion", 2.2); gmsh.model.mesh.generate(2); gmsh.model.mesh.setOrder(3); gmsh.write(f"bar_{f:g}.msh")

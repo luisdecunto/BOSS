@@ -7,6 +7,7 @@ compared_with: exact
 references: [taylor1950, dobrev2012]
 runs:
   mfem: {steps: [{laghos: "for n in 16 32 64; do mkdir r$n; (cd r$n; $LAGHOS -dim 2 -nx $n -ny $n -nz 1 -rs 0 -rp 0 -ok 2 -ot 1 -p 1 -tf 0.8 -pa -print -vs 100000 -k blast > run.log); done; mkdir video; cd video; $LAGHOS -dim 2 -nx 32 -ny 32 -nz 1 -rs 0 -rp 0 -ok 2 -ot 1 -p 1 -tf 0.8 -pa -print -vs 25 -k blast > run.log"}, python read_blast.py 16 32 64], results: [blast.json], cost: "4096 cells, 11 min; 1024 cells, 1 min"}
+  openfoam: {steps: [{fenicsx: "for n in 64 128 256; do python make.py $n; done"}, "bash run.sh 64; bash run.sh 128; bash run.sh 256", {fenicsx: python read.py 64 128 256}], results: [blast.json], cost: "x"}
 checks:
   - {quantity: "Radius of the shock", tool: mfem, value: "r('blast')['64']['shock_radius']", reference: "r('blast')['64']['shock_radius_exact']", source: "Exact solution of Sedov and Taylor"}
   - {quantity: "Highest density", tool: mfem, value: "r('blast')['64']['density_peak']", reference: 6, source: "Exact solution of Sedov and Taylor"}

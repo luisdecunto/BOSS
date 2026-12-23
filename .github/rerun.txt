@@ -1,2 +1,3 @@
 # Pushing a change of this file runs these benchmarks on GitHub, one machine per line (see workflows/rerun.yml).
-crack_wet_gel flag_steady
+flag_steady/precice eddy_current_bar
+crack_wet_gel

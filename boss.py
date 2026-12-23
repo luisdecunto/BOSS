@@ -11,7 +11,7 @@ python boss.py report                     write the tables and figures of the PD
 
 Needs Python 3.10+, PyYAML, NumPy; the report also needs Matplotlib and LaTeX. Tools are started as set in tools.yaml (tools.local.yaml overrides it).
 """
-import json, os, re, shutil, subprocess, sys, time
+import json, os, re, shutil, signal, subprocess, sys, time
 import numpy as np, yaml
 ROOT = os.path.dirname(os.path.abspath(__file__)); B = os.path.join(ROOT, "benchmarks")
 LIMIT = {"exact": .01, "other tool": .01, "published calculation": .05, "experiment": .10}      # one rule for all cases: largest difference that counts as agreement
@@ -79,9 +79,16 @@ def run(case, only=None, keep=False):
         log = open(w+"/run.log", "w")
         def go(step):
             t, cmd = next(iter(step.items())) if isinstance(step, dict) else (tool, step); print(f"[{case}/{tool}] {t}: {cmd}", flush=True)
-            return subprocess.Popen(T[t].split()+["bash", "-c", cmd], cwd=w, env=env, stdout=log, stderr=subprocess.STDOUT)
+            return subprocess.Popen(T[t].split()+["bash", "-c", cmd], cwd=w, env=env, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+        def wait(ps):                                        # if one of several stops with an error, the others may wait for it forever: end them too
+            try:
+                while any(p.poll() is None for p in ps):
+                    if any(p.poll() for p in ps): time.sleep(5); [os.killpg(p.pid, signal.SIGTERM) for p in ps if p.poll() is None]; break
+                    time.sleep(.2)
+            except BaseException: [os.killpg(p.pid, signal.SIGTERM) for p in ps if p.poll() is None]; raise
+            return [p.wait() for p in ps]
         for step in q["steps"]:
-            ps = [go(s) for s in step["together"]] if isinstance(step, dict) and "together" in step else [go(step)]; codes = [p.wait() for p in ps]
+            ps = [go(s) for s in step["together"]] if isinstance(step, dict) and "together" in step else [go(step)]; codes = wait(ps)
             if any(codes) and not q.get("may_fail"): print(f"  stopped with code {codes}, see {w}/run.log"); ok = False; break
         else:
             print(f"  done in {time.time()-start:.0f} s")

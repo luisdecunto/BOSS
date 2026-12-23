@@ -7,7 +7,12 @@ compared_with: exact
 references: []
 runs:
   fenicsx: {steps: [python induction.py check 0.4, python induction.py coil 0.3], results: ["induction_*.json"], cost: "354 unknowns, 1 s, 0.2 GB"}
+  mfem: {steps: [{fenicsx: "for f in 500 5000 50000; do python mesh.py 0.7 $f; done"}, python induction_mf.py 4 500 5000 50000], results: [induction.json], cost: "97 to 2.5k unknowns, 2 s"}
 checks:
   - {quantity: "Heating power, W", tool: fenicsx, value: "r('induction_check_0.4')['power_W']", reference: "r('induction_check_0.4')['power_exact_W']", source: Exact solution with Bessel functions}
+  - {quantity: "Heating power at 500 Hz, W", tool: mfem, value: "r('induction')['rows'][0]['power_W']", reference: "r('induction')['rows'][0]['power_exact_W']", source: Exact solution with Bessel functions}
+  - {quantity: "Heating power at 5000 Hz, W", tool: mfem, value: "r('induction')['rows'][1]['power_W']", reference: "r('induction')['rows'][1]['power_exact_W']", source: Exact solution with Bessel functions}
+  - {quantity: "Heating power at 50000 Hz, W", tool: mfem, value: "r('induction')['rows'][2]['power_W']", reference: "r('induction')['rows'][2]['power_exact_W']", source: Exact solution with Bessel functions}
 notes:
+  - The two tools use different equations. FEniCSx solves for the vector potential in a cut along the bar, MFEM for the magnetic field itself in the round cross-section.
   - Constant, non-magnetic properties. Real steel is magnetic below about 770 C.
