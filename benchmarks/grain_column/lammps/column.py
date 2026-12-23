@@ -14,7 +14,7 @@ boundary f f p
 comm_modify vel yes
 region box block {-W} {W} -2 {top} -.5 .5
 create_box 1 box""")
-L.create_atoms(n, list(range(1, n+1)), [1]*n, np.c_[x, y, 0*x].ravel().tolist()); L.command("neighbor .25 bin"); L.command("neigh_modify delay 0 every 5 check yes")
+L.create_atoms(n, list(range(1, n+1)), [1]*n, np.c_[x, y, 0*x].ravel().tolist()); L.command("neighbor .25 bin"); L.command("thermo_modify lost ignore flush no"); L.command("thermo 5000")          # single grains that roll far away may leave; L.command("neigh_modify delay 0 every 5 check yes")
 for i in range(0, n): L.command(f"set atom {i+1} diameter {d[i]:.10g}")
 PREP = .1                                                    # low friction while the grains rain down, so that the column gets as dense as in the paper (82 % filled)
 do(f"""set group all density/disc 1.0
@@ -26,7 +26,8 @@ fix down all gravity 1.0 vector 0 -1 0
 fix flat all enforce2d
 fix floor all wall/gran {law.format(mu=PREP)} yplane 0 NULL
 fix sides all wall/gran {law.format(mu=PREP)} xplane {-R0} {R0}""")
-def state(): q = L.numpy.extract_atom("x"); i = np.argsort(L.numpy.extract_atom("id")[:n]); return q[:n, 0][i].copy(), q[:n, 1][i].copy(), L.numpy.extract_atom("v")[:n][i].copy()
+def state():                                                # places and speeds, ordered by number; a grain that has left stays at a place far outside
+    k = L.extract_global("nlocal"); i = L.numpy.extract_atom("id")[:k]-1; q, w = L.numpy.extract_atom("x")[:k], L.numpy.extract_atom("v")[:k]; X, Y, V = np.full(n, 1e6)+3*np.arange(n), np.zeros(n), np.zeros((n, 3)); X[i], Y[i], V[i] = q[:, 0], q[:, 1], w; return X, Y, V
 def go(t): L.command(f"run {int(t/dt)}")
 t = 0.; H = n*np.pi/4/.82/(2*R0)
 while True:                                                 # let the column settle between the walls
