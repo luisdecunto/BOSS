@@ -28,9 +28,10 @@ if test.startswith("anna"):     # Anna and McKinley 2001, fluid SM-1 or styrene 
     if test in ("anna_sm2", "anna_sm3"):           # the other two polymer solutions of the paper; modulus from Table I and the Zimm spectrum (8 modes)
         e0, l0, aT = dict(anna_sm2=(46.1, 31.1, 2.55), anna_sm3=(55.5, 155., 2.51))[test]; G_ = (e0-34)/(l0*1.824); law = dict(etas=(e0-l0*G_)*aT, G=G_, lam=l0*aT, al=0.); t_end = 1+25*l0*aT
     if test == "anna_oil": R0, H0, t_end, stop, law = 3.5e-3, 7e-3, 60., .01, dict(etas=32.5, G=0., lam=1., al=0.)
-H0 *= float(os.environ.get("HEIGHT", 1))          # HEIGHT: starting height / diameter
+H0 *= float(os.environ.get("HEIGHT", .5 if test.startswith("anna") else 1))          # HEIGHT: starting height / diameter; the "aspect ratio 1" of the paper is taken as height / radius
 ve = law["G"] > 0; eta0 = car["e0"] if car else law["etas"] + law["G"]*law["lam"]
 TR = .02
+VIDEO, prof = bool(os.environ.get("VIDEO")), []
 LMAX = float(os.environ.get('LMAX', 0))         # largest stretch of the polymer (FENE-P); 0 = no limit
 def plate(t):
     if test.startswith('anna'): return (H0*np.exp(t), H0*np.exp(t)*min(1, t/.02)) if t < 1 else (H0*np.e, 0.)
@@ -111,7 +112,8 @@ while t*T0 < t_end:
     if hn.min() <= 0: status = "surface crossed the axis"; break
     old = X[:, :2].copy(); place(hn, Hn/R0); wm.x.array.reshape(-1, 2)[:] = ((X[:, :2]-old)/step)[dxi]; wn.x.array[:] = w.x.array; h, H, t, nstep = hn, Hn, t+step, nstep+1
     hist.append([t*T0, h.min()*R0, H, f*GAM*R0, fem.assemble_scalar(vol)/vol0-1, grade[h.argmin()]*H, np.interp(.5, grade, h)*R0])
-    if t*T0 >= nextsnap or h.min() < stop: snaps.append((t*T0, X[:, :2].copy(), w.x.array.copy())); nextsnap = t*T0 + .004
+    if nstep == 1 or t*T0 > 1.01*prof[-1][0]+.02 or h.min() < stop: prof.append((t*T0, h*R0, grade*H))
+    if VIDEO and (t*T0 >= nextsnap or h.min() < stop): snaps.append((t*T0, X[:, :2].copy(), w.x.array.copy())); nextsnap = t*T0 + .004
     if nstep % 20 == 0: print(f"t={t*T0:.4f}s hmin={h.min():.4f} dt={step:.1e} H={H*1e3:.2f}mm F={hist[-1][3]*1e3:.3f}mN vol={hist[-1][4]:.1e} it={prob.solver.getIterationNumber()} wall={time.perf_counter()-t0:.0f}", flush=True)
     if nstep % 200 == 0: np.save(f"thread_{tag}.npy", np.array(hist)); np.savez(f"thread_{tag}_now.npz", h=h*R0, z=grade*H)
     if h.min() < stop: status = "reached the stop radius"; break
@@ -119,6 +121,8 @@ while t*T0 < t_end:
 A = np.array(hist); np.save(f"thread_{tag}.npy", A); res = dict(tag=tag, dofs=ndof, steps=nstep, status=status, t_end=A[-1, 0], hmin_mm=A[-1, 1]*1e3, length_mm=A[-1, 2]*1e3, volume_drift=A[-1, 4], wall=time.perf_counter()-t0)
 np.savez_compressed(f"thread_{tag}_profile.npz", h=h*R0, z=grade*H)
 print(res); save("thread_"+tag, res)
+np.savez_compressed(f"shape_{tag}.npz", t=[q[0] for q in prof], r=np.array([q[1] for q in prof], "f4"), z=np.array([q[2] for q in prof], "f4"))
+if not VIDEO: raise SystemExit
 from matplotlib.tri import Triangulation
 from common import triangulation
 Tm = m.geometry.dofmap; vid = Video(f"thread_{tag}.mp4", 20); fig, ax = plt.subplots(1, 2, figsize=(10, 7), constrained_layout=True, gridspec_kw=dict(width_ratios=[1, 1.5])); Hm = A[:, 2].max()*1e3
