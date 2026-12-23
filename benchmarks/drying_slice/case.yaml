@@ -1,0 +1,27 @@
+title: Drying slice and spreading wet spot
+area: Flow and heat
+fields: [flow]
+topics: ["diffusion, drying"]
+about: A round slice, for example of fruit, dries at all sides, while water moves through it by diffusion. In the second part a wet spot spreads in a dry solid that lets water pass better the wetter it is. The spot then has a sharp edge that moves outwards, which is hard for a mesh.
+compared_with: exact
+references: [newman1936, pattle1959]
+runs:
+  fenicsx: {steps: [python drying_fx.py 40], results: [drying.json], cost: "20k unknowns, 480 steps, 1 min"}
+  code_aster: {steps: [{fenicsx: python mesh.py 40}, N=40 run_aster drying_ca.py], results: [drying.json], cost: "16k unknowns, 480 steps, 6 min"}
+checks:
+  - {quantity: "Water left after 1 hour", tool: fenicsx, value: "r('drying')['left_1']", reference: "r('drying')['left_1_exact']", source: "Series, Newman 1936"}
+  - {quantity: "Water left after 8 hours", tool: fenicsx, value: "r('drying')['left_8']", reference: "r('drying')['left_8_exact']", source: "Series, Newman 1936"}
+  - {quantity: "Edge of the spot at the end, along the axis", tool: fenicsx, value: "r('drying')['edge']", reference: "r('drying')['edge_exact']", source: "Pattle 1959"}
+  - {quantity: "Edge of the spot at the end, across the cells", tool: fenicsx, value: "r('drying')['edge45']", reference: "r('drying')['edge_exact']", source: "Pattle 1959"}
+  - {quantity: "Water in the middle of the spot at the end", tool: fenicsx, value: "r('drying')['middle']", reference: "r('drying')['middle_exact']", source: "Pattle 1959"}
+  - {quantity: "Water left after 1 hour", tool: code_aster, value: "r('drying')['left_1']", reference: "r('drying')['left_1_exact']", source: "Series, Newman 1936"}
+  - {quantity: "Water left after 8 hours", tool: code_aster, value: "r('drying')['left_8']", reference: "r('drying')['left_8_exact']", source: "Series, Newman 1936"}
+  - {quantity: "Edge of the spot at the end, along the axis", tool: code_aster, value: "r('drying')['edge']", reference: "r('drying')['edge_exact']", source: "Pattle 1959"}
+  - {quantity: "Edge of the spot at the end, across the cells", tool: code_aster, value: "r('drying')['edge45']", reference: "r('drying')['edge_exact']", source: "Pattle 1959"}
+  - {quantity: "Water in the middle of the spot at the end", tool: code_aster, value: "r('drying')['middle']", reference: "r('drying')['middle_exact']", source: "Pattle 1959"}
+notes:
+  - The size of the slice (radius 20 mm, 10 mm thick), the diffusion (1e-9 m2/s) and the drying at the surface are chosen, not measured. The slice does not shrink and has the same temperature everywhere, which real food does not.
+  - code_aster has no separate equation here. It solves the heat equation, which has the same form, with water content in place of temperature.
+failures:
+  - {tool: fenicsx, what: "Putting the stored water into the nodes (lumping), which is often advised for sharp edges, made this case worse. The edge at the end was 0.3 % off instead of 0.01 %. With steps of the midpoint kind the value in the middle was 9 % too high, probably because the nodes on the axis then store nothing."}
+  - {tool: code_aster, what: "The same choice (AXIS_DIAG) stopped, because the matrix could not be solved. Probable reason, not checked further: in the dry part these nodes store nothing and let almost nothing pass."}

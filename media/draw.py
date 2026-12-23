@@ -447,6 +447,26 @@ def crack_porous():
     film.add(fig, 12); film.close()
 
 
+def drying_slice():
+    sys.path.insert(0, R+"/benchmarks/drying_slice"); import drying as ex
+    from matplotlib.tri import Triangulation as Tr, LinearTriInterpolator as LI
+    w = f"{W}drying_slice/"; f, g = (J(f"{w}{t}/drying.json") for t in ("fenicsx", "code_aster")); F = np.load(w+"fenicsx/fields_drying.npz"); q, v = np.linspace(-20, 20, 401), np.linspace(-5, 5, 101); s = np.linspace(-2.4, 2.4, 301); tri = {k: Tr(*F[k+"_x"].T) for k in ("slice", "spot")}; film = Film("drying_slice", "drying", fps=12); fig = plt.figure(figsize=(12, 6)); WET = LSC.from_list("wet", ["#F6E7D3", "#9CC7CC", "#0B6E7F", "#0A3A47"])
+    def pic(k, i, x, y): X, Y = np.meshgrid(x, y); return LI(tri[k], F[k][i])(np.clip(np.abs(X), 1e-6, x[-1]-1e-6), np.clip(np.abs(Y), 1e-6, y[-1]-1e-6)).filled(0)
+    A = [i for i, t in enumerate(F["slice_t"]) if t > .02]; B = np.linspace(0, len(F["spot_t"])-1, len(A)).astype(int); T, S = np.array(f["slice"]["t"]), np.array(f["spot"]["t"]); u = np.geomspace(.02, 24, 60); L_ = np.array([ex.left(a) for a in u]); C_ = np.array([ex.water(0, 0, a) for a in u]); half = A[int(.62*len(A))]
+    for i, j in zip(A, B):
+        t, z = F["slice_t"][i], F["spot_t"][j]; fig.clear()
+        a = fig.add_axes([.06, .57, .5, .3]); im = a.imshow(pic("slice", i, q, v), origin="lower", extent=(-20, 20, -5, 5), cmap=WET, vmin=0, vmax=1, interpolation="bilinear"); a.set_title(f"Slice, cut through the middle      after {t:.1f} h" if t >= 1 else f"Slice, cut through the middle      after {60*t:.0f} min"); a.set_ylabel("mm"); fig.colorbar(im, ax=a, label="Water", pad=.015, shrink=.85)
+        a = fig.add_axes([.64, .57, .33, .34]); m = T <= t*1.001; a.plot(u, L_, color=ACC, lw=7, alpha=.4, label="Exact"); a.plot(u, C_, color=ACC, lw=7, alpha=.4); a.semilogx(T[m][1:], np.array(f["slice"]["left"])[m][1:], color=MAIN, lw=2.2, label="FEniCSx"); a.plot(T[m][1:], np.array(f["slice"]["centre"])[m][1:], color=MAIN, lw=2.2)
+        for k in ("left", "centre"): a.plot(np.array(g["slice"]["t"])[m][1::12], np.array(g["slice"][k])[m][1::12], "x", color=INK, ms=6, mew=1.5, label="code_aster" if k == "left" else None)
+        a.text(1.7, .93, "in the middle", color=MUTED, fontsize=9.5); a.text(.35, .62, "in the whole slice", color=MUTED, fontsize=9.5, ha="right"); a.set_xlim(.02, 24); a.set_ylim(0, 1.07); a.set_xticks([.1, 1, 10], ["0.1", "1", "10"]); a.set_xlabel("Hours"); a.set_title("Water left in the slice"); a.legend(fontsize=9, loc="lower left")
+        a = fig.add_axes([.08, .06, .36, .4]); p = pic("spot", j, s, s); im = a.imshow(p, origin="lower", extent=(-2.4, 2.4, -2.4, 2.4), cmap=WET, vmin=0, vmax=p.max(), interpolation="bilinear"); h = np.linspace(0, 2*np.pi, 200); e = float(ex.edge(z)); a.plot(e*np.cos(h), e*np.sin(h), "--", color=ACC, lw=2); a.set_xticks([]); a.set_yticks([]); a.set_title(f"Wet spot      time {z:.1f}"); a.text(2.55, 1.6, "exact edge", color=ACC, fontsize=10); a.text(2.55, -2.2, "Colours are scaled\nto the wettest place", color=MUTED, fontsize=9)
+        a = fig.add_axes([.64, .1, .33, .32]); r = np.linspace(0, 2.4, 300); k = np.where(F["spot_x"][:, 1] < 1e-9)[0]; k = k[np.argsort(F["spot_x"][k, 0])]
+        for l, c in ((0, MUTED), (j, MAIN)): zz = F["spot_t"][l]; a.plot(r, ex.spot(r, zz), color=ACC, lw=7, alpha=.4, label="Exact" if l == j else None); a.plot(F["spot_x"][k, 0], F["spot"][l][k], color=c, lw=2, label="FEniCSx, now" if c == MAIN else "FEniCSx, start")
+        a.set_xlim(0, 2.4); a.set_ylim(-.003, .105); a.set_xlabel("Distance from the middle"); a.set_title("Water in the spot"); a.legend(fontsize=9); film.add(fig)
+        if i == half: fig.savefig(film.f+".png", dpi=150)
+    film.add(fig, 12); film.close()
+
+
 def bubble_two_tools():                                     # the same bubble in two tools, half each
     from matplotlib.tri import LinearTriInterpolator as LI, Triangulation as Tr
     n = 24; n1, nz = int(1.25*n), 9*n; D = .02609; T0 = np.sqrt(D/9.81); w = f"{W}bubble_bhaga1981/"; m = {q["case"]: float(q["Re"]) for q in table("bubble_bhaga1981/data/bubble.csv")}; fig, ax = plt.subplots(1, 3, figsize=(10.6, 6.6), constrained_layout=True, gridspec_kw=dict(width_ratios=[1, 1, 1.5])); film = Film("bubble_bhaga1981", "two_tools", fps=20); O = {c: list(foam(f"{w}openfoam/tank_{c}_24")) for c in "bd"}; F = {c: np.load(f"{w}fenicsx/fx_{c}_22.npz") for c in "bd"}; g, h = np.meshgrid(np.linspace(1e-4, 1.24, 160), np.linspace(.02, 7.9, 1000)); G = {c: [LI(Tr(*F[c]["x"].T), q)(g, h).filled(1) for q in F[c]["c"]] for c in "bd"}; U_ = dict(b=m["b"]*(266*(1/116)**3)**.25, d=m["d"]*(5.51*(1/116)**3)**.25); R_ = {c: (J(f"{w}openfoam/tank_{c}_24.json"), J(f"{w}fenicsx/fx_{c}_22.json")) for c in "bd"}
@@ -485,7 +505,7 @@ def own(case, tool, src, name):                             # videos that the sc
     return go
 
 
-ALL = {f.__name__: f for f in (dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
+ALL = {f.__name__: f for f in (drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
 ALL.update(cylinder_vortices=own("cylinder_vortices", "fenicsx", "cylinder_cylinder", "vortices"), flag_flapping=own("flag_flapping", "fenicsx", "flag_fsi2_neo", "flag"), bubble_hysing2009=own("bubble_hysing2009", "fenicsx", "bubble_bubble", "bubble"), convection_cavity=own("convection_cavity", "fenicsx", "cavity_cavity", "convection"))
 if __name__ == "__main__":
     bad = False

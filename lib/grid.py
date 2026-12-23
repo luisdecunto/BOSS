@@ -4,7 +4,7 @@ import numpy as np
 
 
 def write(path, f, nx, ny, kind, gx=None, gy=None, extra=()):
-    """f(s, t) -> x, y, z for s, t in [0, 1]. kind: tri3 or quad8. extra: (name, side, first cell, last cell) sub-edges."""
+    """f(s, t) -> x, y, z for s, t in [0, 1]. kind: tri3, quad4 or quad8. extra: (name, side, first cell, last cell) sub-edges."""
     q = 2 if kind == "quad8" else 1; gx = np.linspace(0, 1, nx+1) if gx is None else gx; gy = np.linspace(0, 1, ny+1) if gy is None else gy
     fine = lambda g: g if q == 1 else np.sort(np.r_[g, .5*(g[1:]+g[:-1])]); S, Tt = fine(gx), fine(gy); ids, xyz = {}, []
     for i, s in enumerate(S):
@@ -16,7 +16,9 @@ def write(path, f, nx, ny, kind, gx=None, gy=None, extra=()):
         for b in range(ny):
             i, j = q*a, q*b
             if q == 1:
-                c = [n(i, j), n(i+1, j), n(i+1, j+1), n(i, j+1)]; el += [(2, 1, [c[0], c[1], c[2]]), (2, 1, [c[0], c[2], c[3]])] if (a+b) % 2 else [(2, 1, [c[0], c[1], c[3]]), (2, 1, [c[1], c[2], c[3]])]
+                c = [n(i, j), n(i+1, j), n(i+1, j+1), n(i, j+1)]
+                if kind == "quad4": el.append((3, 1, c)); continue
+                el += [(2, 1, [c[0], c[1], c[2]]), (2, 1, [c[0], c[2], c[3]])] if (a+b) % 2 else [(2, 1, [c[0], c[1], c[3]]), (2, 1, [c[1], c[2], c[3]])]
             else: el.append((16, 1, [n(i, j), n(i+2, j), n(i+2, j+2), n(i, j+2), n(i+1, j), n(i+2, j+1), n(i+1, j+2), n(i, j+1)]))
     I, J = q*nx, q*ny; line = lambda p: (8 if q == 2 else 1, p)
     def edge(side, k): m = q*k; at = dict(W=lambda z: n(0, z), E=lambda z: n(I, z), S=lambda z: n(z, 0), N=lambda z: n(z, J))[side]; return [at(m), at(m+q)]+([at(m+1)] if q == 2 else [])
