@@ -7,5 +7,7 @@ openfoam: micromamba run -n boss-openfoam
 aphros: micromamba run -n boss-fenicsx bash ../../../envs/aphros_run.sh      # built from source, see envs/aphros.sh
 laghos: micromamba run -n boss-laghos bash ../../../envs/laghos_run.sh      # built from source, see envs/laghos.sh
 mfem: micromamba run -n boss-mfem
+lammps: micromamba run -n boss-lammps
+chrono: micromamba run -n boss-chrono
 coupling_fenicsx: micromamba run -n boss-coupling-fenicsx     # preCICE 3.1 with FEniCSx 0.9
 coupling_getfem: micromamba run -n boss-coupling-getfem       # preCICE 3.1 with GetFEM 5.4; GetFEM 5.6 cannot share an environment with preCICE

@@ -1,0 +1,7 @@
+name: boss-lammps
+channels: [conda-forge]
+dependencies:
+  - python=3.12
+  - lammps=2024.08.29=*nompi*
+  - numpy
+  - scipy

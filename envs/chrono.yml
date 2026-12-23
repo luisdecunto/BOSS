@@ -1,0 +1,7 @@
+name: boss-chrono
+channels: [conda-forge]
+dependencies:
+  - python=3.12
+  - pychrono=9.0.1
+  - numpy
+  - scipy
