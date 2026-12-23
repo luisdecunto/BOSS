@@ -90,11 +90,10 @@ paste_pipe/fenicsx: {grid: 8 instead of 12 rings of cells, swap: {paste_fx.py 12
 paste_pipe/openfoam: {grid: half the cells, swap: {make_all.sh 64: make_all.sh 45}}
 thread_anna2001/getfem: {grid: half the cells, swap: {oil_gf.py 60 3: oil_gf.py 40 2}}
 crack_injected/fenicsx: {grid: '24 instead of 32 cells', swap: {'solid_fx.py 32': 'solid_fx.py 24'}}
-duct_flow/fenicsx: {grid: '4 instead of 5 cells across', swap: {'duct_fx.py 5': 'duct_fx.py 4'}}
 duct_flow/openfoam: {grid: 'half the cells', stored: true, swap: {'duct_delivered': 'duct_delivered_10', 'duct_repaired': 'duct_repaired_10', 'duct_ico': 'none'}}
 soft_contact_friction/getfem: {grid: 'cells 1.5 times larger', swap: {'mesh.py .06': 'mesh.py .09'}}
 soft_contact_friction/code_aster: {grid: 'cells 1.5 times larger', swap: {'mesh.py .06': 'mesh.py .09'}}
-impact_wilkins1973/code_aster: {grid: '4 instead of 5 cells across', swap: {'python impact_mesh.py': 'sed -i ''s/(5, 8)/(3, 5)/'' impact_mesh.py && grep -q ''(3, 5)'' impact_mesh.py && python impact_mesh.py', 'bash all.sh': 'sed -i ''s/N=5/N=3/'' all.sh && bash all.sh'}}
+impact_wilkins1973/code_aster: {grid: '3 instead of 5 cells across', swap: {'python impact_mesh.py': 'sed -i ''s/(5, 8)/(3, 5)/'' impact_mesh.py && grep -q ''(3, 5)'' impact_mesh.py && python impact_mesh.py', 'bash all.sh': 'sed -i ''s/N=5/N=3/'' all.sh && bash all.sh'}}
 flag_flapping/fenicsx: {grid: 'cells 1.4 times larger', swap: {'fsi2 .005 .005': 'fsi2 .007 .005'}}
 flag_flapping/getfem: {grid: 'cells 1.4 times larger', swap: {'flag.py .005 .005': 'flag.py .007 .005'}}
 melting_wax/fenicsx: {grid: '1.4 times larger cells and steps', swap: {'exact 320 .125': 'exact 230 0.18', 'flow 56 1': 'flow 40 1.4', 'flow 112 .5': 'flow 80 0.7', 'exact_320_0.125_': 'exact_230_0.18_', '[''56_1_': '[''40_1.4_', '[''112_0.5_': '[''80_0.7_'}}
