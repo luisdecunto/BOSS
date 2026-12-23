@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>BOSS benchmarks</title>
-<meta name="claude:search" content="Interactive story and explorer for a set of physics benchmarks run in free simulation tools such as FEniCSx, OpenFOAM and GetFEM. The story asks how to trust a free simulation tool: guess which of two results is wrong, compare with an experiment and with a second program, count the misses, learn their reasons, then pick a topic and see what each tool has proved. Every benchmark has its own slide with moving fields, 3D bodies and charts. White, petrol and orange.">
+<meta name="claude:search" content="Interactive story and explorer for a set of physics benchmarks run in free simulation tools such as FEniCSx, OpenFOAM and GetFEM. The story asks how to trust a free simulation tool: what a simulation is, a guess which of two results is wrong, the seven tools with links to their websites, then one of four cases from the question to the verdict, all results with their misses, and a finder that shows what each tool has proved per topic. Every benchmark has its own slide with moving fields, 3D bodies and charts. White, petrol and orange.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Outfit:wght@300;400&display=swap">
@@ -12,24 +12,45 @@
 <section class="s side" id="start"><div class="t">
 <img id="logo" src="boss-logo.svg" alt="BOSS" width="308" height="104">
 <h1>How far can free simulation tools go?</h1>
-<p>There are free programs for flow, solids, heat and magnets. What is hard to find is proof of what they can do. BOSS collects that proof in the open: <span data-n="cases"></span> physics problems with known answers, solved with <span data-n="tools"></span> free tools.</p>
+<p>BOSS tests them in the open, on <span data-n="cases"></span> physics problems with known answers. Good and bad results are shown alike.</p>
 <p class="sm">Benchmarks for Open Source Simulation. Every picture on this wall is a computed result.</p>
 <div class="row"><button class="go" id="begin">Start the story</button><a class="go line" href="#explore">See all benchmarks</a></div>
 <p class="sm">Draft, <span data-n="date"></span>. Not peer reviewed.</p></div></section>
+
+<section class="s side" id="problem"><div class="t">
+<h2>First, what is a simulation?</h2>
+<p>Trying things for real can be slow, costly or dangerous. So a program cuts the problem into small cells and calculates the physics in each of them. Move the slider: the smaller the cells, the more you see, and the longer the computer works.</p>
+<div class="play one"><input type="range" id="cells" min="6" max="180" value="14" aria-label="Number of cells across the picture"><output id="cellsn"></output></div>
+<p><b>Why free tools?</b> Commercial programs for this are expensive, and nobody outside can look into them. Free and open ones exist for nearly every kind of physics.</p>
+<p><b>What is the problem?</b> A program draws a fine picture even when the result is wrong. And it is hard to find out what each tool can really do.</p>
+<div class="row"><a class="go" href="#guess">Could you tell?</a></div>
+<p class="sm">The picture is one finished result, averaged over larger cells to show the idea.</p></div>
+<div id="cellpic"><canvas aria-hidden="true"></canvas></div></section>
 
 <section class="s side" id="guess"><div class="t">
 <h2>One of these two is wrong. Which one?</h2>
 <p id="gtext">Liquid flows slowly through a square pipe. Both pictures show its speed in the cross-section, computed with OpenFOAM. Both runs finished without a warning. Tap the one you do not trust.</p>
 <div class="chart" id="gchart" hidden></div>
-<div class="row" id="gmore" hidden><button class="go" type="button" id="gnext">So how do we know?</button><a class="go line" href="#duct-flow">The full case</a></div></div>
+<div class="row" id="gmore" hidden><button class="go" type="button" id="gnext">Meet the tools</button></div></div>
 <div id="pair"></div></section>
 
-<section class="s top" id="dam-break"><div class="head"><h2>The first judge is an experiment</h2><div>
-<p id="damtext"></p><div class="tabs" id="damwhich"></div></div></div>
-<div class="foot"><div class="play" id="damplay"></div><p class="sm">Orange marks: where the front was measured, Martin and Moyce (1952). They fill when the measured front has passed. Where nobody has measured, an exact formula or a careful published calculation is the judge.</p></div></section>
+<section class="s" id="tools"><div class="head"><h2>Meet the <span data-n="tools"></span> tools</h2><div>
+<p>All of them are free and open: everybody can read, check and change them. They come from universities, laboratories and companies, and each has its own strengths. The names lead to their websites.</p></div></div>
+<div id="cards"></div></section>
 
-<section class="s top" id="vortices"><div class="head"><h2>The second judge is another program</h2><div>
-<p>FEniCSx works with triangles, OpenFOAM with four-sided cells. If two programs this different agree, a mistake in one of them is unlikely. Drag the line and look for the seam.</p></div></div>
+<section class="s" id="pick"><div class="head"><h2>Now pick a question</h2><div>
+<p>We gave the tools <span data-n="cases"></span> problems with known answers. Follow one of these four from the question to the verdict. All were treated the same way.</p></div></div>
+<div id="four"></div></section>
+
+<section class="s" id="question"><div class="head"><h2 id="qhead"></h2><div><p id="qtext"></p></div></div>
+<div id="qbody"></div></section>
+
+<section class="s top" id="dam-break"><div class="head"><h2>Does the water arrive on time?</h2><div>
+<p id="damtext"></p><div class="tabs" id="damwhich"></div><div class="row story"><a class="go" href="#verdict">To the verdict</a></div></div></div>
+<div class="foot"><div class="play" id="damplay"></div><p class="sm">Orange marks: where the front was measured, Martin and Moyce (1952). They fill when the measured front has passed.</p></div></section>
+
+<section class="s top" id="vortices"><div class="head"><h2>Two tools, one flow. Can you find the seam?</h2><div>
+<p>FEniCSx works with triangles, OpenFOAM with four-sided cells. Drag the line to compare them.</p><div class="row story"><a class="go" href="#verdict">To the verdict</a></div></div></div>
 <div class="foot"><div id="vnums" class="cmp"></div><p class="sm">Colour: rotation of the liquid. The two runs are shown at the same moments of one cycle. Published range: Schäfer and Turek (1996).</p></div>
 <div id="seam" role="slider" tabindex="0" aria-label="Line between FEniCSx and OpenFOAM" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i>FEniCSx</i><b></b><i>OpenFOAM</i></div></section>
 
@@ -47,6 +68,7 @@
 <div class="chart" id="bchart"></div>
 <div class="play" id="bplay"></div>
 <div class="row"><div class="tabs" id="bwhat"></div><div class="tabs" id="blaw"></div></div>
+<div class="row story"><a class="go" href="#verdict">To the verdict</a></div>
 <p class="sm">Colour: stretch around the axis. The sheet is drawn thicker than it is. Drag to turn.</p></div></section>
 
 <section class="s side" id="crack"><div class="t">
@@ -56,6 +78,7 @@
 <dl id="ctext"></dl>
 <div class="play" id="cplay"></div>
 <div class="row"><div class="tabs" id="ctool"></div></div>
+<div class="row story"><a class="go" href="#verdict">To the verdict</a></div>
 <p class="sm">Upper half of the plate, 100 mm wide. Dark: moving fast. Orange: broken. Dotted: the measured direction, about 70 degrees. Experiments: Kalthoff (2000).</p></div></section>
 
 <section class="s side" id="bubbles"><div class="t">
@@ -66,18 +89,18 @@
 <div class="play" id="rplay"></div>
 <p class="sm">2D. The foam has not been compared with a photo or a measurement yet.</p></div></section>
 
-<section class="s dark" id="misses"><div class="head"><h2>Then we count, and the misses stay in</h2><div>
-<p><span data-n="outside"></span> of <span data-n="checks"></span> numbers miss their target. Each dot is one number. The further right, the larger the difference from the reference. The limit is the same for all benchmarks of a kind, and dots beyond it are orange.</p></div></div>
+<section class="s" id="verdict"><div class="head"><h2 id="vhead"></h2><div><p id="vtext"></p>
+<div class="row"><a class="go" href="#misses"><span>How did all <span data-n="cases"></span> do?</span></a><a class="go line" href="#pick">Try another question</a></div></div></div>
+<div id="vrows"></div></section>
+
+<section class="s dark" id="misses"><div class="head"><h2>All results, and the misses stay in</h2><div>
+<p><span data-n="outside"></span> of <span data-n="checks"></span> numbers miss their target. Each dot is one number. The further right, the larger the difference from the reference. The limit is the same for all benchmarks of a kind, and dots beyond it are orange. Your case has a white ring.</p></div></div>
 <div class="row"><div class="tabs" id="mtool"></div></div>
 <div class="chart" id="swarm"></div>
 <div class="info" id="minfo"></div></section>
 
-<section class="s top" id="reasons"><div class="head"><h2>Every miss has a reason. Finding it is the point.</h2><div>
-<p>A miss shows where a tool, a model or our own work ends. That is worth more to the next person than another perfect result.</p></div></div>
-<div id="why"></div></section>
-
-<section class="s" id="choose"><div class="head"><h2>So, what do you want to simulate?</h2><div>
-<p>This is the goal: an open toolbox where you see what each tool has proved before you pick it. Later an AI agent could make that choice for you. That part does not exist yet.</p></div></div>
+<section class="s" id="choose"><div class="head"><h2>The goal: know before you choose</h2><div>
+<p>What do you want to simulate? Pick a topic and see what each tool has proved so far. In the end this should be an open toolbox, where you, or an AI agent, find the tool that fits the problem. The part that chooses for you does not exist yet.</p></div></div>
 <div class="tabs" id="topics"></div><div id="proof"></div></section>
 
 <section class="s" id="explore"><div class="head"><h2>All <span data-n="cases"></span> benchmarks</h2>
