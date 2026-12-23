@@ -4,13 +4,21 @@ fields: [flow]
 topics: [laminar flow, viscoelastic]
 about: Slow flow of an elastic liquid (Oldroyd-B) past a cylinder in a channel. The Weissenberg number Wi says how elastic the liquid is.
 compared_with: published calculation
-references: [fan1999]
+references: [fan1999, balci2011]
 runs:
   fenicsx: {steps: [python viscoelastic.py log .03 0 1.0 300], results: [viscoelastic_log_h0.03_a0.0.json], cost: "27k unknowns, 24 s, 0.4 GB"}
+  getfem: {steps: [python visco_gf.py .02 .7], results: [visco.json], cost: "42k unknowns, 2 min"}
 checks:
   - {quantity: "Drag, Wi 0.1", tool: fenicsx, value: "[q['K'] for q in r('viscoelastic_log_h0.03_a0.0')['rows'] if abs(q['Wi']-0.1) < 1e-6][0]", reference: 130.36, source: "Fan, as reprinted in arXiv 2403.05904, Table 2"}
   - {quantity: "Drag, Wi 0.3", tool: fenicsx, value: "[q['K'] for q in r('viscoelastic_log_h0.03_a0.0')['rows'] if abs(q['Wi']-0.3) < 1e-6][0]", reference: 123.19, source: "Fan, as reprinted in arXiv 2403.05904, Table 2"}
   - {quantity: "Drag, Wi 0.5", tool: fenicsx, value: "[q['K'] for q in r('viscoelastic_log_h0.03_a0.0')['rows'] if abs(q['Wi']-0.5) < 1e-6][0]", reference: 118.83, source: "Fan, as reprinted in arXiv 2403.05904, Table 2"}
   - {quantity: "Drag, Wi 0.7", tool: fenicsx, value: "[q['K'] for q in r('viscoelastic_log_h0.03_a0.0')['rows'] if abs(q['Wi']-0.7) < 1e-6][0]", reference: 117.32, source: "Fan, as reprinted in arXiv 2403.05904, Table 2"}
+  - {quantity: "Drag, Wi 0.1", tool: getfem, value: "[q['K'] for q in r('visco')['rows'] if abs(q['Wi']-0.1) < 1e-6][0]", reference: 130.36, source: "Fan, as reprinted in arXiv 2403.05904, Table 2"}
+  - {quantity: "Drag, Wi 0.3", tool: getfem, value: "[q['K'] for q in r('visco')['rows'] if abs(q['Wi']-0.3) < 1e-6][0]", reference: 123.19, source: "Fan, as reprinted in arXiv 2403.05904, Table 2"}
+  - {quantity: "Drag, Wi 0.5", tool: getfem, value: "[q['K'] for q in r('visco')['rows'] if abs(q['Wi']-0.5) < 1e-6][0]", reference: 118.83, source: "Fan, as reprinted in arXiv 2403.05904, Table 2"}
+  - {quantity: "Drag, Wi 0.7", tool: getfem, value: "[q['K'] for q in r('visco')['rows'] if abs(q['Wi']-0.7) < 1e-6][0]", reference: 117.32, source: "Fan, as reprinted in arXiv 2403.05904, Table 2"}
+notes:
+  - The two tools describe the elastic part differently, FEniCSx with the logarithm of the stretch of the polymer, GetFEM with its square root (Balci et al. 2011). Both keep the stretch positive, which the standard form does not.
 failures:
   - {tool: fenicsx, what: "Standard stress form: from Wi 0.6 to 0.7 it converges to impossible stresses, without a warning. The logarithmic form used here does not."}
+  - {tool: getfem, what: "A first version settled on a wrong drag, 26 % too high at Wi 0.7, and finer meshes confirmed it. GetFEM reads a matrix written as [[a, b], [c, d]] column by column, so the velocity gradient was transposed. A finer mesh does not reveal a wrong equation, a reference value does."}

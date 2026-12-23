@@ -11,10 +11,11 @@ Tested on Linux only (x86-64). `boss.py report` was not part of this test.
 - `cylinder_vortices`: second tool OpenFOAM done. Lift 3.4 % low with 22k cells, 1.7 % with 49k cells and half the time step.
 - `melting_wax`: OpenFOAM as second tool; fine grid running, results missing until then.
 - `blast_sedov`: second tool OpenFOAM done. Shock 0.4 % too far out, peak 12.5 % too low.
+- `viscoelastic_cylinder`: second tool GetFEM done, within 0.02 %.
 - `sloshing_tank`: second tool MFEM done, within 0.1 %.
 - `eddy_current_bar`: second tool MFEM, within 0.001 %.
 - `crack_wet_gel`: new and complete, growing crack within 0.8 % of Noselli et al. 2016, standing crack within 0.15 % of the exact value, both tools nearly identical. GitHub gives the same. Open: which case Hui et al. 2013 solve (their factor differs from ours; paper not accessible).
-- `flag_steady`: now also coupled with preCICE (FEniCSx liquid, GetFEM beam), within 1.1 % of the published values. On GitHub the first version failed without an error (GetFEM accuracy, see its case file); fixed, new check running.
+- `flag_steady`: now also coupled with preCICE (FEniCSx liquid, GetFEM beam), within 1.1 % of the published values. On GitHub the first version failed without an error (GetFEM accuracy, see its case file); fixed, now the same there.
 - `reaction_front`: new and complete. Exact limits within 0.2 %, FEniCSx and MFEM the same to 0.001 %. Against the flow within 6 % of the measurements in the two wider tubes, 15 % in the thinnest; with the flow the measured fronts are only half as fast relative to the liquid, not explained. GitHub: 19 of 19 numbers the same, together with `radiation_fin`.
 - `radiation_fin`: new and complete, both tools within 0.06 %.
 - `drying_slice` and `magnet_wire` on GitHub: 22 of 22 numbers are the stored ones.
