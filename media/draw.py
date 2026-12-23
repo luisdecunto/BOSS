@@ -468,8 +468,8 @@ def drying_slice():
 
 
 def cylinder_two_tools():                                   # both tools at the same moment of the lift cycle
-    w = f"{W}cylinder_vortices/"; G = "grid96" if os.path.exists(w+"openfoam/grid96.json") else "grid48"; q = J(f"{w}openfoam/{G}.json"); h = np.load(w+"fenicsx/cylinder_fine.npy"); n = int(G[4:]); m, k = round(.8*n), 3*n; T = sorted((float(a), a) for a in os.listdir(f"{w}openfoam/{G}") if re.fullmatch(r"[\d.]+", a) and float(a) > 5.4)
-    H, r, c = .41, .05, .2; g = (1-.125**(1/(m-1)*(np.arange(m+1))))/(1-.125**(m/(m-1))); s = np.linspace(0, 1, n+1); C = [(0, 0), (H, 0), (H, H), (0, H)]; blocks = []
+    w = f"{W}cylinder_vortices/"; G = "grid72" if os.path.exists(w+"openfoam/grid72.json") else "grid48"; q = J(f"{w}openfoam/{G}.json"); h = np.load(w+"fenicsx/cylinder_fine.npy"); n = int(G[4:]); m, k = round(1.6*n), 3*n; T = sorted((float(a), a) for a in os.listdir(f"{w}openfoam/{G}") if re.fullmatch(r"[\d.]+", a) and float(a) > 5.4)
+    H, r, c = .41, .05, .2; g = (1-(1/20)**(1/(m-1)*(np.arange(m+1))))/(1-(1/20)**(m/(m-1))); s = np.linspace(0, 1, n+1); C = [(0, 0), (H, 0), (H, H), (0, H)]; blocks = []
     for i in range(4): a, b = np.array(C[i]), np.array(C[(i+1) % 4]); A = a+(b-a)*s[:, None]; th = -3*np.pi/4+i*np.pi/2+s*np.pi/2; I = c+r*np.c_[np.cos(th), np.sin(th)]; blocks.append(A[None]+(I-A)[None]*g[:, None, None])
     v = 2**(1/(k-1)*np.arange(k+1)); x = H+(2.2-H)*(v-1)/(v[-1]-1); blocks.append(np.stack(np.meshgrid(x, H*s), -1)); vort = lambda t: np.array(re.findall(r"\(\S+ \S+ (\S+)\)", re.search(r"internalField.*?\n\(\n(.*?)\n\)\s*;", open(f"{w}openfoam/{G}/{t}/vorticity").read(), re.S)[1]), float)
     up = lambda t, l: t[1:][(l[:-1] < 0) & (l[1:] >= 0)]; t, l, dr = (np.array(q[z]) for z in ("t", "cl", "cd")); t0, t1 = up(t, l)[0], up(h[h[:, 0] > 5.4, 0], h[h[:, 0] > 5.4, 2])[0]; fig, ax = plt.subplots(3, 1, figsize=(10, 7), constrained_layout=True, gridspec_kw=dict(height_ratios=[1.6, 1, 1])); film = Film("cylinder_vortices", "two_tools", fps=12); V = {}
@@ -482,6 +482,17 @@ def cylinder_two_tools():                                   # both tools at the 
         ax[1].legend(fontsize=9, ncol=3, loc="upper right"); ax[1].set_xticklabels([]); ax[2].set_xlabel("Time [s]"); film.add(fig)
         if j == len(T)//2: fig.savefig(film.f+".png", dpi=150)
     film.close()
+
+
+def magnet_wire():
+    sys.path.insert(0, R+"/benchmarks/magnet_wire"); import magnet as ex
+    w = f"{W}magnet_wire/"; F = np.load(w+"fenicsx/fields_magnet.npz"); f, g = (J(f"{w}{t}/magnet.json")["rows"] for t in ("fenicsx", "mfem")); X, Y = np.meshgrid(np.linspace(0, 7, 281), np.linspace(-4, 7, 441)); L_ = np.arange(-40, 41)*.02; fig = plt.figure(figsize=(12, 5.4));
+    def panel(x0, a, b, d, mu, t):
+        q = fig.add_axes([x0, .08, .29, .78]); im = q.pcolormesh(np.r_[-X[0, :0:-1], X[0]], Y[:, 0], np.c_[b[:, :0:-1], b], cmap=FLOW, vmin=0, vmax=.3, shading="gouraud"); q.contour(np.r_[-X[0, :0:-1], X[0]], Y[:, 0], np.c_[a[:, :0:-1], a], levels=np.sort(a[120, 0]+L_), colors=INK, linewidths=.7, linestyles="solid"); q.fill_between([-7, 7], -4, 0, color="#8A9BA1", alpha=.45, lw=0); q.add_patch(plt.Circle((0, d), 1, fc=ACC, ec=INK)); q.annotate("", (0, d-1-1.6*min(1, ex.force(d, mu)*16)), (0, d-1+.35), arrowprops=dict(arrowstyle="-|>", color="#B8370D", lw=3)); q.set_xlim(-6, 6); q.set_ylim(-4, 7); q.set_aspect("equal"); q.set_xticks([]); q.set_yticks([]); q.set_title(t, fontsize=11.5); q.text(-5.7, -3.6, "iron", fontsize=11); return im
+    for mu, t in ((3., "Weak iron (permeability 3)"), (1000., "Strong iron (permeability 1000)")): panel(.03 if mu < 9 else .34, F[f"a{mu:g}"], F[f"b{mu:g}"], 2., mu, t)
+    a = fig.add_axes([.71, .13, .27, .72]); d = np.linspace(1.05, 5, 100)
+    for mu, c in ((3., MAIN), (1000., "#7B5EA7")): a.plot(d, ex.force(d, mu), color=c, lw=7, alpha=.3, label=f"Exact, permeability {mu:g}")
+    a.plot([r["d"] for r in f], [r["wire"] for r in f], "o", mfc="none", mec=INK, ms=10, mew=1.6, label="FEniCSx"); a.plot([r["d"] for r in g], [r["wire"] for r in g], "x", color=ACC, ms=7, mew=2, label="MFEM"); a.set_ylim(0, .08); a.set_xlim(1, 5); a.set_xlabel("Distance to the iron / wire radius"); a.set_title("Pull on the wire (scaled)", fontsize=11.5); a.legend(fontsize=9.5); fig.text(.03, .94, "A wire with a current is pulled towards iron; lines: magnetic field", fontsize=13); picture("magnet_wire", "pull", fig)
 
 
 def bubble_two_tools():                                     # the same bubble in two tools, half each
@@ -522,7 +533,7 @@ def own(case, tool, src, name):                             # videos that the sc
     return go
 
 
-ALL = {f.__name__: f for f in (drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
+ALL = {f.__name__: f for f in (magnet_wire, drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
 ALL.update(cylinder_vortices=lambda: (own("cylinder_vortices", "fenicsx", "cylinder_cylinder", "vortices")(), cylinder_two_tools()), flag_flapping=own("flag_flapping", "fenicsx", "flag_fsi2_neo", "flag"), bubble_hysing2009=own("bubble_hysing2009", "fenicsx", "bubble_bubble", "bubble"), convection_cavity=own("convection_cavity", "fenicsx", "cavity_cavity", "convection"))
 if __name__ == "__main__":
     bad = False

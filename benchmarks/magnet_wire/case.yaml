@@ -1,0 +1,27 @@
+title: Wire pulled by a block of iron
+area: Electromagnetics
+fields: [electromagnetics]
+topics: [magnetic forces]
+about: A wire that carries a current runs along a thick block of iron. The iron gets magnetised and pulls the wire. The force is calculated in two ways, from the current in the field and from the magnetic stress in the gap. This is the principle behind electric motors and relays.
+compared_with: exact
+references: [hammond1960]
+runs:
+  fenicsx: {steps: [python magnet_fx.py], results: [magnet.json], cost: "10k unknowns, 6 cases, 8 s"}
+  mfem: {steps: [{fenicsx: python mesh.py}, python magnet_mf.py], results: [magnet.json], cost: "10k unknowns, 6 cases, 2 s"}
+checks:
+  - {quantity: "Pull on the wire, close to strong iron", tool: fenicsx, value: "r('magnet')['rows'][1]['wire']", reference: "r('magnet')['rows'][1]['exact']", source: "Mirror image, k/(4 pi x distance)"}
+  - {quantity: "Pull on the wire, one radius above strong iron", tool: fenicsx, value: "r('magnet')['rows'][3]['wire']", reference: "r('magnet')['rows'][3]['exact']", source: "Mirror image, k/(4 pi x distance)"}
+  - {quantity: "Pull on the wire, close to weak iron", tool: fenicsx, value: "r('magnet')['rows'][0]['wire']", reference: "r('magnet')['rows'][0]['exact']", source: "Mirror image, k/(4 pi x distance)"}
+  - {quantity: "Largest error of the pull on the wire, six cases", tool: fenicsx, value: "r('magnet')['wire_error']", error: true, source: "Mirror image"}
+  - {quantity: "Largest error of the pull on the iron, six cases", tool: fenicsx, value: "r('magnet')['iron_error']", error: true, source: "Mirror image"}
+  - {quantity: "Largest error of the field in the gap, six cases", tool: fenicsx, value: "r('magnet')['field_error']", error: true, source: "Mirror image"}
+  - {quantity: "Pull on the wire, close to strong iron", tool: mfem, value: "r('magnet')['rows'][1]['wire']", reference: "r('magnet')['rows'][1]['exact']", source: "Mirror image, k/(4 pi x distance)"}
+  - {quantity: "Pull on the wire, one radius above strong iron", tool: mfem, value: "r('magnet')['rows'][3]['wire']", reference: "r('magnet')['rows'][3]['exact']", source: "Mirror image, k/(4 pi x distance)"}
+  - {quantity: "Pull on the wire, close to weak iron", tool: mfem, value: "r('magnet')['rows'][0]['wire']", reference: "r('magnet')['rows'][0]['exact']", source: "Mirror image, k/(4 pi x distance)"}
+  - {quantity: "Largest error of the pull on the wire, six cases", tool: mfem, value: "r('magnet')['wire_error']", error: true, source: "Mirror image"}
+  - {quantity: "Largest error of the pull on the iron, six cases", tool: mfem, value: "r('magnet')['iron_error']", error: true, source: "Mirror image"}
+  - {quantity: "Largest error of the field in the gap, six cases", tool: mfem, value: "r('magnet')['field_error']", error: true, source: "Mirror image"}
+notes:
+  - The iron has a constant permeability (3 or 1000). Real iron saturates in strong fields and then pulls less; that is not tested here.
+  - The magnetic stress has to be summed along the whole gap. The field falls slowly to the sides. Cut off at 200 wire radii, the sum misses up to 3 % of the force, so the rest beyond 60 radii is added by formula.
+  - Both tools use the same mesh and elements of the same degree, and give the same numbers to about 5 digits.
