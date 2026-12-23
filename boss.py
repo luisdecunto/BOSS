@@ -75,7 +75,8 @@ def run(case, only=None, keep=False):
         w = f"{ROOT}/work/{case}/{tool}"; shutil.rmtree(w, ignore_errors=True); shutil.copytree(f"{B}/{case}/{tool}", w, ignore=shutil.ignore_patterns("results"))
         for f in os.listdir(f"{B}/{case}"):
             if f.endswith(".py"): shutil.copy(f"{B}/{case}/{f}", w)
-        env = dict(os.environ, BOSS_LIB=f"{ROOT}/lib", BOSS_DATA=f"{B}/{case}/data", BOSS_OUT=w, HERE=w, OMP_NUM_THREADS="1", MPLBACKEND="Agg"); start = time.time(); log = open(w+"/run.log", "w")
+        env = dict(os.environ, BOSS_LIB=f"{ROOT}/lib", BOSS_DATA=f"{B}/{case}/data", BOSS_OUT=w, HERE=w, OMP_NUM_THREADS="1", MPLBACKEND="Agg"); env.setdefault("UCX_TLS", "self,sm,tcp"); start = time.time()          # plain network only: on some cloud machines MPI picks a special network card and stops at the start
+        log = open(w+"/run.log", "w")
         def go(step):
             t, cmd = next(iter(step.items())) if isinstance(step, dict) else (tool, step); print(f"[{case}/{tool}] {t}: {cmd}", flush=True)
             return subprocess.Popen(T[t].split()+["bash", "-c", cmd], cwd=w, env=env, stdout=log, stderr=subprocess.STDOUT)
