@@ -1,0 +1,33 @@
+title: Crack in a wet gel, standing and growing
+area: Fluid and structure together
+fields: [solids, flow]
+topics: [porous solid, soft matter, porous media, fracture]
+about: A gel is a soft solid full of liquid. When a crack in it is pulled open, the network at the tip widens and sucks liquid in. The suction holds the crack back, so it can take more load than in a dry solid. Solved for a crack that runs steadily and for one that stands still and is loaded suddenly.
+compared_with: exact
+references: [noselli2016, hui2013]
+runs:
+  fenicsx: {steps: [python gel_fx.py 20], results: [gel.json], cost: "78k unknowns, 8 cases, 2 to 3 min"}
+  getfem: {steps: [python gel_gf.py 20], results: [gel.json], cost: "78k unknowns, 8 cases, 2 to 3 min"}
+checks:
+  - {quantity: "Growing crack, load far away / load at the tip, stiffness ratio 1", tool: fenicsx, value: "r('gel')['grow_1']", reference: "r('gel')['grow_1_ref']", source: "Noselli et al. 2016, Fig. 5 (calculated)", compared_with: published calculation}
+  - {quantity: "Growing crack, load far away / load at the tip, stiffness ratio 2", tool: fenicsx, value: "r('gel')['grow_2']", reference: "r('gel')['grow_2_ref']", source: "Noselli et al. 2016, Fig. 5 (calculated)", compared_with: published calculation}
+  - {quantity: "Growing crack, load far away / load at the tip, stiffness ratio 10", tool: fenicsx, value: "r('gel')['grow_10']", reference: "r('gel')['grow_10_ref']", source: "Noselli et al. 2016, Fig. 5 (calculated)", compared_with: published calculation}
+  - {quantity: "Growing crack, load far away / load at the tip, stiffness ratio 50", tool: fenicsx, value: "r('gel')['grow_50']", reference: "r('gel')['grow_50_ref']", source: "Noselli et al. 2016, Fig. 5 (calculated)", compared_with: published calculation}
+  - {quantity: "Standing crack, load far away / load at the tip, stiffness ratio 1", tool: fenicsx, value: "r('gel')['hold_1']", reference: "r('gel')['hold_1_ref']", source: "Square root of 2 (1 - Poisson's ratio)"}
+  - {quantity: "Standing crack, load far away / load at the tip, stiffness ratio 2", tool: fenicsx, value: "r('gel')['hold_2']", reference: "r('gel')['hold_2_ref']", source: "Square root of 2 (1 - Poisson's ratio)"}
+  - {quantity: "Standing crack, load far away / load at the tip, stiffness ratio 10", tool: fenicsx, value: "r('gel')['hold_10']", reference: "r('gel')['hold_10_ref']", source: "Square root of 2 (1 - Poisson's ratio)"}
+  - {quantity: "Standing crack, load far away / load at the tip, stiffness ratio 50", tool: fenicsx, value: "r('gel')['hold_50']", reference: "r('gel')['hold_50_ref']", source: "Square root of 2 (1 - Poisson's ratio)"}
+  - {quantity: "Growing crack, load far away / load at the tip, stiffness ratio 1", tool: getfem, value: "r('gel')['grow_1']", reference: "r('gel')['grow_1_ref']", source: "Noselli et al. 2016, Fig. 5 (calculated)", compared_with: published calculation}
+  - {quantity: "Growing crack, load far away / load at the tip, stiffness ratio 2", tool: getfem, value: "r('gel')['grow_2']", reference: "r('gel')['grow_2_ref']", source: "Noselli et al. 2016, Fig. 5 (calculated)", compared_with: published calculation}
+  - {quantity: "Growing crack, load far away / load at the tip, stiffness ratio 10", tool: getfem, value: "r('gel')['grow_10']", reference: "r('gel')['grow_10_ref']", source: "Noselli et al. 2016, Fig. 5 (calculated)", compared_with: published calculation}
+  - {quantity: "Growing crack, load far away / load at the tip, stiffness ratio 50", tool: getfem, value: "r('gel')['grow_50']", reference: "r('gel')['grow_50_ref']", source: "Noselli et al. 2016, Fig. 5 (calculated)", compared_with: published calculation}
+  - {quantity: "Standing crack, load far away / load at the tip, stiffness ratio 1", tool: getfem, value: "r('gel')['hold_1']", reference: "r('gel')['hold_1_ref']", source: "Square root of 2 (1 - Poisson's ratio)"}
+  - {quantity: "Standing crack, load far away / load at the tip, stiffness ratio 2", tool: getfem, value: "r('gel')['hold_2']", reference: "r('gel')['hold_2_ref']", source: "Square root of 2 (1 - Poisson's ratio)"}
+  - {quantity: "Standing crack, load far away / load at the tip, stiffness ratio 10", tool: getfem, value: "r('gel')['hold_10']", reference: "r('gel')['hold_10_ref']", source: "Square root of 2 (1 - Poisson's ratio)"}
+  - {quantity: "Standing crack, load far away / load at the tip, stiffness ratio 50", tool: getfem, value: "r('gel')['hold_50']", reference: "r('gel')['hold_50_ref']", source: "Square root of 2 (1 - Poisson's ratio)"}
+notes:
+  - The stiffness ratio is bulk modulus / shear modulus of the gel when its liquid can move freely. The higher it is, the less liquid moves and the smaller the effect.
+  - The growing crack has open faces, as in the paper. The standing crack has sealed faces, because there is a simple exact solution for it. We derived it here and found no paper that states it.
+  - The growing crack comes to 2 (1 - Poisson's ratio) within 0.2 % in both tools, slightly closer to it than the published values are. We have no proof that this is exact.
+  - Hui et al. 2013 give 2 (1 - Poisson's ratio) for a standing crack under a sudden load. We get less than that, 1.51 instead of 1.75 with open faces (stiffness ratio 1). We could read only the abstract, so we do not know whether they solve the same case.
+  - The gel deforms only a little here, and the crack does not choose its own path or speed.

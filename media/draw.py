@@ -537,6 +537,18 @@ def reaction_front():
     film.add(fig, 15); film.close()
 
 
+def crack_wet_gel():
+    sys.path.insert(0, R+"/benchmarks/crack_wet_gel"); import gel as ex
+    from matplotlib.tri import Triangulation as Tr, LinearTriInterpolator as LI
+    w = f"{W}crack_wet_gel/"; f, g = (J(f"{w}{t}/gel.json") for t in ("fenicsx", "getfem")); F = np.load(w+"fenicsx/fields_gel.npz"); T = Tr(F["x"][:, 0], F["x"][:, 1], F["tri"]); q, v = np.linspace(-5, 5, 501), np.linspace(-3, 3, 301); X, Y = np.meshgrid(q, v); fig = plt.figure(figsize=(12, 6.4)); s = np.linspace(-5, 0, 200)
+    for j, (k, n) in enumerate((("grow", "Crack grows to the right"), ("hold", "Crack stands still, just loaded"))):
+        a = fig.add_axes([.03, .5-.46*j, .46, .38]); z = LI(T, F[k+"_2"])(X, np.abs(Y)+1e-9).filled(0); im = a.imshow(z, origin="lower", extent=(-5, 5, -3, 3), cmap=BOTH, vmin=-.4, vmax=.4, aspect="auto", interpolation="bilinear"); c = f["curves"][k]["2"]; o = np.interp(-s, c["x"] if c["x"][0] > 0 else -np.array(c["x"]), c["uy"])*.35; a.fill_between(s, -o, o, color="white", ec=INK, lw=1.2); a.set_xticks([]); a.set_yticks([]); a.set_title(n, fontsize=11.5); fig.colorbar(im, ax=a, label="Pressure (blue: suction)", pad=.015)
+        k == "grow" and a.annotate("", (1.9, 0), (.35, 0), arrowprops=dict(arrowstyle="-|>", color=INK, lw=2.2))
+    a = fig.add_axes([.58, .1, .4, .74]); k = np.geomspace(.8, 60, 100); a.semilogx(k, np.sqrt(2*(1-ex.nu(k))), color=ACC, lw=7, alpha=.4, label="Standing, exact"); a.semilogx(list(ex.PAPER), list(ex.PAPER.values()), "_", color=ACC, ms=26, mew=4, alpha=.7, label="Growing, Noselli et al. 2016")
+    for l, c in (("grow", MAIN), ("hold", "#7B5EA7")): a.plot(ex.KG, [f[f"{l}_{x:g}"] for x in ex.KG], "o", mfc="none", mec=c, ms=10, mew=2, label=("Growing" if l == "grow" else "Standing")+", FEniCSx"); a.plot(ex.KG, [g[f"{l}_{x:g}"] for x in ex.KG], "x", color=INK, ms=6, mew=1.6, label="GetFEM" if l == "hold" else None)
+    a.set_xticks([1, 2, 5, 10, 20, 50], ["1", "2", "5", "10", "20", "50"]); a.minorticks_off(); a.set_ylim(.97, 1.85); a.set_xlabel("Bulk modulus / shear modulus of the drained gel"); a.set_title("Shielding: load far away / load at the tip", fontsize=11); a.legend(fontsize=9.5); fig.text(.03, .945, "Crack in a wet gel: liquid is sucked towards the tip and shields it", fontsize=13); picture("crack_wet_gel", "gel", fig)
+
+
 def bubble_two_tools():                                     # the same bubble in two tools, half each
     from matplotlib.tri import LinearTriInterpolator as LI, Triangulation as Tr
     n = 24; n1, nz = int(1.25*n), 9*n; D = .02609; T0 = np.sqrt(D/9.81); w = f"{W}bubble_bhaga1981/"; m = {q["case"]: float(q["Re"]) for q in table("bubble_bhaga1981/data/bubble.csv")}; fig, ax = plt.subplots(1, 3, figsize=(10.6, 6.6), constrained_layout=True, gridspec_kw=dict(width_ratios=[1, 1, 1.5])); film = Film("bubble_bhaga1981", "two_tools", fps=20); O = {c: list(foam(f"{w}openfoam/tank_{c}_24")) for c in "bd"}; F = {c: np.load(f"{w}fenicsx/fx_{c}_22.npz") for c in "bd"}; g, h = np.meshgrid(np.linspace(1e-4, 1.24, 160), np.linspace(.02, 7.9, 1000)); G = {c: [LI(Tr(*F[c]["x"].T), q)(g, h).filled(1) for q in F[c]["c"]] for c in "bd"}; U_ = dict(b=m["b"]*(266*(1/116)**3)**.25, d=m["d"]*(5.51*(1/116)**3)**.25); R_ = {c: (J(f"{w}openfoam/tank_{c}_24.json"), J(f"{w}fenicsx/fx_{c}_22.json")) for c in "bd"}
@@ -575,7 +587,7 @@ def own(case, tool, src, name):                             # videos that the sc
     return go
 
 
-ALL = {f.__name__: f for f in (reaction_front, radiation_fin, magnet_wire, drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
+ALL = {f.__name__: f for f in (crack_wet_gel, reaction_front, radiation_fin, magnet_wire, drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
 ALL.update(flag_steady=lambda f=flag_steady: (f(), flag_coupled()))
 ALL.update(cylinder_vortices=lambda: (own("cylinder_vortices", "fenicsx", "cylinder_cylinder", "vortices")(), cylinder_two_tools()), flag_flapping=own("flag_flapping", "fenicsx", "flag_fsi2_neo", "flag"), bubble_hysing2009=own("bubble_hysing2009", "fenicsx", "bubble_bubble", "bubble"), convection_cavity=own("convection_cavity", "fenicsx", "cavity_cavity", "convection"))
 if __name__ == "__main__":

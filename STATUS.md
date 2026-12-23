@@ -8,7 +8,8 @@ Fresh copy of the repository, all seven environments created from `envs/`, one o
 Tested on Linux only (x86-64). `boss.py report` was not part of this test.
 
 ## In progress (23 December 2026)
-- `cylinder_vortices`: second tool OpenFOAM done with 22k cells (lift 3 % low; GitHub gives the same). Half the time step on this and on a finer grid is running, to see whether the rest goes away.
+- `cylinder_vortices`: second tool OpenFOAM done with 22k cells (lift 3 % low; GitHub gives the same). Half the time step does not change it (0.960 instead of 0.956). A finer grid with half the time step is running.
+- `crack_wet_gel`: new and complete, growing crack within 0.8 % of Noselli et al. 2016, standing crack within 0.15 % of the exact value, both tools nearly identical. Open: which case Hui et al. 2013 solve (their factor differs from ours; paper not accessible).
 - `flag_steady`: now also coupled with preCICE (FEniCSx liquid, GetFEM beam), within 1.1 % of the published values. Not run on GitHub yet.
 - `reaction_front`: new and complete. Exact limits within 0.2 %, FEniCSx and MFEM the same to 0.001 %. Against the flow within 6 % of the measurements in the two wider tubes, 15 % in the thinnest; with the flow the measured fronts are only half as fast relative to the liquid, not explained. GitHub: 19 of 19 numbers the same, together with `radiation_fin`.
 - `radiation_fin`: new and complete, both tools within 0.06 %.
@@ -16,7 +17,7 @@ Tested on Linux only (x86-64). `boss.py report` was not part of this test.
 - `magnet_wire`: new and complete, both tools within 0.06 %.
 - `drying_slice`: new and complete, both tools within 0.1 %.
 - GitHub reran `bubble_bhaga1981`, `thread_anna2001`, `crack_porous` and `crack_injected`: 43 of 43 numbers are the stored ones (two moved by less than a tenth of the limit). Only `channel_moser1999` has never run there: it takes too long.
-- `crack_porous`: new, exact limits. Next step: papers on cracks in porous solids (Carrier and Granet 2012, Lai et al. 2015).
+- `crack_porous`: new, exact limits. Followed up by `crack_wet_gel`.
 - `crack_injected`: new and complete (oil injected into gelatin). Open question for the authors of the paper: two thirds of the injected oil does not show in the measured thickness.
 - Automatic rerun on GitHub (`.github/workflows/rerun.yml`): the quick set passes, 107 of 107 numbers are the stored ones. Some runs failed at random: on machines with a special network card, MPI in FEniCSx stops at the start. `boss.py` now allows plain network only (UCX_TLS). The benchmarks hit by this have to run again.
 - Clean install: fresh clone, empty home, all environments created as in the README, then every benchmark run again and compared with `boss.py same`. Found so far: the OpenFOAM environment had no Python of its own (fixed).
