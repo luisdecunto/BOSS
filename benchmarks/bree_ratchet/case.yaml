@@ -17,4 +17,4 @@ checks:
   - {quantity: "Growth in the two cases where it should be zero", tool: code_aster, value: "max(abs(r('bree_20')['cases'][k]['growth']) for k in ('settles', 'cycles'))", error: true, source: "Bree 1967, formula checked with a stack of 4000 bars (bree.py)"}
 notes:
   - Pull and heat are given as multiples of the yield stress (heat as the thermal stress at the surface if the steel stayed elastic). Growth is in units of the strain at first yield.
-  - The formulas were derived here from Bree's assumptions (pull in one direction, no hardening, yield stress independent of temperature) and not yet compared with the paper line by line.
+  - The formulas were first derived here from Bree's assumptions (pull in one direction, no hardening, yield stress independent of temperature) and later compared with the paper. They are the same as his equations 17, 25 and 28.
