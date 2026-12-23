@@ -21,7 +21,7 @@ checks:
   - {quantity: "Rise speed, liquid b", tool: fenicsx, value: "r('fx_b_22')['Re']", reference: "r('fx_b_22')['Re_measured']", source: "Bhaga and Weber"}
   - {quantity: "Rise speed, liquid d", tool: fenicsx, value: "r('fx_d_22')['Re']", reference: "r('fx_d_22')['Re_measured']", source: "Bhaga and Weber"}
 failures:
-  - {tool: aphros, what: "Not usable here. It has no axisymmetric mode, so the bubble has to be a quarter in 3D. With real air the solution blows up, also with the equation solver hypre. With a gas only 100 times lighter and thinner than the liquid, 8 cells per diameter give a speed 25 % too high (liquid d), and 14 cells would take about 11 hours on 2 cores."}
+  - {tool: aphros, what: "Not usable here. It has no axisymmetric mode, so the bubble has to be a quarter in 3D. With real air the simple equation solver hangs, and with hypre the solution blows up. With a gas only 100 times lighter and thinner than the liquid, 8 cells per diameter give a speed 25 % too high (liquid d), and 14 cells would take about 11 hours on 2 cores."}
   - {tool: fenicsx, what: "With the Cahn-Hilliard equation for the surface the bubble dissolves and slows down (liquid d: 63 % left, 39 % too slow). A stronger mobility only delays this. The conservative Allen-Cahn equation used now keeps more than 90 %."}
 notes:
   - The speed in FEniCSx is that of the bubble body. A thin veil of gas (up to 7 %) comes off at the rim and stays behind.
