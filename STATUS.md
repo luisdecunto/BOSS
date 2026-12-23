@@ -9,7 +9,9 @@ Tested on Linux only (x86-64). `boss.py report` was not part of this test.
 
 ## In progress (23 December 2026)
 - `cylinder_vortices`: second tool OpenFOAM done. Lift 3.4 % low with 22k cells, 1.7 % with 49k cells and half the time step.
-- `melting_wax`: OpenFOAM as second tool; fine grid running, results missing until then.
+- `foam_rising_yazhgur2016`: second tool GetFEM done, same numbers as FEniCSx, so the gap to the experiment is the model's.
+- `melting_wax`: second tool OpenFOAM done, 7 to 8 % behind the experiment like FEniCSx.
+- Still with one tool: `crack_kalthoff2000`, `flag_flapping`; `step_driver1985` and `channel_moser1999` stay with OpenFOAM.
 - `blast_sedov`: second tool OpenFOAM done. Shock 0.4 % too far out, peak 12.5 % too low.
 - `viscoelastic_cylinder`: second tool GetFEM done, within 0.02 %.
 - `sloshing_tank`: second tool MFEM done, within 0.1 %.
