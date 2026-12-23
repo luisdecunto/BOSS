@@ -1,0 +1,71 @@
+************************
+ * DEBUT                    :       0.03 :       0.13 :       0.16 :       0.17 *
+ * DEFI_FICHIER             :       0.00 :       0.00 :       0.00 :       0.00 *
+ * DEFI_FICHIER             :       0.00 :       0.01 :       0.01 :       0.01 *
+ * DEFI_FICHIER             :       0.00 :       0.00 :       0.00 :       0.01 *
+ * DEFI_FICHIER             :       0.01 :       0.00 :       0.01 :       0.00 *
+ * DEFI_GROUP               :       0.00 :       0.00 :       0.00 :       0.00 *
+ * AFFE_MODELE              :       0.01 :       0.01 :       0.02 :       0.01 *
+ * DEFI_MATERIAU            :       0.01 :       0.00 :       0.01 :       0.00 *
+ * AFFE_MATERIAU            :       0.00 :       0.00 :       0.00 :       0.00 *
+ * AFFE_CHAR_CINE           :       0.01 :       0.00 :       0.01 :       0.01 *
+ * CREA_CHAMP               :       0.00 :       0.00 :       0.00 :       0.01 *
+ * DEFI_LIST_REEL           :       0.00 :       0.00 :       0.00 :       0.00 *
+ * DEFI_LIST_INST           :       0.00 :       0.00 :       0.00 :       0.00 *
+ * DYNA_NON_LINE            :     131.69 :      14.41 :     146.10 :     146.34 *
+ * POST_RELEVE_T            :       0.06 :       0.00 :       0.06 :       0.05 *
+ * POST_RELEVE_T            :       0.05 :       0.00 :       0.05 :       0.06 *
+ * RECU_TABLE               :       0.01 :       0.00 :       0.01 :       0.00 *
+ * FIN                      :       0.04 :       0.00 :       0.04 :       0.05 *
+ *  . sdveri                :       0.00 :       0.00 :       0.00 :       0.00 *
+ *  . check syntax          :       0.02 :       0.00 :       0.02 :       0.03 *
+ *  . fortran               :     131.84 :      14.40 :     146.24 :     146.45 *
+ *  . cleanup               :       0.01 :       0.00 :       0.01 :       0.00 *
+ ********************************************************************************
+ * TOTAL_JOB                :     132.70 :      14.73 :     147.43 :     147.68 *
+ ********************************************************************************
+
+# Mémoire (Mo) :  1346.70 /  1346.70 /   442.72 /   214.83 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0018   user+syst:        0.04s (syst:        0.00s, elaps:        0.05s)
+# ----------------------------------------------------------------------------------------------
+End of the Code_Aster execution
+Code_Aster MPI exits normally
+Exited
+
+EXECUTION_CODE_ASTER_EXIT_4310=0
+
+
+execution ended (command file #1): <A>_ALARM
+
+# ------------------------------------------------------------------------------
+Content of /tmp/run_aster_kg0a6opk/proc.0 after execution:
+.:
+total 1332
+-rw-r--r-- 1 runner runner    149 Dec 23 22:24 4310.export
+drwxr-xr-x 2 runner runner   4096 Dec 23 22:24 REPE_IN
+drwxr-xr-x 2 runner runner   4096 Dec 23 22:24 REPE_OUT
+-rw-r--r-- 1 runner runner    231 Dec 23 22:27 fort.15
+-rw-r--r-- 1 runner runner 813068 Dec 23 22:27 fort.6
+-rw-r--r-- 1 runner runner      0 Dec 23 22:24 fort.8
+-rw-r--r-- 1 runner runner      0 Dec 23 22:24 fort.9
+-rw-r--r-- 1 runner runner 532165 Dec 23 22:24 fort.98
+
+REPE_OUT:
+total 0
+
+
+# ------------------------------------------------------------------------------
+Execution summary
+                                      cpu     system    cpu+sys    elapsed
+--------------------------------------------------------------------------------
+Preparation of environment           0.00       0.00       0.00       0.00
+Execution of code_aster            133.34      15.38     148.72     149.83
+Copying results                      0.01       0.01       0.02       0.00
+--------------------------------------------------------------------------------
+Total                              133.35      15.39     148.74     149.84
+--------------------------------------------------------------------------------
+
+------------------------------------------------------------
+--- DIAGNOSTIC JOB : <A>_ALARM
+------------------------------------------------------------
+

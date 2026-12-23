@@ -1,0 +1,4 @@
+RESULT settles {'X': 0.4, 'Y': 1.5, 'growth': 4.268807529683727e-13, 'exact': 0.0, 'error': 4.268807529683727e-13, 'newton': 176}
+RESULT cycles {'X': 0.2, 'Y': 3.0, 'growth': -6.610726410727352e-10, 'exact': 0.0, 'error': -6.610726410727352e-10, 'newton': 302}
+RESULT grows {'X': 0.8, 'Y': 2.0, 'growth': 1.4701772503127195, 'exact': np.float64(1.470177871865297), 'error': np.float64(-4.227737264717035e-07), 'newton': 632}
+RESULT grows_fast {'X': 0.5, 'Y': 3.0, 'growth': 0.9998843383529552, 'exact': 1.0, 'error': -0.00011566164704479576, 'newton': 535}

@@ -1,0 +1,5 @@
+0.075 unknowns 253098
+Trace 2 in /home/conda/feedstock_root/build_artifacts/getfem_1796565991004/work/src/getfem_models.cc, line 6050: Linearized isotropic elasticity: generic matrix assembly
+Trace 2 in /home/conda/feedstock_root/build_artifacts/getfem_1796565991004/work/src/getfem_models.cc, line 3307: Generic source term assembly
+Trace 2 in /home/conda/feedstock_root/build_artifacts/getfem_1796565991004/work/src/getfem_models.cc, line 3318: Source term: generic source term assembly
+RESULT tip -0.09593875 solve 47.14 dofs 253098

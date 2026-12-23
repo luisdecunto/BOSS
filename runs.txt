@@ -1,0 +1,628 @@
+[flag_flapping/getfem] getfem: python flag.py .0035 .005 15
+  done in 5145 s
+  settled  flag_flapping/getfem                 Swing across the flow, mm                             moves 0.13 % (limit 5 %), cells 1.4 times smaller
+  settled  flag_flapping/getfem                 Swing along the flow, mm                              moves 0.32 % (limit 5 %), cells 1.4 times smaller
+  settled  flag_flapping/getfem                 Mean drag, N/m                                        moves 0.034 % (limit 5 %), cells 1.4 times smaller
+  settled  flag_flapping/getfem                 Drag swing, N/m                                       moves 0.35 % (limit 5 %), cells 1.4 times smaller
+  settled  flag_flapping/getfem                 Lift swing, N/m                                       moves 0.32 % (limit 5 %), cells 1.4 times smaller
+  settled  flag_flapping/getfem                 Frequency, Hz                                         moves 0.023 % (limit 5 %), cells 1.4 times smaller
+
+6 settled, 0 moves, 0 failed   (settled: moves by less than its limit)
+
+[thread_anna2001/fenicsx] fenicsx: DT_FACTOR=.25 python thread.py anna_oil 140 7 oil 5000
+[thread_anna2001/fenicsx] fenicsx: LMAX=88 GMOD=.771 GRADE=1.5 python thread.py anna_sm1 340 7 sm1 19000
+[thread_anna2001/fenicsx] fenicsx: LMAX=164 GRADE=1.5 python thread.py anna_sm2 340 7 sm2 19000
+[thread_anna2001/fenicsx] fenicsx: python thread_read.py oil:oil sm1:SM-1 sm2:SM-2
+  done in 3033 s
+  settled  thread_anna2001/fenicsx              Oil, thinning coefficient                             moves 0.054 % (limit 10 %), 1.4 times the cells
+  settled  thread_anna2001/fenicsx              Oil, diameter when the plates stop, mm                moves 0.024 % (limit 10 %), 1.4 times the cells
+  settled  thread_anna2001/fenicsx              Breaking time of the oil thread                       moves 0.068 % (limit 10 %), 1.4 times the cells
+  settled  thread_anna2001/fenicsx              Polymer 1, relaxation time from the thinning, s       moves 0.94 % (limit 10 %), 1.4 times the cells
+  settled  thread_anna2001/fenicsx              Polymer 1, diameter when the plates stop, mm          moves 0.024 % (limit 10 %), 1.4 times the cells
+  settled  thread_anna2001/fenicsx              Polymer 1, mean error in diameter                     moves 2 % (limit 10 %), 1.4 times the cells
+  moves    thread_anna2001/fenicsx              Polymer 1, breaking time                              moves 15 % (limit 10 %), 1.4 times the cells
+  settled  thread_anna2001/fenicsx              Polymer 2, diameter when the plates stop, mm          moves 0.026 % (limit 10 %), 1.4 times the cells
+  moves    thread_anna2001/fenicsx              Polymer 2, breaking time / relaxation time            moves 99 % (limit 10 %), 1.4 times the cells
+
+7 settled, 2 moves, 0 failed   (settled: moves by less than its limit)
+
+[bubble_hysing2009/aphros] aphros: true
+  stopped with code [127], see /home/runner/work/BOSS/BOSS/work/finer/bubble_hysing2009/aphros/run.log
+  FAILED   bubble_hysing2009/aphros on the other grid
+[bubble_raft/aphros] aphros: python raft_conf.py 12 ap_12
+  stopped with code [127], see /home/runner/work/BOSS/BOSS/work/finer/bubble_raft/aphros/run.log
+  FAILED   bubble_raft/aphros on the other grid
+
+0 settled, 0 moves, 2 failed   (settled: moves by less than its limit)
+
+[melting_wax/fenicsx] fenicsx: python melt.py exact 450 0.09
+[melting_wax/fenicsx] fenicsx: python melt.py flow 80 0.7
+[melting_wax/fenicsx] fenicsx: python melt.py flow 80 0.7 .00875 1e-8
+[melting_wax/fenicsx] fenicsx: python melt.py exact 450 0.09 .00875 1e-8
+[melting_wax/fenicsx] fenicsx: python melt.py flow 80 0.7 .00875 1e-8 -.0219
+[melting_wax/fenicsx] fenicsx: python melt.py flow 160 0.35 .002 1e-14
+  stopped with code [1, 252, 252], see /home/runner/work/BOSS/BOSS/work/finer/melting_wax/fenicsx/run.log
+  FAILED   melting_wax/fenicsx on the other grid
+[melting_wax/openfoam] fenicsx: python make.py exact 450 .007 exact; python make.py flow 80 .0014 flow
+[melting_wax/openfoam] openfoam: bash run.sh exact
+[melting_wax/openfoam] openfoam: bash run.sh flow
+[melting_wax/openfoam] fenicsx: python read.py exact exact && python read.py flow flow
+  done in 1114 s
+  settled  melting_wax/openfoam                 Melt front without flow                               moves 0.038 % (limit 1 %), 1.4 times the cells in each direction, smaller steps
+  settled  melting_wax/openfoam                 Front against experiment, time 40                     moves 0.19 % (limit 10 %), 1.4 times the cells in each direction, smaller steps
+  settled  melting_wax/openfoam                 Front against experiment, time 79                     moves 0.2 % (limit 10 %), 1.4 times the cells in each direction, smaller steps
+
+3 settled, 0 moves, 1 failed   (settled: moves by less than its limit)
+
+[cylinder_vortices/fenicsx] fenicsx: python cylinder.py 0.004 0.0027 7 fine
+  done in 491 s
+  settled  cylinder_vortices/fenicsx            Largest drag coefficient                              moves 0.047 % (limit 5 %), cells at the cylinder 1.5 times smaller, steps too
+  settled  cylinder_vortices/fenicsx            Largest lift coefficient                              moves 0.34 % (limit 5 %), cells at the cylinder 1.5 times smaller, steps too
+  settled  cylinder_vortices/fenicsx            Strouhal number                                       moves 0.12 % (limit 5 %), cells at the cylinder 1.5 times smaller, steps too
+[cylinder_vortices/openfoam] fenicsx: python make.py 68 7e-4 grid68
+[cylinder_vortices/openfoam] openfoam: bash run.sh grid68
+[cylinder_vortices/openfoam] fenicsx: python read.py grid68
+  done in 3146 s
+  moves    cylinder_vortices/openfoam           Largest drag coefficient                              moves 2.6e+02 % (limit 5 %), 1.4 times the cells in each direction, smaller steps
+  moves    cylinder_vortices/openfoam           Largest lift coefficient                              moves 9e+02 % (limit 5 %), 1.4 times the cells in each direction, smaller steps
+  moves    cylinder_vortices/openfoam           Strouhal number                                       moves 4.6e+03 % (limit 5 %), 1.4 times the cells in each direction, smaller steps
+[cylinder_3d/fenicsx] fenicsx: for n in 12; do python flow3d_fx.py $n; done
+  done in 536 s
+  settled  cylinder_3d/fenicsx                  Drag coefficient                                      moves 0.0022 % (limit 5 %), 12 instead of 10 cells on a quarter circle
+  settled  cylinder_3d/fenicsx                  Lift coefficient (650 times smaller)                  moves 0.57 % (limit 5 %), 12 instead of 10 cells on a quarter circle
+[cylinder_3d/openfoam] fenicsx: for n in 54; do python make.py $n c$n; done
+[cylinder_3d/openfoam] openfoam: for n in 54; do bash run.sh c$n; done
+[cylinder_3d/openfoam] fenicsx: for n in 54; do python read.py c$n $n; done
+  done in 3119 s
+  settled  cylinder_3d/openfoam                 Drag coefficient                                      moves 0.11 % (limit 5 %), 54 instead of 36 cells on a quarter circle
+  settled  cylinder_3d/openfoam                 Lift coefficient (650 times smaller)                  moves 2.2 % (limit 5 %), 54 instead of 36 cells on a quarter circle
+
+7 settled, 3 moves, 0 failed   (settled: moves by less than its limit)
+
+[flag_flapping/fenicsx] fenicsx: MESH=neo python flag.py fsi2 .0035 .005 15 fsi2_neo
+  done in 1908 s
+  settled  flag_flapping/fenicsx                Swing across the flow, mm                             moves 0.16 % (limit 5 %), cells 1.4 times smaller
+  settled  flag_flapping/fenicsx                Swing along the flow, mm                              moves 0.35 % (limit 5 %), cells 1.4 times smaller
+  settled  flag_flapping/fenicsx                Mean drag, N/m                                        moves 0.048 % (limit 5 %), cells 1.4 times smaller
+  settled  flag_flapping/fenicsx                Drag swing, N/m                                       moves 0.36 % (limit 5 %), cells 1.4 times smaller
+  settled  flag_flapping/fenicsx                Lift swing, N/m                                       moves 0.36 % (limit 5 %), cells 1.4 times smaller
+  settled  flag_flapping/fenicsx                Frequency, Hz                                         moves 0.026 % (limit 5 %), cells 1.4 times smaller
+[paste_pipe/fenicsx] fenicsx: python paste_fx.py 18 5
+  done in 544 s
+  settled  paste_pipe/fenicsx                   Flow in the pipe, sauce                               moves 0.00015 % (limit 1 %), 18 instead of 12 rings of cells
+  settled  paste_pipe/fenicsx                   Flow in the pipe, paste                               moves 0.0012 % (limit 1 %), 18 instead of 12 rings of cells
+  settled  paste_pipe/fenicsx                   Flow in the pipe, gel                                 moves 0.00075 % (limit 1 %), 18 instead of 12 rings of cells
+  settled  paste_pipe/fenicsx                   Yield stress at which the duct stops                  moves 0.03 % (limit 1 %), 18 instead of 12 rings of cells
+[paste_pipe/openfoam] fenicsx: bash make_all.sh 90
+[paste_pipe/openfoam] openfoam: bash run.sh
+[paste_pipe/openfoam] fenicsx: python read.py
+  done in 359 s
+  settled  paste_pipe/openfoam                  Flow in the pipe, sauce                               moves 0.034 % (limit 1 %), 1.4 times the cells in each direction
+  settled  paste_pipe/openfoam                  Flow in the pipe, paste                               moves 0.074 % (limit 1 %), 1.4 times the cells in each direction
+  settled  paste_pipe/openfoam                  Flow in the pipe, gel                                 moves 0.12 % (limit 1 %), 1.4 times the cells in each direction
+  settled  paste_pipe/openfoam                  Flow in the duct, yield stress 0.3                    moves 0.24 % (limit 1 %), 1.4 times the cells in each direction
+[dambreak_martin1952/openfoam] openfoam: cp -r $CONDA_PREFIX/tutorials/multiphase/interFoam/laminar/damBreak/damBreak base
+[dambreak_martin1952/openfoam] fenicsx: python foam_cases.py dam 1 34 dam1_34
+[dambreak_martin1952/openfoam] fenicsx: python foam_cases.py dam 2 34 dam2_34
+[dambreak_martin1952/openfoam] openfoam: for d in dam1_34 dam2_34; do (cd $d && blockMesh > mesh.log && interFoam > run.log); done
+[dambreak_martin1952/openfoam] fenicsx: python foam_read.py dam1_34 dam2_34
+  done in 177 s
+  settled  dambreak_martin1952/openfoam         Mean error in arrival time, height 1                  moves 0.22 % (limit 10 %), 1.4 times the cells in each direction
+  settled  dambreak_martin1952/openfoam         Mean error in arrival time, height 2                  moves 0.19 % (limit 10 %), 1.4 times the cells in each direction
+
+16 settled, 0 moves, 0 failed   (settled: moves by less than its limit)
+
+[drying_slice/fenicsx] fenicsx: python drying_fx.py 80
+  done in 91 s
+  settled  drying_slice/fenicsx                 Water left after 1 hour                               moves 1e-07 % (limit 1 %), twice the cells in each direction
+  settled  drying_slice/fenicsx                 Water left after 8 hours                              moves 6.3e-09 % (limit 1 %), twice the cells in each direction
+  settled  drying_slice/fenicsx                 Edge of the spot at the end, along the axis           moves 0.021 % (limit 1 %), twice the cells in each direction
+  settled  drying_slice/fenicsx                 Edge of the spot at the end, across the cells         moves 0.0096 % (limit 1 %), twice the cells in each direction
+  settled  drying_slice/fenicsx                 Water in the middle of the spot at the end            moves 0.022 % (limit 1 %), twice the cells in each direction
+[drying_slice/code_aster] fenicsx: python mesh.py 80
+[drying_slice/code_aster] code_aster: N=80 run_aster drying_ca.py
+  done in 893 s
+  settled  drying_slice/code_aster              Water left after 1 hour                               moves 0.0052 % (limit 1 %), twice the cells in each direction
+  settled  drying_slice/code_aster              Water left after 8 hours                              moves 0.006 % (limit 1 %), twice the cells in each direction
+  settled  drying_slice/code_aster              Edge of the spot at the end, along the axis           moves 0.02 % (limit 1 %), twice the cells in each direction
+  settled  drying_slice/code_aster              Edge of the spot at the end, across the cells         moves 0.0099 % (limit 1 %), twice the cells in each direction
+  settled  drying_slice/code_aster              Water in the middle of the spot at the end            moves 0.023 % (limit 1 %), twice the cells in each direction
+[drying_banana/fenicsx] fenicsx: python banana_fx.py 32
+  done in 49 s
+  settled  drying_banana/fenicsx                Water in the slices over 500 min, mean difference     moves 8.8e-06 % (limit 10 %), twice the cells in each direction
+  settled  drying_banana/fenicsx                Temperature of the slices, mean difference / (60 - 3  moves 2e-05 % (limit 10 %), twice the cells in each direction
+[drying_banana/getfem] getfem: python banana_gf.py 32
+  done in 528 s
+  settled  drying_banana/getfem                 Water in the slices over 500 min, mean difference     moves 7.1e-06 % (limit 10 %), twice the cells in each direction
+  settled  drying_banana/getfem                 Temperature of the slices, mean difference / (60 - 3  moves 1e-05 % (limit 10 %), twice the cells in each direction
+  settled  drying_banana/getfem                 Water left after 1 h, kg per kg dry banana            moves 1.8e-05 % (limit 1 %), twice the cells in each direction
+  settled  drying_banana/getfem                 Mean temperature after 1 h                            moves 2.2e-05 % (limit 1 %), twice the cells in each direction
+
+16 settled, 0 moves, 0 failed   (settled: moves by less than its limit)
+
+[contact_hertz/getfem] getfem: python hertz_mesh.py .00125 h2
+[contact_hertz/getfem] getfem: python hertz.py h2
+  done in 147 s
+  settled  contact_hertz/getfem                 Highest pressure                                      moves 0.024 % (limit 1 %), cells at the contact half as large
+  settled  contact_hertz/getfem                 Half width of the contact                             moves 0.24 % (limit 1 %), cells at the contact half as large
+  settled  contact_hertz/getfem                 Half width of the sticking middle                     moves 0.24 % (limit 1 %), cells at the contact half as large
+  moves    contact_hertz/getfem                 Friction, mean error over the contact                 moves 1.3 % (limit 1 %), cells at the contact half as large
+[contact_hertz/code_aster] getfem: python hertz_mesh.py .00125 h2
+[contact_hertz/code_aster] code_aster: MESH=h2 run_aster hertz.py
+  done in 706 s
+  settled  contact_hertz/code_aster             Highest pressure                                      moves 0.039 % (limit 1 %), cells at the contact half as large
+  settled  contact_hertz/code_aster             Half width of the contact                             moves 0.076 % (limit 1 %), cells at the contact half as large
+  settled  contact_hertz/code_aster             Half width of the sticking middle                     moves 0.11 % (limit 1 %), cells at the contact half as large
+  settled  contact_hertz/code_aster             Friction, mean error over the contact                 moves 0.8 % (limit 1 %), cells at the contact half as large
+[copper_bar_impact/code_aster] code_aster: sed -i 's/(6, 9)/(9, 14)/' mesh.py && grep -q '(9, 14)' mesh.py && python mesh.py
+[copper_bar_impact/code_aster] code_aster: N=14 run_aster bar.py
+  done in 150 s
+  settled  copper_bar_impact/code_aster         Final length, mm                                      moves 0.027 % (limit 5 %), 14 instead of 9 cells across
+  settled  copper_bar_impact/code_aster         Largest radius, mm                                    moves 1.5 % (limit 5 %), 14 instead of 9 cells across
+[copper_bar_impact/fenicsx] fenicsx: python bar_fx.py 9
+  done in 192 s
+  settled  copper_bar_impact/fenicsx            Final length, mm                                      moves 0.059 % (limit 5 %), 9 instead of 6 cells across
+  settled  copper_bar_impact/fenicsx            Largest radius, mm                                    moves 0.21 % (limit 5 %), 9 instead of 6 cells across
+[fatigue_virkler1979/fenicsx] fenicsx: python fatigue_fx.py 20
+  done in 7 s
+  settled  fatigue_virkler1979/fenicsx          Life at 14 crack lengths, mean difference from 68 te  moves 0.039 % (limit 10 %), 20 instead of 14 rings of cells
+  settled  fatigue_virkler1979/fenicsx          Cycles from 9 to 36.2 mm                              moves 0.044 % (limit 10 %), 20 instead of 14 rings of cells
+  settled  fatigue_virkler1979/fenicsx          Stress intensity, largest error over 9 to 49.8 mm     moves 0.0068 % (limit 1 %), 20 instead of 14 rings of cells
+[fatigue_virkler1979/getfem] getfem: python fatigue_gf.py .65
+  done in 147 s
+  settled  fatigue_virkler1979/getfem           Life at 14 crack lengths, mean difference from 68 te  moves 0.18 % (limit 10 %), cells 1.5 times smaller
+  settled  fatigue_virkler1979/getfem           Cycles from 9 to 36.2 mm                              moves 0.14 % (limit 10 %), cells 1.5 times smaller
+  settled  fatigue_virkler1979/getfem           Stress intensity, largest error over 9 to 49.8 mm     moves 0.17 % (limit 1 %), cells 1.5 times smaller
+  settled  fatigue_virkler1979/getfem           Cycles from 9 to 36.2 mm                              moves 0.14 % (limit 1 %), cells 1.5 times smaller
+[bree_ratchet/fenicsx] fenicsx: python bree_fx.py 40
+  done in 8 s
+  settled  bree_ratchet/fenicsx                 Growth per cycle, pull 0.8, heat 2                    moves 0.025 % (limit 1 %), twice the cells in each direction
+  settled  bree_ratchet/fenicsx                 Growth per cycle, pull 0.5, heat 3                    moves 2.2e-05 % (limit 1 %), twice the cells in each direction
+  settled  bree_ratchet/fenicsx                 Growth in the two cases where it should be zero       moves 1.6e-07 % (limit 1 %), twice the cells in each direction
+[bree_ratchet/code_aster] fenicsx: python mesh.py 40
+[bree_ratchet/code_aster] code_aster: N=40 run_aster bree_ca.py
+  done in 27 s
+  settled  bree_ratchet/code_aster              Growth per cycle, pull 0.8, heat 2                    moves 0.025 % (limit 1 %), twice the cells in each direction
+  settled  bree_ratchet/code_aster              Growth per cycle, pull 0.5, heat 3                    moves 1.3e-06 % (limit 1 %), twice the cells in each direction
+  settled  bree_ratchet/code_aster              Growth in the two cases where it should be zero       moves 1.7e-07 % (limit 1 %), twice the cells in each direction
+[crack_injected/fenicsx] fenicsx: python solid_fx.py 48
+[crack_injected/fenicsx] fenicsx: python run_all.py
+  done in 8 s
+  settled  crack_injected/fenicsx               Opening under uniform pressure, largest error         moves 0.0011 % (limit 1 %), 1.5 times the cells
+  settled  crack_injected/fenicsx               Stress intensity under uniform pressure               moves 0.014 % (limit 1 %), 1.5 times the cells
+  settled  crack_injected/fenicsx               Growth with very thin liquid, radius                  moves 0.038 % (limit 1 %), 1.5 times the cells
+  settled  crack_injected/fenicsx               Growth in a porous solid, 99 % leaks away, radius     moves 0.02 % (limit 1 %), 1.5 times the cells
+  settled  crack_injected/fenicsx               Growth with very thick liquid, radius                 moves 0.13 % (limit 1 %), 1.5 times the cells
+  settled  crack_injected/fenicsx               Gelatin, volume from the thickness profile: final ra  moves 0.038 % (limit 10 %), 1.5 times the cells
+  settled  crack_injected/fenicsx               Gelatin, volume from the thickness profile: final th  moves 0.03 % (limit 10 %), 1.5 times the cells
+  settled  crack_injected/fenicsx               Gelatin, volume from the thickness profile: radius a  moves 0.017 % (limit 10 %), 1.5 times the cells
+  settled  crack_injected/fenicsx               Gelatin, injected volume: final radius of 11 cracks,  moves 0.055 % (limit 10 %), 1.5 times the cells
+[crack_injected/getfem] getfem: python solid_gf.py 12
+[crack_injected/getfem] getfem: python run_all.py
+  done in 8 s
+  settled  crack_injected/getfem                Opening under uniform pressure, largest error         moves 0.00035 % (limit 1 %), 1.5 times the cells
+  settled  crack_injected/getfem                Stress intensity under uniform pressure               moves 0.0015 % (limit 1 %), 1.5 times the cells
+  settled  crack_injected/getfem                Growth with very thin liquid, radius                  moves 0.011 % (limit 1 %), 1.5 times the cells
+  settled  crack_injected/getfem                Growth in a porous solid, 99 % leaks away, radius     moves 0.005 % (limit 1 %), 1.5 times the cells
+  settled  crack_injected/getfem                Growth with very thick liquid, radius                 moves 0.017 % (limit 1 %), 1.5 times the cells
+  settled  crack_injected/getfem                Gelatin, volume from the thickness profile: final ra  moves 0.011 % (limit 10 %), 1.5 times the cells
+  settled  crack_injected/getfem                Gelatin, volume from the thickness profile: final th  moves 0.0032 % (limit 10 %), 1.5 times the cells
+  settled  crack_injected/getfem                Gelatin, volume from the thickness profile: radius a  moves 0.0015 % (limit 10 %), 1.5 times the cells
+  settled  crack_injected/getfem                Gelatin, injected volume: final radius of 11 cracks,  moves 0.015 % (limit 10 %), 1.5 times the cells
+
+42 settled, 1 moves, 0 failed   (settled: moves by less than its limit)
+
+[rubber_rivlin/fenicsx] fenicsx: NODES=27 python rubber.py 6 n4
+[rubber_rivlin/fenicsx] fenicsx: NODES=27 python rubber.py 2 n2
+[rubber_rivlin/fenicsx] fenicsx: python rivlin.py n4 Q2Q1
+[rubber_rivlin/fenicsx] fenicsx: python rivlin.py n2 Q2Q1 Q2 Q1
+  done in 119 s
+  settled  rubber_rivlin/fenicsx                Pressure in the sphere, blown up 3 times              moves 0.00098 % (limit 1 %), 1.5 times the cells in each direction
+  settled  rubber_rivlin/fenicsx                Torque at 2 radians                                   moves 0.012 % (limit 1 %), 1.5 times the cells in each direction
+  settled  rubber_rivlin/fenicsx                Force on the ends at 2 radians                        moves 0.053 % (limit 1 %), 1.5 times the cells in each direction
+[rubber_rivlin/getfem] getfem: NODES=27 python rubber.py 6 n4
+[rubber_rivlin/getfem] getfem: NODES=27 python rubber.py 2 n2
+[rubber_rivlin/getfem] getfem: python rivlin.py n4 Q2P1
+[rubber_rivlin/getfem] getfem: python rivlin.py n2 Q2P1 Q1
+  done in 487 s
+  settled  rubber_rivlin/getfem                 Pressure in the sphere, blown up 3 times              moves 0.0037 % (limit 1 %), 1.5 times the cells in each direction
+  settled  rubber_rivlin/getfem                 Torque at 2 radians                                   moves 0.012 % (limit 1 %), 1.5 times the cells in each direction
+  settled  rubber_rivlin/getfem                 Force on the ends at 2 radians                        moves 0.066 % (limit 1 %), 1.5 times the cells in each direction
+[rubber_rivlin/code_aster] getfem: python rubber.py 6 n4
+[rubber_rivlin/code_aster] code_aster: MESH=n4 KIND=shell run_aster rivlin.py
+[rubber_rivlin/code_aster] code_aster: MESH=n4 KIND=cyl run_aster rivlin.py
+  done in 680 s
+  settled  rubber_rivlin/code_aster             Pressure in the sphere, blown up 3 times              moves 0.007 % (limit 1 %), 1.5 times the cells in each direction
+  settled  rubber_rivlin/code_aster             Torque at 2 radians                                   moves 0.059 % (limit 1 %), 1.5 times the cells in each direction
+  settled  rubber_rivlin/code_aster             Force on the ends at 2 radians                        moves 0.06 % (limit 1 %), 1.5 times the cells in each direction
+[rubber_balloon/getfem] getfem: python balloon_gf.py 70
+  done in 29 s
+  settled  rubber_balloon/getfem                Highest pressure, mm of mercury, three-term law       moves 0.005 % (limit 10 %), 70 instead of 45 cells
+  settled  rubber_balloon/getfem                Smallest radius at the pole, cm, three-term law       moves 0.014 % (limit 10 %), 70 instead of 45 cells
+  settled  rubber_balloon/getfem                Pressure at 16 stages, mean difference, three-term l  moves 0.035 % (limit 10 %), 70 instead of 45 cells
+  settled  rubber_balloon/getfem                Radius at 16 stages, mean difference, three-term law  moves 0.024 % (limit 10 %), 70 instead of 45 cells
+  settled  rubber_balloon/getfem                Pressure x radius (tension of the rubber), mean diff  moves 0.013 % (limit 10 %), 70 instead of 45 cells
+  settled  rubber_balloon/getfem                Pressure at 16 stages, mean difference, one-number l  moves 0.012 % (limit 10 %), 70 instead of 45 cells
+  settled  rubber_balloon/getfem                Highest pressure, three-term law                      moves 0.005 % (limit 1 %), 70 instead of 45 cells
+[beam_bending/getfem] getfem: python mesh.py 0.075
+[beam_bending/getfem] getfem: true
+[beam_bending/getfem] getfem: true
+[beam_bending/getfem] getfem: python beam.py 0.075
+  done in 50 s
+  settled  beam_bending/getfem                  Deflection of the tip                                 moves 0.018 % (limit 1 %), cells 1.2 times smaller
+[beam_bending/code_aster] getfem: python mesh.py 0.075
+[beam_bending/code_aster] code_aster: true
+[beam_bending/code_aster] code_aster: true
+[beam_bending/code_aster] code_aster: N=0.075 run_aster beam.py
+  done in 335 s
+  settled  beam_bending/code_aster              Deflection of the tip                                 moves 0.018 % (limit 1 %), cells 1.2 times smaller
+[beam_bending/mfem] getfem: python mesh.py 0.075
+[beam_bending/mfem] mfem: true 2
+[beam_bending/mfem] mfem: true 2
+[beam_bending/mfem] mfem: python beam.py 0.075 2
+  done in 94 s
+  settled  beam_bending/mfem                    Deflection of the tip                                 moves 0.018 % (limit 1 %), cells 1.2 times smaller
+
+19 settled, 0 moves, 0 failed   (settled: moves by less than its limit)
+
+[crack_porous/fenicsx] fenicsx: python porous_fx.py .5
+  done in 166 s
+  settled  crack_porous/fenicsx                 Opening right after the push, liquid trapped          moves 0.042 % (limit 1 %), cells half as large
+  settled  crack_porous/fenicsx                 Opening after a long time, liquid at rest             moves 0.0057 % (limit 1 %), cells half as large
+  settled  crack_porous/fenicsx                 Leak rate after a long time                           moves 0.16 % (limit 1 %), cells half as large
+[crack_porous/getfem] getfem: python porous_gf.py .5
+  done in 268 s
+  settled  crack_porous/getfem                  Opening right after the push, liquid trapped          moves 0.042 % (limit 1 %), cells half as large
+  settled  crack_porous/getfem                  Opening after a long time, liquid at rest             moves 0.0057 % (limit 1 %), cells half as large
+  settled  crack_porous/getfem                  Leak rate after a long time                           moves 0.16 % (limit 1 %), cells half as large
+[crack_wet_gel/fenicsx] fenicsx: python gel_fx.py 40
+  done in 798 s
+  settled  crack_wet_gel/fenicsx                Growing crack, load far away / load at the tip, stif  moves 0.0011 % (limit 5 %), twice the cells in each direction
+  settled  crack_wet_gel/fenicsx                Growing crack, load far away / load at the tip, stif  moves 0.00025 % (limit 5 %), twice the cells in each direction
+  settled  crack_wet_gel/fenicsx                Growing crack, load far away / load at the tip, stif  moves 0.0017 % (limit 5 %), twice the cells in each direction
+  settled  crack_wet_gel/fenicsx                Growing crack, load far away / load at the tip, stif  moves 0.0014 % (limit 5 %), twice the cells in each direction
+  settled  crack_wet_gel/fenicsx                Standing crack, load far away / load at the tip, sti  moves 0.0083 % (limit 1 %), twice the cells in each direction
+  settled  crack_wet_gel/fenicsx                Standing crack, load far away / load at the tip, sti  moves 0.0046 % (limit 1 %), twice the cells in each direction
+  settled  crack_wet_gel/fenicsx                Standing crack, load far away / load at the tip, sti  moves 0.00064 % (limit 1 %), twice the cells in each direction
+  settled  crack_wet_gel/fenicsx                Standing crack, load far away / load at the tip, sti  moves 0.00015 % (limit 1 %), twice the cells in each direction
+[crack_wet_gel/getfem] getfem: python gel_gf.py 40
+  done in 876 s
+  settled  crack_wet_gel/getfem                 Growing crack, load far away / load at the tip, stif  moves 0.0011 % (limit 5 %), twice the cells in each direction
+  settled  crack_wet_gel/getfem                 Growing crack, load far away / load at the tip, stif  moves 0.00025 % (limit 5 %), twice the cells in each direction
+  settled  crack_wet_gel/getfem                 Growing crack, load far away / load at the tip, stif  moves 0.0017 % (limit 5 %), twice the cells in each direction
+  settled  crack_wet_gel/getfem                 Growing crack, load far away / load at the tip, stif  moves 0.0014 % (limit 5 %), twice the cells in each direction
+  settled  crack_wet_gel/getfem                 Standing crack, load far away / load at the tip, sti  moves 0.0082 % (limit 1 %), twice the cells in each direction
+  settled  crack_wet_gel/getfem                 Standing crack, load far away / load at the tip, sti  moves 0.0046 % (limit 1 %), twice the cells in each direction
+  settled  crack_wet_gel/getfem                 Standing crack, load far away / load at the tip, sti  moves 0.00063 % (limit 1 %), twice the cells in each direction
+  settled  crack_wet_gel/getfem                 Standing crack, load far away / load at the tip, sti  moves 0.00015 % (limit 1 %), twice the cells in each direction
+[porous_mandel/fenicsx] fenicsx: python mandel_fx.py 32 8
+  done in 96 s
+  settled  porous_mandel/fenicsx                Highest pressure in the middle                        moves 0.076 % (limit 1 %), twice the cells in each direction, and twice the steps
+  settled  porous_mandel/fenicsx                Largest error of the pressure in the middle           moves 0.14 % (limit 1 %), twice the cells in each direction, and twice the steps
+  settled  porous_mandel/fenicsx                Largest error of the plate movement                   moves 0.032 % (limit 1 %), twice the cells in each direction, and twice the steps
+[porous_mandel/getfem] getfem: python mandel_gf.py 32 8
+  done in 139 s
+  settled  porous_mandel/getfem                 Highest pressure in the middle                        moves 0.076 % (limit 1 %), twice the cells in each direction, and twice the steps
+  settled  porous_mandel/getfem                 Largest error of the pressure in the middle           moves 0.14 % (limit 1 %), twice the cells in each direction, and twice the steps
+  settled  porous_mandel/getfem                 Largest error of the plate movement                   moves 0.032 % (limit 1 %), twice the cells in each direction, and twice the steps
+[porous_mandel/code_aster] fenicsx: python mesh.py 32
+[porous_mandel/code_aster] code_aster: N=32 SUB=8 run_aster mandel_ca.py
+  done in 207 s
+  settled  porous_mandel/code_aster             Highest pressure in the middle                        moves 0.067 % (limit 1 %), twice the cells in each direction, and twice the steps
+  settled  porous_mandel/code_aster             Largest error of the pressure in the middle           moves 0.22 % (limit 1 %), twice the cells in each direction, and twice the steps
+  settled  porous_mandel/code_aster             Largest error of the plate movement                   moves 0.055 % (limit 1 %), twice the cells in each direction, and twice the steps
+[soft_contact_friction/getfem] getfem: python mesh.py .04 coarse
+[soft_contact_friction/getfem] getfem: FRICTION_WHILE_PRESSING=1 python contact.py coarse .3 .3 .3 1.0 nu30_coarse
+[soft_contact_friction/getfem] getfem: FRAMES=1 FRICTION_WHILE_PRESSING=1 python contact.py coarse .49 .3 .3 1.0 nu49_coarse
+  done in 58 s
+[soft_contact_friction/code_aster] getfem: python mesh.py .04 coarse
+[soft_contact_friction/code_aster] code_aster: MSH=coarse NU=.3 END=1.05 TAG=cmp30 run_aster contact.py
+[soft_contact_friction/code_aster] code_aster: MSH=coarse NU=.49 END=1.125 TAG=cmp49 run_aster contact.py
+  done in 73 s
+
+[cavity_resonance/mfem] mfem: python cavity.py 18 2 tet
+[cavity_resonance/mfem] mfem: python cavity.py 6 4 hex
+[cavity_resonance/mfem] mfem: python cavity.py 6 6 hex
+  stopped with code [1], see /home/runner/work/BOSS/BOSS/work/finer/cavity_resonance/mfem/run.log
+  FAILED   cavity_resonance/mfem on the other grid
+[sloshing_tank/openfoam] openfoam: cp -r $CONDA_PREFIX/tutorials/multiphase/interFoam/laminar/damBreak/damBreak base
+[sloshing_tank/openfoam] fenicsx: python make.py slosh 200 slosh200
+[sloshing_tank/openfoam] openfoam: cd slosh200 && blockMesh > mesh.log && interFoam > run.log
+[sloshing_tank/openfoam] fenicsx: python slosh_check.py 200
+  done in 187 s
+  settled  sloshing_tank/openfoam               Period, s                                             moves 0.033 % (limit 1 %), twice the cells in each direction
+[convection_cavity/fenicsx] fenicsx: sed -i 's/PR, N = 0.71, 48/PR, N = 0.71, 72/' cavity.py && grep -q 'PR, N = 0.71, 72' cavity.py && python cavity.py
+  done in 56 s
+  settled  convection_cavity/fenicsx            Nusselt number, Ra 1e3                                moves 4e-06 % (limit 5 %), 1.5 times the cells in each direction
+  settled  convection_cavity/fenicsx            Nusselt number, Ra 1e4                                moves 4.9e-05 % (limit 5 %), 1.5 times the cells in each direction
+  settled  convection_cavity/fenicsx            Nusselt number, Ra 1e5                                moves 3.6e-05 % (limit 5 %), 1.5 times the cells in each direction
+  settled  convection_cavity/fenicsx            Nusselt number, Ra 1e6                                moves 0.0019 % (limit 5 %), 1.5 times the cells in each direction
+  settled  convection_cavity/fenicsx            Nusselt number, Ra 1e7                                moves 0.018 % (limit 5 %), 1.5 times the cells in each direction
+  settled  convection_cavity/fenicsx            Nusselt number, Ra 1e8                                moves 0.13 % (limit 5 %), 1.5 times the cells in each direction
+[viscoelastic_cylinder/fenicsx] fenicsx: python viscoelastic.py log .02 0 1.0 300
+  done in 36 s
+  settled  viscoelastic_cylinder/fenicsx        Drag, Wi 0.1                                          moves 0.00098 % (limit 5 %), cells at the cylinder 1.5 times smaller
+  settled  viscoelastic_cylinder/fenicsx        Drag, Wi 0.3                                          moves 0.045 % (limit 5 %), cells at the cylinder 1.5 times smaller
+  settled  viscoelastic_cylinder/fenicsx        Drag, Wi 0.5                                          moves 0.076 % (limit 5 %), cells at the cylinder 1.5 times smaller
+  settled  viscoelastic_cylinder/fenicsx        Drag, Wi 0.7                                          moves 0.093 % (limit 5 %), cells at the cylinder 1.5 times smaller
+[viscoelastic_cylinder/getfem] getfem: python visco_gf.py .014 .7
+  done in 135 s
+  settled  viscoelastic_cylinder/getfem         Drag, Wi 0.1                                          moves 0.0024 % (limit 5 %), cells at the cylinder 1.4 times smaller
+  settled  viscoelastic_cylinder/getfem         Drag, Wi 0.3                                          moves 0.023 % (limit 5 %), cells at the cylinder 1.4 times smaller
+  settled  viscoelastic_cylinder/getfem         Drag, Wi 0.5                                          moves 0.081 % (limit 5 %), cells at the cylinder 1.4 times smaller
+  settled  viscoelastic_cylinder/getfem         Drag, Wi 0.7                                          moves 0.16 % (limit 5 %), cells at the cylinder 1.4 times smaller
+[reaction_front/fenicsx] fenicsx: sed -i 's/2, 120)/3, 180)/; s/4, 200)/6, 300)/; s/max(8, round(A.2.5)), round(2.H\/.6)/max(12, round(A*3.75)), round(2*H\/.4)/' front_fx.py && grep -q 'A.3.75' front_fx.py && python front_fx.py
+  done in 356 s
+  settled  reaction_front/fenicsx               Speed of the front in still liquid                    moves 9.8e-05 % (limit 1 %), cells 1.5 times smaller
+  settled  reaction_front/fenicsx               Front speed relative to the flow, thin tube and fast  moves 0.033 % (limit 1 %), cells 1.5 times smaller
+  settled  reaction_front/fenicsx               Front speed relative to the mean flow, flow against   moves 0.00061 % (limit 10 %), cells 1.5 times smaller
+  settled  reaction_front/fenicsx               Front speed relative to the mean flow, flow against   moves 0.0013 % (limit 10 %), cells 1.5 times smaller
+  settled  reaction_front/fenicsx               Front speed relative to the mean flow, flow against   moves 0.003 % (limit 10 %), cells 1.5 times smaller
+  settled  reaction_front/fenicsx               Front speed relative to the mean flow, flow with the  moves 6.7e-05 % (limit 10 %), cells 1.5 times smaller
+[reaction_front/mfem] mfem: sed -i 's/2, 120, .02/3, 180, .02/; s/A, E, 3, 200/A, E, 5, 300/; s/22, round(2.box(A, E)\/.6)/33, round(2*box(A, E)\/.4)/' front_mf.py && grep -q '33, round' front_mf.py && python front_mf.py
+  done in 360 s
+  settled  reaction_front/mfem                  Speed of the front in still liquid                    moves 0.0075 % (limit 1 %), cells 1.5 times smaller
+  settled  reaction_front/mfem                  Front speed relative to the flow, thin tube and fast  moves 0.11 % (limit 1 %), cells 1.5 times smaller
+  settled  reaction_front/mfem                  Front speed, tube 8.8, flow -10                       moves 0.0025 % (limit 1 %), cells 1.5 times smaller
+  settled  reaction_front/mfem                  Front speed, tube 8.8, flow -5                        moves 0.0023 % (limit 1 %), cells 1.5 times smaller
+  settled  reaction_front/mfem                  Front speed, tube 8.8, flow 5                         moves 1.4e-05 % (limit 1 %), cells 1.5 times smaller
+
+26 settled, 0 moves, 1 failed   (settled: moves by less than its limit)
+
+[flag_flapping/fenicsx] fenicsx: MESH=neo python flag.py fsi2 .007 .005 15 fsi2_neo
+  done in 727 s
+  settled  flag_flapping/fenicsx                Swing across the flow, mm                             moves 0.036 % (limit 5 %), cells 1.4 times larger
+  settled  flag_flapping/fenicsx                Swing along the flow, mm                              moves 0.098 % (limit 5 %), cells 1.4 times larger
+  settled  flag_flapping/fenicsx                Mean drag, N/m                                        moves 0.069 % (limit 5 %), cells 1.4 times larger
+  settled  flag_flapping/fenicsx                Drag swing, N/m                                       moves 0.056 % (limit 5 %), cells 1.4 times larger
+  settled  flag_flapping/fenicsx                Lift swing, N/m                                       moves 0.09 % (limit 5 %), cells 1.4 times larger
+  settled  flag_flapping/fenicsx                Frequency, Hz                                         moves 0.036 % (limit 5 %), cells 1.4 times larger
+[flag_flapping/getfem] getfem: python flag.py .007 .005 15
+  done in 2113 s
+  settled  flag_flapping/getfem                 Swing across the flow, mm                             moves 0.064 % (limit 5 %), cells 1.4 times larger
+  settled  flag_flapping/getfem                 Swing along the flow, mm                              moves 0.028 % (limit 5 %), cells 1.4 times larger
+  settled  flag_flapping/getfem                 Mean drag, N/m                                        moves 0.038 % (limit 5 %), cells 1.4 times larger
+  settled  flag_flapping/getfem                 Drag swing, N/m                                       moves 0.16 % (limit 5 %), cells 1.4 times larger
+  settled  flag_flapping/getfem                 Lift swing, N/m                                       moves 0.12 % (limit 5 %), cells 1.4 times larger
+  settled  flag_flapping/getfem                 Frequency, Hz                                         moves 0.038 % (limit 5 %), cells 1.4 times larger
+[crack_kalthoff2000/getfem] getfem: python plate_gf.py 32.5 .5
+[crack_kalthoff2000/getfem] getfem: python plate_gf.py 12.8 .5
+[crack_kalthoff2000/getfem] getfem: python plate_gf.py 22.4 .5
+[crack_kalthoff2000/getfem] getfem: python plate_gf.py 71.8 .5
+  done in 429 s
+  settled  crack_kalthoff2000/getfem            Direction of the crack at 32.5 m/s, degrees           moves 0.2 % (limit 10 %), cells 1.4 times larger
+  settled  crack_kalthoff2000/getfem            Direction of the crack at 22.4 m/s, degrees           moves 1.9 % (limit 10 %), cells 1.4 times larger
+  settled  crack_kalthoff2000/getfem            Start of the crack at 32.5 m/s, microseconds          moves 2 % (limit 5 %), cells 1.4 times larger
+  moves    crack_kalthoff2000/getfem            Crack speed / speed of surface waves                  moves 5.9 % (limit 5 %), cells 1.4 times larger
+
+15 settled, 1 moves, 0 failed   (settled: moves by less than its limit)
+
+[crack_kalthoff2000/fenicsx] fenicsx: true
+[crack_kalthoff2000/fenicsx] fenicsx: true
+[crack_kalthoff2000/fenicsx] fenicsx: python plate.py 22.4 512
+[crack_kalthoff2000/fenicsx] fenicsx: true
+[crack_kalthoff2000/fenicsx] fenicsx: python plate.py 32.5 720
+  done in 5553 s
+  settled  crack_kalthoff2000/fenicsx           Direction of the crack at 32.5 m/s, degrees           moves 0.57 % (limit 10 %), cells 1.4 and 2 times smaller
+  settled  crack_kalthoff2000/fenicsx           Direction of the crack at 22.4 m/s, degrees           moves 4.3 % (limit 10 %), cells 1.4 and 2 times smaller
+  settled  crack_kalthoff2000/fenicsx           Start of the crack at 32.5 m/s, microseconds          moves 0.44 % (limit 5 %), cells 1.4 and 2 times smaller
+  settled  crack_kalthoff2000/fenicsx           Crack speed / speed of surface waves                  moves 0.25 % (limit 5 %), cells 1.4 and 2 times smaller
+
+4 settled, 0 moves, 0 failed   (settled: moves by less than its limit)
+
+[thread_anna2001/fenicsx] fenicsx: DT_FACTOR=.25 python thread.py anna_oil 70 4 oil 900
+[thread_anna2001/fenicsx] fenicsx: LMAX=88 GMOD=.771 GRADE=1.5 python thread.py anna_sm1 170 4 sm1 14000
+[thread_anna2001/fenicsx] fenicsx: LMAX=164 GRADE=1.5 python thread.py anna_sm2 170 4 sm2 14000
+[thread_anna2001/fenicsx] fenicsx: python thread_read.py oil:oil sm1:SM-1 sm2:SM-2
+  done in 779 s
+  settled  thread_anna2001/fenicsx              Oil, thinning coefficient                             moves 0.11 % (limit 10 %), 1.4 times fewer cells
+  settled  thread_anna2001/fenicsx              Oil, diameter when the plates stop, mm                moves 0.029 % (limit 10 %), 1.4 times fewer cells
+  settled  thread_anna2001/fenicsx              Breaking time of the oil thread                       moves 0.17 % (limit 10 %), 1.4 times fewer cells
+  settled  thread_anna2001/fenicsx              Polymer 1, relaxation time from the thinning, s       moves 0.27 % (limit 10 %), 1.4 times fewer cells
+  settled  thread_anna2001/fenicsx              Polymer 1, diameter when the plates stop, mm          moves 0.024 % (limit 10 %), 1.4 times fewer cells
+  settled  thread_anna2001/fenicsx              Polymer 1, mean error in diameter                     moves 1.4 % (limit 10 %), 1.4 times fewer cells
+  settled  thread_anna2001/fenicsx              Polymer 1, breaking time                              moves 9.4 % (limit 10 %), 1.4 times fewer cells
+  moves    thread_anna2001/fenicsx              Polymer 2, relaxation time from the thinning, s       moves 16 % (limit 10 %), 1.4 times fewer cells
+  settled  thread_anna2001/fenicsx              Polymer 2, diameter when the plates stop, mm          moves 0.024 % (limit 10 %), 1.4 times fewer cells
+  moves    thread_anna2001/fenicsx              Polymer 2, breaking time / relaxation time            moves 11 % (limit 10 %), 1.4 times fewer cells
+[melting_wax/fenicsx] fenicsx: python melt.py exact 230 0.18
+[melting_wax/fenicsx] fenicsx: python melt.py flow 40 1.4
+[melting_wax/fenicsx] fenicsx: python melt.py flow 40 1.4 .00875 1e-8
+[melting_wax/fenicsx] fenicsx: python melt.py exact 230 0.18 .00875 1e-8
+[melting_wax/fenicsx] fenicsx: python melt.py flow 40 1.4 .00875 1e-8 -.0219
+[melting_wax/fenicsx] fenicsx: python melt.py flow 80 0.7 .002 1e-14
+[melting_wax/fenicsx] fenicsx: python compare.py
+  done in 94 s
+  settled  melting_wax/fenicsx                  Melt front without flow                               moves 0.11 % (limit 1 %), 1.4 times larger cells and steps
+  settled  melting_wax/fenicsx                  Front, strict setting, against the paper              moves 0.047 % (limit 5 %), 1.4 times larger cells and steps
+  settled  melting_wax/fenicsx                  Front, loose setting, against the paper               moves 0.35 % (limit 5 %), 1.4 times larger cells and steps
+  settled  melting_wax/fenicsx                  Front against experiment, time 40, finest run         moves 0.47 % (limit 10 %), 1.4 times larger cells and steps
+  settled  melting_wax/fenicsx                  Front against experiment, time 79, finest run         moves 0.28 % (limit 10 %), 1.4 times larger cells and steps
+[melting_wax/openfoam] fenicsx: python make.py exact 230 .014 exact; python make.py flow 40 .0028 flow
+[melting_wax/openfoam] openfoam: bash run.sh exact
+[melting_wax/openfoam] openfoam: bash run.sh flow
+[melting_wax/openfoam] fenicsx: python read.py exact exact && python read.py flow flow
+  done in 60 s
+  settled  melting_wax/openfoam                 Melt front without flow                               moves 0.045 % (limit 1 %), 1.4 times larger cells and steps
+  settled  melting_wax/openfoam                 Front against experiment, time 40                     moves 0.46 % (limit 10 %), 1.4 times larger cells and steps
+  settled  melting_wax/openfoam                 Front against experiment, time 79                     moves 0.61 % (limit 10 %), 1.4 times larger cells and steps
+
+16 settled, 2 moves, 0 failed   (settled: moves by less than its limit)
+
+[bubble_bhaga1981/openfoam] openfoam: cp -r $CONDA_PREFIX/tutorials/multiphase/interFoam/laminar/damBreak/damBreak base
+[bubble_bhaga1981/openfoam] fenicsx: for c in a b c d e f; do python foam_cases.py bubble $c 16 tank_${c}_16; done
+[bubble_bhaga1981/openfoam] openfoam: echo a b c d e f | xargs -n 1 -P ${JOBS:-3} bash -c 'source $BOSS_LIB/openfoam_repair/build.sh; cd tank_${0}_16 && blockMesh > mesh.log && LD_PRELOAD=$REPAIR interFoam > run.log'
+[bubble_bhaga1981/openfoam] fenicsx: python foam_read.py tank_a_16 tank_b_16 tank_c_16 tank_d_16 tank_e_16 tank_f_16
+  done in 231 s
+  settled  bubble_bhaga1981/openfoam            Rise speed, liquid a                                  moves 0.00026 % (limit 10 %), 16 instead of 24 cells across the bubble
+  settled  bubble_bhaga1981/openfoam            Rise speed, liquid b                                  moves 0.062 % (limit 10 %), 16 instead of 24 cells across the bubble
+  settled  bubble_bhaga1981/openfoam            Rise speed, liquid c                                  moves 0.52 % (limit 10 %), 16 instead of 24 cells across the bubble
+  settled  bubble_bhaga1981/openfoam            Rise speed, liquid d                                  moves 1.5 % (limit 10 %), 16 instead of 24 cells across the bubble
+  settled  bubble_bhaga1981/openfoam            Rise speed, liquid e                                  moves 1 % (limit 10 %), 16 instead of 24 cells across the bubble
+  settled  bubble_bhaga1981/openfoam            Rise speed, liquid f                                  moves 0.18 % (limit 10 %), 16 instead of 24 cells across the bubble
+[bubble_bhaga1981/fenicsx] fenicsx: python bubble.py b 16 .044
+[bubble_bhaga1981/fenicsx] fenicsx: python bubble.py d 16 .044
+  done in 483 s
+  settled  bubble_bhaga1981/fenicsx             Rise speed, liquid b                                  moves 4.2 % (limit 10 %), 16 instead of 22 cells across the bubble
+  settled  bubble_bhaga1981/fenicsx             Rise speed, liquid d                                  moves 0.73 % (limit 10 %), 16 instead of 22 cells across the bubble
+[bubble_raft/aphros] aphros: python raft_conf.py 6 ap_6
+  stopped with code [127], see /home/runner/work/BOSS/BOSS/work/grid/bubble_raft/aphros/run.log
+  FAILED   bubble_raft/aphros on the other grid
+[dambreak_martin1952/openfoam] openfoam: cp -r $CONDA_PREFIX/tutorials/multiphase/interFoam/laminar/damBreak/damBreak base
+[dambreak_martin1952/openfoam] fenicsx: python foam_cases.py dam 1 17 dam1_17
+[dambreak_martin1952/openfoam] fenicsx: python foam_cases.py dam 2 17 dam2_17
+[dambreak_martin1952/openfoam] openfoam: for d in dam1_17 dam2_17; do (cd $d && blockMesh > mesh.log && interFoam > run.log); done
+[dambreak_martin1952/openfoam] fenicsx: python foam_read.py dam1_17 dam2_17
+  done in 28 s
+  settled  dambreak_martin1952/openfoam         Mean error in arrival time, height 1                  moves 0.15 % (limit 10 %), half the cells
+  settled  dambreak_martin1952/openfoam         Mean error in arrival time, height 2                  moves 0.078 % (limit 10 %), half the cells
+[cylinder_vortices/openfoam] fenicsx: python make.py 34 1e-3 grid34
+[cylinder_vortices/openfoam] openfoam: bash run.sh grid34
+[cylinder_vortices/openfoam] fenicsx: python read.py grid34
+  done in 398 s
+  settled  cylinder_vortices/openfoam           Largest drag coefficient                              moves 0.65 % (limit 5 %), half the cells
+  settled  cylinder_vortices/openfoam           Largest lift coefficient                              moves 2.1 % (limit 5 %), half the cells
+  settled  cylinder_vortices/openfoam           Strouhal number                                       moves 1.9 % (limit 5 %), half the cells
+
+13 settled, 0 moves, 1 failed   (settled: moves by less than its limit)
+
+[impact_wilkins1973/code_aster] code_aster: sed -i 's/(5, 8)/(3, 5)/' impact_mesh.py && grep -q '(3, 5)' impact_mesh.py && python impact_mesh.py
+[impact_wilkins1973/code_aster] code_aster: sed -i 's/N=5/N=3/' all.sh && bash all.sh
+[impact_wilkins1973/code_aster] code_aster: python compare.py
+  done in 131 s
+  settled  impact_wilkins1973/code_aster        Mean error in length, steel                           moves 0.017 % (limit 10 %), 4 instead of 5 cells across
+  settled  impact_wilkins1973/code_aster        Mean error in length, tantalum                        moves 0.61 % (limit 10 %), 4 instead of 5 cells across
+  settled  impact_wilkins1973/code_aster        Mean error in length, aluminium                       moves 0.095 % (limit 10 %), 4 instead of 5 cells across
+  settled  impact_wilkins1973/code_aster        Mean error in length, copper                          moves 0.12 % (limit 10 %), 4 instead of 5 cells across
+[impact_wilkins1973/fenicsx] fenicsx: sed -i 's/impact.py 6/impact.py 4/' all.sh && bash all.sh
+[impact_wilkins1973/fenicsx] fenicsx: python compare.py
+  done in 672 s
+  settled  impact_wilkins1973/fenicsx           Mean error in length, steel                           moves 0.11 % (limit 10 %), 4 instead of 6 cells across
+  settled  impact_wilkins1973/fenicsx           Mean error in length, tantalum                        moves 0.026 % (limit 10 %), 4 instead of 6 cells across
+  settled  impact_wilkins1973/fenicsx           Mean error in length, aluminium                       moves 0.00057 % (limit 10 %), 4 instead of 6 cells across
+  settled  impact_wilkins1973/fenicsx           Mean error in length, copper                          moves 0.27 % (limit 10 %), 4 instead of 6 cells across
+[paste_pipe/fenicsx] fenicsx: python paste_fx.py 8 5
+  done in 97 s
+  settled  paste_pipe/fenicsx                   Flow in the pipe, sauce                               moves 0.00074 % (limit 1 %), 8 instead of 12 rings of cells
+  settled  paste_pipe/fenicsx                   Flow in the pipe, paste                               moves 0.005 % (limit 1 %), 8 instead of 12 rings of cells
+  settled  paste_pipe/fenicsx                   Flow in the pipe, gel                                 moves 0.0051 % (limit 1 %), 8 instead of 12 rings of cells
+  settled  paste_pipe/fenicsx                   Yield stress at which the duct stops                  moves 0.03 % (limit 1 %), 8 instead of 12 rings of cells
+[paste_pipe/openfoam] fenicsx: bash make_all.sh 45
+[paste_pipe/openfoam] openfoam: bash run.sh
+[paste_pipe/openfoam] fenicsx: python read.py
+  done in 34 s
+  settled  paste_pipe/openfoam                  Flow in the pipe, sauce                               moves 0.051 % (limit 1 %), half the cells
+  settled  paste_pipe/openfoam                  Flow in the pipe, paste                               moves 0.13 % (limit 1 %), half the cells
+  settled  paste_pipe/openfoam                  Flow in the pipe, gel                                 moves 0.25 % (limit 1 %), half the cells
+  settled  paste_pipe/openfoam                  Flow in the duct, yield stress 0.3                    moves 0.35 % (limit 1 %), half the cells
+[bubble_hysing2009/fenicsx] fenicsx: python bubble.py 24 0.0133 0.008 fine
+  done in 81 s
+  settled  bubble_hysing2009/fenicsx            Highest rise speed                                    moves 1.2 % (limit 5 %), cells 1.33 times larger and steps to match
+  settled  bubble_hysing2009/fenicsx            Height at time 3                                      moves 0.49 % (limit 5 %), cells 1.33 times larger and steps to match
+[convection_cavity/openfoam] fenicsx: for a in 1e4 1e5 1e6 1e7 1e8; do python make.py $a 80 ra$a; done
+[convection_cavity/openfoam] openfoam: bash run.sh
+[convection_cavity/openfoam] fenicsx: python read.py 80 1e4 1e5 1e6 1e7 1e8
+  done in 216 s
+  settled  convection_cavity/openfoam           Nusselt number, Ra 1e4                                moves 0.044 % (limit 5 %), 80 instead of 120 cells across
+  settled  convection_cavity/openfoam           Nusselt number, Ra 1e5                                moves 0.012 % (limit 5 %), 80 instead of 120 cells across
+  settled  convection_cavity/openfoam           Nusselt number, Ra 1e6                                moves 0.00095 % (limit 5 %), 80 instead of 120 cells across
+  settled  convection_cavity/openfoam           Nusselt number, Ra 1e7                                moves 0.069 % (limit 5 %), 80 instead of 120 cells across
+  settled  convection_cavity/openfoam           Nusselt number, Ra 1e8                                moves 0.39 % (limit 5 %), 80 instead of 120 cells across
+[soft_contact_friction/getfem] getfem: python mesh.py .09 coarse
+[soft_contact_friction/getfem] getfem: FRICTION_WHILE_PRESSING=1 python contact.py coarse .3 .3 .3 1.0 nu30_coarse
+[soft_contact_friction/getfem] getfem: FRAMES=1 FRICTION_WHILE_PRESSING=1 python contact.py coarse .49 .3 .3 1.0 nu49_coarse
+  done in 16 s
+[soft_contact_friction/code_aster] getfem: python mesh.py .09 coarse
+[soft_contact_friction/code_aster] code_aster: MSH=coarse NU=.3 END=1.05 TAG=cmp30 run_aster contact.py
+[soft_contact_friction/code_aster] code_aster: MSH=coarse NU=.49 END=1.125 TAG=cmp49 run_aster contact.py
+  done in 24 s
+
+[crack_kalthoff2000/getfem] getfem: python plate_gf.py 32.5 .25
+[crack_kalthoff2000/getfem] getfem: python plate_gf.py 12.8 .25
+[crack_kalthoff2000/getfem] getfem: python plate_gf.py 22.4 .25
+[crack_kalthoff2000/getfem] getfem: python plate_gf.py 71.8 .25
+  done in 5185 s
+  settled  crack_kalthoff2000/getfem            Direction of the crack at 32.5 m/s, degrees           moves 0.85 % (limit 10 %), cells 1.4 times smaller
+  settled  crack_kalthoff2000/getfem            Direction of the crack at 22.4 m/s, degrees           moves 1.8 % (limit 10 %), cells 1.4 times smaller
+  settled  crack_kalthoff2000/getfem            Start of the crack at 32.5 m/s, microseconds          moves 1.5 % (limit 5 %), cells 1.4 times smaller
+  settled  crack_kalthoff2000/getfem            Crack speed / speed of surface waves                  moves 3.2 % (limit 5 %), cells 1.4 times smaller
+
+4 settled, 0 moves, 0 failed   (settled: moves by less than its limit)
+
+[convection_cavity/openfoam] fenicsx: for a in 1e4 1e5 1e6 1e7 1e8; do python make.py $a 180 ra$a; done
+[convection_cavity/openfoam] openfoam: bash run.sh
+[convection_cavity/openfoam] fenicsx: python read.py 180 1e4 1e5 1e6 1e7 1e8
+  done in 6094 s
+  settled  convection_cavity/openfoam           Nusselt number, Ra 1e4                                moves 0.45 % (limit 5 %), 1.5 times the cells in each direction
+  settled  convection_cavity/openfoam           Nusselt number, Ra 1e5                                moves 0.044 % (limit 5 %), 1.5 times the cells in each direction
+  settled  convection_cavity/openfoam           Nusselt number, Ra 1e6                                moves 0.0014 % (limit 5 %), 1.5 times the cells in each direction
+  settled  convection_cavity/openfoam           Nusselt number, Ra 1e7                                moves 0.033 % (limit 5 %), 1.5 times the cells in each direction
+  settled  convection_cavity/openfoam           Nusselt number, Ra 1e8                                moves 0.025 % (limit 5 %), 1.5 times the cells in each direction
+
+5 settled, 0 moves, 0 failed   (settled: moves by less than its limit)
+
+[step_driver1985/openfoam] openfoam: true
+[step_driver1985/openfoam] openfoam: bash step.sh SpalartAllmaras fine
+[step_driver1985/openfoam] openfoam: sed 's/2[*]int/3*int/g; s/endTime 4000/endTime 8000/' step.sh > step3.sh; bash step3.sh kOmegaSST fine
+[step_driver1985/openfoam] fenicsx: python read_step.py SpalartAllmarasfine kOmegaSSTfine
+  done in 1982 s
+  settled  step_driver1985/openfoam             Reattachment / step height, k-omega SST               moves 0.26 % (limit 10 %), 3/2 and 2 times the cells in each direction
+  settled  step_driver1985/openfoam             Reattachment / step height, Spalart-Allmaras          moves 0.36 % (limit 10 %), 3/2 and 2 times the cells in each direction
+
+2 settled, 0 moves, 0 failed   (settled: moves by less than its limit)
+
+[blast_sedov/openfoam] fenicsx: for n in 512; do python make.py $n; done
+[blast_sedov/openfoam] openfoam: bash run.sh 512
+[blast_sedov/openfoam] fenicsx: python read.py 512
+  done in 5001 s
+  settled  blast_sedov/openfoam                 Radius of the shock                                   moves 0.22 % (limit 1 %), twice the cells in each direction
+  moves    blast_sedov/openfoam                 Highest density                                       moves 2.8 % (limit 1 %), twice the cells in each direction
+[blast_sedov/mfem] laghos: for n in 128; do mkdir r$n; (cd r$n; $LAGHOS -dim 2 -nx $n -ny $n -nz 1 -rs 0 -rp 0 -ok 2 -ot 1 -p 1 -tf 0.8 -pa -print -vs 100000 -k blast > run.log); done; mkdir video; cd video; $LAGHOS -dim 2 -nx 32 -ny 32 -nz 1 -rs 0 -rp 0 -ok 2 -ot 1 -p 1 -tf 0.8 -pa -print -vs 25 -k blast > run.log
+  stopped with code [127], see /home/runner/work/BOSS/BOSS/work/finer/blast_sedov/mfem/run.log
+  FAILED   blast_sedov/mfem on the other grid
+
+1 settled, 1 moves, 1 failed   (settled: moves by less than its limit)
+
+[impact_wilkins1973/code_aster] code_aster: python impact_mesh.py
+[impact_wilkins1973/code_aster] code_aster: sed -i 's/N=5 timeout 280/N=8 timeout 2400/' all.sh && grep -q N=8 all.sh && bash all.sh
+[impact_wilkins1973/code_aster] code_aster: python compare.py
+  done in 1469 s
+  settled  impact_wilkins1973/code_aster        Mean error in length, steel                           moves 0.2 % (limit 10 %), 8 instead of 5 cells across
+  settled  impact_wilkins1973/code_aster        Mean error in length, tantalum                        moves 0.69 % (limit 10 %), 8 instead of 5 cells across
+  settled  impact_wilkins1973/code_aster        Mean error in length, aluminium                       moves 0.022 % (limit 10 %), 8 instead of 5 cells across
+  settled  impact_wilkins1973/code_aster        Mean error in length, copper                          moves 0.49 % (limit 10 %), 8 instead of 5 cells across
+[impact_wilkins1973/fenicsx] fenicsx: sed -i 's/timeout 300 python impact.py 6/timeout 3000 python impact.py 9/' all.sh && grep -q 'impact.py 9' all.sh && bash all.sh
+[impact_wilkins1973/fenicsx] fenicsx: python compare.py
+  done in 6361 s
+  settled  impact_wilkins1973/fenicsx           Mean error in length, steel                           moves 0.57 % (limit 10 %), 9 instead of 6 cells across
+  settled  impact_wilkins1973/fenicsx           Mean error in length, tantalum                        moves 0.011 % (limit 10 %), 9 instead of 6 cells across
+  settled  impact_wilkins1973/fenicsx           Mean error in length, aluminium                       moves 0.23 % (limit 10 %), 9 instead of 6 cells across
+  settled  impact_wilkins1973/fenicsx           Mean error in length, copper                          moves 0.16 % (limit 10 %), 9 instead of 6 cells across
+
+8 settled, 0 moves, 0 failed   (settled: moves by less than its limit)
+
+[bubble_bhaga1981/fenicsx] fenicsx: python bubble.py b 30 .0235
+[bubble_bhaga1981/fenicsx] fenicsx: python bubble.py d 30 .0235
+  done in 1429 s
+  settled  bubble_bhaga1981/fenicsx             Rise speed, liquid b                                  moves 3 % (limit 10 %), 30 instead of 22 cells across the bubble
+  settled  bubble_bhaga1981/fenicsx             Rise speed, liquid d                                  moves 0.59 % (limit 10 %), 30 instead of 22 cells across the bubble
+[bubble_hysing2009/fenicsx] fenicsx: python bubble.py 48 0.0067 0.004 fine
+  done in 1138 s
+  settled  bubble_hysing2009/fenicsx            Highest rise speed                                    moves 1.1 % (limit 5 %), 1.5 times the cells, thinner surface, smaller steps
+  settled  bubble_hysing2009/fenicsx            Height at time 3                                      moves 0.5 % (limit 5 %), 1.5 times the cells, thinner surface, smaller steps
+
+4 settled, 0 moves, 0 failed   (settled: moves by less than its limit)
+
+[bubble_bhaga1981/openfoam] openfoam: cp -r $CONDA_PREFIX/tutorials/multiphase/interFoam/laminar/damBreak/damBreak base
+[bubble_bhaga1981/openfoam] fenicsx: for c in a b c d e f; do python foam_cases.py bubble $c 36 tank_${c}_36; done
+[bubble_bhaga1981/openfoam] openfoam: echo a b c d e f | xargs -n 1 -P ${JOBS:-3} bash -c 'source $BOSS_LIB/openfoam_repair/build.sh; cd tank_${0}_36 && blockMesh > mesh.log && LD_PRELOAD=$REPAIR interFoam > run.log'
+[bubble_bhaga1981/openfoam] fenicsx: python foam_read.py tank_a_36 tank_b_36 tank_c_36 tank_d_36 tank_e_36 tank_f_36
+  done in 2210 s
+  settled  bubble_bhaga1981/openfoam            Rise speed, liquid a                                  moves 0.48 % (limit 10 %), 36 instead of 24 cells across the bubble
+  settled  bubble_bhaga1981/openfoam            Rise speed, liquid b                                  moves 0.41 % (limit 10 %), 36 instead of 24 cells across the bubble
+  settled  bubble_bhaga1981/openfoam            Rise speed, liquid c                                  moves 0.39 % (limit 10 %), 36 instead of 24 cells across the bubble
+  settled  bubble_bhaga1981/openfoam            Rise speed, liquid d                                  moves 1.1 % (limit 10 %), 36 instead of 24 cells across the bubble
+  settled  bubble_bhaga1981/openfoam            Rise speed, liquid e                                  moves 4.4 % (limit 10 %), 36 instead of 24 cells across the bubble
+  settled  bubble_bhaga1981/openfoam            Rise speed, liquid f                                  moves 4.8 % (limit 10 %), 36 instead of 24 cells across the bubble
+
+6 settled, 0 moves, 0 failed   (settled: moves by less than its limit)

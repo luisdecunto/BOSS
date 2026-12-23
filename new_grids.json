@@ -1,0 +1,2171 @@
+[
+ {
+  "flag_flapping": {
+   "getfem": {
+    "finer": {
+     "grid": "cells 1.4 times smaller",
+     "checks": {
+      "Swing across the flow, mm": {
+       "stored": 83.04942629450265,
+       "other": 82.94059831205509,
+       "moves": 0.0013104001713587826
+      },
+      "Swing along the flow, mm": {
+       "stored": 13.188635967533452,
+       "other": 13.146338097792427,
+       "moves": 0.0032071451395845924
+      },
+      "Mean drag, N/m": {
+       "stored": 219.06312062441773,
+       "other": 218.9892413273636,
+       "moves": 0.0003372511851540705
+      },
+      "Drag swing, N/m": {
+       "stored": 81.28470800182399,
+       "other": 81.00295661260489,
+       "moves": 0.003466228718109851
+      },
+      "Lift swing, N/m": {
+       "stored": 239.86342775834459,
+       "other": 239.10205324800015,
+       "moves": 0.003174200074850516
+      },
+      "Frequency, Hz": {
+       "stored": 1.9271963082674932,
+       "other": 1.9276423121548096,
+       "moves": 0.00023142628771293298
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "thread_anna2001": {
+   "fenicsx": {
+    "finer": {
+     "grid": "1.4 times the cells",
+     "checks": {
+      "Oil, thinning coefficient": {
+       "stored": 0.07534854242365337,
+       "other": 0.07538910507589329,
+       "moves": 0.0005383336018878227
+      },
+      "Oil, diameter when the plates stop, mm": {
+       "stored": 3.361226825498671,
+       "other": 3.362020487160207,
+       "moves": 0.00023612261318255477
+      },
+      "Breaking time of the oil thread": {
+       "stored": 5.951020056840858,
+       "other": 5.947000972050684,
+       "moves": 0.0006753606527597543
+      },
+      "Polymer 1, relaxation time from the thinning, s": {
+       "stored": 3.18424920022922,
+       "other": 3.1541772711559037,
+       "moves": 0.00944396219716463
+      },
+      "Polymer 1, diameter when the plates stop, mm": {
+       "stored": 1.462458432896414,
+       "other": 1.462815590933316,
+       "moves": 0.0002442175646623985
+      },
+      "Polymer 1, mean error in diameter": {
+       "stored": 0.397858201287663,
+       "other": 0.4181867676637247,
+       "moves": 0.020328566376061674
+      },
+      "Polymer 1, breaking time": {
+       "stored": 21.753251349684657,
+       "other": 25.105577207575553,
+       "moves": 0.15410688747176607
+      },
+      "Polymer 2, diameter when the plates stop, mm": {
+       "stored": 1.4604327324303656,
+       "other": 1.4608150501526531,
+       "moves": 0.00026178386295905764
+      },
+      "Polymer 2, breaking time / relaxation time": {
+       "stored": 5.611844692696524,
+       "other": 0.07225289570077674,
+       "moves": 0.9871249295628567
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "melting_wax": {
+   "openfoam": {
+    "finer": {
+     "grid": "1.4 times the cells in each direction, smaller steps",
+     "checks": {
+      "Melt front without flow / exact": {
+       "stored": 0.35188913525461246,
+       "other": 0.35202213053709114,
+       "moves": 0.0003779465438239413
+      },
+      "Front against experiment, time 40": {
+       "stored": 0.0751314042081075,
+       "other": 0.07703742335141064,
+       "moves": 0.001906019143303142
+      },
+      "Front against experiment, time 79": {
+       "stored": 0.06851591180863492,
+       "other": 0.07046722296770437,
+       "moves": 0.0019513111590694493
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "cylinder_vortices": {
+   "fenicsx": {
+    "finer": {
+     "grid": "cells at the cylinder 1.5 times smaller, steps too",
+     "checks": {
+      "Largest drag coefficient": {
+       "stored": 3.2310741144094632,
+       "other": 3.2295595666482346,
+       "moves": 0.00046874435794408377
+      },
+      "Largest lift coefficient": {
+       "stored": 0.9959032977161877,
+       "other": 0.9925136668534674,
+       "moves": 0.003403574293300751
+      },
+      "Strouhal number": {
+       "stored": 0.30231925683740535,
+       "other": 0.3019677939430958,
+       "moves": 0.001162555432248119
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "cylinder_vortices": {
+   "openfoam": {
+    "finer": {
+     "grid": "1.4 times the cells in each direction, smaller steps",
+     "checks": {
+      "Largest drag coefficient": {
+       "stored": 3.2038770765,
+       "other": 11.630248618,
+       "moves": 2.630054568356034
+      },
+      "Largest lift coefficient": {
+       "stored": 0.95639074622,
+       "other": 9.5520607796,
+       "moves": 8.987613135481682
+      },
+      "Strouhal number": {
+       "stored": 0.296338740829256,
+       "other": 14.074303594946096,
+       "moves": 46.49397110739364
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "cylinder_3d": {
+   "fenicsx": {
+    "finer": {
+     "grid": "12 instead of 10 cells on a quarter circle",
+     "checks": {
+      "Drag coefficient": {
+       "stored": 6.1850726769214175,
+       "other": 6.185207053605268,
+       "moves": 2.1725966834927724e-05
+      },
+      "Lift coefficient (650 times smaller)": {
+       "stored": 0.009493267002549748,
+       "other": 0.00943877500901614,
+       "moves": 0.005740067515110693
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "cylinder_3d": {
+   "openfoam": {
+    "finer": {
+     "grid": "54 instead of 36 cells on a quarter circle",
+     "checks": {
+      "Drag coefficient": {
+       "stored": 6.1803369492,
+       "other": 6.1874202253,
+       "moves": 0.001146098693036024
+      },
+      "Lift coefficient (650 times smaller)": {
+       "stored": 0.0096840759085,
+       "other": 0.009466878037,
+       "moves": 0.022428352849791118
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "flag_flapping": {
+   "fenicsx": {
+    "finer": {
+     "grid": "cells 1.4 times smaller",
+     "checks": {
+      "Swing across the flow, mm": {
+       "stored": 83.04503303120042,
+       "other": 82.91225532715771,
+       "moves": 0.001598863883801746
+      },
+      "Swing along the flow, mm": {
+       "stored": 13.185059640008983,
+       "other": 13.13867330584231,
+       "moves": 0.003518098168165846
+      },
+      "Mean drag, N/m": {
+       "stored": 219.08077809939266,
+       "other": 218.97670649919442,
+       "moves": 0.0004750375687958515
+      },
+      "Drag swing, N/m": {
+       "stored": 81.28013265941354,
+       "other": 80.98810443900547,
+       "moves": 0.0035928610209305448
+      },
+      "Lift swing, N/m": {
+       "stored": 239.88938118682046,
+       "other": 239.0275558032625,
+       "moves": 0.00359259496728953
+      },
+      "Frequency, Hz": {
+       "stored": 1.9273101304696596,
+       "other": 1.927807936574475,
+       "moves": 0.0002582906076947792
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "paste_pipe": {
+   "fenicsx": {
+    "finer": {
+     "grid": "18 instead of 12 rings of cells",
+     "checks": {
+      "Flow in the pipe, sauce": {
+       "stored": 0.5711976124836957,
+       "other": 0.5711984671779248,
+       "moves": 1.496319680576576e-06
+      },
+      "Flow in the pipe, paste": {
+       "stored": 0.47334877488307836,
+       "other": 0.47335457173692685,
+       "moves": 1.2246474811149861e-05
+      },
+      "Flow in the pipe, gel": {
+       "stored": 0.1664777891804136,
+       "other": 0.16647904476827546,
+       "moves": 7.542074339509388e-06
+      },
+      "Yield stress at which the duct stops": {
+       "stored": 0.5286718750000001,
+       "other": 0.528828125,
+       "moves": 0.00029555194325375805
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "paste_pipe": {
+   "openfoam": {
+    "finer": {
+     "grid": "1.4 times the cells in each direction",
+     "checks": {
+      "Flow in the pipe, sauce": {
+       "stored": 0.57048846601176,
+       "other": 0.5706830154806399,
+       "moves": 0.00034102261565436854
+      },
+      "Flow in the pipe, paste": {
+       "stored": 0.472320217426,
+       "other": 0.47267013419584003,
+       "moves": 0.0007408464785754241
+      },
+      "Flow in the pipe, gel": {
+       "stored": 0.16594844569672001,
+       "other": 0.16615559800375998,
+       "moves": 0.0012482931441162597
+      },
+      "Flow in the duct, yield stress 0.3 / other tool": {
+       "stored": 0.1604326825824,
+       "other": 0.16081164828127997,
+       "moves": 0.0023621477418438214
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "dambreak_martin1952": {
+   "openfoam": {
+    "finer": {
+     "grid": "1.4 times the cells in each direction",
+     "checks": {
+      "Mean error in arrival time, height 1": {
+       "stored": -0.0345991831270007,
+       "other": -0.036759538803403054,
+       "moves": 0.0021603556764023535
+      },
+      "Mean error in arrival time, height 2": {
+       "stored": 0.025182660328239192,
+       "other": 0.023319174992203727,
+       "moves": 0.0018634853360354649
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "drying_slice": {
+   "fenicsx": {
+    "finer": {
+     "grid": "twice the cells in each direction",
+     "checks": {
+      "Water left after 1 hour": {
+       "stored": 0.7471863815804615,
+       "other": 0.747186382345969,
+       "moves": 1.0245202068883072e-09
+      },
+      "Water left after 8 hours": {
+       "stored": 0.15596705371719446,
+       "other": 0.15596705370740424,
+       "moves": 6.277110424008395e-11
+      },
+      "Edge of the spot at the end, along the axis": {
+       "stored": 2.0002837629683836,
+       "other": 1.9998731978948996,
+       "moves": 0.00020525341508284564
+      },
+      "Edge of the spot at the end, across the cells": {
+       "stored": 1.9999873022743664,
+       "other": 1.9997962373586144,
+       "moves": 9.553306440228901e-05
+      },
+      "Water in the middle of the spot at the end": {
+       "stored": 0.012512084946411567,
+       "other": 0.01250927916744072,
+       "moves": 0.00022424551806231197
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "drying_slice": {
+   "code_aster": {
+    "finer": {
+     "grid": "twice the cells in each direction",
+     "checks": {
+      "Water left after 1 hour": {
+       "stored": 0.7471346700475098,
+       "other": 0.7471734464785953,
+       "moves": 5.190018967136539e-05
+      },
+      "Water left after 8 hours": {
+       "stored": 0.1559546725878,
+       "other": 0.1559640141924081,
+       "moves": 5.98994852356889e-05
+      },
+      "Edge of the spot at the end, along the axis": {
+       "stored": 2.0002720465852253,
+       "other": 1.9998703587242896,
+       "moves": 0.000200816614730673
+      },
+      "Edge of the spot at the end, across the cells": {
+       "stored": 1.9999952822955938,
+       "other": 1.999797728377605,
+       "moves": 9.877719199520349e-05
+      },
+      "Water in the middle of the spot at the end": {
+       "stored": 0.012512146403005242,
+       "other": 0.012509292501351424,
+       "moves": 0.00022809049398052849
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "drying_banana": {
+   "fenicsx": {
+    "finer": {
+     "grid": "twice the cells in each direction",
+     "checks": {
+      "Water in the slices over 500 min, mean difference": {
+       "stored": 0.1538710749279571,
+       "other": 0.15387098674246588,
+       "moves": 8.818549121492048e-08
+      },
+      "Temperature of the slices, mean difference / (60 - 38 degrees)": {
+       "stored": 0.11694945983401776,
+       "other": 0.11694965517147163,
+       "moves": 1.9533745386490775e-07
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "drying_banana": {
+   "getfem": {
+    "finer": {
+     "grid": "twice the cells in each direction",
+     "checks": {
+      "Water in the slices over 500 min, mean difference": {
+       "stored": 0.15387090521858704,
+       "other": 0.15387097608000502,
+       "moves": 7.086141798340329e-08
+      },
+      "Temperature of the slices, mean difference / (60 - 38 degrees)": {
+       "stored": 0.11694955957677192,
+       "other": 0.11694966139766053,
+       "moves": 1.018208886094385e-07
+      },
+      "Water left after 1 h, kg per kg dry banana / other tool": {
+       "stored": 1.975088047073278,
+       "other": 1.9750883991729202,
+       "moves": 1.7827035248019987e-07
+      },
+      "Mean temperature after 1 h / other tool": {
+       "stored": 45.35079346691776,
+       "other": 45.35078359101055,
+       "moves": 2.1776702137412693e-07
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "contact_hertz": {
+   "getfem": {
+    "finer": {
+     "grid": "cells at the contact half as large",
+     "checks": {
+      "Highest pressure": {
+       "stored": 0.013006866298044895,
+       "other": 0.013003715323919599,
+       "moves": 0.00024225467173211892
+      },
+      "Half width of the contact": {
+       "stored": 0.047408403361586256,
+       "other": 0.04729526108464116,
+       "moves": 0.0023865447668033374
+      },
+      "Half width of the sticking middle": {
+       "stored": 0.03410244417518941,
+       "other": 0.034020452120166404,
+       "moves": 0.00240428676026262
+      },
+      "Friction, mean error over the contact": {
+       "stored": 0.031280783143462,
+       "other": 0.01787418369071102,
+       "moves": 0.013406599452750977
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "contact_hertz": {
+   "code_aster": {
+    "finer": {
+     "grid": "cells at the contact half as large",
+     "checks": {
+      "Highest pressure": {
+       "stored": 0.012995356077501416,
+       "other": 0.01300046207335608,
+       "moves": 0.00039290926883521867
+      },
+      "Half width of the contact": {
+       "stored": 0.047235014759737896,
+       "other": 0.04727093357203879,
+       "moves": 0.000760427671793859
+      },
+      "Half width of the sticking middle": {
+       "stored": 0.033931654827742457,
+       "other": 0.03397016126356971,
+       "moves": 0.0011348233978784345
+      },
+      "Friction, mean error over the contact": {
+       "stored": 0.022974070681783653,
+       "other": 0.014934001602545491,
+       "moves": 0.008040069079238162
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "copper_bar_impact": {
+   "code_aster": {
+    "finer": {
+     "grid": "14 instead of 9 cells across",
+     "checks": {
+      "Final length, mm": {
+       "stored": 21.41432463954314,
+       "other": 21.42015575961374,
+       "moves": 0.0002722999753086673
+      },
+      "Largest radius, mm": {
+       "stored": 7.234655347305932,
+       "other": 7.343730002046423,
+       "moves": 0.015076689835834316
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "copper_bar_impact": {
+   "fenicsx": {
+    "finer": {
+     "grid": "9 instead of 6 cells across",
+     "checks": {
+      "Final length, mm": {
+       "stored": 21.45288782791404,
+       "other": 21.4401867066667,
+       "moves": 0.0005920471569712262
+      },
+      "Largest radius, mm": {
+       "stored": 7.191388635848229,
+       "other": 7.2067860784674975,
+       "moves": 0.0021410944949510876
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "fatigue_virkler1979": {
+   "fenicsx": {
+    "finer": {
+     "grid": "20 instead of 14 rings of cells",
+     "checks": {
+      "Life at 14 crack lengths, mean difference from 68 tests": {
+       "stored": 0.11740172742338559,
+       "other": 0.11779644499540794,
+       "moves": 0.0003947175720223489
+      },
+      "Cycles from 9 to 36.2 mm": {
+       "stored": 199706.1659789349,
+       "other": 199618.71563889002,
+       "moves": 0.0004378950425301978
+      },
+      "Stress intensity, largest error over 9 to 49.8 mm / exact": {
+       "stored": 0.00021836011366527242,
+       "other": 0.0002868317683994981,
+       "moves": 6.847165473422567e-05
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "fatigue_virkler1979": {
+   "getfem": {
+    "finer": {
+     "grid": "cells 1.5 times smaller",
+     "checks": {
+      "Life at 14 crack lengths, mean difference from 68 tests": {
+       "stored": 0.11571382701066546,
+       "other": 0.11748978068645691,
+       "moves": 0.0017759536757914474
+      },
+      "Cycles from 9 to 36.2 mm": {
+       "stored": 200684.8366395877,
+       "other": 200412.36273245665,
+       "moves": 0.0013577204520957434
+      },
+      "Stress intensity, largest error over 9 to 49.8 mm / exact": {
+       "stored": 0.0034355544071008604,
+       "other": 0.0017737038659472182,
+       "moves": 0.0016618505411536422
+      },
+      "Cycles from 9 to 36.2 mm / other tool": {
+       "stored": 200684.8366395877,
+       "other": 200412.36273245665,
+       "moves": 0.0013577204520957434
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "bree_ratchet": {
+   "fenicsx": {
+    "finer": {
+     "grid": "twice the cells in each direction",
+     "checks": {
+      "Growth per cycle, pull 0.8, heat 2": {
+       "stored": 1.470542811785867,
+       "other": 1.4701772503127195,
+       "moves": 0.00024858948016857267
+      },
+      "Growth per cycle, pull 0.5, heat 3": {
+       "stored": 0.9998841215678578,
+       "other": 0.9998843383529552,
+       "moves": 2.1681022105732844e-07
+      },
+      "Growth in the two cases where it should be zero": {
+       "stored": 2.3063012610791134e-09,
+       "other": 6.610726410727352e-10,
+       "moves": 1.6452286200063782e-09
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "bree_ratchet": {
+   "code_aster": {
+    "finer": {
+     "grid": "twice the cells in each direction",
+     "checks": {
+      "Growth per cycle, pull 0.8, heat 2": {
+       "stored": 1.4706047387744778,
+       "other": 1.470238846276688,
+       "moves": 0.00024880410632618975
+      },
+      "Growth per cycle, pull 0.5, heat 3": {
+       "stored": 0.9999984193770102,
+       "other": 0.9999984065936056,
+       "moves": 1.2783424762901301e-08
+      },
+      "Growth in the two cases where it should be zero": {
+       "stored": 2.3983892649681593e-09,
+       "other": 6.805466190584752e-10,
+       "moves": 1.717842645909684e-09
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "crack_injected": {
+   "fenicsx": {
+    "finer": {
+     "grid": "1.5 times the cells",
+     "checks": {
+      "Opening under uniform pressure, largest error": {
+       "stored": 0.0007607372210753103,
+       "other": 0.0007713985814869229,
+       "moves": 1.066136041161258e-05
+      },
+      "Stress intensity under uniform pressure": {
+       "stored": 1.128076877326535,
+       "other": 1.1282320766917326,
+       "moves": 0.00013757871322156784
+      },
+      "Growth with very thin liquid, radius": {
+       "stored": 0.5375327602817184,
+       "other": 0.5373307319362918,
+       "moves": 0.0003758437817273032
+      },
+      "Growth in a porous solid, 99 % leaks away, radius": {
+       "stored": 0.14169978049137938,
+       "other": 0.1417278629540749,
+       "moves": 0.0001981828242651501
+      },
+      "Growth with very thick liquid, radius": {
+       "stored": 0.6976512539598079,
+       "other": 0.6967468595638281,
+       "moves": 0.0012963416762265037
+      },
+      "Gelatin, volume from the thickness profile: final radius, mm / experiment": {
+       "stored": 24.98604886000925,
+       "other": 24.976657920805195,
+       "moves": 0.0003758473080986787
+      },
+      "Gelatin, volume from the thickness profile: final thickness, mm / experiment": {
+       "stored": 1.473606854962287,
+       "other": 1.4731688134828969,
+       "moves": 0.0002972580358967547
+      },
+      "Gelatin, volume from the thickness profile: radius after 5 s, mean error / experiment": {
+       "stored": 0.10737752407937663,
+       "other": 0.10720326450510823,
+       "moves": 0.00017425957426840666
+      },
+      "Gelatin, injected volume: final radius of 11 cracks, mean error / experiment": {
+       "stored": 0.45422721794667775,
+       "other": 0.4536806187818939,
+       "moves": 0.0005465991647838342
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "crack_injected": {
+   "getfem": {
+    "finer": {
+     "grid": "1.5 times the cells",
+     "checks": {
+      "Opening under uniform pressure, largest error": {
+       "stored": 0.0006664541150916605,
+       "other": 0.0006699603561152288,
+       "moves": 3.506241023568308e-06
+      },
+      "Stress intensity under uniform pressure": {
+       "stored": 1.128586923556298,
+       "other": 1.1285701571030264,
+       "moves": 1.4856147029153878e-05
+      },
+      "Growth with very thin liquid, radius": {
+       "stored": 0.5373281467076758,
+       "other": 0.5372714941643429,
+       "moves": 0.00010543379065472614
+      },
+      "Growth in a porous solid, 99 % leaks away, radius": {
+       "stored": 0.141669683967001,
+       "other": 0.14167680589954157,
+       "moves": 5.027139428242297e-05
+      },
+      "Growth with very thick liquid, radius": {
+       "stored": 0.6963172446918202,
+       "other": 0.6961984100849445,
+       "moves": 0.00017066158820792582
+      },
+      "Gelatin, volume from the thickness profile: final radius, mm / experiment": {
+       "stored": 24.976536361694947,
+       "other": 24.973902989189494,
+       "moves": 0.00010543385469140265
+      },
+      "Gelatin, volume from the thickness profile: final thickness, mm / experiment": {
+       "stored": 1.47269905987213,
+       "other": 1.4726518413272467,
+       "moves": 3.206258913977272e-05
+      },
+      "Gelatin, volume from the thickness profile: radius after 5 s, mean error / experiment": {
+       "stored": 0.10709198820773028,
+       "other": 0.10707681811660631,
+       "moves": 1.5170091123964391e-05
+      },
+      "Gelatin, injected volume: final radius of 11 cracks, mean error / experiment": {
+       "stored": 0.45367355432835005,
+       "other": 0.4535201762254831,
+       "moves": 0.0001533781028669745
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "rubber_rivlin": {
+   "fenicsx": {
+    "finer": {
+     "grid": "1.5 times the cells in each direction",
+     "checks": {
+      "Pressure in the sphere, blown up 3 times": {
+       "stored": 1.1122607253235655,
+       "other": 1.1122497809022518,
+       "moves": 9.83979840740986e-06
+      },
+      "Torque at 2 radians": {
+       "stored": 2.0779583186580908e-05,
+       "other": -9.795945528212613e-05,
+       "moves": 0.00011873903846870704
+      },
+      "Force on the ends at 2 radians": {
+       "stored": 0.0003572951231036736,
+       "other": -0.0001749230908076882,
+       "moves": 0.0005322182139113618
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "rubber_rivlin": {
+   "getfem": {
+    "finer": {
+     "grid": "1.5 times the cells in each direction",
+     "checks": {
+      "Pressure in the sphere, blown up 3 times": {
+       "stored": 1.1122952046813104,
+       "other": 1.112253557274685,
+       "moves": 3.7442763800560165e-05
+      },
+      "Torque at 2 radians": {
+       "stored": 2.4345476925757836e-05,
+       "other": -9.753919305699466e-05,
+       "moves": 0.00012188466998275249
+      },
+      "Force on the ends at 2 radians": {
+       "stored": 0.0005250332471244956,
+       "other": -0.00013462172057421284,
+       "moves": 0.0006596549676987085
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "rubber_rivlin": {
+   "code_aster": {
+    "finer": {
+     "grid": "1.5 times the cells in each direction",
+     "checks": {
+      "Pressure in the sphere, blown up 3 times": {
+       "stored": 1.1121454542957334,
+       "other": 1.1122233608433263,
+       "moves": 7.005068203260405e-05
+      },
+      "Torque at 2 radians": {
+       "stored": 0.0005579101583412793,
+       "other": -3.450993966702676e-05,
+       "moves": 0.0005924200980083061
+      },
+      "Force on the ends at 2 radians": {
+       "stored": 0.00039172683393884355,
+       "other": -0.0002127924100926437,
+       "moves": 0.0006045192440314873
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "rubber_balloon": {
+   "getfem": {
+    "finer": {
+     "grid": "70 instead of 45 cells",
+     "checks": {
+      "Highest pressure, mm of mercury, three-term law": {
+       "stored": 384.7105395154559,
+       "other": 384.7299057637397,
+       "moves": 5.033979133556889e-05
+      },
+      "Smallest radius at the pole, cm, three-term law": {
+       "stored": 1.3081441481038083,
+       "other": 1.3079568926488803,
+       "moves": 0.0001431458874004589
+      },
+      "Pressure at 16 stages, mean difference, three-term law": {
+       "stored": 0.11059017859734516,
+       "other": 0.11093864481825481,
+       "moves": 0.0003484662209096573
+      },
+      "Radius at 16 stages, mean difference, three-term law": {
+       "stored": 0.08062054335508416,
+       "other": 0.08085935249986825,
+       "moves": 0.00023880914478409399
+      },
+      "Pressure x radius (tension of the rubber), mean difference": {
+       "stored": 0.05731445401433257,
+       "other": 0.057187309375804705,
+       "moves": 0.00012714463852786517
+      },
+      "Pressure at 16 stages, mean difference, one-number law": {
+       "stored": 0.08719618123336319,
+       "other": 0.08731332589540045,
+       "moves": 0.00011714466203725793
+      },
+      "Highest pressure, three-term law / other tool": {
+       "stored": 384.7105395154559,
+       "other": 384.7299057637397,
+       "moves": 5.033979133556889e-05
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "beam_bending": {
+   "getfem": {
+    "finer": {
+     "grid": "cells 1.2 times smaller",
+     "checks": {
+      "Deflection of the tip": {
+       "stored": -0.09592104229696166,
+       "other": -0.09593874829749917,
+       "moves": 0.00018458932590297407
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "beam_bending": {
+   "code_aster": {
+    "finer": {
+     "grid": "cells 1.2 times smaller",
+     "checks": {
+      "Deflection of the tip": {
+       "stored": -0.09592104229709414,
+       "other": -0.09593874829727722,
+       "moves": 0.00018458932220775487
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "beam_bending": {
+   "mfem": {
+    "finer": {
+     "grid": "cells 1.2 times smaller",
+     "checks": {
+      "Deflection of the tip": {
+       "stored": -0.0959210422973249,
+       "other": -0.0959387482970802,
+       "moves": 0.00018458931774757183
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "crack_porous": {
+   "fenicsx": {
+    "finer": {
+     "grid": "cells half as large",
+     "checks": {
+      "Opening right after the push, liquid trapped": {
+       "stored": 0.6379016568421059,
+       "other": 0.6376323602173603,
+       "moves": 0.000422160096085587
+      },
+      "Opening after a long time, liquid at rest": {
+       "stored": 1.0184858353297823,
+       "other": 1.0185441764863372,
+       "moves": 5.728224638097867e-05
+      },
+      "Leak rate after a long time": {
+       "stored": 8.049303359265528,
+       "other": 8.036575034996526,
+       "moves": 0.0015812951383364637
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "crack_porous": {
+   "getfem": {
+    "finer": {
+     "grid": "cells half as large",
+     "checks": {
+      "Opening right after the push, liquid trapped": {
+       "stored": 0.637901395775169,
+       "other": 0.6376323002794339,
+       "moves": 0.000421844970895809
+      },
+      "Opening after a long time, liquid at rest": {
+       "stored": 1.0184858347090784,
+       "other": 1.0185441764843817,
+       "moves": 5.728285393379884e-05
+      },
+      "Leak rate after a long time": {
+       "stored": 8.049303359264902,
+       "other": 8.036575034997139,
+       "moves": 0.0015812951381827694
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "crack_wet_gel": {
+   "fenicsx": {
+    "finer": {
+     "grid": "twice the cells in each direction",
+     "checks": {
+      "Growing crack, load far away / load at the tip, stiffness ratio 1 / published calculation": {
+       "stored": 1.7518807078039929,
+       "other": 1.7519002155500276,
+       "moves": 1.1135316433284387e-05
+      },
+      "Growing crack, load far away / load at the tip, stiffness ratio 2 / published calculation": {
+       "stored": 1.4299353607180485,
+       "other": 1.429938987464722,
+       "moves": 2.5363011315441007e-06
+      },
+      "Growing crack, load far away / load at the tip, stiffness ratio 10 / published calculation": {
+       "stored": 1.0975886373949042,
+       "other": 1.097570052404544,
+       "moves": 1.6932564466353606e-05
+      },
+      "Growing crack, load far away / load at the tip, stiffness ratio 50 / published calculation": {
+       "stored": 1.0204505329434688,
+       "other": 1.0204367005314776,
+       "moves": 1.3555200908421796e-05
+      },
+      "Standing crack, load far away / load at the tip, stiffness ratio 1": {
+       "stored": 1.3248454114814252,
+       "other": 1.324955222939018,
+       "moves": 8.288624215411096e-05
+      },
+      "Standing crack, load far away / load at the tip, stiffness ratio 2": {
+       "stored": 1.1966078426843192,
+       "other": 1.1966634639761353,
+       "moves": 4.648247306432383e-05
+      },
+      "Standing crack, load far away / load at the tip, stiffness ratio 10": {
+       "stored": 1.0479641617526743,
+       "other": 1.047970820145044,
+       "moves": 6.353645108005552e-06
+      },
+      "Standing crack, load far away / load at the tip, stiffness ratio 50": {
+       "stored": 1.0104024058770884,
+       "other": 1.010400915096315,
+       "moves": 1.4754327234605192e-06
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "crack_wet_gel": {
+   "getfem": {
+    "finer": {
+     "grid": "twice the cells in each direction",
+     "checks": {
+      "Growing crack, load far away / load at the tip, stiffness ratio 1 / published calculation": {
+       "stored": 1.751880707774419,
+       "other": 1.7519002154337473,
+       "moves": 1.1135266940136752e-05
+      },
+      "Growing crack, load far away / load at the tip, stiffness ratio 2 / published calculation": {
+       "stored": 1.4299353606898355,
+       "other": 1.429938987356014,
+       "moves": 2.536244838878922e-06
+      },
+      "Growing crack, load far away / load at the tip, stiffness ratio 10 / published calculation": {
+       "stored": 1.0975886373431945,
+       "other": 1.097570052200627,
+       "moves": 1.6932703141268947e-05
+      },
+      "Growing crack, load far away / load at the tip, stiffness ratio 50 / published calculation": {
+       "stored": 1.02045053276117,
+       "other": 1.020436699799515,
+       "moves": 1.3555739559070137e-05
+      },
+      "Standing crack, load far away / load at the tip, stiffness ratio 1": {
+       "stored": 1.3248492392590363,
+       "other": 1.3249575636724766,
+       "moves": 8.176357749272238e-05
+      },
+      "Standing crack, load far away / load at the tip, stiffness ratio 2": {
+       "stored": 1.196609649528336,
+       "other": 1.1966645618635439,
+       "moves": 4.588993179978838e-05
+      },
+      "Standing crack, load far away / load at the tip, stiffness ratio 10": {
+       "stored": 1.0479643594270023,
+       "other": 1.0479709540790758,
+       "moves": 6.292820947783459e-06
+      },
+      "Standing crack, load far away / load at the tip, stiffness ratio 50": {
+       "stored": 1.0104024387721184,
+       "other": 1.0104009336458741,
+       "moves": 1.4896304547073672e-06
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "porous_mandel": {
+   "fenicsx": {
+    "finer": {
+     "grid": "twice the cells in each direction, and twice the steps",
+     "checks": {
+      "Highest pressure in the middle": {
+       "stored": 0.553879149441218,
+       "other": 0.5534568748751084,
+       "moves": 0.0007623947688508602
+      },
+      "Largest error of the pressure in the middle": {
+       "stored": 0.0028223163551888714,
+       "other": 0.0014699782795320447,
+       "moves": 0.0013523380756568267
+      },
+      "Largest error of the plate movement": {
+       "stored": 0.0007135638174177172,
+       "other": 0.0003975937792058959,
+       "moves": 0.00031597003821182135
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "porous_mandel": {
+   "getfem": {
+    "finer": {
+     "grid": "twice the cells in each direction, and twice the steps",
+     "checks": {
+      "Highest pressure in the middle": {
+       "stored": 0.5538791494410511,
+       "other": 0.5534568748752603,
+       "moves": 0.0007623947682756123
+      },
+      "Largest error of the pressure in the middle": {
+       "stored": 0.002822316354994087,
+       "other": 0.001469978279150652,
+       "moves": 0.001352338075843435
+      },
+      "Largest error of the plate movement": {
+       "stored": 0.0007135638173978442,
+       "other": 0.0003975937790062778,
+       "moves": 0.00031597003839156645
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "porous_mandel": {
+   "code_aster": {
+    "finer": {
+     "grid": "twice the cells in each direction, and twice the steps",
+     "checks": {
+      "Highest pressure in the middle": {
+       "stored": 0.5528217855579116,
+       "other": 0.5531919483476846,
+       "moves": 0.0006695879204532535
+      },
+      "Largest error of the pressure in the middle": {
+       "stored": 0.0039381714334401526,
+       "other": 0.0017487857391336931,
+       "moves": 0.0021893856943064594
+      },
+      "Largest error of the plate movement": {
+       "stored": 0.0010290492562160525,
+       "other": 0.00047644817964187514,
+       "moves": 0.0005526010765741773
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "sloshing_tank": {
+   "openfoam": {
+    "finer": {
+     "grid": "twice the cells in each direction",
+     "checks": {
+      "Period, s": {
+       "stored": 1.181158020234312,
+       "other": 1.180764340443169,
+       "moves": 0.0003332998501461506
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "convection_cavity": {
+   "fenicsx": {
+    "finer": {
+     "grid": "1.5 times the cells in each direction",
+     "checks": {
+      "Nusselt number, Ra 1e3": {
+       "stored": 1.1177897707566227,
+       "other": 1.117789725676172,
+       "moves": 4.032999038380093e-08
+      },
+      "Nusselt number, Ra 1e4": {
+       "stored": 2.2448171346247157,
+       "other": 2.2448160411246296,
+       "moves": 4.87122121962292e-07
+      },
+      "Nusselt number, Ra 1e5": {
+       "stored": 4.521634286807943,
+       "other": 4.521635926900452,
+       "moves": 3.6272117665496096e-07
+      },
+      "Nusselt number, Ra 1e6": {
+       "stored": 8.82500104337774,
+       "other": 8.825165783041378,
+       "moves": 1.8667381774470977e-05
+      },
+      "Nusselt number, Ra 1e7": {
+       "stored": 16.51943219584543,
+       "other": 16.522399697591595,
+       "moves": 0.00017963703055802664
+      },
+      "Nusselt number, Ra 1e8": {
+       "stored": 30.175923784427333,
+       "other": 30.215369746237865,
+       "moves": 0.0013071998091037356
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "viscoelastic_cylinder": {
+   "fenicsx": {
+    "finer": {
+     "grid": "cells at the cylinder 1.5 times smaller",
+     "checks": {
+      "Drag, Wi 0.1": {
+       "stored": 130.35491577563167,
+       "other": 130.35363965506508,
+       "moves": 9.78958529483646e-06
+      },
+      "Drag, Wi 0.3": {
+       "stored": 123.28900202742781,
+       "other": 123.23385835778599,
+       "moves": 0.0004472716035900305
+      },
+      "Drag, Wi 0.5": {
+       "stored": 118.97943006991991,
+       "other": 118.88937924338803,
+       "moves": 0.0007568604630141488
+      },
+      "Drag, Wi 0.7": {
+       "stored": 117.44175581078552,
+       "other": 117.33241626420839,
+       "moves": 0.000931010830196485
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "viscoelastic_cylinder": {
+   "getfem": {
+    "finer": {
+     "grid": "cells at the cylinder 1.4 times smaller",
+     "checks": {
+      "Drag, Wi 0.1": {
+       "stored": 130.3364344164344,
+       "other": 130.33955172810093,
+       "moves": 2.3917423247659083e-05
+      },
+      "Drag, Wi 0.3": {
+       "stored": 123.19380748240722,
+       "other": 123.16566652614588,
+       "moves": 0.0002284283344790504
+      },
+      "Drag, Wi 0.5": {
+       "stored": 118.8456308281276,
+       "other": 118.74938616740741,
+       "moves": 0.0008098291880782359
+      },
+      "Drag, Wi 0.7": {
+       "stored": 117.3240269194438,
+       "other": 117.13833798306348,
+       "moves": 0.0015827016959434293
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "reaction_front": {
+   "fenicsx": {
+    "finer": {
+     "grid": "cells 1.5 times smaller",
+     "checks": {
+      "Speed of the front in still liquid / exact": {
+       "stored": 1.0000012168553025,
+       "other": 1.0000002355932427,
+       "moves": 9.812608657768032e-07
+      },
+      "Front speed relative to the flow, thin tube and fast flow / exact": {
+       "stored": 2.0032443507146027,
+       "other": 2.0039034059504885,
+       "moves": 0.0003289939320935713
+      },
+      "Front speed relative to the mean flow, flow against the front, tube 8.8, mean of 33 points": {
+       "stored": 3.880690720560685,
+       "other": 3.8807143828430974,
+       "moves": 6.0974409239070806e-06
+      },
+      "Front speed relative to the mean flow, flow against the front, tube 5.8, mean of 20 points": {
+       "stored": 2.761536774360759,
+       "other": 2.7615715542340906,
+       "moves": 1.2594390795179386e-05
+      },
+      "Front speed relative to the mean flow, flow against the front, tube 3, mean of 11 points": {
+       "stored": 2.1053251204085495,
+       "other": 2.105388737165886,
+       "moves": 3.021707038024453e-05
+      },
+      "Front speed relative to the mean flow, flow with the front, tube 8.8, mean of 7 points": {
+       "stored": 3.539770110207567,
+       "other": 3.5397677485708536,
+       "moves": 6.671723416414159e-07
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "reaction_front": {
+   "mfem": {
+    "finer": {
+     "grid": "cells 1.5 times smaller",
+     "checks": {
+      "Speed of the front in still liquid / exact": {
+       "stored": 1.000094161745393,
+       "other": 1.0000193531178858,
+       "moves": 7.480158405937042e-05
+      },
+      "Front speed relative to the flow, thin tube and fast flow / exact": {
+       "stored": 2.0014273624029713,
+       "other": 2.0036224100091573,
+       "moves": 0.001096741079601617
+      },
+      "Front speed, tube 8.8, flow -10 / other tool": {
+       "stored": -2.5136502730321713,
+       "other": -2.513587714957821,
+       "moves": 2.4887342133959355e-05
+      },
+      "Front speed, tube 8.8, flow -5 / other tool": {
+       "stored": -1.0466587554541547,
+       "other": -1.0466350250017102,
+       "moves": 2.2672578164330162e-05
+      },
+      "Front speed, tube 8.8, flow 5 / other tool": {
+       "stored": 9.958578984669394,
+       "other": 9.958580407376566,
+       "moves": 1.4286246801053677e-07
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "flag_flapping": {
+   "fenicsx": {
+    "grid": "cells 1.4 times larger",
+    "checks": {
+     "Swing across the flow, mm": {
+      "stored": 83.04503303120042,
+      "other": 83.07527088406123,
+      "moves": 0.00036411392418191795
+     },
+     "Swing along the flow, mm": {
+      "stored": 13.185059640008983,
+      "other": 13.172165556091592,
+      "moves": 0.0009779314064128615
+     },
+     "Mean drag, N/m": {
+      "stored": 219.08077809939266,
+      "other": 218.928982474714,
+      "moves": 0.0006928751394602172
+     },
+     "Drag swing, N/m": {
+      "stored": 81.28013265941354,
+      "other": 81.326041721179,
+      "moves": 0.0005648251333179846
+     },
+     "Lift swing, N/m": {
+      "stored": 239.88938118682046,
+      "other": 240.10508163610666,
+      "moves": 0.0008991663083169998
+     },
+     "Frequency, Hz": {
+      "stored": 1.9273101304696596,
+      "other": 1.9266089440504943,
+      "moves": 0.000363816081324913
+     }
+    }
+   }
+  }
+ },
+ {
+  "flag_flapping": {
+   "getfem": {
+    "grid": "cells 1.4 times larger",
+    "checks": {
+     "Swing across the flow, mm": {
+      "stored": 83.04942629450265,
+      "other": 83.1025175597302,
+      "moves": 0.0006392731123666375
+     },
+     "Swing along the flow, mm": {
+      "stored": 13.188635967533452,
+      "other": 13.184998102060653,
+      "moves": 0.0002758333372574698
+     },
+     "Mean drag, N/m": {
+      "stored": 219.06312062441773,
+      "other": 218.9793056843192,
+      "moves": 0.00038260634587706144
+     },
+     "Drag swing, N/m": {
+      "stored": 81.28470800182399,
+      "other": 81.41266614720544,
+      "moves": 0.0015741970233636622
+     },
+     "Lift swing, N/m": {
+      "stored": 239.86342775834459,
+      "other": 240.13999351297468,
+      "moves": 0.001153013434414564
+     },
+     "Frequency, Hz": {
+      "stored": 1.9271963082674932,
+      "other": 1.9264696457167627,
+      "moves": 0.0003770568403505086
+     }
+    }
+   }
+  }
+ },
+ {
+  "crack_kalthoff2000": {
+   "getfem": {
+    "grid": "cells 1.4 times larger",
+    "checks": {
+     "Direction of the crack at 32.5 m/s, degrees": {
+      "stored": 71.67796869394704,
+      "other": 71.82413965360244,
+      "moves": 0.002039273186989058
+     },
+     "Direction of the crack at 22.4 m/s, degrees": {
+      "stored": 71.94280754171916,
+      "other": 70.5818906384159,
+      "moves": 0.018916649902967382
+     },
+     "Start of the crack at 32.5 m/s, microseconds / published calculation": {
+      "stored": 25.526021706519852,
+      "other": 26.040644010464,
+      "moves": 0.020160693658452175
+     },
+     "Crack speed / speed of surface waves / published calculation": {
+      "stored": 0.5322237055994682,
+      "other": 0.5009536282300878,
+      "moves": 0.05875363506057933
+     }
+    }
+   }
+  }
+ },
+ {
+  "crack_kalthoff2000": {
+   "fenicsx": {
+    "finer": {
+     "grid": "cells 1.4 and 2 times smaller",
+     "checks": {
+      "Direction of the crack at 32.5 m/s, degrees": {
+       "stored": 70.2227180881505,
+       "other": 70.61992658251337,
+       "moves": 0.005656410135880189
+      },
+      "Direction of the crack at 22.4 m/s, degrees": {
+       "stored": 75.78728138322063,
+       "other": 72.56172193695764,
+       "moves": 0.04256069603490399
+      },
+      "Start of the crack at 32.5 m/s, microseconds / published calculation": {
+       "stored": 25.07768855902286,
+       "other": 24.966232165427204,
+       "moves": 0.004444444444444401
+      },
+      "Crack speed / speed of surface waves / published calculation": {
+       "stored": 0.5581114989404246,
+       "other": 0.5594845383675451,
+       "moves": 0.0024601525496737537
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "thread_anna2001": {
+   "fenicsx": {
+    "grid": "1.4 times fewer cells",
+    "checks": {
+     "Oil, thinning coefficient": {
+      "stored": 0.07534854242365337,
+      "other": 0.07526257656089945,
+      "moves": 0.0011409094322033086
+     },
+     "Oil, diameter when the plates stop, mm": {
+      "stored": 3.361226825498671,
+      "other": 3.3602576712651686,
+      "moves": 0.0002883334817365764
+     },
+     "Breaking time of the oil thread": {
+      "stored": 5.951020056840858,
+      "other": 5.96130705948785,
+      "moves": 0.0017286116579571442
+     },
+     "Polymer 1, relaxation time from the thinning, s": {
+      "stored": 3.18424920022922,
+      "other": 3.1755240109227905,
+      "moves": 0.002740108816169805
+     },
+     "Polymer 1, diameter when the plates stop, mm": {
+      "stored": 1.462458432896414,
+      "other": 1.4621100250888408,
+      "moves": 0.0002382343318184133
+     },
+     "Polymer 1, mean error in diameter": {
+      "stored": 0.397858201287663,
+      "other": 0.3842032852445322,
+      "moves": 0.01365491604313085
+     },
+     "Polymer 1, breaking time": {
+      "stored": 21.753251349684657,
+      "other": 19.71211573676615,
+      "moves": 0.09383128894651856
+     },
+     "Polymer 2, relaxation time from the thinning, s": {
+      "stored": 23.98328016963984,
+      "other": 20.16752302042222,
+      "moves": 0.1591007202612737
+     },
+     "Polymer 2, diameter when the plates stop, mm": {
+      "stored": 1.4604327324303656,
+      "other": 1.4600847067015246,
+      "moves": 0.00023830315571050565
+     },
+     "Polymer 2, breaking time / relaxation time": {
+      "stored": 5.611844692696524,
+      "other": 4.984886768174149,
+      "moves": 0.1117204696235309
+     }
+    }
+   }
+  }
+ },
+ {
+  "melting_wax": {
+   "fenicsx": {
+    "grid": "1.4 times larger cells and steps",
+    "checks": {
+     "Melt front without flow / exact": {
+      "stored": 0.3531712700785916,
+      "other": 0.3535428727534607,
+      "moves": 0.0010521882903623014
+     },
+     "Front, strict setting, against the paper / published calculation": {
+      "stored": 0.02675764252242885,
+      "other": 0.026282974052218508,
+      "moves": 0.0004746684702103404
+     },
+     "Front, loose setting, against the paper / published calculation": {
+      "stored": 0.015341663601460883,
+      "other": 0.011832142922373702,
+      "moves": 0.003509520679087181
+     },
+     "Front against experiment, time 40, finest run": {
+      "stored": 0.07525015531235489,
+      "other": 0.0799554103203509,
+      "moves": 0.004705255007996012
+     },
+     "Front against experiment, time 79, finest run": {
+      "stored": 0.08340311441553414,
+      "other": 0.08624299368265188,
+      "moves": 0.002839879267117748
+     }
+    }
+   }
+  }
+ },
+ {
+  "melting_wax": {
+   "openfoam": {
+    "grid": "1.4 times larger cells and steps",
+    "checks": {
+     "Melt front without flow / exact": {
+      "stored": 0.35188913525461246,
+      "other": 0.3517291995190435,
+      "moves": 0.00045450603484309377
+     },
+     "Front against experiment, time 40": {
+      "stored": 0.0751314042081075,
+      "other": 0.07056645414421471,
+      "moves": 0.004564950063892792
+     },
+     "Front against experiment, time 79": {
+      "stored": 0.06851591180863492,
+      "other": 0.06244390959660809,
+      "moves": 0.0060720022120268335
+     }
+    }
+   }
+  }
+ },
+ {
+  "bubble_bhaga1981": {
+   "openfoam": {
+    "grid": "16 instead of 24 cells across the bubble",
+    "checks": {
+     "Rise speed, liquid a": {
+      "stored": 2.388267518764617,
+      "other": 2.388261265432729,
+      "moves": 2.6183548696826127e-06
+     },
+     "Rise speed, liquid b": {
+      "stored": 3.7323887815106445,
+      "other": 3.730066367347429,
+      "moves": 0.0006222326502320281
+     },
+     "Rise speed, liquid c": {
+      "stored": 7.170687634991497,
+      "other": 7.133747368345991,
+      "moves": 0.005151565446142864
+     },
+     "Rise speed, liquid d": {
+      "stored": 13.203242239805755,
+      "other": 12.999531067124606,
+      "moves": 0.015428874891577129
+     },
+     "Rise speed, liquid e": {
+      "stored": 19.09311514958368,
+      "other": 18.898441338750136,
+      "moves": 0.01019602140920366
+     },
+     "Rise speed, liquid f": {
+      "stored": 35.58815129834192,
+      "other": 35.52337168235292,
+      "moves": 0.0018202579686125626
+     }
+    }
+   }
+  }
+ },
+ {
+  "bubble_bhaga1981": {
+   "fenicsx": {
+    "grid": "16 instead of 22 cells across the bubble",
+    "checks": {
+     "Rise speed, liquid b": {
+      "stored": 3.498324835774566,
+      "other": 3.350522359004064,
+      "moves": 0.04224950046349173
+     },
+     "Rise speed, liquid d": {
+      "stored": 12.01833669485319,
+      "other": 11.930079852477093,
+      "moves": 0.007343515547695788
+     }
+    }
+   }
+  }
+ },
+ {
+  "dambreak_martin1952": {
+   "openfoam": {
+    "grid": "half the cells",
+    "checks": {
+     "Mean error in arrival time, height 1": {
+      "stored": -0.0345991831270007,
+      "other": -0.03310941767646688,
+      "moves": 0.0014897654505338226
+     },
+     "Mean error in arrival time, height 2": {
+      "stored": 0.025182660328239192,
+      "other": 0.02439935418777328,
+      "moves": 0.0007833061404659107
+     }
+    }
+   }
+  }
+ },
+ {
+  "cylinder_vortices": {
+   "openfoam": {
+    "grid": "half the cells",
+    "checks": {
+     "Largest drag coefficient": {
+      "stored": 3.2038770765,
+      "other": 3.183194416,
+      "moves": 0.006455509998090869
+     },
+     "Largest lift coefficient": {
+      "stored": 0.95639074622,
+      "other": 0.93675014609,
+      "moves": 0.02053616705057711
+     },
+     "Strouhal number": {
+      "stored": 0.296338740829256,
+      "other": 0.2906254090651663,
+      "moves": 0.019279732876308492
+     }
+    }
+   }
+  }
+ },
+ {
+  "impact_wilkins1973": {
+   "code_aster": {
+    "grid": "4 instead of 5 cells across",
+    "checks": {
+     "Mean error in length, steel": {
+      "stored": 0.030532342027287357,
+      "other": 0.030704507360420248,
+      "moves": 0.00017216533313289123
+     },
+     "Mean error in length, tantalum": {
+      "stored": 0.01440497497963102,
+      "other": 0.02046916130762605,
+      "moves": 0.00606418632799503
+     },
+     "Mean error in length, aluminium": {
+      "stored": 0.0093056183935875,
+      "other": 0.010257981987224671,
+      "moves": 0.0009523635936371719
+     },
+     "Mean error in length, copper": {
+      "stored": 0.014958674645135192,
+      "other": 0.013795854666211102,
+      "moves": 0.00116281997892409
+     }
+    }
+   }
+  }
+ },
+ {
+  "impact_wilkins1973": {
+   "fenicsx": {
+    "grid": "4 instead of 6 cells across",
+    "checks": {
+     "Mean error in length, steel": {
+      "stored": 0.020868370891592825,
+      "other": 0.021919493531849354,
+      "moves": 0.00105112264025653
+     },
+     "Mean error in length, tantalum": {
+      "stored": 0.004454449024856866,
+      "other": 0.004195700203566188,
+      "moves": 0.00025874882129067744
+     },
+     "Mean error in length, aluminium": {
+      "stored": 0.0047776549242090705,
+      "other": 0.004783306612829996,
+      "moves": 5.651688620925653e-06
+     },
+     "Mean error in length, copper": {
+      "stored": 0.02195359526322449,
+      "other": 0.019292016273513107,
+      "moves": 0.0026615789897113835
+     }
+    }
+   }
+  }
+ },
+ {
+  "paste_pipe": {
+   "fenicsx": {
+    "grid": "8 instead of 12 rings of cells",
+    "checks": {
+     "Flow in the pipe, sauce": {
+      "stored": 0.5711976124836957,
+      "other": 0.5711933911931827,
+      "moves": 7.39024537352997e-06
+     },
+     "Flow in the pipe, paste": {
+      "stored": 0.47334877488307836,
+      "other": 0.4733251962048274,
+      "moves": 4.9812483948656326e-05
+     },
+     "Flow in the pipe, gel": {
+      "stored": 0.1664777891804136,
+      "other": 0.16646937330364042,
+      "moves": 5.055255007048009e-05
+     },
+     "Yield stress at which the duct stops": {
+      "stored": 0.5286718750000001,
+      "other": 0.528828125,
+      "moves": 0.00029555194325375805
+     }
+    }
+   }
+  }
+ },
+ {
+  "paste_pipe": {
+   "openfoam": {
+    "grid": "half the cells",
+    "checks": {
+     "Flow in the pipe, sauce": {
+      "stored": 0.57048846601176,
+      "other": 0.57019729206912,
+      "moves": 0.0005103940920586417
+     },
+     "Flow in the pipe, paste": {
+      "stored": 0.472320217426,
+      "other": 0.47171789978776,
+      "moves": 0.00127523153999722
+     },
+     "Flow in the pipe, gel": {
+      "stored": 0.16594844569672001,
+      "other": 0.16553435936615998,
+      "moves": 0.0024952709187574884
+     },
+     "Flow in the duct, yield stress 0.3 / other tool": {
+      "stored": 0.1604326825824,
+      "other": 0.1598643657224,
+      "moves": 0.0035424007805149502
+     }
+    }
+   }
+  }
+ },
+ {
+  "bubble_hysing2009": {
+   "fenicsx": {
+    "grid": "cells 1.33 times larger and steps to match",
+    "checks": {
+     "Highest rise speed": {
+      "stored": 0.23680419665779712,
+      "other": 0.23387231691875882,
+      "moves": 0.012381029476750047
+     },
+     "Height at time 3": {
+      "stored": 1.0670714948279598,
+      "other": 1.0618866714683912,
+      "moves": 0.004858927808210764
+     }
+    }
+   }
+  }
+ },
+ {
+  "convection_cavity": {
+   "openfoam": {
+    "grid": "80 instead of 120 cells across",
+    "checks": {
+     "Nusselt number, Ra 1e4": {
+      "stored": 2.2438452590448765,
+      "other": 2.2428468445677527,
+      "moves": 0.0004449569207587767
+     },
+     "Nusselt number, Ra 1e5": {
+      "stored": 4.521083109605777,
+      "other": 4.520559212381029,
+      "moves": 0.00011587869810112525
+     },
+     "Nusselt number, Ra 1e6": {
+      "stored": 8.825161289961043,
+      "other": 8.825077316349825,
+      "moves": 9.515249462227035e-06
+     },
+     "Nusselt number, Ra 1e7": {
+      "stored": 16.533023628432773,
+      "other": 16.54442754302667,
+      "moves": 0.0006897658196221854
+     },
+     "Nusselt number, Ra 1e8": {
+      "stored": 29.970915387801668,
+      "other": 30.088268745726452,
+      "moves": 0.003915574696545572
+     }
+    }
+   }
+  }
+ },
+ {
+  "crack_kalthoff2000": {
+   "getfem": {
+    "finer": {
+     "grid": "cells 1.4 times smaller",
+     "checks": {
+      "Direction of the crack at 32.5 m/s, degrees": {
+       "stored": 71.67796869394704,
+       "other": 71.06928365598347,
+       "moves": 0.008491940397509747
+      },
+      "Direction of the crack at 22.4 m/s, degrees": {
+       "stored": 71.94280754171916,
+       "other": 73.22735812062122,
+       "moves": 0.017855163327580092
+      },
+      "Start of the crack at 32.5 m/s, microseconds / published calculation": {
+       "stored": 25.526021706519852,
+       "other": 25.135600094402697,
+       "moves": 0.015295043489578858
+      },
+      "Crack speed / speed of surface waves / published calculation": {
+       "stored": 0.5322237055994682,
+       "other": 0.5494209520806722,
+       "moves": 0.032312064081839356
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "convection_cavity": {
+   "openfoam": {
+    "finer": {
+     "grid": "1.5 times the cells in each direction",
+     "checks": {
+      "Nusselt number, Ra 1e4": {
+       "stored": 2.2438452590448765,
+       "other": 2.2337131849909566,
+       "moves": 0.004515495893969431
+      },
+      "Nusselt number, Ra 1e5": {
+       "stored": 4.521083109605777,
+       "other": 4.519075001763896,
+       "moves": 0.0004441652128921631
+      },
+      "Nusselt number, Ra 1e6": {
+       "stored": 8.825161289961043,
+       "other": 8.825038784511891,
+       "moves": 1.388138359481299e-05
+      },
+      "Nusselt number, Ra 1e7": {
+       "stored": 16.533023628432773,
+       "other": 16.527554675240886,
+       "moves": 0.00033078965558855887
+      },
+      "Nusselt number, Ra 1e8": {
+       "stored": 29.970915387801668,
+       "other": 29.978466541506634,
+       "moves": 0.0002519493851709233
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "step_driver1985": {
+   "openfoam": {
+    "finer": {
+     "grid": "3/2 and 2 times the cells in each direction",
+     "checks": {
+      "Reattachment / step height, k-omega SST": {
+       "stored": 6.394467530093165,
+       "other": 6.4114040140111035,
+       "moves": 0.002648615203413526
+      },
+      "Reattachment / step height, Spalart-Allmaras": {
+       "stored": 6.061480506975211,
+       "other": 6.039914426393914,
+       "moves": 0.0035578899505622832
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "blast_sedov": {
+   "openfoam": {
+    "finer": {
+     "grid": "twice the cells in each direction",
+     "checks": {
+      "Radius of the shock": {
+       "stored": 0.9020454520757926,
+       "other": 0.9000326615044889,
+       "moves": 0.00223136269538504
+      },
+      "Highest density": {
+       "stored": 5.252266596855986,
+       "other": 5.401814046073672,
+       "moves": 0.028472935724017812
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "impact_wilkins1973": {
+   "code_aster": {
+    "finer": {
+     "grid": "8 instead of 5 cells across",
+     "checks": {
+      "Mean error in length, steel": {
+       "stored": 0.030532342027287357,
+       "other": 0.02851912170980378,
+       "moves": 0.002013220317483577
+      },
+      "Mean error in length, tantalum": {
+       "stored": 0.01440497497963102,
+       "other": 0.007477929391969762,
+       "moves": 0.006927045587661258
+      },
+      "Mean error in length, aluminium": {
+       "stored": 0.0093056183935875,
+       "other": 0.009525209953727076,
+       "moves": 0.00021959156013957697
+      },
+      "Mean error in length, copper": {
+       "stored": 0.014958674645135192,
+       "other": 0.019833923363686206,
+       "moves": 0.004875248718551014
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "impact_wilkins1973": {
+   "fenicsx": {
+    "finer": {
+     "grid": "9 instead of 6 cells across",
+     "checks": {
+      "Mean error in length, steel": {
+       "stored": 0.020868370891592825,
+       "other": 0.026587451532913,
+       "moves": 0.0057190806413201754
+      },
+      "Mean error in length, tantalum": {
+       "stored": 0.004454449024856866,
+       "other": 0.004565048140194317,
+       "moves": 0.00011059911533745082
+      },
+      "Mean error in length, aluminium": {
+       "stored": 0.0047776549242090705,
+       "other": 0.007065201626248005,
+       "moves": 0.0022875467020389345
+      },
+      "Mean error in length, copper": {
+       "stored": 0.02195359526322449,
+       "other": 0.023561157930021337,
+       "moves": 0.0016075626667968468
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "bubble_bhaga1981": {
+   "fenicsx": {
+    "finer": {
+     "grid": "30 instead of 22 cells across the bubble",
+     "checks": {
+      "Rise speed, liquid b": {
+       "stored": 3.498324835774566,
+       "other": 3.6018939874053757,
+       "moves": 0.02960535584680151
+      },
+      "Rise speed, liquid d": {
+       "stored": 12.01833669485319,
+       "other": 12.089597388103941,
+       "moves": 0.005929330743518669
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "bubble_hysing2009": {
+   "fenicsx": {
+    "finer": {
+     "grid": "1.5 times the cells, thinner surface, smaller steps",
+     "checks": {
+      "Highest rise speed": {
+       "stored": 0.23680419665779712,
+       "other": 0.23941997146126848,
+       "moves": 0.01104615053444929
+      },
+      "Height at time 3": {
+       "stored": 1.0670714948279598,
+       "other": 1.072379011261772,
+       "moves": 0.0049739089269438515
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "bubble_bhaga1981": {
+   "openfoam": {
+    "finer": {
+     "grid": "36 instead of 24 cells across the bubble",
+     "checks": {
+      "Rise speed, liquid a": {
+       "stored": 2.388267518764617,
+       "other": 2.3767732906583547,
+       "moves": 0.004812789193820236
+      },
+      "Rise speed, liquid b": {
+       "stored": 3.7323887815106445,
+       "other": 3.7170801386111028,
+       "moves": 0.004101567064871975
+      },
+      "Rise speed, liquid c": {
+       "stored": 7.170687634991497,
+       "other": 7.14284584844501,
+       "moves": 0.003882721987585236
+      },
+      "Rise speed, liquid d": {
+       "stored": 13.203242239805755,
+       "other": 13.354590508407478,
+       "moves": 0.011462962343100153
+      },
+      "Rise speed, liquid e": {
+       "stored": 19.09311514958368,
+       "other": 19.941123229102054,
+       "moves": 0.04441433851284676
+      },
+      "Rise speed, liquid f": {
+       "stored": 35.58815129834192,
+       "other": 37.30728830525555,
+       "moves": 0.048306443133328
+      }
+     }
+    }
+   }
+  }
+ }
+]

@@ -1,0 +1,6 @@
+End
+
+End
+
+RESULT exact {'cells': 230, 'dt': 0.014, 'melted': 0.3517291995190435, 'front_top': 0.3517291995190435, 'front_bottom': 0.3517291995190435, 'wall': 2.98, 'front_exact': np.float64(0.3527197916363047), 'error': np.float64(-0.0028084392788555457)}
+RESULT flow {'cells': 1600, 'dt': 0.0028, 'melted': 0.5124455151450327, 'front_top': 0.7622966034275, 'front_bottom': 0.22983482571375, 'wall': 59.45, 'experiment_40': 0.07056645414421471, 'experiment_bias_40': -0.06852987944147079, 'experiment_79': 0.06244390959660809, 'experiment_bias_79': -0.06244390959660809}

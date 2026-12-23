@@ -1,0 +1,22 @@
+nodes 69273
+P 9.4083e-05 Q 2.1317e-12 Q/muP 0.000 its 8 peak 0.0041 exact 0.0041
+P 2.0298e-04 Q -6.0215e-12 Q/muP -0.000 its 5 peak 0.0060 exact 0.0060
+P 3.1922e-04 Q -2.1936e-11 Q/muP -0.000 its 5 peak 0.0075 exact 0.0075
+P 4.4091e-04 Q -5.5371e-13 Q/muP -0.000 its 5 peak 0.0088 exact 0.0088
+P 5.6695e-04 Q -5.6510e-12 Q/muP -0.000 its 5 peak 0.0100 exact 0.0100
+P 6.9675e-04 Q -1.7581e-11 Q/muP -0.000 its 5 peak 0.0110 exact 0.0110
+P 8.2982e-04 Q -1.6590e-12 Q/muP -0.000 its 5 peak 0.0121 exact 0.0120
+P 9.6584e-04 Q -2.6329e-11 Q/muP -0.000 its 5 peak 0.0130 exact 0.0130
+P 9.6584e-04 Q 1.4200e-05 Q/muP 0.049 its 4 peak 0.0130 exact 0.0130
+P 9.6584e-04 Q 2.8339e-05 Q/muP 0.098 its 4 peak 0.0130 exact 0.0130
+P 9.6584e-04 Q 4.2416e-05 Q/muP 0.146 its 4 peak 0.0130 exact 0.0130
+P 9.6584e-04 Q 5.6429e-05 Q/muP 0.195 its 4 peak 0.0130 exact 0.0130
+P 9.6584e-04 Q 7.0374e-05 Q/muP 0.243 its 4 peak 0.0130 exact 0.0130
+P 9.6584e-04 Q 8.4248e-05 Q/muP 0.291 its 5 peak 0.0130 exact 0.0130
+P 9.6584e-04 Q 9.8046e-05 Q/muP 0.338 its 4 peak 0.0130 exact 0.0130
+P 9.6584e-04 Q 1.1176e-04 Q/muP 0.386 its 5 peak 0.0130 exact 0.0130
+P 9.6584e-04 Q 1.2540e-04 Q/muP 0.433 its 5 peak 0.0130 exact 0.0130
+P 9.6584e-04 Q 1.3894e-04 Q/muP 0.480 its 4 peak 0.0130 exact 0.0130
+P 9.6584e-04 Q 1.5239e-04 Q/muP 0.526 its 4 peak 0.0130 exact 0.0130
+P 9.6584e-04 Q 1.6574e-04 Q/muP 0.572 its 5 peak 0.0130 exact 0.0130
+RESULT {'newton': 95, 'dofs': 138546, 'wall': 146.28597, 'hertz_load': 0.00097, 'hertz_force_ratio': 0.0, 'hertz_peak': 0.013, 'hertz_peak_exact': 0.013, 'hertz_pressure_error': 0.00442, 'hertz_load_check': np.float64(-0.00021), 'hertz_width': 0.0473, 'hertz_width_exact': 0.04731, 'mindlin_load': 0.00097, 'mindlin_force_ratio': 0.47951, 'mindlin_peak': 0.013, 'mindlin_peak_exact': 0.013, 'mindlin_pressure_error': 0.00608, 'mindlin_load_check': np.float64(-0.00032), 'mindlin_width': 0.04729, 'mindlin_width_exact': 0.04731, 'friction_error': 0.01787, 'stick_exact': 0.03413, 'friction_check': np.float64(0.00449), 'stick': 0.03402}

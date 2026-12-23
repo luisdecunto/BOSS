@@ -1,0 +1,14 @@
+RESULT unknowns 60630 nodes 54 opening, largest error / largest opening 0.0007713985814869229 K 1.1282320766917326 exact 1.1283791670955126 -0.00013035547630546596 wall 1.665229320526123
+{'opening_error': 0.0007713985814869229, 'intensity': 1.1282320766917326, 'intensity_exact': np.float64(1.1283791670955126), 'thin': np.float64(0.5373307319362918), 'thin_exact': 0.537257556520029, 'thick': np.float64(0.6967468595638281), 'thick_exact': 0.6955, 'leaky': np.float64(0.1417278629540749), 'leaky_exact': 0.14235250868343544, 'leaked': 0.9882371346949388}
+1 end 39.4 mm, measured 27.3
+2 end 39.4 mm, measured 27.8
+3 end 39.4 mm, measured 27.9
+4 end 34.5 mm, measured 24.6
+5 end 34.5 mm, measured 24.6
+6 end 44.2 mm, measured 30.6
+7 end 33.5 mm, measured 23.0
+8 end 29.8 mm, measured 20.5
+9 end 35.4 mm, measured 23.0
+10 end 32.9 mm, measured 22.1
+11 end 35.0 mm, measured 22.7
+{'mean_error': 0.10720326450510823, 'end': 24.976657920805195, 'thick': 1.4731688134828969, 'thick_measured': 1.39}

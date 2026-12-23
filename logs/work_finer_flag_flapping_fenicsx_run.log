@@ -1,0 +1,32 @@
+cells 8571 dofs 73590
+t=0.50 uy=-0.04mm drag=31.6 minJ=1.00 it/step=2.0 wall=25s
+t=1.00 uy=-0.27mm drag=80.3 minJ=1.00 it/step=2.0 wall=50s
+t=1.50 uy=-0.23mm drag=131.4 minJ=1.00 it/step=2.0 wall=74s
+t=2.00 uy=1.16mm drag=139.7 minJ=0.99 it/step=2.0 wall=98s
+t=2.50 uy=1.57mm drag=137.2 minJ=0.98 it/step=2.0 wall=123s
+t=3.00 uy=1.64mm drag=136.8 minJ=0.98 it/step=2.0 wall=147s
+t=3.50 uy=1.89mm drag=136.7 minJ=0.98 it/step=2.0 wall=172s
+t=4.00 uy=2.30mm drag=136.7 minJ=0.98 it/step=2.0 wall=198s
+t=4.50 uy=2.96mm drag=136.7 minJ=0.97 it/step=2.1 wall=227s
+t=5.00 uy=3.98mm drag=136.8 minJ=0.97 it/step=2.1 wall=260s
+t=5.50 uy=5.41mm drag=137.0 minJ=0.95 it/step=2.2 wall=300s
+t=6.00 uy=7.20mm drag=137.5 minJ=0.94 it/step=2.3 wall=346s
+t=6.50 uy=9.03mm drag=138.3 minJ=0.92 it/step=2.5 wall=394s
+t=7.00 uy=10.02mm drag=139.1 minJ=0.90 it/step=2.6 wall=447s
+t=7.50 uy=8.36mm drag=138.6 minJ=0.88 it/step=2.8 wall=509s
+t=8.00 uy=1.60mm drag=136.4 minJ=0.83 it/step=2.9 wall=575s
+t=8.50 uy=-10.62mm drag=138.2 minJ=0.77 it/step=3.1 wall=647s
+t=9.00 uy=-25.46mm drag=146.5 minJ=0.75 it/step=3.4 wall=732s
+t=9.50 uy=-39.94mm drag=162.0 minJ=0.68 it/step=3.6 wall=827s
+t=10.00 uy=-51.99mm drag=183.9 minJ=0.65 it/step=3.9 wall=926s
+t=10.50 uy=-62.65mm drag=200.8 minJ=0.56 it/step=4.1 wall=1025s
+t=11.00 uy=-72.00mm drag=220.9 minJ=0.50 it/step=4.3 wall=1124s
+t=11.50 uy=-78.71mm drag=252.8 minJ=0.45 it/step=4.5 wall=1223s
+t=12.00 uy=-81.61mm drag=285.4 minJ=0.43 it/step=4.7 wall=1319s
+t=12.50 uy=-79.42mm drag=291.7 minJ=0.43 it/step=4.8 wall=1418s
+t=13.00 uy=-71.40mm drag=261.8 minJ=0.45 it/step=4.9 wall=1516s
+t=13.50 uy=-58.33mm drag=220.5 minJ=0.48 it/step=5.1 wall=1613s
+t=14.00 uy=-41.92mm drag=185.1 minJ=0.55 it/step=5.2 wall=1708s
+t=14.50 uy=-23.66mm drag=158.8 minJ=0.63 it/step=5.3 wall=1805s
+t=15.00 uy=-4.79mm drag=142.7 minJ=0.65 it/step=5.4 wall=1901s
+{'tag': 'fsi2_neo', 'dofs': 73590, 'dt': 0.005, 'status': 'completed', 'uy_mm': [np.float64(1.2671490196543498), np.float64(82.91225532715771)], 'ux_mm': [np.float64(-15.296362353304147), np.float64(13.13867330584231)], 'drag': (np.float64(218.97670649919442), np.float64(80.98810443900547)), 'lift': (np.float64(0.942923136776372), np.float64(239.0275558032625)), 'freq': 1.927807936574475, 'min_J': 0.43277100868395957, 'retries': 0, 'wall': 1825.6283936390028, 'it_per_step': 5.400333333333333, 'ref': {'uy_mm': [1.23, 80.6], 'ux_mm': [-14.58, 12.44], 'drag': [208.83, 73.75], 'lift': [0.88, 234.2], 'freq': 2.0}}

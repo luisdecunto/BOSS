@@ -1,0 +1,16 @@
+D 26.09 mm sigma 0.0777 N/m viscosity 2.7206 Pa s measured speed 0.1908 m/s
+D 26.09 mm sigma 0.0777 N/m viscosity 2.0360 Pa s measured speed 0.2064 m/s
+D 26.09 mm sigma 0.0777 N/m viscosity 1.2765 Pa s measured speed 0.2595 m/s
+D 26.09 mm sigma 0.0777 N/m viscosity 0.7724 Pa s measured speed 0.2917 m/s
+D 26.09 mm sigma 0.0777 N/m viscosity 0.5394 Pa s measured speed 0.3124 m/s
+D 26.09 mm sigma 0.0777 N/m viscosity 0.2856 Pa s measured speed 0.3422 m/s
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+{'case': 'tank_a_36', 'cells': 21708, 'Re': 2.3768, 'Re_measured': 2.47, 'error': -0.0377, 'speed': 0.1836, 'rise_diameters': 4.1794, 'width_over_d': 1.0833, 'height_over_d': 0.7778, 'volume_change': 0.0}
+{'case': 'tank_b_36', 'cells': 21708, 'Re': 3.7171, 'Re_measured': 3.57, 'error': 0.0412, 'speed': 0.2149, 'rise_diameters': 4.9132, 'width_over_d': 1.0833, 'height_over_d': 0.75, 'volume_change': 0.0}
+{'case': 'tank_c_36', 'cells': 21708, 'Re': 7.1428, 'Re_measured': 7.16, 'error': -0.0024, 'speed': 0.2589, 'rise_diameters': 5.3229, 'width_over_d': 1.1944, 'height_over_d': 0.6667, 'volume_change': 0.0}
+{'case': 'tank_d_36', 'cells': 21708, 'Re': 13.3546, 'Re_measured': 13.3, 'error': 0.0041, 'speed': 0.2929, 'rise_diameters': 5.3839, 'width_over_d': 1.3056, 'height_over_d': 0.6389, 'volume_change': 0.0}
+{'case': 'tank_e_36', 'cells': 21708, 'Re': 19.9411, 'Re_measured': 20.4, 'error': -0.0225, 'speed': 0.3054, 'rise_diameters': 5.2762, 'width_over_d': 1.4167, 'height_over_d': 0.7222, 'volume_change': 0.0}
+{'case': 'tank_f_36', 'cells': 21708, 'Re': 37.3073, 'Re_measured': 42.2, 'error': -0.1159, 'speed': 0.3025, 'rise_diameters': 4.8566, 'width_over_d': 1.3611, 'height_over_d': 0.8889, 'volume_change': 0.0}

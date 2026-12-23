@@ -1,0 +1,2 @@
+{'case': 'dam1_17', 'cells': 4862, 'shift': 0.1424, 'mean_time_error': -0.0331, 'rms_time_error': 0.0482, 'points': 21, 'inside_scatter': 8, 'speed': 1.7295, 'speed_measured': 1.5389, 'start_lag': 0.0609, 'volume_change': -0.0}
+{'case': 'dam2_17', 'cells': 8619, 'shift': 0.2866, 'mean_time_error': 0.0244, 'rms_time_error': 0.0293, 'points': 17, 'inside_scatter': 11, 'speed': 1.62, 'speed_measured': 1.5858, 'start_lag': 0.025, 'volume_change': -0.0}

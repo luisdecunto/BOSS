@@ -1,0 +1,10 @@
+n4_shell 6097 nodes 648 cells {'INNER': 108, 'OUTER': 108, 'X0': 72, 'Y0': 72, 'Z0': 72}
+n4_cyl 9685 nodes 1080 cells {'BOT': 180, 'TOP': 180, 'SIDE': 144}
+n2_shell 305 nodes 24 cells {'INNER': 12, 'OUTER': 12, 'X0': 8, 'Y0': 8, 'Z0': 8}
+n2_cyl 445 nodes 40 cells {'BOT': 20, 'TOP': 20, 'SIDE': 16}
+RESULT n4_shell {'element': 'Q2P1', 'unknowns': 23475, 'newton': 40, 'wall': 148.7113540172577, 'completed': True, 'error': -0.001287040768463199}
+RESULT n4_cyl {'element': 'Q2P1', 'unknowns': 37695, 'newton': 40, 'wall': 320.93581104278564, 'completed': True, 'torque_error': np.float64(-9.753919305699466e-05), 'force_error': np.float64(-0.00013462172057421284)}
+RESULT n2_shell {'element': 'Q2P1', 'unknowns': 1107, 'newton': 40, 'wall': 4.898521900177002, 'completed': True, 'error': -0.0006629760371901217}
+RESULT n2_cyl {'element': 'Q2P1', 'unknowns': 1655, 'newton': 40, 'wall': 8.609073162078857, 'completed': True, 'torque_error': np.float64(0.0023961147862250343), 'force_error': np.float64(0.01041193678965846)}
+RESULT n2_shell {'element': 'Q1', 'unknowns': 171, 'newton': 109, 'wall': 0.7449185848236084, 'completed': True, 'error': 3.740964265749585}
+RESULT n2_cyl {'element': 'Q1', 'unknowns': 225, 'newton': 109, 'wall': 0.991901159286499, 'completed': True, 'torque_error': np.float64(65.22571169029901), 'force_error': np.float64(202.6193905376578)}

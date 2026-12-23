@@ -1,0 +1,40 @@
+error    libmamba Could not set lock (Resource temporarily unavailable)
+warning  libmamba Cannot lock '/home/runner/.cache/mamba/proc'
+    Waiting for other mamba process to finish
+fx_b_30 dofs 239327 Um 0.4079
+fx_d_30 dofs 239327 Um 0.5765
+t 0.50 y 1.609 Re 2.877 (measured 3.57) left 0.997 wall 84
+t 0.50 y 1.656 Re 11.998 (measured 13.30) left 0.999 wall 86
+t 1.00 y 1.789 Re 3.338 (measured 3.57) left 1.000 wall 168
+t 1.00 y 1.939 Re 13.436 (measured 13.30) left 0.998 wall 170
+t 1.50 y 1.983 Re 3.445 (measured 3.57) left 0.999 wall 250
+t 1.50 y 2.225 Re 13.123 (measured 13.30) left 0.992 wall 253
+t 2.00 y 2.182 Re 3.520 (measured 3.57) left 0.999 wall 334
+t 2.00 y 2.505 Re 12.919 (measured 13.30) left 0.992 wall 337
+t 2.50 y 2.382 Re 3.551 (measured 3.57) left 0.994 wall 417
+t 2.50 y 2.781 Re 12.808 (measured 13.30) left 0.981 wall 421
+t 3.00 y 2.586 Re 3.615 (measured 3.57) left 0.980 wall 500
+t 3.00 y 3.058 Re 12.869 (measured 13.30) left 0.987 wall 505
+t 3.50 y 2.792 Re 3.602 (measured 3.57) left 0.983 wall 583
+t 3.50 y 3.332 Re 12.562 (measured 13.30) left 0.983 wall 588
+t 4.00 y 2.997 Re 3.590 (measured 3.57) left 0.988 wall 666
+t 4.00 y 3.598 Re 12.163 (measured 13.30) left 0.974 wall 672
+t 4.50 y 3.202 Re 3.611 (measured 3.57) left 0.966 wall 749
+t 4.50 y 3.856 Re 11.906 (measured 13.30) left 0.965 wall 754
+t 5.00 y 3.409 Re 3.630 (measured 3.57) left 0.973 wall 832
+t 5.00 y 4.109 Re 11.747 (measured 13.30) left 0.972 wall 837
+t 5.50 y 3.615 Re 3.604 (measured 3.57) left 0.982 wall 915
+t 5.50 y 4.360 Re 11.777 (measured 13.30) left 0.949 wall 919
+t 6.00 y 3.820 Re 3.576 (measured 3.57) left 0.973 wall 998
+t 6.00 y 4.614 Re 11.961 (measured 13.30) left 0.933 wall 1001
+t 6.50 y 4.023 Re 3.555 (measured 3.57) left 0.972 wall 1080
+t 6.50 y 4.871 Re 12.058 (measured 13.30) left 0.929 wall 1083
+t 7.00 y 4.225 Re 3.541 (measured 3.57) left 0.965 wall 1161
+t 7.00 y 5.129 Re 11.985 (measured 13.30) left 0.926 wall 1165
+t 7.50 y 4.426 Re 3.537 (measured 3.57) left 0.965 wall 1243
+t 7.50 y 5.383 Re 11.826 (measured 13.30) left 0.922 wall 1247
+t 8.00 y 4.627 Re 3.522 (measured 3.57) left 0.959 wall 1325
+t 8.00 y 5.635 Re 11.711 (measured 13.30) left 0.917 wall 1329
+RESULT {'case': 'fx_d_30', 'Re': 12.089597388103941, 'Re_measured': 13.3, 'error': -0.09100771518015482, 'eps': 0.0235, 'cells_per_diameter': 30, 'dt': 0.0125, 'dofs': 239327, 'rise': 4.303419253800636, 'volume_change': 1.1080025785759062e-13, 'bubble_left': 0.905670710636988, 'tau': 0.3, 'wall': 1386.3701057434082, 'Re_all_gas': 11.681823440493396}
+t 8.50 y 4.827 Re 3.519 (measured 3.57) left 0.954 wall 1407
+RESULT {'case': 'fx_b_30', 'Re': 3.6018939874053757, 'Re_measured': 3.57, 'error': 0.008933890029517055, 'eps': 0.0235, 'cells_per_diameter': 30, 'dt': 0.0125, 'dofs': 239327, 'rise': 3.377435974292685, 'volume_change': 1.467714838554457e-13, 'bubble_left': 0.9501749389476988, 'tau': 0.3, 'wall': 1427.699226617813, 'Re_all_gas': 3.5208927901677947}

@@ -1,0 +1,9 @@
+cells 13104
+unknowns 354673
+  0 SNES Function norm 5.267399097711e+00
+  1 SNES Function norm 6.340337343872e-05
+  2 SNES Function norm 2.104234200979e-05
+  3 SNES Function norm 2.175631420232e-06
+  4 SNES Function norm 3.969586921195e-08
+  5 SNES Function norm 8.218053260191e-12
+RESULT 12 {'cd': 6.185207053605268, 'cl': 0.00943877500901614, 'cd_error': -1.9877095439158055e-05, 'cl_error': 0.004018190513364495, 'wall': 524.5727622509003, 'unknowns': 354673, 'cells': 13104}

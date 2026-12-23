@@ -1,0 +1,1 @@
+RESULT {'cells': 32000, 'period': np.float64(1.180764340443169), 'period_theory': np.float64(1.1831430033628698), 'error': np.float64(-0.0020104610456556093), 'amplitude': np.float64(0.020029614022725743), 'damping_per_s': np.float64(-0.021401771348550893), 'volume_change': np.float64(-8.850763533185813e-07)}

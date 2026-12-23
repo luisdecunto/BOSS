@@ -1,0 +1,38 @@
+t 3.1 melted 0.0762 front 0.070 to 0.070 2 s
+t 6.7 melted 0.1091 front 0.103 to 0.103 3 s
+t 10.3 melted 0.1338 front 0.128 to 0.128 4 s
+t 13.9 melted 0.1545 front 0.148 to 0.148 5 s
+t 17.5 melted 0.1726 front 0.166 to 0.166 6 s
+t 21.1 melted 0.1889 front 0.183 to 0.183 7 s
+t 24.7 melted 0.2039 front 0.198 to 0.198 8 s
+t 28.3 melted 0.2178 front 0.211 to 0.211 9 s
+t 31.9 melted 0.2308 front 0.224 to 0.224 10 s
+t 35.5 melted 0.2432 front 0.237 to 0.237 11 s
+t 39.1 melted 0.2549 front 0.249 to 0.249 12 s
+t 42.7 melted 0.2661 front 0.260 to 0.260 13 s
+t 46.3 melted 0.2768 front 0.271 to 0.271 14 s
+t 49.9 melted 0.2872 front 0.281 to 0.281 15 s
+t 53.5 melted 0.2971 front 0.291 to 0.291 16 s
+t 57.1 melted 0.3067 front 0.300 to 0.300 17 s
+t 60.7 melted 0.3161 front 0.310 to 0.310 18 s
+t 64.3 melted 0.3251 front 0.319 to 0.319 19 s
+t 67.9 melted 0.3339 front 0.328 to 0.328 20 s
+t 71.5 melted 0.3425 front 0.336 to 0.336 21 s
+t 75.1 melted 0.3509 front 0.344 to 0.344 22 s
+t 78.7 melted 0.3590 front 0.353 to 0.353 23 s
+RESULT {'liquid_at_start': 0.006209665325776159, 'mode': 'exact', 'n': 450, 'dt': 0.09, 'steps': 884, 'newton': 3626, 'melted': 0.35971272463036097, 'front_top': 0.3532439480966996, 'front_bottom': 0.35324394809670023, 'dofs': 11716, 'wall': 23.48472785949707, 'front_exact': np.float64(0.35271532691358864), 'error': np.float64(0.0014987190597592903), 'mean_error': 0.0018309432633556739}
+t 14.7 melted 0.2712 front 0.145 to 0.195 33 s
+t 14.7 melted 0.1602 front 0.137 to 0.175 34 s
+t 42.7 melted 0.4170 front 0.198 to 0.485 61 s
+t 42.7 melted 0.3055 front 0.188 to 0.431 64 s
+t 70.7 melted 0.5696 front 0.242 to 0.750 89 s
+t 70.7 melted 0.4564 front 0.225 to 0.667 95 s
+RESULT {'liquid_at_start': 0.1265489544735578, 'mode': 'flow', 'n': 80, 'dt': 0.7, 'steps': 132, 'newton': 690, 'melted': 0.6149650352945688, 'front_top': 0.8241486352903574, 'front_bottom': 0.25797743557567687, 'dofs': 64964, 'wall': 97.08308720588684}
+RESULT {'liquid_at_start': 0.006209665325776159, 'mode': 'flow', 'n': 80, 'dt': 0.7, 'steps': 132, 'newton': 952, 'melted': 0.5014291837755014, 'front_top': 0.7335979374262744, 'front_bottom': 0.2381033080521596, 'dofs': 64964, 'wall': 103.8740017414093}
+Traceback (most recent call last):
+  File "/home/runner/work/BOSS/BOSS/work/finer/melting_wax/fenicsx/melt.py", line 30, in <module>
+    h = min(dt_, .02*1.15**k, tend-t); dt.value = h; old = T.x.array.copy(); heat.solve(); its += heat.solver.getIterationNumber(); assert heat.solver.getConvergedReason() > 0, (t, heat.solver.getConvergedReason(), heat.solver.getKSP().getConvergedReason(), heat.solver.getIterationNumber(), heat.solver.getFunctionNorm())
+                                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (0.0, -6, 4, 0, 2.0657965197232535)
+Interrupted system call ; error code 4
+Interrupted system call ; error code 4

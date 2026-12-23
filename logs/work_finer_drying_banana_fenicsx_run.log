@@ -1,0 +1,1 @@
+RESULT {'water_error': 0.15387, 'water_bias': 0.05211, 'comsol_error': 0.13114, 'against_comsol': 0.07717, 'temp_error': 0.11695, 'temp_60': 45.35078, 'temp_coldest': 11.11962, 'heat_transfer': 14.89524, 'water_60': 1.97509, 'unknowns': 16770, 'wall': 48.12052}

@@ -1,0 +1,1 @@
+RESULT 9 {'status': 'completed', 'ratio': 0.6615867885488662, 'ratio_min': 0.6614957368438427, 'foot_mm': 4.006786078467497, 'kinetic_left': 0.00043717251540568124, 'max_strain': 3.34300333390069, 'steps': 153763, 't_end': np.float64(8.000004087241111e-05), 'wall': 190.88040232658386, 'final_length_mm': np.float64(21.4401867066667), 'foot_radius_mm': 7.2067860784674975}

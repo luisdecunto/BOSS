@@ -1,0 +1,9 @@
+error    libmamba Could not set lock (Resource temporarily unavailable)
+warning  libmamba Cannot lock '/home/runner/.cache/mamba/proc'
+    Waiting for other mamba process to finish
+End
+
+End
+
+RESULT exact {'cells': 450, 'dt': 0.007, 'melted': 0.35202213053709114, 'front_top': 0.35202213053709114, 'front_bottom': 0.35202213053709114, 'wall': 15.17, 'front_exact': np.float64(0.3527197916363047), 'error': np.float64(-0.0019779471290142236)}
+RESULT flow {'cells': 6400, 'dt': 0.0014, 'melted': 0.5075483260761253, 'front_top': 0.7657625844375, 'front_bottom': 0.22335661761612502, 'wall': 1112.7, 'experiment_40': 0.07703742335141064, 'experiment_bias_40': -0.07246424322948744, 'experiment_79': 0.07046722296770437, 'experiment_bias_79': -0.07046722296770437}

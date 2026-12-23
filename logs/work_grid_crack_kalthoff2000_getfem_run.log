@@ -1,0 +1,56 @@
+us  crack tip 54.0 37.4 mm  iterations 7539  170 s
+t 36 us  crack tip 51.2 28.2 mm  iterations 7628  170 s
+t 36 us  crack tip 50.0 25.0 mm  iterations 7092  171 s
+t 36 us  crack tip 100.0 0.0 mm  iterations 7795  171 s
+t 40 us  crack tip 56.6 43.1 mm  iterations 8623  191 s
+t 40 us  crack tip 51.6 30.4 mm  iterations 8727  191 s
+t 40 us  crack tip 50.0 25.0 mm  iterations 8348  191 s
+t 40 us  crack tip 100.0 0.0 mm  iterations 8737  191 s
+t 45 us  crack tip 59.4 48.5 mm  iterations 9691  211 s
+t 45 us  crack tip 52.5 32.1 mm  iterations 9777  212 s
+t 45 us  crack tip 100.0 0.0 mm  iterations 9679  212 s
+t 45 us  crack tip 50.0 25.0 mm  iterations 9604  213 s
+t 49 us  crack tip 62.0 53.5 mm  iterations 10633  232 s
+t 49 us  crack tip 53.0 33.0 mm  iterations 10636  233 s
+t 49 us  crack tip 100.0 0.0 mm  iterations 10559  233 s
+t 49 us  crack tip 50.0 25.0 mm  iterations 10860  234 s
+t 54 us  crack tip 64.2 59.4 mm  iterations 11575  253 s
+t 54 us  crack tip 53.0 33.0 mm  iterations 11329  253 s
+t 54 us  crack tip 84.1 70.7 mm  iterations 11344  254 s
+t 54 us  crack tip 50.0 25.0 mm  iterations 12100  254 s
+t 58 us  crack tip 66.4 65.0 mm  iterations 12513  274 s
+t 58 us  crack tip 53.0 33.0 mm  iterations 12027  274 s
+t 58 us  crack tip 87.1 77.6 mm  iterations 12129  274 s
+t 58 us  crack tip 50.0 25.0 mm  iterations 13300  275 s
+t 63 us  crack tip 69.6 69.8 mm  iterations 13299  295 s
+t 63 us  crack tip 53.0 33.0 mm  iterations 12592  295 s
+t 63 us  crack tip 89.6 83.7 mm  iterations 12914  295 s
+t 63 us  crack tip 50.0 25.0 mm  iterations 14405  296 s
+t 67 us  crack tip 71.9 74.6 mm  iterations 14084  316 s
+t 67 us  crack tip 53.0 33.0 mm  iterations 13061  317 s
+t 67 us  crack tip 91.9 90.2 mm  iterations 13699  317 s
+t 67 us  crack tip 50.0 25.0 mm  iterations 15422  318 s
+t 72 us  crack tip 74.4 78.9 mm  iterations 14869  338 s
+t 72 us  crack tip 53.0 33.0 mm  iterations 13422  338 s
+t 72 us  crack tip 93.6 94.9 mm  iterations 14404  338 s
+t 72 us  crack tip 50.0 25.0 mm  iterations 16355  339 s
+t 76 us  crack tip 76.9 84.1 mm  iterations 15654  360 s
+t 76 us  crack tip 53.0 33.0 mm  iterations 13734  360 s
+t 76 us  crack tip 94.8 96.2 mm  iterations 15032  360 s
+t 76 us  crack tip 50.0 25.0 mm  iterations 17179  361 s
+t 81 us  crack tip 79.6 89.7 mm  iterations 16439  382 s
+t 81 us  crack tip 96.1 98.4 mm  iterations 15660  382 s
+t 81 us  crack tip 53.0 33.0 mm  iterations 14155  382 s
+t 81 us  crack tip 50.0 25.0 mm  iterations 18049  383 s
+t 85 us  crack tip 81.6 94.9 mm  iterations 17212  404 s
+t 85 us  crack tip 97.0 100.0 mm  iterations 16283  404 s
+t 85 us  crack tip 53.0 33.0 mm  iterations 14625  404 s
+t 85 us  crack tip 50.0 25.0 mm  iterations 18865  405 s
+t 90 us  crack tip 83.6 98.4 mm  iterations 17840  425 s
+t 90 us  crack tip 97.0 100.0 mm  iterations 16836  426 s
+t 90 us  crack tip 53.0 33.0 mm  iterations 15086  426 s
+t 90 us  crack tip 50.0 25.0 mm  iterations 19904  427 s
+RESULT {'projectile': 32.5, 'cell_mm': 0.5, 'nodes': 26207, 'steps': 3146, 'start_us': np.float64(26.040644010464), 'crack_mm': 80.42128594846403, 'angle': 65.11037065580115, 'angle_start': 71.82413965360244, 'fastest_over_rayleigh': 0.5009536282300878, 'wall': 426.20931029319763}
+RESULT {'projectile': 71.8, 'cell_mm': 0.5, 'nodes': 26207, 'steps': 3146, 'start_us': np.float64(15.16652892917134), 'crack_mm': 88.51653785074589, 'angle': 57.91912950071666, 'angle_start': 62.21794371971976, 'fastest_over_rayleigh': 4.927808711816698, 'wall': 426.5241582393646}
+RESULT {'projectile': 22.4, 'cell_mm': 0.5, 'nodes': 26207, 'steps': 3146, 'start_us': np.float64(29.76073601195886), 'crack_mm': 8.058916036350306, 'angle': 69.79023739745311, 'angle_start': 70.5818906384159, 'fastest_over_rayleigh': 0.19833845094502067, 'wall': 426.6833236217499}
+RESULT {'projectile': 12.8, 'cell_mm': 0.5, 'nodes': 26207, 'steps': 3146, 'start_us': None, 'crack_mm': 0.0, 'angle': None, 'angle_start': None, 'fastest_over_rayleigh': 0.0, 'wall': 427.44767022132874}

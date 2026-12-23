@@ -1,0 +1,14 @@
+RESULT sauce {'flow': np.float64(0.5706830154806399), 'exact': 0.5711986642890592, 'error': np.float64(-0.0009027486243530225), 'speed_error': 0.002073083846882664, 'still_changing': 2.069940663318448e-09, 'cells': 6075}
+RESULT paste {'flow': np.float64(0.47267013419584003), 'exact': 0.47335947307964377, 'error': np.float64(-0.0014562693323088016), 'speed_error': 0.004178140828730571, 'still_changing': 2.1088730761675833e-10, 'cells': 6075}
+RESULT gel {'flow': np.float64(0.16615559800375998), 'exact': 0.16647927789903133, 'error': np.float64(-0.0019442653725808556), 'speed_error': 0.0034726059098698515, 'still_changing': 3.3704150581570502e-12, 'cells': 6075}
+RESULT {'yield_stress': 0.1, 'nu0': 10000.0, 'flow': np.float64(0.4228877308928), 'top': 0.195423329341, 'still_changing': 1.8918200339612667e-12}
+RESULT {'yield_stress': 0.2, 'nu0': 10000.0, 'flow': np.float64(0.28635813653608), 'top': 0.116342858105, 'still_changing': 8.286127339829363e-10}
+RESULT {'yield_stress': 0.3, 'nu0': 10000.0, 'flow': np.float64(0.16081164828127997), 'top': 0.0574153355914, 'still_changing': 6.871592250767833e-08}
+RESULT {'yield_stress': 0.4, 'nu0': 10000.0, 'flow': np.float64(0.05977098357062399), 'top': 0.0187704603939, 'still_changing': 1.5489284055369978e-07}
+RESULT {'yield_stress': 0.45, 'nu0': 10000.0, 'flow': np.float64(0.024343142429727998), 'top': 0.00717511597572, 'still_changing': 1.1780197343713716e-05}
+RESULT {'yield_stress': 0.5, 'nu0': 10000.0, 'flow': np.float64(0.0033041101891896), 'top': 0.000925696166972, 'still_changing': 0.0004520298291322833}
+RESULT {'yield_stress': 0.55, 'nu0': 10000.0, 'flow': np.float64(8.292115454671999e-05), 'top': 3.6986094387e-05, 'still_changing': 9.213572127464431e-10}
+RESULT {'yield_stress': 0.6, 'nu0': 10000.0, 'flow': np.float64(6.3774878633744e-05), 'top': 3.16746354584e-05, 'still_changing': 1.7259460527441206e-09}
+RESULT {'yield_stress': 0.0, 'nu0': 10000.0, 'flow': np.float64(0.5623722321248), 'top': 0.294660825553, 'still_changing': 1.4210854715202004e-13}
+RESULT {'yield_stress': 0.3, 'nu0': 100.0, 'flow': np.float64(0.1618404854708), 'top': 0.0587035236581, 'still_changing': 0.0}
+RESULT {'yield_stress': 0.55, 'nu0': 100.0, 'flow': np.float64(0.0069346510321424), 'top': 0.00332774839128, 'still_changing': 0.0}

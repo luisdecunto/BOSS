@@ -1,0 +1,24 @@
+RESULT box tet order 2 dofs 111462 max error 1.88e-05 found 8 wall 169.6 [25.291 37.285 42.837 52.707 52.707 54.9   66.895 71.556]
+RESULT box hex order 4 dofs 25468 max error 2.02e-07 found 8 wall 10.5 [25.291 37.285 42.837 52.706 52.706 54.9   66.894 71.555]
+Traceback (most recent call last):
+  File "/home/runner/work/BOSS/BOSS/work/finer/cavity_resonance/mfem/cavity.py", line 7, in <module>
+    w = np.sort(eigsh(K.tocsc(), 12, B.tocsc(), sigma=1.1*ex[2], which="LM", tol=1e-9)[0]); w = w[w > .3*ex[0]][:8]; json.dump(dict(dofs=V.GetVSize(), order=p, max_error=float(np.abs(w/ex[:len(w)]-1).max()), found=len(w), eigenvalues=w.tolist(), exact=ex.tolist(), wall=time.time()-t0), open(f"cavity_{kind}_{n}_{p}.json", "w")); print("RESULT box", kind, "order", p, "dofs", V.GetVSize(), "max error %.2e" % np.abs(w/ex[:len(w)]-1).max(), "found", len(w), "wall %.1f" % (time.time()-t0), np.round(w, 3))
+                ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/micromamba/envs/boss-mfem/lib/python3.13/site-packages/scipy/sparse/linalg/_eigen/arpack/arpack.py", line 1742, in eigsh
+    Minv_matvec = get_OPinv_matvec(A, M, sigma,
+                                   hermitian=True, tol=tol)
+  File "/home/runner/micromamba/envs/boss-mfem/lib/python3.13/site-packages/scipy/sparse/linalg/_eigen/arpack/arpack.py", line 1181, in get_OPinv_matvec
+    return SpLuInv(OP).matvec
+           ~~~~~~~^^^^
+  File "/home/runner/micromamba/envs/boss-mfem/lib/python3.13/site-packages/scipy/sparse/linalg/_eigen/arpack/arpack.py", line 1007, in __init__
+    self.M_lu = splu(M)
+                ~~~~^^^
+  File "/home/runner/micromamba/envs/boss-mfem/lib/python3.13/site-packages/scipy/sparse/linalg/_dsolve/linsolve.py", line 444, in splu
+    return _superlu.gstrf(N, A.nnz, A.data, indices, indptr,
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          csc_construct_func=csc_construct_func,
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          ilu=False, options=_options)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+MemoryError
+Not enough memory to perform factorization.

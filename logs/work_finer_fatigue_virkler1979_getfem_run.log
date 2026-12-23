@@ -1,0 +1,1 @@
+RESULT {'wall': 147.12, 'unknowns': 56850.0, 'mean_error': 0.11749, 'life': 200410.0, 'in_sd': 2.2245, 'mean_error_other_law': 0.12276, 'life_other_law': 198290.0, 'in_sd_other_law': 2.3417, 'life_measured': 234570.0, 'whole': 211930.0, 'K_error': 0.0017737, 'scatter': 0.058263}

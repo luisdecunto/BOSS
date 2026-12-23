@@ -1,0 +1,2 @@
+
+RESULT 512 {'cells': 262144, 'shock_radius': 0.9000326615044889, 'shock_radius_exact': 0.8980242247045067, 'density_peak': 5.401814046073672, 'density_peak_exact': 6.0, 'density_error': 0.035474186006583544, 'mass_error': 5.678790770957676e-10, 'steps': 24675, 'wall': 4996.91}

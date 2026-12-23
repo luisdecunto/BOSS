@@ -1,0 +1,27 @@
+error    libmamba Could not set lock (Resource temporarily unavailable)
+warning  libmamba Cannot lock '/home/runner/.cache/mamba/proc'
+    Waiting for other mamba process to finish
+t 0 us  crack tip 50.0 25.1 mm  2 s
+t 9 us  crack tip 50.0 25.1 mm  61 s
+t 18 us  crack tip 50.0 25.1 mm  203 s
+t 27 us  crack tip 50.0 25.1 mm  351 s
+t 36 us  crack tip 52.3 32.2 mm  500 s
+t 45 us  crack tip 54.9 39.3 mm  648 s
+t 54 us  crack tip 57.2 45.5 mm  795 s
+t 63 us  crack tip 60.7 52.7 mm  941 s
+t 72 us  crack tip 63.9 59.0 mm  1087 s
+t 81 us  crack tip 64.8 60.9 mm  1230 s
+t 90 us  crack tip 65.6 62.3 mm  1369 s
+RESULT {'projectile': 22.4, 'cells': 512, 'steps': 4738, 'start_us': np.float64(27.927425895275455), 'crack_mm': 40.09915935748228, 'angle': 67.36940148529736, 'angle_start': 72.56172193695764, 'fastest_over_rayleigh': 0.37741448442417636, 'wall': 1371.634192943573}
+t 0 us  crack tip 50.0 25.1 mm  2 s
+t 9 us  crack tip 50.0 25.1 mm  172 s
+t 18 us  crack tip 50.0 25.1 mm  620 s
+t 27 us  crack tip 50.7 27.6 mm  1058 s
+t 36 us  crack tip 56.1 40.6 mm  1507 s
+t 45 us  crack tip 61.9 53.1 mm  1967 s
+t 54 us  crack tip 68.2 65.4 mm  2418 s
+t 63 us  crack tip 73.9 76.7 mm  2862 s
+t 72 us  crack tip 79.2 86.7 mm  3296 s
+t 81 us  crack tip 84.3 95.8 mm  3731 s
+t 90 us  crack tip 86.0 100.0 mm  4160 s
+RESULT {'projectile': 32.5, 'cells': 720, 'steps': 6662, 'start_us': np.float64(24.966232165427204), 'crack_mm': 83.05790711089448, 'angle': 64.44191380956514, 'angle_start': 70.61992658251337, 'fastest_over_rayleigh': 0.5594845383675451, 'wall': 4161.236500263214}

@@ -1,0 +1,5 @@
+error    libmamba Could not set lock (Resource temporarily unavailable)
+warning  libmamba Cannot lock '/home/runner/.cache/mamba/proc'
+    Waiting for other mamba process to finish
+RESULT SpalartAllmarasfine {'steps': 4000, 'reattachment': 6.039914426393914, 'change_last_500': 0.003877843727004837, 'measured': 6.26, 'error': -0.035157439873176544}
+RESULT kOmegaSSTfine {'steps': 8000, 'reattachment': 6.4114040140111035, 'change_last_500': 0.0010939641992404603, 'measured': 6.26, 'error': 0.024185944730208186}
