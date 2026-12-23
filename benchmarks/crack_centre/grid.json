@@ -1,0 +1,11 @@
+{
+ "getfem": {
+  "grid": "half the cells",
+  "checks": {
+   "Stress intensity, Pa m^0.5": {
+    "stored": 8.601651747364158e-05,
+    "other": -0.0003299210678914255
+   }
+  }
+ }
+}

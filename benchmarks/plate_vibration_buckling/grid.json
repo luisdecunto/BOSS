@@ -1,0 +1,11 @@
+{
+ "fenicsx": {
+  "grid": "half the cells",
+  "checks": {
+   "Largest error of six frequencies": {
+    "stored": 5.8094388535101515e-05,
+    "other": 0.0009294775397719057
+   }
+  }
+ }
+}

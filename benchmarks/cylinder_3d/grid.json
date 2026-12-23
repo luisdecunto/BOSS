@@ -1,0 +1,28 @@
+{
+ "fenicsx": {
+  "grid": "8 instead of 10 cells on a quarter circle",
+  "checks": {
+   "Drag coefficient": {
+    "stored": -4.1602158426967684e-05,
+    "other": -8.787992793501953e-05
+   },
+   "Lift coefficient (650 times smaller)": {
+    "stored": 0.00981459446332833,
+    "other": 0.0196245767026757
+   }
+  }
+ },
+ "openfoam": {
+  "grid": "24 instead of 36 cells on a quarter circle",
+  "checks": {
+   "Drag coefficient": {
+    "stored": -0.00080724081011041,
+    "other": -0.004170782933166084
+   },
+   "Lift coefficient (650 times smaller)": {
+    "stored": 0.030111255026060935,
+    "other": 0.09284329635145205
+   }
+  }
+ }
+}

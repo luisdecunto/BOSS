@@ -1,0 +1,50 @@
+# A second grid for each benchmark: how much do the numbers move? python boss.py refine [CASE/TOOL ...]
+# swap: text to replace in the steps and in the names of the result files. grid: what the second grid is, compared with the stored one.
+# stored: true = the benchmark already has results on the second grid, nothing has to run.
+beam_bending/getfem: {grid: cells 1.4 times larger, stored: true, swap: {beam_0.09: beam_0.125}}
+beam_bending/code_aster: {grid: cells 1.4 times larger, stored: true, swap: {beam_0.09: beam_0.125}}
+beam_bending/mfem: {grid: cells 1.4 times larger, stored: true, swap: {beam_0.09: beam_0.125}}
+bree_ratchet/fenicsx: {grid: half the cells, swap: {bree_fx.py 20: bree_fx.py 10, bree_20: bree_10}}
+bree_ratchet/code_aster: {grid: half the cells, swap: {mesh.py 20: mesh.py 10, N=20: N=10, bree_20: bree_10}}
+cavity_resonance/fenicsx: {grid: cells twice as large, swap: {cavity.py 12 2: cavity.py 6 2, cavity_12_2: cavity_6_2}}
+contact_hertz/getfem: {grid: cells at the contact twice as large, swap: {hertz_mesh.py .0025: hertz_mesh.py .005}}
+contact_hertz/code_aster: {grid: cells at the contact twice as large, swap: {hertz_mesh.py .0025: hertz_mesh.py .005}}
+copper_bar_impact/fenicsx: {grid: 4 instead of 6 cells across, swap: {bar_fx.py 6: bar_fx.py 4, bar_6: bar_4}}
+crack_centre/getfem: {grid: half the cells, stored: true, swap: {crack_20: crack_10}}
+crack_injected/fenicsx: {grid: half the cells, swap: {solid_fx.py 32: solid_fx.py 16}}
+crack_injected/getfem: {grid: half the cells, swap: {solid_gf.py 8: solid_gf.py 4}}
+crack_porous/getfem: {grid: cells twice as large, swap: {porous_gf.py 1: porous_gf.py 2}}
+crack_wet_gel/fenicsx: {grid: half the cells, swap: {gel_fx.py 20: gel_fx.py 10}}
+crack_wet_gel/getfem: {grid: half the cells, swap: {gel_gf.py 20: gel_gf.py 10}}
+creep_tube/fenicsx: {grid: half the cells, swap: {creep.py 20: creep.py 10, creep_20: creep_10}}
+cylinder_3d/fenicsx: {grid: 8 instead of 10 cells on a quarter circle, stored: true, swap: {flow3d_10: flow3d_8}}
+cylinder_3d/openfoam: {grid: 24 instead of 36 cells on a quarter circle, stored: true, swap: {flow3d_36: flow3d_24}}
+cylinder_vortices/fenicsx: {grid: cells at the cylinder 1.7 times larger, swap: {"cylinder.py 0.006": "cylinder.py 0.01"}}
+drying_banana/fenicsx: {grid: half the cells, swap: {banana_fx.py 16: banana_fx.py 8}}
+drying_slice/fenicsx: {grid: half the cells, swap: {drying_fx.py 40: drying_fx.py 20}}
+duct_flow/fenicsx: {grid: 3 instead of 5 cells across, swap: {duct_fx.py 5: duct_fx.py 3}}
+duct_flow/openfoam: {grid: twice the cells, stored: true, swap: {duct_delivered: duct_delivered_40, duct_repaired: duct_repaired_40, duct_ico: none}}
+fatigue_virkler1979/fenicsx: {grid: 10 instead of 14 rings of cells, swap: {fatigue_fx.py 14: fatigue_fx.py 10}}
+fatigue_virkler1979/getfem: {grid: cells 1.6 times larger, swap: {fatigue_gf.py 1: fatigue_gf.py 1.6}}
+flag_steady/fenicsx: {grid: cells 1.5 times larger, swap: {fsi1 0.008: fsi1 0.012}}
+flag_steady/getfem: {grid: cells 1.6 times larger, swap: {flag.py .005: flag.py .008}}
+foam_drainage/fenicsx: {grid: a quarter of the cells and steps, stored: true, swap: {foam_400: foam_100}}
+foam_drainage/getfem: {grid: a quarter of the cells and steps, stored: true, swap: {foam_400: foam_100}}
+foam_rising_yazhgur2016/fenicsx: {grid: half the cells, swap: {rise.py 80: rise.py 40, rise.py 160: rise.py 80}}
+magnet_wire/fenicsx: {grid: cells twice as large, swap: {magnet_fx.py: magnet_fx.py 2}}
+plate_vibration_buckling/code_aster: {grid: half the cells, swap: {N=48: N=24, N=24 run_aster buckling: N=12 run_aster buckling, shells_48: shells_24, buckling_24: buckling_12}}
+plate_vibration_buckling/fenicsx: {grid: half the cells, swap: {plate_fx.py 16: plate_fx.py 8, plate_16: plate_8}}
+pores_sangani1982/getfem: {grid: half the cells, swap: {pores_gf.py 48 10: pores_gf.py 24 5}}
+porous_mandel/fenicsx: {grid: half the cells and steps, swap: {mandel_fx.py 16 4: mandel_fx.py 8 2, mandel_16: mandel_8}}
+porous_mandel/getfem: {grid: half the cells and steps, swap: {mandel_gf.py 16 4: mandel_gf.py 8 2, mandel_16: mandel_8}}
+roof_scordelis/code_aster: {grid: half the cells, stored: true, swap: {shells_48: shells_24}}
+rubber_balloon/fenicsx: {grid: 30 instead of 45 cells, swap: {balloon_fx.py 45: balloon_fx.py 30}}
+rubber_balloon/getfem: {grid: 30 instead of 45 cells, swap: {balloon_gf.py 45: balloon_gf.py 30}}
+rubber_rivlin/fenicsx: {grid: half the cells, stored: true, swap: {rivlin_n4: rivlin_n2}}
+rubber_rivlin/getfem: {grid: half the cells, stored: true, swap: {rivlin_n4: rivlin_n2}}
+sloshing_tank/openfoam: {grid: half the cells, swap: {slosh 100: slosh 50, slosh100: slosh50}}
+sloshing_tank/mfem: {grid: half the cells, swap: {slosh.py 8: slosh.py 4}}
+strip_elastica/getfem: {grid: half the cells, stored: true, swap: {strip_40_2: strip_20_2}}
+tube_plastic_thermal/fenicsx: {grid: half the cells, swap: {tube_fx.py 20: tube_fx.py 10, tube_20: tube_10}}
+viscoelastic_cylinder/fenicsx: {grid: cells at the cylinder 1.5 times larger, swap: {log .03: log .045, log_h0.03: log_h0.045}}
+viscoelastic_cylinder/getfem: {grid: cells at the cylinder 1.5 times larger, swap: {visco_gf.py .02: visco_gf.py .03}}

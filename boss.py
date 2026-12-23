@@ -6,6 +6,7 @@ python boss.py install [CASE ...]         create the environments that these ben
 python boss.py run CASE [TOOL] [--keep]   run a benchmark in work/CASE/TOOL (--keep: copy the results into the repository); several: run CASE/TOOL CASE ...
 python boss.py check [CASE] [--work]      compare the stored results (or the last run in work/) with the reference values
 python boss.py same [CASE]                compare the last run in work/ with the stored results: does this machine give the same numbers?
+python boss.py refine [CASE ...]          run on the second grid of benchmarks/grids.yaml and store how far the numbers move (--show: only print what is stored)
 python boss.py media [CASE]               draw the pictures and videos of the last run in work/
 python boss.py report                     write the tables and figures of the PDF, then build it
 
@@ -56,7 +57,7 @@ def install(names):
 
 def evaluate(c, chk, work=False):
     """Value of one check, its difference from the reference, and whether it counts as agreement."""
-    def r(name, tool=chk["tool"]): return json.load(open(f"{ROOT}/work/{c['id']}/{tool}/{name}.json" if work else f"{B}/{c['id']}/{tool}/results/{name}.json"))
+    def r(name, tool=chk["tool"]): return json.load(open(f"{ROOT}/{work if isinstance(work, str) else 'work'}/{c['id']}/{tool}/{name}.json" if work and not (isinstance(work, str) and tool != chk["tool"]) else f"{B}/{c['id']}/{tool}/results/{name}.json"))
     ev = lambda x: float(eval(x, {"r": r, "np": np})) if isinstance(x, str) else x          # value and reference may be short expressions on the result files
     try: v = ev(chk["value"]); ref = ev(chk.get("reference"))
     except (FileNotFoundError, KeyError, TypeError): return dict(value=None, reference=None, diff=None, ok=None)      # shown as MISSING
@@ -68,11 +69,40 @@ def evaluate(c, chk, work=False):
     return dict(value=v, reference=ref, diff=diff, ok=bool(abs(diff) <= lim), limit=lim, kind=kind)
 
 
-def run(case, only=None, keep=False):
+def swapped(x, sw):
+    """Replaces text in steps, checks and lists, all pairs at once (so that a -> b, b -> c does not turn a into c)."""
+    if isinstance(x, dict): return {k: swapped(v, sw) for k, v in x.items()}
+    if isinstance(x, list): return [swapped(v, sw) for v in x]
+    return re.sub("|".join(re.escape(k) for k in sorted(sw, key=len, reverse=True)), lambda m: sw[m[0]], x) if isinstance(x, str) else x
+
+
+def refine(names, show=False):
+    """How much does each checked number depend on the grid? Stored in benchmarks/CASE/grid.json, as a part of the reference value, like the differences in check()."""
+    G = yaml.safe_load(open(B+"/grids.yaml", encoding="utf-8")); N = dict(settled=0, moves=0, failed=0)
+    for case, tool in pairs(names):
+        g = G.get(f"{case}/{tool}"); f = f"{B}/{case}/grid.json"; J = json.load(open(f)) if os.path.exists(f) else {}
+        if not g: continue
+        c = load(case); sw = {str(k): str(v) for k, v in g["swap"].items()}; K = [(k, dict(k, value=swapped(k["value"], sw))) for k in c["checks"] if k["tool"] == tool]
+        if not show:
+            if not g.get("stored") and not run(case, tool, grid=sw): print(f"  FAILED   {case}/{tool} on the second grid"); N["failed"] += 1; continue
+            q = {}
+            for k, k2 in K:
+                a, b = evaluate(c, k), evaluate(c, k2, False if g.get("stored") else "work/grid")
+                if a["diff"] is not None and b["diff"] is not None: q[k["quantity"]] = dict(stored=a["diff"], other=b["diff"])
+            if not q: print(f"  FAILED   {case}/{tool}: no numbers on the second grid"); N["failed"] += 1; continue
+            J[tool] = dict(grid=g["grid"], checks=q); json.dump(J, open(f, "w"), indent=1)
+        for k, _ in K:
+            q = J.get(tool, {}).get("checks", {}).get(k["quantity"])
+            if q: lim = LIMIT[k.get("compared_with", c["compared_with"])]; d = abs(q["other"]-q["stored"]); w = "settled" if d <= lim else "moves"; N[w] += 1; print(f"  {w:<8} {case+'/'+tool:<36} {k['quantity'][:52]:<53} moves {100*d:.2g} % (limit {100*lim:g} %), {J[tool]['grid']}")
+    print("\n"+", ".join(f"{v} {k}" for k, v in N.items())+"   (settled: moves by less than its limit)"); return N
+
+
+def run(case, only=None, keep=False, grid=None):
     c, T, ok = load(case), tools(), True
     for tool, q in c["runs"].items():
         if only and tool != only: continue
-        w = f"{ROOT}/work/{case}/{tool}"; shutil.rmtree(w, ignore_errors=True); shutil.copytree(f"{B}/{case}/{tool}", w, ignore=shutil.ignore_patterns("results"))
+        if grid: q = swapped(q, grid)
+        w = f"{ROOT}/work/{'grid/' if grid else ''}{case}/{tool}"; shutil.rmtree(w, ignore_errors=True); shutil.copytree(f"{B}/{case}/{tool}", w, ignore=shutil.ignore_patterns("results"))
         for f in os.listdir(f"{B}/{case}"):
             if f.endswith(".py"): shutil.copy(f"{B}/{case}/{f}", w)
         env = dict(os.environ, BOSS_LIB=f"{ROOT}/lib", BOSS_DATA=f"{B}/{case}/data", BOSS_OUT=w, HERE=w, OMP_NUM_THREADS="1", MPLBACKEND="Agg"); env.setdefault("UCX_TLS", "self,sm,tcp"); start = time.time()          # plain network only: on some cloud machines MPI picks a special network card and stops at the start
@@ -136,6 +166,7 @@ if __name__ == "__main__":
         todo = [f"{a[1]}/{a[2]}"] if len(a) == 3 and a[2] not in cases() and "/" not in a[2] else a[1:]; ok = [run(c, t, "--keep" in o) for c, t in pairs(todo)]; sys.exit(0 if all(ok) else 1)
     elif cmd == "check": n = check(a[1:] or cases(), "--work" in o); sys.exit(0)
     elif cmd == "same": n = same(a[1:] or cases()); sys.exit(1 if n["CHANGED"] else 0)
+    elif cmd == "refine": n = refine(a[1:], "--show" in o); sys.exit(1 if n["failed"] else 0)
     elif cmd == "media": q = subprocess.call(tools()["fenicsx"].split()+["python", f"{ROOT}/media/draw.py"]+a[1:]); subprocess.call([sys.executable, f"{ROOT}/media/gallery.py"]); sys.exit(q)
     elif cmd == "report": sys.exit(subprocess.call([sys.executable, f"{ROOT}/report/build.py"]))
     else: print(__doc__)

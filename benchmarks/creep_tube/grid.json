@@ -1,0 +1,11 @@
+{
+ "fenicsx": {
+  "grid": "half the cells",
+  "checks": {
+   "Largest error of the steady hoop stress": {
+    "stored": 4.776057184852078e-06,
+    "other": 3.518341195496433e-05
+   }
+  }
+ }
+}

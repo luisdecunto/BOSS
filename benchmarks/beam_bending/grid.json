@@ -1,0 +1,29 @@
+{
+ "getfem": {
+  "grid": "cells 1.4 times larger",
+  "checks": {
+   "Deflection of the tip": {
+    "stored": 1.4548362514688051e-12,
+    "other": -0.0005900108443619434
+   }
+  }
+ },
+ "code_aster": {
+  "grid": "cells 1.4 times larger",
+  "checks": {
+   "Deflection of the tip": {
+    "stored": 2.8359536941025e-12,
+    "other": -0.0005900108477315813
+   }
+  }
+ },
+ "mfem": {
+  "grid": "cells 1.4 times larger",
+  "checks": {
+   "Deflection of the tip": {
+    "stored": 5.241806988465214e-12,
+    "other": -0.0005900108443668284
+   }
+  }
+ }
+}

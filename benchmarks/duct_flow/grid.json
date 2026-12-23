@@ -1,0 +1,23 @@
+{
+ "openfoam": {
+  "grid": "twice the cells",
+  "checks": {
+   "Pressure drop, simpleFoam as delivered": {
+    "stored": 0.23102989262429285,
+    "other": 0.24256262516031923
+   },
+   "Speed in the cross-section, simpleFoam as delivered, mean difference": {
+    "stored": 0.020015138667134023,
+    "other": 0.01631995513463421
+   },
+   "Pressure drop, simpleFoam repaired": {
+    "stored": -0.007985205542647145,
+    "other": -0.0009497615118422287
+   },
+   "Speed in the cross-section, simpleFoam repaired, mean difference": {
+    "stored": 0.00646266247231853,
+    "other": 0.0017872514792702876
+   }
+  }
+ }
+}

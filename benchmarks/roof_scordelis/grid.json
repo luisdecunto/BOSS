@@ -1,0 +1,11 @@
+{
+ "code_aster": {
+  "grid": "half the cells",
+  "checks": {
+   "Sag of the free edge, 48 cells": {
+    "stored": -0.0042747586484565,
+    "other": -0.01615695947201179
+   }
+  }
+ }
+}
