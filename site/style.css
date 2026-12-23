@@ -104,3 +104,4 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.35em 1.1em}dt{colo
 .lammps{--bg:#3c9a9b;--fg:#0c2730;--hi:#fff}.chrono{--bg:#ffb347;--fg:#0c2730;--hi:#c93f12}.lammps .plate .mark{--hi:#3c9a9b}.chrono .plate .mark{--hi:#c93f12}.marks .lammps,.marks .chrono{--fg:#0c2730}.marks .chrono{--hi:#c93f12}.mark .roll{animation:roll 3s ease-in-out infinite alternate;transform-origin:94px 65px}@keyframes roll{from{transform:none}to{transform:translateX(8px) rotate(60deg)}}
 @media(min-aspect-ratio:1/1){#mosaic{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-aspect-ratio:1/1){#mosaic{gap:8px;grid-template-rows:repeat(5,minmax(0,1fr))}#mosaic .tile b{font-size:19px}#mosaic .tile span{font-size:12.5px;line-height:1.2}}
+.plate img[src*=openfoam]{padding:0 6%}.plate img[src*=lammps]{padding:0 4%}
