@@ -455,6 +455,18 @@ def ringing_beam():
 
 
 
+def convection_magnetic():
+    from scipy.interpolate import RegularGridInterpolator as RI
+    w = W+"convection_magnetic/openfoam/"; o = J(w+"cube.json"); m = ex("convection_magnetic", "cube"); fx = {k: J(f"{W}convection_magnetic/fenicsx/cube_{k}.json") for k in "xyz"}; vs = []; D3 = "xzy"
+    def field(f, k): t = open(f).read(); i = t.index("internalField"); a = t.index("(", i); v = np.array(re.findall(r"[-+]?[\d.]+(?:e[-+]?\d+)?", t[a:t.index(";", a)]), float); n = round((len(v)/k)**(1/3)); return v.reshape(n, n, n, k)
+    for f, n, g in (("x", "Hot to cold", [path([[.3, .5], [.7, .5]], w=4), path([[.62, .56], [.7, .5], [.62, .44]], w=4)]), ("z", "Upwards", [path([[.5, .3], [.5, .7]], w=4), path([[.44, .62], [.5, .7], [.56, .62]], w=4)]), ("y", "Along the swirl", [circ(.5, .5, .05, w=3), circ(.5, .5, .012, fill="ink")])):
+        d = f"{w}field_{f}/"; t_ = max((g_ for g_ in os.listdir(d) if re.fullmatch(r"[\d.]+", g_) and g_ != "0"), key=float); U, K = field(f"{d}{t_}/U", 3), field(f"{d}{t_}/T", 1)[..., 0]; N = len(U); q_ = float(re.search(r"\(\.5 \.5 ([\d.]+)\)", open(d+"system/blockMeshDict").read())[1])**(1/(N//2-1)); h = q_**np.arange(N//2); h = np.r_[h, h[::-1]]/h.sum()/2; c = np.r_[0, np.cumsum(h)-h/2, 1]; j = N//2; mid = lambda z: z[:, j-1:j+1].mean(1); T_ = np.pad(mid(K), 1, mode="edge"); T_[:, 0], T_[:, -1] = 1, 0; X, Y = grid(0, 1, 220, 0, 1, 220); x, y = grid(0, 1, 60, 0, 1, 60); at = lambda z, X, Y: RI((c, c), z)((Y, X))
+        ch = lambda i, yl, top, tick: chart(yl, "Magnetic field: 1 hot to cold, 2 upwards, 3 along the swirl", [.5, 3.5], [0, top], [1, 2, 3], tick, [s("Paper", "band", [1, 2, 3], [m.PAPER[k][i] for k in D3], "acc"), s(OF, "ring", [1, 2, 3], [o[k][("nusselt", "energy")[i]] for k in D3], "main"), s(FX, "cross", [1, 2, 3], [fx[k][("nusselt", "energy")[i]] for k in D3], "ink")], m=None)
+        vs.append(view(n, sheet([at(T_, X, Y)], f, 1, 1, "both", flow=dict(flowgrid(at(np.pad(mid(U[..., 0]), 1), x, y), at(np.pad(mid(U[..., 2]), 1), x, y)), speed=.35), ov=g), [ch(0, "Heat flow / pure conduction", 8, [0, 2, 4, 6, 8])], [num("heat flow, OpenFOAM", f"{o[f]['nusselt']:.2f}"), num("paper", f"{m.PAPER[f][0]:.2f}", 1)]))
+    return make("white", "Which way must the magnet point?", "Liquid metal turns between a hot wall (left) and a cold one. A magnetic field from hot to cold brakes it most. A field along the axis of the swirl only calms it, and even more heat gets through than without a magnet (6.59).", vs, None, sm="Middle of a cube, seen from the side. Orange is warm. Dots drift with the metal. The arrow is the magnetic field, the circle a field that points at you.")
+
+
+
 ALL = [f for n, f in list(globals().items()) if callable(f) and os.path.isdir(B+n)]
 if __name__ == "__main__":
     for f in ALL:
