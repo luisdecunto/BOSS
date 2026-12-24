@@ -24,27 +24,27 @@
    }
   },
   "finer": {
-   "grid": "cells at the contact half as large",
+   "grid": "cells at the contact 1.4 times smaller",
    "checks": {
     "Highest pressure": {
-     "stored": 0.013006866298044895,
-     "other": 0.013003715323919599,
-     "moves": 0.00024225467173211892
+     "stored": 0.013003715323919599,
+     "other": 0.013005207679552341,
+     "moves": 0.00011476378831497551
     },
     "Half width of the contact": {
-     "stored": 0.047408403361586256,
-     "other": 0.04729526108464116,
-     "moves": 0.0023865447668033374
+     "stored": 0.04729526108464116,
+     "other": 0.047285042416010635,
+     "moves": 0.00021606115277041432
     },
     "Half width of the sticking middle": {
-     "stored": 0.03410244417518941,
-     "other": 0.034020452120166404,
-     "moves": 0.00240428676026262
+     "stored": 0.034020452120166404,
+     "other": 0.03400298815502828,
+     "moves": 0.0005133372442094123
     },
     "Friction, mean error over the contact": {
-     "stored": 0.031280783143462,
-     "other": 0.01787418369071102,
-     "moves": 0.013406599452750977
+     "stored": 0.01787418369071102,
+     "other": 0.013509702833961468,
+     "moves": 0.004364480856749554
     }
    }
   }
@@ -53,49 +53,24 @@
   "grid": "cells at the contact twice as large",
   "checks": {
    "Highest pressure": {
-    "stored": 0.012995356077501416,
-    "other": 0.012989209076138814,
-    "moves": 0.00047301523143676393
+    "stored": 0.01300046207335608,
+    "other": 0.012995356077501416,
+    "moves": 0.0003927549517742856
    },
    "Half width of the contact": {
-    "stored": 0.047235014759737896,
-    "other": 0.047305359509817166,
-    "moves": 0.0014892500920573404
+    "stored": 0.04727093357203879,
+    "other": 0.047235014759737896,
+    "moves": 0.0007598498609331966
    },
    "Half width of the sticking middle": {
-    "stored": 0.033931654827742457,
-    "other": 0.03181447945009503,
-    "moves": 0.06239528806937018
+    "stored": 0.03397016126356971,
+    "other": 0.033931654827742457,
+    "moves": 0.0011335370335304224
    },
    "Friction, mean error over the contact": {
-    "stored": 0.022974070681783653,
-    "other": 0.11630447328004714,
-    "moves": 0.09333040259826349
-   }
-  },
-  "finer": {
-   "grid": "cells at the contact half as large",
-   "checks": {
-    "Highest pressure": {
-     "stored": 0.012995356077501416,
-     "other": 0.01300046207335608,
-     "moves": 0.00039290926883521867
-    },
-    "Half width of the contact": {
-     "stored": 0.047235014759737896,
-     "other": 0.04727093357203879,
-     "moves": 0.000760427671793859
-    },
-    "Half width of the sticking middle": {
-     "stored": 0.033931654827742457,
-     "other": 0.03397016126356971,
-     "moves": 0.0011348233978784345
-    },
-    "Friction, mean error over the contact": {
-     "stored": 0.022974070681783653,
-     "other": 0.014934001602545491,
-     "moves": 0.008040069079238162
-    }
+    "stored": 0.014934001602545491,
+    "other": 0.022974070681783653,
+    "moves": 0.008040069079238162
    }
   }
  }

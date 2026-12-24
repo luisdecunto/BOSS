@@ -26,7 +26,6 @@ OpenFOAM 2412 from conda-forge (build h946d6a9_1) gets one part of the friction 
 ## Do the numbers depend on the grid?
 Nearly all numbers were calculated on a second, coarser or finer grid. More than nine out of ten move by less than their limit. These do not:
 - `blast_sedov`: highest density behind the shock in OpenFOAM (2.8 %, limit 1 %). In Laghos it has settled (0.2 %).
-- `contact_hertz`: friction in GetFEM (1.3 %, limit 1 %).
 - `grain_column`: how far the grains run (7 to 12 % between 4000 and 8000 grains, limit 5 %).
 - `thread_anna2001`: breaking of the polymer threads (polymer 1: 15 %, limit 10 %; the finer the grid, the later it breaks, so closer to the measurement).
 
