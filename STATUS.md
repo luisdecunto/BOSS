@@ -26,7 +26,7 @@ OpenFOAM 2412 from conda-forge (build h946d6a9_1) gets one part of the friction 
 ## Do the numbers depend on the grid?
 Every benchmark, and nearly every number, was calculated on a second, coarser or finer grid. More than nine out of ten move by less than their limit. These do not:
 - `blast_sedov`: highest density behind the shock in OpenFOAM (2.8 %, limit 1 %). In Laghos it has settled (0.2 %).
-- `grain_column`: how far the grains run (7 to 12 % between 4000 and 8000 grains, another 4 to 13 % with 16000, limit 5 %). It is measured to the last grain, so it depends on chance and keeps growing with the number of grains.
+- `grain_column`: how far the grains run (7 to 12 % between 4000 and 8000 grains, another 4 to 13 % with 16000, limit 5 %). It is measured to the last grain, so it depends on chance and keeps growing with the number of grains. The distance that holds 95 % of the grains is settled (3 to 4 %), but the paper does not give it.
 - `channel_moser1999`: the peak energy of the fluctuations in our direct simulation (12 %, limit 5 %, only a coarser grid tried; it also varies by chance from run to run). The LES moves by just under the limit with every grid, always towards the published values.
 - `thread_anna2001`: breaking of the polymer threads (polymer 1: 15 %, limit 10 %; the finer the grid, the later it breaks, so closer to the measurement). A grid finer still gives no answer: the calculation breaks down soon after the plates stop.
 
