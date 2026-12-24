@@ -20,6 +20,7 @@ OpenFOAM 2412 from conda-forge (build h946d6a9_1) gets one part of the friction 
 - `rubber_balloon`: the sheet behaves as if it were about 10 % wider than stated in the paper.
 - `fatigue_virkler1979`: the crack grows 9 to 16 % too early. The growth law comes from other sheets of the same alloy.
 - `flag_flapping`: swings 1.5 to 4 % more than published. A finer mesh and shorter time steps removed only a small part of it.
+- `crack_holes`: in the second test the real crack curls into the middle hole at the very end. Ours passes it at 0.05 to 0.09 inches and runs on.
 - `flag_heat`: the pumping effort with the flapping flag is 9 % below the paper. The flag of the paper swings 10 % further than in the original benchmark and in our runs, which explains about half of it.
 - `drying_banana`: dries too fast at first and too slowly later, and the calculated slice cools down far too much at the start. The law of the paper for evaporation causes the cooling. Shrinkage, which we suspected, is not the reason: with it the slice dries far too fast (tested on 24 December). Most likely water moves more slowly in drier fruit.
 
@@ -31,6 +32,9 @@ Every benchmark, and nearly every number, was calculated on a second, coarser or
 - `thread_anna2001`: breaking of the polymer threads (polymer 1: 15 %, limit 10 %; the finer the grid, the later it breaks, so closer to the measurement). A grid finer still gives no answer: the calculation breaks down soon after the plates stop.
 
 A run on another grid that changes a number by more than half counts as broken and is not used (`bloss.py refine` says REJECTED). This caught two runs that had become unstable or had stopped early.
+
+## Defect in CalculiX
+Found on 24 December: in dynamic steps (`*DYNAMIC`) CalculiX 2.20 to 2.24 uses only half of the mass for the flat cells CAX8R, CAX4, CPS8R and CPE8R. Cause: one condition in `e_c3d.f`. Checked by compiling the program with and without the correction. The benchmark `wave_bar` shows it.
 
 ## Next
 - **Refinement:** `python bloss.py refine` repeats a benchmark on a coarser grid (`benchmarks/grids.yaml`), `refine --finer` on a finer one (`grids_finer.yaml`), and stores how far every number moves (`grid.json`). The slow ones run on GitHub (`.github/workflows/grids.yml`, list in `.github/grids.txt`, results on the branch `grid-results`, taken over with `bloss.py merge`). Mostly only the cells change, not the time steps. No other grid for the FEniCSx version of `dambreak_martin1952`.
