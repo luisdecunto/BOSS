@@ -1,0 +1,37 @@
+{
+ "fenicsx": {
+  "grid": "cells at the tip 1.7 times larger",
+  "checks": {
+   "Notch 6 inches from the middle: sideways path at height 4, inches": {
+    "stored": 1.3930165618246342,
+    "other": 1.392932388647938,
+    "moves": 6.042510836054649e-05
+   },
+   "Notch 6 inches from the middle: height where the crack ends, inches": {
+    "stored": 4.6342885461359655,
+    "other": 4.634326150132606,
+    "moves": 8.114297645850057e-06
+   },
+   "Notch 5 inches from the middle: sideways path at height 3.25, inches": {
+    "stored": 0.8948795280946653,
+    "other": 0.8955361007385356,
+    "moves": 0.0007336994793793701
+   },
+   "Notch 5 inches from the middle: height where the crack ends, inches": {
+    "stored": 7.826198254895932,
+    "other": 7.830345430503476,
+    "moves": 0.0005299093471021878
+   },
+   "Notch 4.75 inches from the middle: sideways path at height 2.5, inches": {
+    "stored": 0.35095192627105565,
+    "other": 0.35095443035386076,
+    "moves": 7.135116287056285e-06
+   },
+   "Notch 4.75 inches from the middle: height where the crack ends, inches": {
+    "stored": 2.7042212914874195,
+    "other": 2.704139085894083,
+    "moves": 3.0398989015901453e-05
+   }
+  }
+ }
+}

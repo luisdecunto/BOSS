@@ -8,11 +8,16 @@ references: [mccarty1993]
 runs:
   code_aster: {steps: [python mesh.py, N=9 run_aster bar.py], results: [bar_9.json], cost: "86 s, 0.4 GB"}
   fenicsx: {steps: [python bar_fx.py 6], results: [bar_6.json], cost: "85 000 time steps, 80 s"}
+  calculix: {steps: [python bar.py 6], results: [bar_6.json], cost: "2k unknowns, 250 time steps, 3 min"}
 checks:
   - {quantity: "Final length, mm", tool: code_aster, value: "r('bar_9')['final_length_mm']", reference: 21.47, source: "McCarty, same value in four codes"}
   - {quantity: "Largest radius, mm", tool: code_aster, value: "r('bar_9')['foot_radius_mm']", reference: [7.034, 7.127], source: "McCarty, range of four codes"}
   - {quantity: "Final length, mm", tool: fenicsx, value: "r('bar_6')['final_length_mm']", reference: 21.47, source: "McCarty, same value in four codes"}
   - {quantity: "Largest radius, mm", tool: fenicsx, value: "r('bar_6')['foot_radius_mm']", reference: [7.034, 7.127], source: "McCarty, range of four codes"}
+  - {quantity: "Final length, mm", tool: calculix, value: "r('bar_6')['final_length_mm']", reference: 21.47, source: "McCarty, same value in four codes"}
+  - {quantity: "Largest radius, mm", tool: calculix, value: "r('bar_6')['foot_radius_mm']", reference: [7.034, 7.127], source: "McCarty, range of four codes"}
+failures:
+  - {tool: calculix, what: "With the usual flat cells (CAX8R) the bar came out 21 % too long (26.0 mm), without a warning. CalculiX loses half of the mass for these cells in dynamic steps; see the benchmark wave_bar, which was made to find the cause. With CAX8 it is right."}
 notes:
   - code_aster takes 160 large time steps and solves a system in each, FEniCSx takes 85 000 small ones without a system. The solver for FEniCSx is the one written for the benchmark with measured bars (impact_wilkins1973).
   - The report gives size, type of material and result, but not the impact speed. Speed and material data are those of the same test in code_aster (SDNV103) and in arXiv 2602.15149.

@@ -1,0 +1,38 @@
+title: A crack that finds its way between holes
+area: Against experiments
+fields: [solids]
+topics: [fracture, elasticity]
+about: An acrylic beam with three holes in a row is bent until a crack grows from a small notch. The holes pull at the crack. Moving the notch by an inch changes everything. Once the crack runs into the middle hole, once it slips past the lower hole and curls into the middle one from behind, once it ends in the lower hole.
+compared_with: experiment
+references: [ingraffea1990, rahaman2021]
+input_from: [bittencourt1996]
+runs:
+  fenicsx: {steps: [FIELDS=1 python crack_fx.py], results: [paths.json], cost: "150 meshes of 24k unknowns, 2 min"}
+  getfem: {steps: [python crack_gf.py], results: [paths.json], cost: "150 meshes of 24k unknowns, 3 min"}
+  calculix: {steps: [python crack_cx.py], results: [paths.json], cost: "150 meshes of 24k unknowns, 5 min"}
+checks:
+  - {quantity: "Notch 6 inches from the middle: sideways path at height 4, inches", tool: fenicsx, value: "r('paths')['middle']['shift']", reference: "r('paths')['middle']['shift_measured']", source: "Ingraffea and Grigoriu 1990, drawing in Rahaman 2021 (read by us)"}
+  - {quantity: "Notch 6 inches from the middle: height where the crack ends, inches", tool: fenicsx, value: "r('paths')['middle']['path'][-1][1]", reference: 4.67, source: "Ingraffea and Grigoriu 1990, drawing in Rahaman 2021 (read by us)"}
+  - {quantity: "Notch 5 inches from the middle: sideways path at height 3.25, inches", tool: fenicsx, value: "r('paths')['around']['shift']", reference: "r('paths')['around']['shift_measured']", source: "Ingraffea and Grigoriu 1990, drawing in Rahaman 2021 (read by us)"}
+  - {quantity: "Notch 5 inches from the middle: height where the crack ends, inches", tool: fenicsx, value: "r('paths')['around']['path'][-1][1]", reference: 4.78, source: "Ingraffea and Grigoriu 1990, drawing in Rahaman 2021 (read by us)"}
+  - {quantity: "Notch 4.75 inches from the middle: sideways path at height 2.5, inches", tool: fenicsx, value: "r('paths')['lower']['shift']", reference: "r('paths')['lower']['shift_measured']", source: "Ingraffea and Grigoriu 1990, drawing in Rahaman 2021 (read by us)"}
+  - {quantity: "Notch 4.75 inches from the middle: height where the crack ends, inches", tool: fenicsx, value: "r('paths')['lower']['path'][-1][1]", reference: 2.68, source: "Ingraffea and Grigoriu 1990, drawing in Rahaman 2021 (read by us)"}
+  - {quantity: "Notch 6 inches from the middle: sideways path at height 4, inches", tool: getfem, value: "r('paths')['middle']['shift']", reference: "r('paths')['middle']['shift_measured']", source: "Ingraffea and Grigoriu 1990, drawing in Rahaman 2021 (read by us)"}
+  - {quantity: "Notch 6 inches from the middle: height where the crack ends, inches", tool: getfem, value: "r('paths')['middle']['path'][-1][1]", reference: 4.67, source: "Ingraffea and Grigoriu 1990, drawing in Rahaman 2021 (read by us)"}
+  - {quantity: "Notch 5 inches from the middle: sideways path at height 3.25, inches", tool: getfem, value: "r('paths')['around']['shift']", reference: "r('paths')['around']['shift_measured']", source: "Ingraffea and Grigoriu 1990, drawing in Rahaman 2021 (read by us)"}
+  - {quantity: "Notch 5 inches from the middle: height where the crack ends, inches", tool: getfem, value: "r('paths')['around']['path'][-1][1]", reference: 4.78, source: "Ingraffea and Grigoriu 1990, drawing in Rahaman 2021 (read by us)"}
+  - {quantity: "Notch 4.75 inches from the middle: sideways path at height 2.5, inches", tool: getfem, value: "r('paths')['lower']['shift']", reference: "r('paths')['lower']['shift_measured']", source: "Ingraffea and Grigoriu 1990, drawing in Rahaman 2021 (read by us)"}
+  - {quantity: "Notch 4.75 inches from the middle: height where the crack ends, inches", tool: getfem, value: "r('paths')['lower']['path'][-1][1]", reference: 2.68, source: "Ingraffea and Grigoriu 1990, drawing in Rahaman 2021 (read by us)"}
+  - {quantity: "Notch 6 inches from the middle: sideways path at height 4, inches", tool: calculix, value: "r('paths')['middle']['shift']", reference: "r('paths')['middle']['shift_measured']", source: "Ingraffea and Grigoriu 1990, drawing in Rahaman 2021 (read by us)"}
+  - {quantity: "Notch 6 inches from the middle: height where the crack ends, inches", tool: calculix, value: "r('paths')['middle']['path'][-1][1]", reference: 4.67, source: "Ingraffea and Grigoriu 1990, drawing in Rahaman 2021 (read by us)"}
+  - {quantity: "Notch 5 inches from the middle: sideways path at height 3.25, inches", tool: calculix, value: "r('paths')['around']['shift']", reference: "r('paths')['around']['shift_measured']", source: "Ingraffea and Grigoriu 1990, drawing in Rahaman 2021 (read by us)"}
+  - {quantity: "Notch 5 inches from the middle: height where the crack ends, inches", tool: calculix, value: "r('paths')['around']['path'][-1][1]", reference: 4.78, source: "Ingraffea and Grigoriu 1990, drawing in Rahaman 2021 (read by us)"}
+  - {quantity: "Notch 4.75 inches from the middle: sideways path at height 2.5, inches", tool: calculix, value: "r('paths')['lower']['shift']", reference: "r('paths')['lower']['shift_measured']", source: "Ingraffea and Grigoriu 1990, drawing in Rahaman 2021 (read by us)"}
+  - {quantity: "Notch 4.75 inches from the middle: height where the crack ends, inches", tool: calculix, value: "r('paths')['lower']['path'][-1][1]", reference: 2.68, source: "Ingraffea and Grigoriu 1990, drawing in Rahaman 2021 (read by us)"}
+failures:
+  - {tool: fenicsx, what: "In the test with the notch 5 inches from the middle the real crack curls into the middle hole from behind. The calculated crack follows it up to there, comes as close as 0.05 inches to the hole, but then turns away and runs to the top. With steps of 0.05 to 0.1 inches it always passes, with longer steps of 0.15 it stumbles into the hole. All three tools behave the same."}
+notes:
+  - "The calculated paths lie on average 0.008, 0.016 and 0.030 inches from the measured ones, on lengths of 4.0, 3.4 and 1.1 inches. The drawing can be read to about 0.02 inches."
+  - "The crack grows in straight steps of at most 0.1 inches in the direction in which the tension across its tip is largest. The path depends only on the ratio of the two stress intensities, not on the load, the stiffness or the toughness."
+  - The three tools solve the beam on the same meshes. The growth of the crack and the stress intensities come from a script that they share (holes.py), which fits the exact series of Williams to the displacements around the tip. So the three tools check each other only for the solution of the beam. They agree to four digits.
+  - "Size of the beam and place of the holes come from Rahaman (2021), who calculated the same tests with a smeared crack."

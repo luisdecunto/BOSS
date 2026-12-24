@@ -467,6 +467,18 @@ def convection_magnetic():
 
 
 
+def crack_holes():
+    w = W+"crack_holes/"; r, g, c = (J(w+t+"/paths.json") for t in ("fenicsx", "getfem", "calculix")); M = J(B+"crack_holes/data/measured.json"); vs = []; H_ = (2.75, 4.75, 6.75); near = lambda p, q: np.array([np.hypot(*(q-a).T).min() for a in p]); dn = lambda P: np.c_[np.interp(np.linspace(0, len(P)-1, 1500), range(len(P)), P[:, 0]), np.interp(np.linspace(0, len(P)-1, 1500), range(len(P)), P[:, 1])]
+    for k, n in (("middle", "Into the middle hole"), ("around", "Around the lower hole"), ("lower", "Into the lower hole")):
+        f = np.load(f"{w}fenicsx/fields_{k}.npz")["tension"].astype(float); I = few(len(f), 48); P = np.array(r[k]["path"]); F = [np.asarray(Image.fromarray((np.sqrt(np.clip(np.nan_to_num(f[i]), 0, None))/.75).astype("f4")).resize((150, 240), Image.BILINEAR)) for i in I]; cr = []
+        for i in I: q = P[:i+(3 if i == I[-1] else 2)]; s_ = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]; z = np.linspace(0, s_[-1], 60); cr.append(np.c_[np.interp(z, s_, q[:, 0]), np.interp(z, s_, q[:, 1])])
+        m = np.array(M[k]); m = m[m[:, 1] > .1]; d = near(m[m[:, 1] > P[1, 1]], dn(P[1:])).mean()*25.4; h = np.linspace(.3, m[:, 1].max(), 20); at = lambda Q: [float(np.interp(y, Q[:, 1], Q[:, 0])) for y in h]
+        ser = [s("Measured", "band", m[:, 0], m[:, 1], "acc")]+[s(N, kd, np.array(q[k]["path"])[::e, 0], np.array(q[k]["path"])[::e, 1], cl, **kw) for N, kd, q, e, cl, kw in ((FX, "line", r, 1, "main", {}), (GE, "ring", g, 5, "ink", dict(small=1)), (CX, "cross", c, 5, "deep", {}))]
+        vs.append(view(n, sheet(F, k, 5, 8, "heat", x0=3, ov=[circ(6, y, .25, fill="white") for y in H_]+[path(m, c="main", w=7), paths(cr, w=2.5)]), [chart("Height, inches", "Place along the beam, inches", [3.6, 7.4], [0, 8], [4, 5, 6, 7], [0, 2, 4, 6, 8], ser, m=None)], [num("mean distance to the measured crack", f"{d:.1f} mm"), num("length of the crack", f"{r[k]['measured_length']*25.4:.0f} mm", 1)], t=T(np.array(I)/max(1, len(f)-1)*100, "%", 0, 5, n="Growth")))
+    return make("peach", "Which hole will the crack find?", "An acrylic beam with three holes is bent. A crack starts at a small notch, and the holes pull at it. Moving the notch by an inch changes where it ends. Three tools follow the measured cracks to within a millimetre. Only the last hook, in the second test, is missing: there the real crack curls into the middle hole, and ours just passes it.", vs, sm="Part of the beam around the holes. Orange is under tension. Thick line: measured in 1990. Thin line: calculated.")
+
+
+
 def wave_bar():
     w = W+"wave_bar/"; f, a, c, h = (J(w+q) for q in ("fenicsx/wave.json", "code_aster/wave.json", "calculix/wave_CAX8.json", "calculix/wave_CAX8R.json")); T0 = f["half_exact"]/1.5*1e-6; t_ = np.linspace(0, 3.35, 68); z = np.linspace(0, 1, 440); g = np.linspace(0, 3.4, 120); vs = []
     def speed(t, c): return ((t*c > z)*1.+(t*c > 2-z)*1.-(t*c > 2+z)*1.-(t*c > 4-z)*1.)/2          # exact speed / twice the speed of the foot
