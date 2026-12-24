@@ -118,3 +118,6 @@ convection_magnetic/fenicsx: {grid: '10 instead of 14 cells in each direction', 
 channel_moser1999/openfoam: {grid: '0.75 times the cells in each direction (averaged models: half)', swap: {'channel.py $m &&': 'channel.py $m 60 &&', 'les.sh WALE': 'les.sh WALE 2000 .75', '64 96 64 12': '48 72 48 12'}}
 flag_heat/fenicsx: {grid: '0.7 times the cells in each direction', swap: {'.005 .018': '.007 .025'}}
 flag_heat/getfem: {grid: '0.7 times the cells in each direction', swap: {'.005 .018': '.007 .025'}}
+creep_tube/calculix: {grid: half the cells, swap: {creep.py 20: creep.py 10, creep_20: creep_10}}
+plate_vibration_buckling/calculix: {grid: half the cells in each direction, swap: {plate.py 24: plate.py 12, plate_24: plate_12}}
+rubber_rivlin/calculix: {grid: half the cells, swap: {rubber.py 4: rubber.py 2}}

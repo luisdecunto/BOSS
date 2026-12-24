@@ -8,11 +8,14 @@ references: [bailey1935]
 runs:
   fenicsx: {steps: [python creep.py 20], results: [creep_20.json], cost: "41 unknowns in 1D, 1 s"}
   code_aster: {steps: [{fenicsx: python mesh.py}, N=20 run_aster creep.py], results: [creep_20.json], cost: "4 s, 0.4 GB"}
+  calculix: {steps: [python creep.py 20], results: [creep_20.json], cost: "300 unknowns, 3 s"}
 checks:
   - {quantity: "Steady speed of the inner wall, 1/h", tool: fenicsx, value: "r('creep_20')['speed']", reference: "r('creep_20')['speed_exact']", source: "Exact steady state"}
   - {quantity: Largest error of the steady hoop stress, tool: fenicsx, value: "r('creep_20')['hoop_error']", error: true, source: "Exact steady state"}
   - {quantity: "Steady speed of the inner wall, 1/h", tool: code_aster, value: "r('creep_20')['speed']", reference: "r('creep_20')['speed_exact']", source: "Exact steady state"}
   - {quantity: Largest error of the steady hoop stress, tool: code_aster, value: "r('creep_20')['hoop_error']", error: true, source: "Exact steady state"}
+  - {quantity: "Steady speed of the inner wall, 1/h", tool: calculix, value: "r('creep_20')['speed']", reference: "r('creep_20')['speed_exact']", source: "Exact steady state"}
+  - {quantity: Largest error of the steady hoop stress, tool: calculix, value: "r('creep_20')['hoop_error']", error: true, source: "Exact steady state"}
 notes:
   - Creep keeps the volume. In FEniCSx the stress wiggles from point to point (4 % off) with three integration points per cell; with two it is right.
   - Material numbers are made up in a realistic range; the exact solution holds for any.

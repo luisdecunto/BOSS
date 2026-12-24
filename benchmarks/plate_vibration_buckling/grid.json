@@ -58,5 +58,20 @@
     }
    }
   }
+ },
+ "calculix": {
+  "grid": "half the cells in each direction",
+  "checks": {
+   "Largest error of six frequencies": {
+    "stored": 0.001522428303325829,
+    "other": 0.0009824804715035107,
+    "moves": 0.0005399478318223183
+   },
+   "Buckling load, N/m": {
+    "stored": 758616.4,
+    "other": 758152.3,
+    "moves": 0.0006117716411087036
+   }
+  }
  }
 }

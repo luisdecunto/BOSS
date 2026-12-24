@@ -2,7 +2,7 @@
 
 # BLOSS: Benchmark Library for Open Source Simulation
 
-How far can free simulation tools be pushed before they fail? This repository runs the same kind of problems in FEniCSx, GetFEM, code_aster, OpenFOAM®, MFEM (with Laghos), preCICE, Aphros, LAMMPS and Chrono, and compares the results with exact solutions, published calculations and published experiments.
+How far can free simulation tools be pushed before they fail? This repository runs the same kind of problems in FEniCSx, GetFEM, code_aster, OpenFOAM®, MFEM (with Laghos), preCICE, Aphros, LAMMPS, Chrono and CalculiX, and compares the results with exact solutions, published calculations and published experiments.
 
 <table><tr><td width="50%"><img src="benchmarks/dambreak_martin1952/media/dambreak.gif" width="100%" alt="Dam break, with the measured front"><br>Dam break, with the measured front</td><td width="50%"><img src="benchmarks/impact_wilkins1973/media/impact.gif" width="100%" alt="Metal bars hit a wall, with the measured length"><br>Metal bars hit a wall, with the measured length</td></tr><tr><td width="50%"><img src="benchmarks/flag_flapping/media/flag.gif" width="100%" alt="Flag flapping in a flow"><br>Flag flapping in a flow</td><td width="50%"><img src="benchmarks/eddy_current_bar/media/induction.gif" width="100%" alt="Coil heating a steel bar"><br>Coil heating a steel bar</td></tr></table>
 

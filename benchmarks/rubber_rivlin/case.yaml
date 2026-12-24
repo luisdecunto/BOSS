@@ -9,6 +9,7 @@ runs:
   fenicsx: {steps: [NODES=27 python rubber.py 4 n4, NODES=27 python rubber.py 2 n2, python rivlin.py n4 Q2Q1, python rivlin.py n2 Q2Q1 Q2 Q1], results: ["rivlin_*.json"], cost: "10k unknowns, 2 min"}
   getfem: {steps: [NODES=27 python rubber.py 4 n4, NODES=27 python rubber.py 2 n2, python rivlin.py n4 Q2P1, python rivlin.py n2 Q2P1 Q1], results: ["rivlin_*.json"], cost: "12k unknowns, 4 min"}
   code_aster: {steps: [{getfem: python rubber.py 4 n4}, MESH=n4 KIND=shell run_aster rivlin.py, MESH=n4 KIND=cyl run_aster rivlin.py], results: ["rivlin_*.json"], cost: "5k unknowns, 3 min"}
+  calculix: {steps: [python rubber.py 4 n4, {together: [python rivlin.py n4 shell, python rivlin.py n4 cyl]}], results: ["rivlin_*.json"], cost: "5k unknowns, 3 min on 2 processors"}
 checks:
   - {quantity: "Pressure in the sphere, blown up 3 times", tool: fenicsx, value: "r('rivlin_n4')['shell_Q2Q1']['pressure'][-1]", reference: "r('rivlin_n4')['shell_Q2Q1']['exact'][-1]", source: "Exact solution"}
   - {quantity: "Torque at 2 radians", tool: fenicsx, value: "r('rivlin_n4')['cyl_Q2Q1']['torque_error']", error: true, source: "Rivlin 1948"}
@@ -19,10 +20,14 @@ checks:
   - {quantity: "Pressure in the sphere, blown up 3 times", tool: code_aster, value: "r('rivlin_n4_shell_3D_SI')['pressure'][-1]", reference: "r('rivlin_n4_shell_3D_SI')['exact'][-1]", source: "Exact solution"}
   - {quantity: "Torque at 2 radians", tool: code_aster, value: "r('rivlin_n4_cyl_3D_SI')['torque_error']", error: true, source: "Rivlin 1948"}
   - {quantity: "Force on the ends at 2 radians", tool: code_aster, value: "r('rivlin_n4_cyl_3D_SI')['force_error']", error: true, source: "Rivlin 1948"}
+  - {quantity: "Pressure in the sphere, blown up 3 times", tool: calculix, value: "r('rivlin_n4_shell_C3D20R')['pressure'][-1]", reference: "r('rivlin_n4_shell_C3D20R')['exact'][-1]", source: "Exact solution"}
+  - {quantity: "Torque at 2 radians", tool: calculix, value: "r('rivlin_n4_cyl_C3D20R')['torque_error']", error: true, source: "Rivlin 1948"}
+  - {quantity: "Force on the ends at 2 radians", tool: calculix, value: "r('rivlin_n4_cyl_C3D20R')['force_error']", error: true, source: "Rivlin 1948"}
 failures:
   - {tool: fenicsx, what: "Linear cells with displacement only (Q1) finish without a warning and are far off: on the coarse mesh the pressure is 4.7 times and the torque 66 times the right value. GetFEM gives the same wrong torque to 11 digits, so it is the element, not the tool. The cells cannot keep their volume without getting stiff (locking)."}
   - {tool: fenicsx, what: "Quadratic cells with displacement only (Q2) stop before the full load."}
   - {tool: code_aster, what: "With full integration (3D) the sphere stops before the full load; with reduced integration (3D_SI) it works."}
+  - {tool: calculix, what: "With full integration (C3D20) the sphere stops before the full load, as in code_aster; with reduced integration (C3D20R) it works."}
 notes:
-  - Rubber hardly changes its volume. Elements with a pressure of their own (FEniCSx, GetFEM) or with fewer integration points (code_aster) handle this. This choice matters far more than the choice of the tool.
+  - Rubber hardly changes its volume. Elements with a pressure of their own (FEniCSx, GetFEM) or with fewer integration points (code_aster, CalculiX) handle this. This choice matters far more than the choice of the tool.
   - The rubber in the calculation is 5000 times stiffer in volume than in shear. The exact one keeps its volume completely. That is most of the 0.1 % left for the sphere; with a rubber 100 times stiffer still the difference falls to a quarter.

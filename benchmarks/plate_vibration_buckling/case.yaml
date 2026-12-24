@@ -8,10 +8,14 @@ references: []
 runs:
   code_aster: {steps: [python mesh.py, N=48 run_aster shells.py, N=24 run_aster buckling.py], results: [shells_48.json, buckling_24.json], cost: "14k unknowns, 3 s, 0.4 GB"}
   fenicsx: {steps: [python plate_fx.py 16 3], results: [plate_16.json], cost: "2k unknowns, 4 s"}
+  calculix: {steps: [python plate.py 24], results: [plate_24.json], cost: "11k unknowns, 2 s"}
 checks:
   - {quantity: Largest error of six frequencies, tool: code_aster, value: "r('shells_48')['freq_max_error']", error: true, source: Thin-plate theory}
   - {quantity: "Buckling load, N/m", tool: code_aster, value: "r('buckling_24')['critical']", reference: "r('buckling_24')['exact']", source: Thin-plate theory}
   - {quantity: Largest error of six frequencies, tool: fenicsx, value: "r('plate_16')['freq_max_error']", error: true, source: Thin-plate theory}
   - {quantity: "Buckling load, N/m", tool: fenicsx, value: "r('plate_16')['critical']", reference: "r('plate_16')['exact']", source: Thin-plate theory}
+  - {quantity: Largest error of six frequencies, tool: calculix, value: "r('plate_24')['freq_max_error']", error: true, source: Thin-plate theory}
+  - {quantity: "Buckling load, N/m", tool: calculix, value: "r('plate_24')['critical']", reference: "r('plate_24')['exact']", source: Thin-plate theory}
 notes:
+  - "CalculiX turns a shell into one layer of solid cells, so its plate also gives way to shear a little. The theory of thin plates leaves this out. That is why its frequencies stay 0.03 to 0.15 % low, however fine the mesh."
   - FEniCSx has no plate elements. The thin plate is written with ordinary cubic cells and a weak term that keeps the kinks between cells closed. This gives a smaller error than the triangles of code_aster with a sixth of the unknowns.

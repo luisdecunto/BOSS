@@ -58,5 +58,20 @@
     }
    }
   }
+ },
+ "calculix": {
+  "grid": "half the cells",
+  "checks": {
+   "Steady speed of the inner wall, 1/h": {
+    "stored": 0.0005188669909270941,
+    "other": 0.0005191498699871676,
+    "moves": 0.0005451860785518379
+   },
+   "Largest error of the steady hoop stress": {
+    "stored": 0.0004863728834992864,
+    "other": 0.0014032529678444927,
+    "moves": 0.0009168800843452063
+   }
+  }
  }
 }
