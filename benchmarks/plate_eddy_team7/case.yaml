@@ -1,0 +1,38 @@
+title: Currents that swirl around a hole
+area: Against experiments
+fields: [electromagnetics]
+topics: [eddy currents, 3D]
+about: A coil with alternating current lies over a thick aluminium plate with a hole that is not in the middle. The field drives currents in the plate, which must find their way around the hole and push back against the field. This is problem 7 of the TEAM workshops, a classic test for programs that calculate electromagnetic fields in 3D.
+compared_with: experiment
+references: [fujiwara1990]
+runs:
+  fenicsx: {steps: [FIELDS=1 python team7_fx.py], results: [team7.json], cost: "907k unknowns, 4 min, 6 GB"}
+  mfem: {steps: [python team7_mf.py matrices, {fenicsx: python team7.py solve}, python team7_mf.py read], results: [team7.json], cost: "907k unknowns, 5 min, 6 GB"}
+checks:
+  - {quantity: "Field over the plate along y = 72 mm, 50 Hz: mean distance from the measured points, share of the largest value", tool: fenicsx, value: "r('team7')['B72_50']['error']", error: true, source: "Fujiwara and Nakata 1990, table of measured values"}
+  - {quantity: "Field over the plate along y = 144 mm, 50 Hz: mean distance from the measured points, share of the largest value", tool: fenicsx, value: "r('team7')['B144_50']['error']", error: true, source: "Fujiwara and Nakata 1990, table of measured values"}
+  - {quantity: "Current on the top of the plate, 50 Hz: mean distance from the measured points, share of the largest value", tool: fenicsx, value: "r('team7')['Jtop_50']['error']", error: true, source: "Fujiwara and Nakata 1990, table of measured values"}
+  - {quantity: "Current on the bottom of the plate, 50 Hz: mean distance from the measured points, share of the largest value", tool: fenicsx, value: "r('team7')['Jbottom_50']['error']", error: true, source: "Fujiwara and Nakata 1990, table of measured values"}
+  - {quantity: "Largest field along y = 72 mm, 50 Hz, 0.0001 T", tool: fenicsx, value: "r('team7')['B72_50']['peak']", reference: "r('team7')['B72_50']['peak_measured']", source: "Fujiwara and Nakata 1990, table of measured values"}
+  - {quantity: "Field over the plate along y = 72 mm, 200 Hz: mean distance from the measured points, share of the largest value", tool: fenicsx, value: "r('team7')['B72_200']['error']", error: true, source: "Fujiwara and Nakata 1990, table of measured values"}
+  - {quantity: "Field over the plate along y = 144 mm, 200 Hz: mean distance from the measured points, share of the largest value", tool: fenicsx, value: "r('team7')['B144_200']['error']", error: true, source: "Fujiwara and Nakata 1990, table of measured values"}
+  - {quantity: "Current on the top of the plate, 200 Hz: mean distance from the measured points, share of the largest value", tool: fenicsx, value: "r('team7')['Jtop_200']['error']", error: true, source: "Fujiwara and Nakata 1990, table of measured values"}
+  - {quantity: "Current on the bottom of the plate, 200 Hz: mean distance from the measured points, share of the largest value", tool: fenicsx, value: "r('team7')['Jbottom_200']['error']", error: true, source: "Fujiwara and Nakata 1990, table of measured values"}
+  - {quantity: "Largest field along y = 72 mm, 200 Hz, 0.0001 T", tool: fenicsx, value: "r('team7')['B72_200']['peak']", reference: "r('team7')['B72_200']['peak_measured']", source: "Fujiwara and Nakata 1990, table of measured values"}
+  - {quantity: "Field over the plate along y = 72 mm, 50 Hz: mean distance from the measured points, share of the largest value", tool: mfem, value: "r('team7')['B72_50']['error']", error: true, source: "Fujiwara and Nakata 1990, table of measured values"}
+  - {quantity: "Field over the plate along y = 144 mm, 50 Hz: mean distance from the measured points, share of the largest value", tool: mfem, value: "r('team7')['B144_50']['error']", error: true, source: "Fujiwara and Nakata 1990, table of measured values"}
+  - {quantity: "Current on the top of the plate, 50 Hz: mean distance from the measured points, share of the largest value", tool: mfem, value: "r('team7')['Jtop_50']['error']", error: true, source: "Fujiwara and Nakata 1990, table of measured values"}
+  - {quantity: "Current on the bottom of the plate, 50 Hz: mean distance from the measured points, share of the largest value", tool: mfem, value: "r('team7')['Jbottom_50']['error']", error: true, source: "Fujiwara and Nakata 1990, table of measured values"}
+  - {quantity: "Largest field along y = 72 mm, 50 Hz, 0.0001 T", tool: mfem, value: "r('team7')['B72_50']['peak']", reference: "r('team7')['B72_50']['peak_measured']", source: "Fujiwara and Nakata 1990, table of measured values"}
+  - {quantity: "Field over the plate along y = 72 mm, 200 Hz: mean distance from the measured points, share of the largest value", tool: mfem, value: "r('team7')['B72_200']['error']", error: true, source: "Fujiwara and Nakata 1990, table of measured values"}
+  - {quantity: "Field over the plate along y = 144 mm, 200 Hz: mean distance from the measured points, share of the largest value", tool: mfem, value: "r('team7')['B144_200']['error']", error: true, source: "Fujiwara and Nakata 1990, table of measured values"}
+  - {quantity: "Current on the top of the plate, 200 Hz: mean distance from the measured points, share of the largest value", tool: mfem, value: "r('team7')['Jtop_200']['error']", error: true, source: "Fujiwara and Nakata 1990, table of measured values"}
+  - {quantity: "Current on the bottom of the plate, 200 Hz: mean distance from the measured points, share of the largest value", tool: mfem, value: "r('team7')['Jbottom_200']['error']", error: true, source: "Fujiwara and Nakata 1990, table of measured values"}
+  - {quantity: "Largest field along y = 72 mm, 200 Hz, 0.0001 T", tool: mfem, value: "r('team7')['B72_200']['peak']", reference: "r('team7')['B72_200']['peak_measured']", source: "Fujiwara and Nakata 1990, table of measured values"}
+notes:
+  - "The published table seems to have its two lists of currents swapped. It gives the smaller currents for the top of the plate, but the top faces the coil and must carry the larger ones. We compare the list for the top with our bottom, and the other way round."
+  - "The times of the currents in the table do not fit ours either. We compare its value at 0 degrees with ours a quarter period later, with the sign changed, and its value at 90 degrees with ours at 0, with the sign changed. For the field no such change is needed. The TEAM 7 example of NGSolve makes the same two changes."
+  - "We chose these changes because three of the four lists then fit point by point. The fourth, the bottom at 50 Hz, still does not. We do not know why."
+  - "The current is left out of the comparison at x = 0 and 18 mm, and at the edge of the hole (126 mm), where it changes a lot within a millimetre."
+  - The air has a trace of conductivity (3 millionths of the metal), which makes the answer unique.
+  - Both tools use the same grid lines, and the equations of both are solved by the same script (team7.py) with MUMPS from the FEniCSx environment. Elements, matrices and the reading of the fields are their own.

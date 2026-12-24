@@ -815,6 +815,17 @@ def convection_magnetic():
     film.close(fig)
 
 
+def plate_eddy_team7():
+    w = W+"plate_eddy_team7/fenicsx/"; J_ = np.load(w+"fields.npz")["J"][..., :2]/1e6; r = J(w+"team7.json")["B72_50"]; M = np.array([[float(v) for v in l.split(",")[2:]] for l in open(R+"/benchmarks/plate_eddy_team7/data/measured.csv") if l.startswith("B,72")]); film = Film("plate_eddy_team7", "swirl", fps=20); fig, (a, b) = plt.subplots(1, 2, figsize=(11, 5.6), gridspec_kw=dict(left=.02, right=.98, top=.84, bottom=.13, wspace=.14)); fig.text(.02, .935, "Currents in a metal plate find their way around a hole, 50 times per second", fontsize=15); x = np.linspace(1, 293, 98); q = slice(3, None, 7); ang = np.linspace(0, 2*np.pi, 49)
+    hole = (x[None] > 18) & (x[None] < 126) & (x[:, None] > 18) & (x[:, None] < 126)
+    ring = lambda s, k: np.vstack([np.c_[cx+k*np.cos(np.linspace(t, t+np.pi/2, 12)), cy+k*np.sin(np.linspace(t, t+np.pi/2, 12))] for cx, cy, t in ((244, 150, 0), (144, 150, np.pi/2), (144, 50, np.pi), (244, 50, 1.5*np.pi))]+[[[244+k, 150]]])
+    for p in np.linspace(0, 2*np.pi, 80, endpoint=False):
+        v = (J_*np.exp(1j*p)).real; s = np.ma.masked_where(hole, np.hypot(v[..., 0], v[..., 1])); a.clear(); a.imshow(s, origin="lower", extent=(0, 294, 0, 294), cmap=HEAT, vmin=0, vmax=1.6, interpolation="bilinear"); a.quiver(x[q], x[q], np.where(hole, np.nan, v[..., 0])[q, q], np.where(hole, np.nan, v[..., 1])[q, q], color=INK, scale=22, width=.0045)
+        for k in (25, 50): a.plot(*ring(0, k).T, color=MAIN, lw=1.6)
+        a.set_xlim(-6, 300); a.set_ylim(-6, 300); a.set_xticks([]); a.set_yticks([]); a.set_title("Current on the top of the plate (orange: strong). Blue: the coil above it", fontsize=10); [z.set_visible(False) for z in a.spines.values()]; f = lambda u, z: np.array(u)*np.cos(p)+np.array(z)*np.sin(p)
+        b.clear(); b.axhline(0, color="#C5D2D5", lw=1); b.plot(r["line"]["x"], f(r["line"]["re"], r["line"]["im"]), color=MAIN, lw=2.2, label="Calculated (FEniCSx)"); b.plot(M[:, 0], f(M[:, 1], M[:, 2]), "o", color=ACC, ms=6, label="Measured"); b.set_xlim(0, 288); b.set_ylim(-95, 95); b.set_xlabel("Place across the plate, mm"); b.set_title("Upright magnetic field above the plate, 0.0001 T", fontsize=10); b.legend(loc="lower left", frameon=False, fontsize=10); [b.spines[z].set_visible(False) for z in ("top", "right")]; film.add(fig)
+    film.close(fig)
+
 def glass_wavy_crack():
     w = W+"glass_wavy_crack/fenicsx/"; Q = ("8.44", "9.52"); D = {q: dict(np.load(f"{w}fields_{q}.npz")) for q in Q}; P = {q: np.array(J(f"{w}{q}.json")["path"]) for q in Q}; film = Film("glass_wavy_crack", "snake", fps=20); fig, ax = plt.subplots(2, 1, figsize=(10.5, 6.6), gridspec_kw=dict(left=.02, right=.98, top=.85, bottom=.08, hspace=.18)); fig.text(.02, .945, "Hot glass is lowered into cold water, and a crack snakes after it", fontsize=15); end = min(D[q]["state"][-1, 0] for q in Q); xs = np.linspace(2.2, end, 150)
     for a in np.r_[xs, np.full(24, end)]:
@@ -862,7 +873,7 @@ def flag_heat():
     film.close(fig)
 
 
-ALL = {f.__name__: f for f in (glass_wavy_crack, crack_holes, wave_bar, flag_heat, convection_magnetic, ringing_beam, benard_marangoni, mhd_duct, piezo_bimorph, microwave_food, drop_electric_field, grain_column, duct_flow, cylinder_3d, fatigue_virkler1979, rubber_balloon, drying_banana, crack_wet_gel, reaction_front, radiation_fin, magnet_wire, drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
+ALL = {f.__name__: f for f in (plate_eddy_team7, glass_wavy_crack, crack_holes, wave_bar, flag_heat, convection_magnetic, ringing_beam, benard_marangoni, mhd_duct, piezo_bimorph, microwave_food, drop_electric_field, grain_column, duct_flow, cylinder_3d, fatigue_virkler1979, rubber_balloon, drying_banana, crack_wet_gel, reaction_front, radiation_fin, magnet_wire, drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
 ALL.update(crack_kalthoff2000=lambda f=crack_kalthoff2000: (f(), crack_two_tools()))
 ALL.update(melting_wax=lambda f=melting_wax: (f(), melting_two_tools()))
 ALL.update(viscoelastic_cylinder=lambda f=viscoelastic_cylinder: (f(), viscoelastic_drag()))

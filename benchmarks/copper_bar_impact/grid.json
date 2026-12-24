@@ -58,5 +58,20 @@
     }
    }
   }
+ },
+ "calculix": {
+  "grid": "4 instead of 6 cells across",
+  "checks": {
+   "Final length, mm": {
+    "stored": 21.401779999999995,
+    "other": 21.394419999999997,
+    "moves": 0.0003438966291588121
+   },
+   "Largest radius, mm": {
+    "stored": 7.171880000000001,
+    "other": 7.121,
+    "moves": 0.007094374138998457
+   }
+  }
  }
 }
