@@ -1,4 +1,4 @@
-# A coarser grid for each benchmark: how much do the numbers move? python boss.py refine [CASE/TOOL ...]      The finer grids are in grids_finer.yaml.
+# A coarser grid for each benchmark: how much do the numbers move? python bloss.py refine [CASE/TOOL ...]      The finer grids are in grids_finer.yaml.
 # swap: text to replace in the steps and in the names of the result files. grid: what the second grid is, compared with the stored one.
 # stored: true = the benchmark already has results on the second grid, nothing has to run.
 beam_bending/getfem: {grid: cells 1.4 times larger, stored: true, swap: {beam_0.09: beam_0.125}}

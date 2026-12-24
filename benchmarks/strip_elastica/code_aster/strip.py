@@ -1,5 +1,5 @@
 """code_aster, shell with large rotation: a flat strip bent by an end force that keeps its direction. Reference: the exact elastica (inextensible strip), solved here."""
-import os, sys; sys.path.insert(0, os.environ["BOSS_LIB"])
+import os, sys; sys.path.insert(0, os.environ["BLOSS_LIB"])
 from aster_common import *
 import math, numpy as np
 from scipy.integrate import solve_bvp

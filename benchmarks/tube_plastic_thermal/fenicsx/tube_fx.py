@@ -1,5 +1,5 @@
 """FEniCSx, thick tube (radii 1, 2), axisymmetric, plastic law from lib/plasticity.py. Integration with 3 x 3 points: with 2 x 2 the 9-node cells have movements without any stiffness. a) Collapse pressure. b) Thermal stress of a tube hot inside. python tube_fx.py CELLS"""
-import json, math, os, sys, time; sys.path.insert(0, os.environ["BOSS_LIB"])
+import json, math, os, sys, time; sys.path.insert(0, os.environ["BLOSS_LIB"])
 import basix, basix.ufl, numpy as np, ufl
 from dolfinx import fem, mesh
 from dolfinx.fem.petsc import LinearProblem, assemble_matrix

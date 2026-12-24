@@ -16,6 +16,6 @@ def grow(solve, da=1.2):
     for name, f in (("cycles", rate), ("cycles_other_law", rate2)): q = 1/f(K); out[name] = np.r_[0, np.cumsum((q[:-2:2]+4*q[1::2]+q[2::2])/6*np.diff(a[::2]))].tolist()
     return dict(a=a[::2].tolist(), K=K[::2].tolist(), K_error=float(np.abs(K/formula(a)-1).max()), **out)
 def judge(r, wall, unknowns):
-    D = [q for q in csv.DictReader(l for l in open(os.environ["BOSS_DATA"]+"/virkler1979.csv") if l[0] != "#")]; a, N, sd = (np.array([float(q[k]) for q in D]) for k in ("a_mm", "cycles", "sd")); d = dict(wall=wall, unknowns=unknowns)
+    D = [q for q in csv.DictReader(l for l in open(os.environ["BLOSS_DATA"]+"/virkler1979.csv") if l[0] != "#")]; a, N, sd = (np.array([float(q[k]) for q in D]) for k in ("a_mm", "cycles", "sd")); d = dict(wall=wall, unknowns=unknowns)
     for k, e in (("cycles", ""), ("cycles_other_law", "_other_law")): c = np.interp(a, r["a"], r[k]); d["mean_error"+e] = float(np.abs(c/N-1).mean()); d["life"+e] = float(c[-1]); d["in_sd"+e] = float(np.abs((c-N)/sd).mean())
     d.update(life_measured=float(N[-1]), whole=r["cycles"][-1], K_error=r["K_error"], scatter=float((sd/N).mean())); print("RESULT", {k: float(f"{v:.5g}") for k, v in d.items()}); json.dump(dict(d, **{k: v for k, v in r.items() if k != "K_error"}), open("fatigue.json", "w"))

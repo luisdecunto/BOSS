@@ -1,4 +1,4 @@
-name: boss-code_aster
+name: bloss-code_aster
 channels: [conda-forge]
 dependencies:
   - code-aster=18.1

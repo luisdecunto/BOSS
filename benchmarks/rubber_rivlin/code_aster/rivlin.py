@@ -1,5 +1,5 @@
 """code_aster: blown-up shell and twisted cylinder of rubber, in 3D, law ELAS_HYPER. MESH=n2 KIND=shell MODEL=3D_SI run_aster rivlin.py      MODEL: 3D_SI (fewer integration points) or 3D"""
-import os, sys; sys.path[:0] = [os.environ["BOSS_LIB"], os.environ["HERE"]]
+import os, sys; sys.path[:0] = [os.environ["BLOSS_LIB"], os.environ["HERE"]]
 from aster_common import *
 import numpy as np
 from rubber import *

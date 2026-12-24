@@ -1,5 +1,5 @@
 """FEniCSx: tube wall under steady pull and heating cycles, plane stress, plastic law from lib/plasticity.py. python bree_fx.py CELLS"""
-import json, os, sys, time; sys.path.insert(0, os.environ["BOSS_LIB"])
+import json, os, sys, time; sys.path.insert(0, os.environ["BLOSS_LIB"])
 import basix, basix.ufl, numpy as np, ufl
 from dolfinx import fem, mesh
 from dolfinx.fem.petsc import assemble_matrix

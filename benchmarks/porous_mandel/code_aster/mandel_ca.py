@@ -1,5 +1,5 @@
 """code_aster: Mandel's problem with the coupled model for wet porous solids (THM). N=16 SUB=1 run_aster mandel_ca.py"""
-import os, sys; sys.path[:0] = [os.environ["BOSS_LIB"], os.environ["HERE"]]; n_, ns = os.environ["N"], int(os.environ["SUB"])
+import os, sys; sys.path[:0] = [os.environ["BLOSS_LIB"], os.environ["HERE"]]; n_, ns = os.environ["N"], int(os.environ["SUB"])
 from aster_common import *
 import numpy as np
 from mandel import *

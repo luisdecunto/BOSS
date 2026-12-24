@@ -30,9 +30,9 @@ Nearly all numbers were calculated on a second, coarser or finer grid. More than
 - `grain_column`: how far the grains run (7 to 12 % between 4000 and 8000 grains, limit 5 %).
 - `thread_anna2001`: breaking of the polymer threads (polymer 1: 15 %, limit 10 %; the finer the grid, the later it breaks, so closer to the measurement).
 
-A run on another grid that changes a number by more than half counts as broken and is not used (`boss.py refine` says REJECTED). This caught two runs that had become unstable or had stopped early.
+A run on another grid that changes a number by more than half counts as broken and is not used (`bloss.py refine` says REJECTED). This caught two runs that had become unstable or had stopped early.
 
 ## Next
-- **Refinement:** `python boss.py refine` repeats a benchmark on a coarser grid (`benchmarks/grids.yaml`), `refine --finer` on a finer one (`grids_finer.yaml`), and stores how far every number moves (`grid.json`). The slow ones run on GitHub (`.github/workflows/grids.yml`, list in `.github/grids.txt`, results on the branch `grid-results`, taken over with `boss.py merge`). Mostly only the cells change, not the time steps. No other grid for `channel_moser1999` and the FEniCSx version of `dambreak_martin1952`.
+- **Refinement:** `python bloss.py refine` repeats a benchmark on a coarser grid (`benchmarks/grids.yaml`), `refine --finer` on a finer one (`grids_finer.yaml`), and stores how far every number moves (`grid.json`). The slow ones run on GitHub (`.github/workflows/grids.yml`, list in `.github/grids.txt`, results on the branch `grid-results`, taken over with `bloss.py merge`). Mostly only the cells change, not the time steps. No other grid for `channel_moser1999` and the FEniCSx version of `dambreak_martin1952`.
 - More comparisons with experiments: microwave heating of real food.
 - The logo has not been checked against existing trademarks.

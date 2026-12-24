@@ -1,5 +1,5 @@
 """code_aster, buckling of a simply supported square plate pressed from two sides. Exact (Kirchhoff): 4 pi^2 D / b^2 per unit width."""
-import os, sys; sys.path.insert(0, os.environ["BOSS_LIB"])
+import os, sys; sys.path.insert(0, os.environ["BLOSS_LIB"])
 from aster_common import *
 import math
 E, nu, h = 2.1e11, .3, .01; m = groups(mesh("plate"+N), "W", "E", "S", "N", "P00"); mo = AFFE_MODELE(MAILLAGE=m, AFFE=_F(TOUT="OUI", PHENOMENE="MECANIQUE", MODELISATION="DKT")); ca = AFFE_CARA_ELEM(MODELE=mo, COQUE=_F(GROUP_MA="BODY", EPAIS=h)); mat = DEFI_MATERIAU(ELAS=_F(E=E, NU=nu)); cm = AFFE_MATERIAU(MAILLAGE=m, AFFE=_F(TOUT="OUI", MATER=mat))

@@ -1,4 +1,4 @@
-name: boss-mfem
+name: bloss-mfem
 channels: [conda-forge]
 dependencies:
   - python=3.13

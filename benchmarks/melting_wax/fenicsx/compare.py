@@ -1,7 +1,7 @@
 """Mean distance between the computed melt front and the published ones, relative to the mean front position. Writes compare.json."""
 import csv, glob, json, os
 import numpy as np
-D = os.environ["BOSS_DATA"]; rd = lambda f: list(csv.DictReader(l for l in open(f"{D}/{f}") if l[0] != "#")); O = rd("front_okada1984.csv"); Z = rd("front_zimmerman.csv"); out = {}
+D = os.environ["BLOSS_DATA"]; rd = lambda f: list(csv.DictReader(l for l in open(f"{D}/{f}") if l[0] != "#")); O = rd("front_okada1984.csv"); Z = rd("front_zimmerman.csv"); out = {}
 a = lambda rows, k: np.array([float(r[k]) for r in rows])
 for f in sorted(glob.glob("melt_flow_*.json")):
     r = json.load(open(f)); y = np.array(r["y"]); q = {}

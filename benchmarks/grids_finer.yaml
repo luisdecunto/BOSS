@@ -1,4 +1,4 @@
-# A finer grid for each benchmark, same layout as grids.yaml. python boss.py refine --finer [CASE/TOOL ...]   Many take hours; .github/workflows/grids.yml runs them on GitHub.
+# A finer grid for each benchmark, same layout as grids.yaml. python bloss.py refine --finer [CASE/TOOL ...]   Many take hours; .github/workflows/grids.yml runs them on GitHub.
 beam_bending/code_aster: {grid: 'cells 1.2 times smaller', swap: {'mesh.py 0.2 0.125 0.09': 'mesh.py 0.075', 'N=0.2 run_aster beam.py': 'true', 'N=0.125 run_aster beam.py': 'true', 'N=0.09': 'N=0.075', 'beam_0.09': 'beam_0.075'}}
 beam_bending/getfem: {grid: 'cells 1.2 times smaller', swap: {'mesh.py 0.2 0.125 0.09': 'mesh.py 0.075', 'python beam.py 0.2': 'true', 'python beam.py 0.125': 'true', 'beam.py 0.09': 'beam.py 0.075', 'beam_0.09': 'beam_0.075'}}
 beam_bending/mfem: {grid: 'cells 1.2 times smaller', swap: {'mesh.py 0.2 0.125 0.09': 'mesh.py 0.075', 'python beam.py 0.2': 'true', 'python beam.py 0.125': 'true', 'beam.py 0.09': 'beam.py 0.075', 'beam_0.09': 'beam_0.075'}}

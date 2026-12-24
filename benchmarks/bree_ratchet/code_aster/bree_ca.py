@@ -1,5 +1,5 @@
 """code_aster: tube wall under steady pull and heating cycles, plane stress, law VMIS_ISOT_LINE without hardening. N=20 run_aster bree_ca.py"""
-import os, sys; sys.path[:0] = [os.environ["BOSS_LIB"], os.environ["HERE"]]
+import os, sys; sys.path[:0] = [os.environ["BLOSS_LIB"], os.environ["HERE"]]
 from aster_common import *
 import numpy as np
 from bree import *

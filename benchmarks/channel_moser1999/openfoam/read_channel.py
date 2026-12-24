@@ -1,7 +1,7 @@
 """Mean speed and fluctuations in a channel against the DNS of Moser, Kim and Mansour (1999), Re_tau 392. python read_channel.py       writes channel.json"""
 import json, os, re
 import numpy as np
-D = os.environ["BOSS_DATA"]+"/"; M, R = np.loadtxt(D+"chan395.means"), np.loadtxt(D+"chan395.reystress"); y, U = M[:, 0], M[:, 2]; RE = 392.24; kd = R[:, 2:5].sum(1)/2; I = lambda f, x=None: float(((f[1:]+f[:-1])/2*np.diff(y if x is None else x)).sum()); out = {}
+D = os.environ["BLOSS_DATA"]+"/"; M, R = np.loadtxt(D+"chan395.means"), np.loadtxt(D+"chan395.reystress"); y, U = M[:, 0], M[:, 2]; RE = 392.24; kd = R[:, 2:5].sum(1)/2; I = lambda f, x=None: float(((f[1:]+f[:-1])/2*np.diff(y if x is None else x)).sum()); out = {}
 def field(p): s = open(p).read(); return np.array(re.search(r"internalField\s+nonuniform List<\w+>\s*\d+\s*\(\n(.*?)\n\)\s*;", s, re.S)[1].replace("(", "").replace(")", "").split(), float)
 def last(d): return f"{d}/"+sorted((a for a in os.listdir(d) if re.fullmatch(r"\d+", a) and a != "0"), key=int)[-1]+"/"
 def store(name, Y, u, e, ut_error=0., **kw):                # everything in units of the friction velocity and the half height

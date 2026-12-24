@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""BOSS: run and check the benchmarks.
+"""BLOSS: run and check the benchmarks.
 
-python boss.py list                       all benchmarks and their state
-python boss.py install [CASE ...]         create the environments that these benchmarks need (none given: all)
-python boss.py run CASE [TOOL] [--keep]   run a benchmark in work/CASE/TOOL (--keep: copy the results into the repository); several: run CASE/TOOL CASE ...
-python boss.py check [CASE] [--work]      compare the stored results (or the last run in work/) with the reference values
-python boss.py same [CASE]                compare the last run in work/ with the stored results: does this machine give the same numbers?
-python boss.py refine [CASE ...]          run on the coarser grid of benchmarks/grids.yaml and store how far the numbers move (--finer: the finer one of grids_finer.yaml; --show: only print what is stored; --again: only read the last runs)
-python boss.py merge FILE ...             add the results that refine wrote to work/new_grids.json on other machines
-python boss.py media [CASE]               draw the pictures and videos of the last run in work/
-python boss.py report                     write the tables and figures of the PDF, then build it
+python bloss.py list                       all benchmarks and their state
+python bloss.py install [CASE ...]         create the environments that these benchmarks need (none given: all)
+python bloss.py run CASE [TOOL] [--keep]   run a benchmark in work/CASE/TOOL (--keep: copy the results into the repository); several: run CASE/TOOL CASE ...
+python bloss.py check [CASE] [--work]      compare the stored results (or the last run in work/) with the reference values
+python bloss.py same [CASE]                compare the last run in work/ with the stored results: does this machine give the same numbers?
+python bloss.py refine [CASE ...]          run on the coarser grid of benchmarks/grids.yaml and store how far the numbers move (--finer: the finer one of grids_finer.yaml; --show: only print what is stored; --again: only read the last runs)
+python bloss.py merge FILE ...             add the results that refine wrote to work/new_grids.json on other machines
+python bloss.py media [CASE]               draw the pictures and videos of the last run in work/
+python bloss.py report                     write the tables and figures of the PDF, then build it
 
 Needs Python 3.10+, PyYAML, NumPy; the report also needs Matplotlib and LaTeX. Tools are started as set in tools.yaml (tools.local.yaml overrides it).
 """
@@ -45,9 +45,9 @@ def install(names):
             for s in step["together"] if isinstance(step, dict) and "together" in step else [step]: need.add(next(iter(s)) if isinstance(s, dict) else t)
     have = {os.path.basename(e) for e in json.loads(subprocess.run(["micromamba", "env", "list", "--json"], capture_output=True, text=True, check=True).stdout)["envs"]}; todo = {}
     for t in sorted(need):
-        m = re.match(r"micromamba run -n boss-(\S+)", T[t]); built = t in ("aphros", "laghos")
+        m = re.match(r"micromamba run -n bloss-(\S+)", T[t]); built = t in ("aphros", "laghos")
         if not m: print(f"{t}: has its own start command in tools.local.yaml, nothing to install"); continue
-        if m[1] != "laghos" and f"boss-{m[1]}" not in have: todo[m[1]] = ["micromamba", "create", "-y", "-q", "-f", f"{ROOT}/envs/{m[1]}.yml"]
+        if m[1] != "laghos" and f"bloss-{m[1]}" not in have: todo[m[1]] = ["micromamba", "create", "-y", "-q", "-f", f"{ROOT}/envs/{m[1]}.yml"]
         if built and not os.path.exists(os.path.join(os.environ.get(t.upper()+"_HOME", os.path.expanduser("~/"+t)), "ap.mfer" if t == "aphros" else "src/laghos")): todo["build "+t] = ["bash", f"{ROOT}/envs/{t}.sh"]+([os.environ[t.upper()+"_HOME"]] if t.upper()+"_HOME" in os.environ else [])
     for k, cmd in sorted(todo.items(), key=lambda q: q[0].startswith("build")):
         start = time.time(); print(f"{k}: {' '.join(cmd)}", flush=True); code = subprocess.call(cmd)
@@ -124,7 +124,7 @@ def run(case, only=None, keep=False, grid=None, to="work"):
         w = f"{ROOT}/{to}/{case}/{tool}"; shutil.rmtree(w, ignore_errors=True); shutil.copytree(f"{B}/{case}/{tool}", w, ignore=shutil.ignore_patterns("results"))
         for f in os.listdir(f"{B}/{case}"):
             if f.endswith(".py"): shutil.copy(f"{B}/{case}/{f}", w)
-        env = dict(os.environ, BOSS_LIB=f"{ROOT}/lib", BOSS_DATA=f"{B}/{case}/data", BOSS_OUT=w, HERE=w, OMP_NUM_THREADS="1", MPLBACKEND="Agg"); env.setdefault("UCX_TLS", "self,sm,tcp"); start = time.time()          # plain network only: on some cloud machines MPI picks a special network card and stops at the start
+        env = dict(os.environ, BLOSS_LIB=f"{ROOT}/lib", BLOSS_DATA=f"{B}/{case}/data", BLOSS_OUT=w, HERE=w, OMP_NUM_THREADS="1", MPLBACKEND="Agg"); env.setdefault("UCX_TLS", "self,sm,tcp"); start = time.time()          # plain network only: on some cloud machines MPI picks a special network card and stops at the start
         log = open(w+"/run.log", "w")
         def go(step):
             t, cmd = next(iter(step.items())) if isinstance(step, dict) else (tool, step); print(f"[{case}/{tool}] {t}: {cmd}", flush=True)

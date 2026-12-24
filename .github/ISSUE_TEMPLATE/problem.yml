@@ -1,0 +1,24 @@
+name: Suggest a problem
+description: Tell us what you would like to simulate. It may become the next benchmark.
+title: "Problem: "
+labels: [problem]
+body:
+  - type: markdown
+    attributes:
+      value: You do not have to know anything about simulation. A few words are enough. Everybody can read this form, so please leave out anything confidential.
+  - type: textarea
+    id: what
+    attributes:
+      label: What do you want to calculate?
+      placeholder: "Example: how fast a slice of bread dries in the oven, and when the crust cracks"
+    validations: {required: true}
+  - type: textarea
+    id: answer
+    attributes:
+      label: Is there a known answer to compare with?
+      description: A paper, a measurement or an exact solution. A link or DOI is best. Without one we cannot test the tools, but we may find one.
+  - type: input
+    id: tools
+    attributes:
+      label: Do you use a simulation tool for it now?
+      placeholder: "Example: COMSOL, OpenFOAM, none"

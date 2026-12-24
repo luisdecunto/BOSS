@@ -1,4 +1,4 @@
-name: boss-fenicsx
+name: bloss-fenicsx
 channels: [conda-forge]
 dependencies:
   - python=3.14

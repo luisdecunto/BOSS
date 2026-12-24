@@ -4,7 +4,7 @@
                 Sangani & Acrivos 1982. Mirror symmetry replaces periodic conditions.
 'pack': flow through a random grain pack, then a solute front that reacts on the grain surfaces.
 """
-import os, sys; sys.path.insert(0, os.environ["BOSS_LIB"])
+import os, sys; sys.path.insert(0, os.environ["BLOSS_LIB"])
 import sys, time
 import basix.ufl, gmsh, numpy as np, ufl
 from dolfinx import fem, mesh

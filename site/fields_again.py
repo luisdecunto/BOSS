@@ -5,7 +5,7 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); B, O = R+"/benc
 def job(d, src, args, change, *more):
     os.makedirs(O+d, exist_ok=True); s = open(B+src).read()
     for a, b in change(s) if callable(change) else change: assert a in s, (src, a[:60]); s = s.replace(a, b, 1)
-    open(f"{O}{d}/run.py", "w").write(s); [shutil.copy(B+m, O+d) for m in more]; print(d, flush=True); subprocess.run([sys.executable, "run.py", *args.split()], cwd=O+d, env=dict(os.environ, BOSS_LIB=R+"/lib", OMP_NUM_THREADS="1", MPLBACKEND="Agg"), check=True)
+    open(f"{O}{d}/run.py", "w").write(s); [shutil.copy(B+m, O+d) for m in more]; print(d, flush=True); subprocess.run([sys.executable, "run.py", *args.split()], cwd=O+d, env=dict(os.environ, BLOSS_LIB=R+"/lib", OMP_NUM_THREADS="1", MPLBACKEND="Agg"), check=True)
 between = lambda s, a, b: s[s.index(a):s.index(b)]
 job("cyl", "cylinder_vortices/fenicsx/cylinder.py", ".006 .004 7 web", lambda s: [("every = max", '''from dolfinx import geometry
 NX, NY = 770, 143; gx, gy = np.meshgrid((np.arange(NX)+.5)/NX*2.2, (np.arange(NY)+.5)/NY*.41); PT = np.c_[gx.ravel(), gy.ravel(), 0*gx.ravel()]; cc = geometry.compute_colliding_cells(m, geometry.compute_collisions_points(geometry.bb_tree(m, 2), PT), PT); hit = np.array([len(cc.links(i)) > 0 for i in range(len(PT))]); cel = np.array([cc.links(i)[0] for i in np.where(hit)[0]]); shots = []

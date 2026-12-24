@@ -1,6 +1,6 @@
 """The flow in the S, really calculated: steady Navier-Stokes in FEniCSx, liquid enters at the upper end. Writes the stream function (flow_s.npz).
 python flow_s.py [REYNOLDS]"""
-import os, sys; sys.path.insert(0, "..")
+import sys
 import gmsh, numpy as np, ufl
 from dolfinx import fem, mesh
 from dolfinx.fem import petsc

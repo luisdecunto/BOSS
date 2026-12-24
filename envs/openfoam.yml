@@ -1,4 +1,4 @@
-name: boss-openfoam
+name: bloss-openfoam
 channels: [conda-forge]
 dependencies:
   - openfoam=2412

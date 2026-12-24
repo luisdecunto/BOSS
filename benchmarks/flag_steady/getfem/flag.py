@@ -1,6 +1,6 @@
 """GetFEM: Turek-Hron FSI1, monolithic: Navier-Stokes on a moving mesh + St. Venant-Kirchhoff beam, one coupled steady solve.
 Same equations as ../fenicsx/flag.py. Published: ux 2.270e-5, uy 8.209e-4 m, drag 14.295, lift 0.7638 N/m."""
-import os, sys; sys.path.insert(0, os.environ["BOSS_LIB"])
+import os, sys; sys.path.insert(0, os.environ["BLOSS_LIB"])
 import sys, time
 import getfem as gf, numpy as np, gmsh
 from gf_common import residual, save, solve

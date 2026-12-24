@@ -1,4 +1,4 @@
-name: boss-chrono
+name: bloss-chrono
 channels: [conda-forge]
 dependencies:
   - python=3.12

@@ -2,7 +2,7 @@
 Box 4 x 2 x 2. The flow rate is that of the DNS of Moser et al., so the friction is a result. Starts from the velocity of the LES run, scaled to the new flow rate."""
 import os, re, shutil, sys
 import numpy as np
-nx, ny, nz = map(int, sys.argv[1:4]); end, d = float(sys.argv[4]), sys.argv[5]; src = sys.argv[6] if len(sys.argv) > 6 else "les_WALE"; RE = 178.12; M = np.loadtxt(os.environ["BOSS_DATA"]+"/chan180.means"); UB = float(((M[1:, 2]+M[:-1, 2])/2*np.diff(M[:, 0])).sum()); r = 14.
+nx, ny, nz = map(int, sys.argv[1:4]); end, d = float(sys.argv[4]), sys.argv[5]; src = sys.argv[6] if len(sys.argv) > 6 else "les_WALE"; RE = 178.12; M = np.loadtxt(os.environ["BLOSS_DATA"]+"/chan180.means"); UB = float(((M[1:, 2]+M[:-1, 2])/2*np.diff(M[:, 0])).sum()); r = 14.
 shutil.copytree(os.environ["TUTORIAL"], d); shutil.rmtree(d+"/0.orig"); os.makedirs(d+"/0"); H = "FoamFile { version 2.0; format ascii; class %s; object %s; }\n"; w = lambda f, c, s: open(f"{d}/{f}", "w").write(H % (c, f.split("/")[-1])+s)
 def sub(f, *ab):
     s = open(f"{d}/{f}").read()

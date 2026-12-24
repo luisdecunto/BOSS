@@ -42,7 +42,7 @@ def shot(mt, L0, U, n):
 
 
 if __name__ == "__main__":
-    n = int(sys.argv[1]); L0 = sys.argv[2] if len(sys.argv) > 2 else "23.47"; D = [l for l in csv.reader(x for x in open(os.path.join(os.environ["BOSS_DATA"], "impact.csv")) if x[0] != "#")][1:]; pick = {(sys.argv[i], sys.argv[i+1]) for i in range(3, len(sys.argv)-1, 2)}
+    n = int(sys.argv[1]); L0 = sys.argv[2] if len(sys.argv) > 2 else "23.47"; D = [l for l in csv.reader(x for x in open(os.path.join(os.environ["BLOSS_DATA"], "impact.csv")) if x[0] != "#")][1:]; pick = {(sys.argv[i], sys.argv[i+1]) for i in range(3, len(sys.argv)-1, 2)}
     for mt, l, U, r, _ in D:
         if l != L0 or (pick and (mt, U) not in pick): continue
         q = shot(mt, float(l), float(U), n)

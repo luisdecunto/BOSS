@@ -19,7 +19,7 @@ def rise(q):
     while H < TOP-1e-6:
         md.set_variable("y0", md.variable("y")); md.set_variable("A0", gas); gas += jg*dt; t += dt; md.set_variable("A", gas); md.set_variable("dt", dt); a, ok = md.solve("max_res", 1e-9, "max_iter", 60, "lsearch", "simplest", "alpha min", .05)[:2]; assert ok, (t, a); H = high(); y = md.variable("y"); xs = X[o]; e = EM/(1+y[o])**2; zz = np.r_[0, np.cumsum(-np.diff(xs)*gas*(1/(1-e[1:])+1/(1-e[:-1]))/2)]; out.append((t, H, zz*H/zz[-1], e)); dt = min(dt*1.1, .004*TOP/rate, max((TOP-H)/rate, 1e-3))
     return out
-D = [r for r in csv.DictReader(l for l in open(os.environ["BOSS_DATA"]+"/measured.csv") if l[0] != "#")]; res = {}
+D = [r for r in csv.DictReader(l for l in open(os.environ["BLOSS_DATA"]+"/measured.csv") if l[0] != "#")]; res = {}
 for name, q in RUNS.items():
     t0 = time.time(); out = rise(q); t, H, z, e = out[-1]; at = lambda a: np.exp(np.interp(a, z, np.log(e))); st = steady(q); M = np.array([(float(r["z_m"]), float(r["liquid"])) for r in D if r["run"] == name.replace("_rigid", "")]); c, zz = at(M[:, 0]), np.linspace(.01, .2, 39); amount = lambda f: np.trapezoid(f, M[:, 0])
     res[name] = dict(time_s=t, height=H, steps=len(out), wall=time.time()-t0, liquid=c.tolist(), z=M[:, 0].tolist(), measured=M[:, 1].tolist(), mean_error=float(np.abs(c-M[:, 1]).mean()/M[:, 1].mean()), amount_error=float(amount(c)/amount(M[:, 1])-1), against_steady=float(np.abs(at(zz)/st(zz)-1).max()), steady=st(zz).tolist(), zz=zz.tolist(), growing=at(zz).tolist()); print("RESULT", name, {k: (round(v, 4) if isinstance(v, float) else v) for k, v in res[name].items() if not isinstance(v, list)}, flush=True)

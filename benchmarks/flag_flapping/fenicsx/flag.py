@@ -4,7 +4,7 @@ One Newton system for velocity, displacement (solid and mesh) and fluid pressure
 FSI1 is steady; FSI2 is a flag with ~8 cm oscillations on a 35 cm beam.
 Usage: python flag.py fsi1|fsi2 [beam_cell_size] [dt] [t_end] [tag]
 """
-import os, sys; sys.path.insert(0, os.environ["BOSS_LIB"])
+import os, sys; sys.path.insert(0, os.environ["BLOSS_LIB"])
 import os, sys, time
 import gmsh, numpy as np, ufl
 from dolfinx import fem, mesh

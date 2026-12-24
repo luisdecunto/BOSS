@@ -1,6 +1,6 @@
 """Pictures and videos of the benchmarks, drawn from the fields of the last run in work/.
 python media/draw.py [case ...]     writes benchmarks/<case>/media/: <name>.mp4 (video), <name>.png (picture), <name>.gif (small preview for the README)
-Run the benchmark first: python boss.py run CASE. Needs numpy, scipy, matplotlib and ffmpeg (all in envs/fenicsx.yml). Where an experiment exists, the measurement is drawn on top."""
+Run the benchmark first: python bloss.py run CASE. Needs numpy, scipy, matplotlib and ffmpeg (all in envs/fenicsx.yml). Where an experiment exists, the measurement is drawn on top."""
 import csv, glob, json, os, re, subprocess, sys
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt, numpy as np

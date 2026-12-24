@@ -10,7 +10,7 @@ import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.tri import Triangulation
 
-OUT = os.environ.get("BOSS_OUT", os.getcwd())       # results go to the work folder
+OUT = os.environ.get("BLOSS_OUT", os.getcwd())       # results go to the work folder
 BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
 INK, MUTED = "#191919", "#666666"
 SEQ = LinearSegmentedColormap.from_list(

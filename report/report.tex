@@ -8,8 +8,8 @@
 \setcounter{tocdepth}{1}\setlength{\emergencystretch}{2em}
 \input{generated.tex}
 \begin{document}
-\includegraphics[height=17mm]{../logo/boss-logo.pdf}\par\bigskip
-{\LARGE\bfseries Benchmarks for Open Source Simulation\par}\medskip{\color{muted}Draft, \today. All tables and figures are generated from the stored results.\par}\bigskip
+\includegraphics[height=17mm]{../logo/bloss-logo.pdf}\par\bigskip
+{\LARGE\bfseries Benchmark Library for Open Source Simulation\par}\medskip{\color{muted}A project by \href{https://github.com/luisdecunto}{luisdecunto}. Draft, \today. All tables and figures are generated from the stored results.\par}\bigskip
 
 \textbf{How far can free simulation tools be pushed before they fail?} This report runs \nCases{} problems from mechanics and flow in open-source tools and compares the results with exact solutions, published calculations and published experiments. Failures are listed as openly as successes.
 
@@ -90,7 +90,7 @@ OPENFOAM\textsuperscript{\textregistered} is a registered trade mark of OpenCFD 
 \benchmarks
 
 \section{How to repeat this}
-Everything is in the repository: \texttt{python boss.py run <benchmark>} runs one benchmark, \texttt{python boss.py check} compares, \texttt{python boss.py report} builds this document. The versions used are in \texttt{envs/}. The runs used one processor core per simulation, some OpenFOAM runs two, on a cloud machine with 15\,GB of memory. Run times were taken once and change with the load of the machine.
+Everything is in the repository: \texttt{python bloss.py run <benchmark>} runs one benchmark, \texttt{python bloss.py check} compares, \texttt{python bloss.py report} builds this document. The versions used are in \texttt{envs/}. The runs used one processor core per simulation, some OpenFOAM runs two, on a cloud machine with 15\,GB of memory. Run times were taken once and change with the load of the machine.
 
 \section{Not covered yet}
 Turbulence with every eddy resolved at high Reynolds numbers, bubble swarms in 3D, melting of metals, slow crack growth and fatigue in metals, shear bands, contact in 3D, iron that saturates in a magnetic field, heat radiation between surfaces and in hot gas, drying of real food with shrinkage, grains and powders, large models on many cores or GPUs.

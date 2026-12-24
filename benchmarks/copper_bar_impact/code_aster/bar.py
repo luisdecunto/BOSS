@@ -1,6 +1,6 @@
 """code_aster, impact: copper bar (radius 3.2 mm, length 32.4 mm) hits a rigid smooth wall at 227 m/s. Axisymmetric, large plastic strain, 80 microseconds.
 Published codes agree on a final length of about 21.4 mm and a foot radius of 7.0 to 7.2 mm (McCarty 1993). Own check: energy balance."""
-import os, sys; sys.path.insert(0, os.environ["BOSS_LIB"])
+import os, sys; sys.path.insert(0, os.environ["BLOSS_LIB"])
 from aster_common import *
 import math
 E, nu, rho, sy, Hh, V = 1.17e11, .35, 8930., 4e8, 1e8, 227.; ET = E*Hh/(E+Hh); m = groups(mesh("bar"+N), "W", "S", "P10", "P01"); mo = AFFE_MODELE(MAILLAGE=m, AFFE=_F(TOUT="OUI", PHENOMENE="MECANIQUE", MODELISATION="AXIS_SI")); mat = DEFI_MATERIAU(ELAS=_F(E=E, NU=nu, RHO=rho), ECRO_LINE=_F(D_SIGM_EPSI=ET, SY=sy)); cm = AFFE_MATERIAU(MAILLAGE=m, AFFE=_F(TOUT="OUI", MATER=mat))

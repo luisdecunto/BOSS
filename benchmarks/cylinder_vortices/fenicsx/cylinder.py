@@ -5,7 +5,7 @@ Fully explicit convection was tried first and blew up at dt = 1/800.
 Reference (Schaefer & Turek 1996): max drag 3.22-3.24, max lift 0.99-1.01, Strouhal 0.295-0.305.
 Usage: python cylinder.py [cylinder_cell_size] [dt] [t_end] [tag]
 """
-import os, sys; sys.path.insert(0, os.environ["BOSS_LIB"])
+import os, sys; sys.path.insert(0, os.environ["BLOSS_LIB"])
 import sys, time
 import basix.ufl, gmsh, numpy as np, ufl
 from dolfinx import fem

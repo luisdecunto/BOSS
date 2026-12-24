@@ -1,6 +1,6 @@
 """Write generated.tex (tables, numbers, one section per benchmark) from the case files and stored results, then build report.pdf."""
 import os, re, subprocess, sys
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [R, R+"/report"]; import boss, figures
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [R, R+"/report"]; import bloss, figures
 NAME = dict(fenicsx="FEniCSx", getfem="GetFEM", code_aster=r"code\_aster", openfoam="OpenFOAM", mfem="MFEM", precice="preCICE", aphros="Aphros", lammps="LAMMPS", chrono="Chrono"); AREAS = ["Flow and heat", "Turbulence", "Free surfaces", "Grains", "Complex liquids", "Fluid and structure together", "Structures", "Metals and cracks", "Contact", "Electromagnetics", "Coupling of tools", "Performance", "Against experiments"]
 KIND = {"exact": "exact solution", "published calculation": "published calculation", "experiment": "experiment", "other tool": "another tool"}; FIG = {"impact_wilkins1973", "dambreak_martin1952", "bubble_bhaga1981", "thread_anna2001", "beam_bending"}
 def tex(s):
@@ -18,13 +18,13 @@ def pct(d, signed=True):
     s = f"{a:.2g}" if a < 9.95 else f"{a:.0f}"; return (("$+$" if d > 0 else "$-$") if signed else "")+s+r"\,\%"
 def moves(c, k):
     """two cells of the table: how far the number moves on a coarser and on a finer grid"""
-    q = [boss.moved(c, k, l) for l in ("coarser", "finer")]; lim = boss.LIMIT[k.get("compared_with", c["compared_with"])]; best = q[1] or q[0]
+    q = [bloss.moved(c, k, l) for l in ("coarser", "finer")]; lim = bloss.LIMIT[k.get("compared_with", c["compared_with"])]; best = q[1] or q[0]
     if best: mv["n"] += 1; mv["cases"].add(c["id"]); mv["far"] += best["moves"] > lim; mv["fine"] += q[1] is not None
     return " & ".join("--" if not p else rf"\textbf{{{pct(p['moves'], False)}}}" if p["moves"] > lim else pct(p["moves"], False) for p in q)
 mv = dict(n=0, far=0, fine=0, cases=set())
-figures.all_figures(); assert subprocess.call([sys.executable, R+"/report/coverage.py"]) == 0; C = sorted((boss.load(x) for x in boss.cases()), key=lambda c: (AREAS.index(c["area"]), c["id"])); out, tot, summ, per = [], dict(ok=0, no=0, miss=0), [], {}
+figures.all_figures(); assert subprocess.call([sys.executable, R+"/report/coverage.py"]) == 0; C = sorted((bloss.load(x) for x in bloss.cases()), key=lambda c: (AREAS.index(c["area"]), c["id"])); out, tot, summ, per = [], dict(ok=0, no=0, miss=0), [], {}
 for c in C:
-    E = [(k, boss.evaluate(c, k)) for k in c["checks"]]
+    E = [(k, bloss.evaluate(c, k)) for k in c["checks"]]
     for k, e in E:
         tot["ok" if e["ok"] else "miss" if e["ok"] is None else "no"] += 1; p = per.setdefault(k["tool"], dict(cases=set(), ok=0, n=0, fail=0)); p["cases"].add(c["id"])
         if e["ok"] is not None: p["n"] += 1; p["ok"] += e["ok"]
@@ -35,7 +35,7 @@ for c in C:
     for k, e in E:
         v = "" if "error" in k else num(e["value"]); ref = "" if "error" in k else num(e["reference"]); s.append(rf"{tex(k['quantity'])} & {NAME[k['tool']]} & {v} & {ref} & {'--' if e['diff'] is None else pct(e['diff']) if 'error' not in k or e['diff'] < 0 else pct(e['diff'], False)} & {r'\agree' if e['ok'] else r'not run' if e['ok'] is None else r'\outside'} & {moves(c, k)} \\")
     s.append(r"\bottomrule\end{tabularx}\par\smallskip"); src = list(dict.fromkeys(str(k["source"]) for k in c["checks"])); s.append(r"{\footnotesize\color{muted}Reference values: "+tex("; ".join(src))+r".\par}")
-    G_ = {l: dict((k["tool"], q["grid"]) for k, _ in E for q in [boss.moved(c, k, l)] if q) for l in ("coarser", "finer")}; s.append(r"{\footnotesize\color{muted}"+(" ".join(f"{l.capitalize()} grid: "+"; ".join(f"{NAME[t]} {tex(v)}" for t, v in g.items())+"." for l, g in G_.items() if g) or "Not tried on another grid yet.")+r"\par}")
+    G_ = {l: dict((k["tool"], q["grid"]) for k, _ in E for q in [bloss.moved(c, k, l)] if q) for l in ("coarser", "finer")}; s.append(r"{\footnotesize\color{muted}"+(" ".join(f"{l.capitalize()} grid: "+"; ".join(f"{NAME[t]} {tex(v)}" for t, v in g.items())+"." for l, g in G_.items() if g) or "Not tried on another grid yet.")+r"\par}")
     if c["id"] in FIG: s.append(rf"\begin{{center}}\includegraphics{{figures/{c['id']}.pdf}}\end{{center}}")
     M = sorted(f for f in os.listdir(f"{R}/benchmarks/{c['id']}/media") if f.endswith(".png")) if os.path.isdir(f"{R}/benchmarks/{c['id']}/media") else []
     for f in M: vid = f[:-4]+".mp4"; s.append(rf"\begin{{center}}\includegraphics[width=.86\linewidth,height=52mm,keepaspectratio]{{../benchmarks/{c['id']}/media/{f}}}"+(rf"\\{{\footnotesize\color{{muted}}Video: {tex('benchmarks/'+c['id']+'/media/'+vid)}}}" if os.path.exists(f"{R}/benchmarks/{c['id']}/media/{vid}") else "")+r"\end{center}")
@@ -44,7 +44,7 @@ for c in C:
     if c.get("failures"): s.append(r"\textbf{What failed}\begin{itemize}"+"".join(rf"\item {NAME[f['tool']]}: {tex(f['what'])}" for f in c["failures"])+r"\end{itemize}")
     if c.get("notes"): s.append(r"\textbf{Keep in mind}\begin{itemize}"+"".join(rf"\item {tex(n)}" for n in c["notes"])+r"\end{itemize}")
     out.append((c["area"], "\n".join(s)))
-miss = {q: sum(e["ok"] is False for c in C for k in c["checks"] if k.get("compared_with", c["compared_with"]) == q for e in [boss.evaluate(c, k)]) for q in ("exact", "published calculation")}; num_ = {q: sum(k.get("compared_with", c["compared_with"]) == q for c in C for k in c["checks"]) for q in miss}
+miss = {q: sum(e["ok"] is False for c in C for k in c["checks"] if k.get("compared_with", c["compared_with"]) == q for e in [bloss.evaluate(c, k)]) for q in ("exact", "published calculation")}; num_ = {q: sum(k.get("compared_with", c["compared_with"]) == q for c in C for k in c["checks"]) for q in miss}
 g = open(R+"/report/generated.tex", "w"); nf = sum(len(c.get("failures", [])) for c in C); kinds = {k: sum(c["compared_with"] == k for c in C) for k in KIND}
 for k, v in dict(nCases=len(C), nTools=len(per), nOk=tot["ok"], nOut=tot["no"], nPubOut=miss["published calculation"], nPubN=num_["published calculation"], nExOut=miss["exact"], nExN=num_["exact"], nChecks=tot["ok"]+tot["no"], nFail=nf, nExact=kinds["exact"], nPub=kinds["published calculation"], nExp=kinds["experiment"], nOther=kinds["other tool"], nGrid=mv["n"], nGridFar=mv["far"], nGridCases=len(mv["cases"]), nGridFine=mv["fine"]).items(): g.write(rf"\newcommand{{\{k}}}{{{v}}}"+"\n")
 g.write("\\newcommand{\\summaryrows}{"+"\n".join(summ)+"}\n\\newcommand{\\toolrows}{"+"\n".join(rf"{NAME[t]} & {len(p['cases'])} & {p['ok']} of {p['n']} & {p['fail']} \\" for t, p in sorted(per.items(), key=lambda q: -len(q[1]["cases"])))+"}\n\\newcommand{\\benchmarks}{\n")

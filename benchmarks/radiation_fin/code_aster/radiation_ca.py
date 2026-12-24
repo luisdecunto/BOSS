@@ -1,5 +1,5 @@
 """code_aster: fin in the plane, ball axisymmetric; radiation is a boundary condition of the tool (temperatures in degrees Celsius). run_aster radiation_ca.py"""
-import os, sys; sys.path[:0] = [os.environ["BOSS_LIB"], os.environ["HERE"]]
+import os, sys; sys.path[:0] = [os.environ["BLOSS_LIB"], os.environ["HERE"]]
 from aster_common import *
 import numpy as np
 from radiation import *

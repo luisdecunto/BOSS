@@ -1,5 +1,5 @@
 # Does a number still move when the cells get smaller? Runs benchmarks on a coarser or a finer grid (benchmarks/grids.yaml, grids_finer.yaml)
-# and collects how far every number moves on the branch "grid-results" (new_grids_RUN.json). To take them over: python boss.py merge new_grids_RUN.json
+# and collects how far every number moves on the branch "grid-results" (new_grids_RUN.json). To take them over: python bloss.py merge new_grids_RUN.json
 #   by a push: change .github/grids.txt, one line per machine: "coarser" or "finer", then names of benchmarks
 #   by hand:   Actions > Grids > Run workflow, with one such line
 name: Grids
@@ -42,17 +42,17 @@ jobs:
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc      # room for the tools
           mkdir -p "$HOME/bin"; curl -fsSL -o "$HOME/bin/micromamba" https://github.com/mamba-org/micromamba-releases/releases/latest/download/micromamba-linux-64; chmod +x "$HOME/bin/micromamba"
-          echo "$HOME/bin" >> "$GITHUB_PATH"; echo "MAMBA_ROOT_PREFIX=$HOME/micromamba" >> "$GITHUB_ENV"; echo "TUTORIAL=$HOME/micromamba/envs/boss-openfoam/tutorials/incompressible/pimpleFoam/LES/periodicPlaneChannel" >> "$GITHUB_ENV"
-          python3 -m venv "$HOME/boss"; "$HOME/boss/bin/pip" install -q pyyaml numpy
+          echo "$HOME/bin" >> "$GITHUB_PATH"; echo "MAMBA_ROOT_PREFIX=$HOME/micromamba" >> "$GITHUB_ENV"; echo "TUTORIAL=$HOME/micromamba/envs/bloss-openfoam/tutorials/incompressible/pimpleFoam/LES/periodicPlaneChannel" >> "$GITHUB_ENV"
+          python3 -m venv "$HOME/bloss"; "$HOME/bloss/bin/pip" install -q pyyaml numpy
       - name: Install the tools
         run: |
-          set +e; "$HOME/boss/bin/python" boss.py install ${LINE#* } 2>&1 | tee install.txt; code=${PIPESTATUS[0]}; micromamba clean -y -a > /dev/null; df -h / | tail -1
+          set +e; "$HOME/bloss/bin/python" bloss.py install ${LINE#* } 2>&1 | tee install.txt; code=${PIPESTATUS[0]}; micromamba clean -y -a > /dev/null; df -h / | tail -1
           [ $code = 0 ] || echo "::error title=Installation::$(tail -n 12 install.txt | cut -c1-300 | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')"
           exit $code
       - name: Run
         timeout-minutes: 325
         run: |
-          set +e; [ "${LINE%% *}" = finer ] && f=--finer; "$HOME/boss/bin/python" -u boss.py refine $f ${LINE#* } | tee run.txt; exit ${PIPESTATUS[0]}
+          set +e; [ "${LINE%% *}" = finer ] && f=--finer; "$HOME/bloss/bin/python" -u bloss.py refine $f ${LINE#* } | tee run.txt; exit ${PIPESTATUS[0]}
       - name: Say what stopped
         if: always()
         run: |

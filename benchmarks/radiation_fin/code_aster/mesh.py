@@ -1,5 +1,5 @@
 """Meshes for this case (run in an environment with numpy)."""
-import os, sys; sys.path.insert(0, os.environ["BOSS_LIB"])
+import os, sys; sys.path.insert(0, os.environ["BLOSS_LIB"])
 import numpy as np
 from grid import write
 from radiation import LONG, RB, THICK

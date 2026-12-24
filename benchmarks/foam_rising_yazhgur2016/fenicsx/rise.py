@@ -32,7 +32,7 @@ def rise(q, n):
     return X[o], out
 if __name__ == "__main__":
     import csv, os
-    n = int(sys.argv[1]) if len(sys.argv) > 1 else 80; D = [r for r in csv.DictReader(l for l in open(os.environ["BOSS_DATA"]+"/measured.csv") if l[0] != "#")]; res, keep = {}, {}
+    n = int(sys.argv[1]) if len(sys.argv) > 1 else 80; D = [r for r in csv.DictReader(l for l in open(os.environ["BLOSS_DATA"]+"/measured.csv") if l[0] != "#")]; res, keep = {}, {}
     for name, q in RUNS.items():
         t0 = time.time(); x, out = rise(q, n); t, H, e = out[-1]; at = lambda z: np.exp(np.interp(z, x*H, np.log(e))); st = steady(q); M = np.array([(float(r["z_m"]), float(r["liquid"])) for r in D if r["run"] == name.replace("_rigid", "")]); c, zz = at(M[:, 0]), np.linspace(.01, .2, 39); amount = lambda f: np.trapezoid(f, M[:, 0])
         res[name] = dict(time_s=t, height=H, steps=len(out), wall=time.time()-t0, liquid=c.tolist(), z=M[:, 0].tolist(), measured=M[:, 1].tolist(), mean_error=float(np.abs(c-M[:, 1]).mean()/M[:, 1].mean()), amount_error=float(amount(c)/amount(M[:, 1])-1), against_steady=float(np.abs(at(zz)/st(zz)-1).max()), steady=st(zz).tolist(), zz=zz.tolist(), growing=at(zz).tolist()); print("RESULT", name, {k: (round(v, 4) if isinstance(v, float) else v) for k, v in res[name].items() if not isinstance(v, list)}, flush=True)

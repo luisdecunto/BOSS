@@ -1,5 +1,5 @@
 """code_aster, thin shells. a) Scordelis-Lo roof under its weight, reference 0.3006 (converged thin-shell value). b) Natural frequencies of a simply supported plate, exact (Kirchhoff)."""
-import os, sys; sys.path.insert(0, os.environ["BOSS_LIB"])
+import os, sys; sys.path.insert(0, os.environ["BLOSS_LIB"])
 from aster_common import *
 import math
 m = groups(mesh("roof"+N), "W", "E", "S", "N", "P11"); mo = AFFE_MODELE(MAILLAGE=m, AFFE=_F(TOUT="OUI", PHENOMENE="MECANIQUE", MODELISATION="DKT")); mat = DEFI_MATERIAU(ELAS=_F(E=4.32e8, NU=0., RHO=1.)); cm = AFFE_MATERIAU(MAILLAGE=m, AFFE=_F(TOUT="OUI", MATER=mat)); ca = AFFE_CARA_ELEM(MODELE=mo, COQUE=_F(GROUP_MA="BODY", EPAIS=.25))

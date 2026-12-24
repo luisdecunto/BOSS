@@ -14,5 +14,5 @@ report/*.bcf
 report/*.run.xml
 *.pdf
 !report/report.pdf
-!logo/boss-logo.pdf
+!logo/bloss-logo.pdf
 report/generated.tex

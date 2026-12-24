@@ -3,7 +3,7 @@ import csv, json, os
 import numpy as np
 from scipy.interpolate import PchipInterpolator
 from inject import *
-D = os.environ["BOSS_DATA"]+"/"; rd = lambda f: [{k: float(v) for k, v in r.items()} for r in csv.DictReader(l for l in open(D+f) if l[0] != "#")]; d = np.load("solid.npz"); x, C, k = d["x"], d["C"], d["k"]; out = {}
+D = os.environ["BLOSS_DATA"]+"/"; rd = lambda f: [{k: float(v) for k, v in r.items()} for r in csv.DictReader(l for l in open(D+f) if l[0] != "#")]; d = np.load("solid.npz"); x, C, k = d["x"], d["C"], d["k"]; out = {}
 # exact: uniform pressure; no viscosity; nearly all liquid leaks into the pores; no toughness (the published limit holds for K' -> 0, here K' = 0.38)
 out["opening_error"] = float(np.abs(C.sum(1)-exact_opening(x)).max()/(8/np.pi)); out["intensity"], out["intensity_exact"] = float(k.sum()), 2/np.sqrt(np.pi)
 r = grow(x, C, k, 1., 1e-6, 1., 1., 1e9, 1., t0=1e-4, per_decade=30); out["thin"], out["thin_exact"] = r["R"][-1], float(tough(1., 1., 1.)); r = grow(x, C, k, 1., 1/12, .12, 1., 1e9, 1., t0=1e-4, per_decade=25); out["thick"], out["thick_exact"] = r["R"][-1], float(viscous(1., 1/12, 1., 1.)); r = grow(x, C, k, 1., 1e-3, .3, 1., 1e9, 1., t0=1e-6, R0=.5*leaky(1., 10., 1e-6), per_decade=20, Cp=10.); out["leaky"], out["leaky_exact"], out["leaked"] = r["R"][-1], float(leaky(1., 10., 1.)), r["leaked"]; print({a: b for a, b in out.items()})

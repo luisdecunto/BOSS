@@ -29,14 +29,14 @@ MAIN = dict(crack_kalthoff2000="crack", cylinder_vortices="two_tools", flag_flap
 
 
 def cases():
-    import boss
+    import bloss
     bib = {m[1]: dict(re.findall(r"^\s*(\w+)\s*=\s*\{(.*)\},?\s*$", m[2], re.M)) for m in re.finditer(r"@\w+\{(\w+),(.*?)\n\}", open(R+"/report/references.bib").read(), re.S)}; clean = lambda s: re.sub(r"[{}]", "", s).replace("\\_", "_").replace("--", "–").replace(r"\&", "&").replace(r"\%", "%")
     def ref(k): b = bib[k]; a = [x.split(",")[0].strip() for x in clean(b["author"]).split(" and ")]; return dict(who=(a[0] if len(a) == 1 else " and ".join(a) if len(a) == 2 else a[0]+" et al.")+(f" ({b['year']})" if "year" in b else ""), title=clean(b["title"]), where=clean(b.get("journal", b.get("booktitle", b.get("publisher", b.get("institution", ""))))), doi=b.get("doi", ""), url=b.get("url", ""))
     from importlib import util; g = open(R+"/media/gallery.py").read(); order = re.search(r'ORDER = "(.*?)"', g)[1].split(); out = []
-    for c in sorted(boss.cases(), key=lambda c: order.index(c)):
-        y = boss.load(c); q = []
+    for c in sorted(bloss.cases(), key=lambda c: order.index(c)):
+        y = bloss.load(c); q = []
         for k in y["checks"]:
-            e = boss.evaluate(y, k); q.append(dict(q=k["quantity"], tool=k["tool"], v=None if "error" in k else e["value"], ref=None if "error" in k else e["reference"], d=e["diff"], ok=e["ok"], kind=e["kind"], src=str(k["source"]), **{n: [g_["moves"], g_["grid"]] for n, l in (("co", "coarser"), ("fi", "finer")) if (g_ := boss.moved(y, k, l))}))
+            e = bloss.evaluate(y, k); q.append(dict(q=k["quantity"], tool=k["tool"], v=None if "error" in k else e["value"], ref=None if "error" in k else e["reference"], d=e["diff"], ok=e["ok"], kind=e["kind"], src=str(k["source"]), **{n: [g_["moves"], g_["grid"]] for n, l in (("co", "coarser"), ("fi", "finer")) if (g_ := bloss.moved(y, k, l))}))
         m = f"{R}/benchmarks/{c}/media/"; name = MAIN.get(c, TILE[c][0]); names = [name]+sorted({os.path.splitext(f)[0] for f in os.listdir(m)}-{name})
         out.append(dict(id=c, title=y["title"], area=y["area"], fields=y["fields"], topics=y["topics"], about=y["about"], kind=y["compared_with"], refs=[ref(k) for k in y["references"]], tools={t: v["cost"] for t, v in y["runs"].items()}, checks=q, failures=y.get("failures", []), notes=y.get("notes", []), media=[dict(f=f"{c}-{n}", video=os.path.exists(m+n+".mp4")) for n in names]))
     dump(out, "cases.json"); print("cases", len(out), "checks", sum(len(c["checks"]) for c in out), "outside", sum(not q["ok"] for c in out for q in c["checks"]), "failures", sum(len(c["failures"]) for c in out), "pictures", sum(len(c["media"]) for c in out))

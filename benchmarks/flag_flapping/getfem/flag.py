@@ -1,6 +1,6 @@
 """GetFEM: Turek-Hron FSI2, liquid, beam and moving mesh in one system, like ../fenicsx/flag.py. Own Newton loop: the matrix is factorised only when the iterations get slow.
 python flag.py CELL_AT_THE_BEAM TIME_STEP END       saves its state every 100 steps and goes on from there when started again"""
-import os, sys; sys.path.insert(0, os.environ["BOSS_LIB"])
+import os, sys; sys.path.insert(0, os.environ["BLOSS_LIB"])
 import json, time
 import getfem as gf, gmsh, numpy as np, scipy.sparse as sp
 from scipy.sparse.linalg import splu

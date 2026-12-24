@@ -7,7 +7,7 @@ compared_with: experiment
 references: [bhaga1981]
 runs:
   openfoam:
-    steps: ["cp -r $CONDA_PREFIX/tutorials/multiphase/interFoam/laminar/damBreak/damBreak base", {fenicsx: "for c in a b c d e f; do python foam_cases.py bubble $c 24 tank_${c}_24; done"}, "echo a b c d e f | xargs -n 1 -P ${JOBS:-3} bash -c 'source $BOSS_LIB/openfoam_repair/build.sh; cd tank_${0}_24 && blockMesh > mesh.log && LD_PRELOAD=$REPAIR interFoam > run.log'", {fenicsx: python foam_read.py tank_a_24 tank_b_24 tank_c_24 tank_d_24 tank_e_24 tank_f_24}]
+    steps: ["cp -r $CONDA_PREFIX/tutorials/multiphase/interFoam/laminar/damBreak/damBreak base", {fenicsx: "for c in a b c d e f; do python foam_cases.py bubble $c 24 tank_${c}_24; done"}, "echo a b c d e f | xargs -n 1 -P ${JOBS:-3} bash -c 'source $BLOSS_LIB/openfoam_repair/build.sh; cd tank_${0}_24 && blockMesh > mesh.log && LD_PRELOAD=$REPAIR interFoam > run.log'", {fenicsx: python foam_read.py tank_a_24 tank_b_24 tank_c_24 tank_d_24 tank_e_24 tank_f_24}]
     results: ["tank_*.json"]
     cost: "10k cells, 0.1 GB"
   fenicsx: {steps: [{together: [python bubble.py b 22 .032, python bubble.py d 22 .032]}], results: ["fx_*.json"], cost: "128k unknowns, 20 min"}

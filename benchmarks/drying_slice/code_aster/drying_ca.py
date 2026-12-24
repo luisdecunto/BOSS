@@ -1,5 +1,5 @@
 """code_aster: water content solved with the heat equation (same equation), nonlinear for the spot. N=40 run_aster drying_ca.py"""
-import os, sys; sys.path[:0] = [os.environ["BOSS_LIB"], os.environ["HERE"]]
+import os, sys; sys.path[:0] = [os.environ["BLOSS_LIB"], os.environ["HERE"]]
 from aster_common import *
 import numpy as np
 from drying import *

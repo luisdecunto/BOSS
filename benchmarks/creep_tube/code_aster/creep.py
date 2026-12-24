@@ -1,5 +1,5 @@
 """code_aster: creep of a thick tube under pressure, law LEMAITRE without hardening = Norton. N=20 run_aster creep.py"""
-import os, sys; sys.path[:0] = [os.environ["BOSS_LIB"], os.environ["HERE"]]; n_ = os.environ["N"]
+import os, sys; sys.path[:0] = [os.environ["BLOSS_LIB"], os.environ["HERE"]]; n_ = os.environ["N"]
 from aster_common import *
 import numpy as np, creep_exact as ex
 m = groups(mesh("tube"+n_), "W", "E", "S", "N"); m = MODI_MAILLAGE(reuse=m, MAILLAGE=m, ORIE_PEAU=_F(GROUP_MA_PEAU="W")); mo = AFFE_MODELE(MAILLAGE=m, AFFE=_F(TOUT="OUI", PHENOMENE="MECANIQUE", MODELISATION="AXIS_SI")); mat = DEFI_MATERIAU(ELAS=_F(E=ex.E, NU=ex.NU), LEMAITRE=_F(N=ex.N, UN_SUR_K=ex.A**(1/ex.N), UN_SUR_M=0.)); cm = AFFE_MATERIAU(MAILLAGE=m, AFFE=_F(TOUT="OUI", MATER=mat))

@@ -1,4 +1,4 @@
-name: boss-getfem
+name: bloss-getfem
 channels: [conda-forge]
 dependencies:
   - python=3.14

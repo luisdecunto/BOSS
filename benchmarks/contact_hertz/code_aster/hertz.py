@@ -1,5 +1,5 @@
 """Hertz and Cattaneo-Mindlin line contact in code_aster, small strain, continuous Lagrangian contact. MESH=h1 run_aster hertz.py"""
-import os, sys; sys.path[:0] = [os.environ["BOSS_LIB"], os.environ["HERE"]]
+import os, sys; sys.path[:0] = [os.environ["BLOSS_LIB"], os.environ["HERE"]]
 from aster_common import *
 from hertz_exact import *
 msh = os.environ["MESH"]; m = CA.Mesh(); m.readGmshFile(f"{HERE}/{msh}.msh"); m = MODI_MAILLAGE(reuse=m, MAILLAGE=m, ORIE_PEAU=_F(GROUP_MA_PEAU=("ARC", "SURF"))); X = np.array(m.getCoordinates().getValues()).reshape(-1, 3)

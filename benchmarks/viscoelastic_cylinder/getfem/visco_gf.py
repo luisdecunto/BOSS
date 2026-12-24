@@ -1,6 +1,6 @@
 """GetFEM: Oldroyd-B liquid past a cylinder, creeping, half domain; channel 4 R wide, solvent fraction 0.59. The polymer is described by the symmetric square root b of its conformation tensor, C = b b
 (Balci et al. 2011), so C stays positive by itself. DEVSS-G and SUPG as in ../fenicsx/viscoelastic.py, which uses the logarithm of C. python visco_gf.py CELL_AT_CYLINDER MAX_WI"""
-import os, sys; sys.path.insert(0, os.environ["BOSS_LIB"])
+import os, sys; sys.path.insert(0, os.environ["BLOSS_LIB"])
 import time
 import getfem as gf, gmsh, numpy as np
 from gf_common import residual, save, solve

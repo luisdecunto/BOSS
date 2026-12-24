@@ -5,7 +5,7 @@ Two formulations: conformation tensor C, and its logarithm Psi (C = exp Psi stay
 Both use DEVSS-G and SUPG. Wi is raised until Newton fails: the high-Weissenberg problem.
 Usage: python viscoelastic.py conf|log [cylinder_cell_size] [giesekus_alpha] [max_wi] [time_limit_s]
 """
-import os, sys; sys.path.insert(0, os.environ["BOSS_LIB"])
+import os, sys; sys.path.insert(0, os.environ["BLOSS_LIB"])
 import sys, time
 import basix.ufl, gmsh, numpy as np, ufl
 from dolfinx import fem, mesh
