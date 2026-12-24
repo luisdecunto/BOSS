@@ -78,10 +78,20 @@
      "other": 25.105577207575553,
      "moves": 0.15410688747176607
     },
+    "Polymer 2, relaxation time from the thinning, s": {
+     "stored": 23.98328016963984,
+     "other": 24.618917598763613,
+     "moves": 0.02650335669798905
+    },
     "Polymer 2, diameter when the plates stop, mm": {
      "stored": 1.4604327324303656,
-     "other": 1.4608150501526531,
-     "moves": 0.00026178386295905764
+     "other": 1.4605959233178563,
+     "moves": 0.00011174146118941313
+    },
+    "Polymer 2, breaking time / relaxation time": {
+     "stored": 5.611844692696524,
+     "other": 6.073954944262612,
+     "moves": 0.08234551682577683
     }
    }
   },

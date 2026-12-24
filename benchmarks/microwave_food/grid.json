@@ -47,6 +47,56 @@
     "other": 93.48871954666123,
     "moves": 0.00017379814400375507
    }
+  },
+  "finer": {
+   "grid": "cells 1.6 times smaller",
+   "checks": {
+    "Power taken up, 16 mm, W per m": {
+     "stored": 82.45512693046875,
+     "other": 82.45266087623662,
+     "moves": 2.9907833799219136e-05
+    },
+    "Largest error of the heating, 16 mm": {
+     "stored": 0.0005123431795590592,
+     "other": 8.943110211592657e-05,
+     "moves": 0.00042291207744313264
+    },
+    "Warmest point, 16 mm, K above the air": {
+     "stored": 100.24383195328481,
+     "other": 100.26318430738561,
+     "moves": 0.00019305281655455748
+    },
+    "Power taken up, 40 mm, W per m": {
+     "stored": 146.84676445396462,
+     "other": 146.84839704015133,
+     "moves": 1.1117617693330279e-05
+    },
+    "Largest error of the heating, 40 mm": {
+     "stored": 0.0006106665967948492,
+     "other": 0.00012202466688782557,
+     "moves": 0.0004886419299070236
+    },
+    "Warmest point, 40 mm, K above the air": {
+     "stored": 89.9466971153593,
+     "other": 89.95332244226327,
+     "moves": 7.365836786063214e-05
+    },
+    "Power taken up, 90 mm, W per m": {
+     "stored": 240.60923234349877,
+     "other": 240.61710382946345,
+     "moves": 3.2714812677817e-05
+    },
+    "Largest error of the heating, 90 mm": {
+     "stored": 0.00077832604510352,
+     "other": 0.0002065885988789052,
+     "moves": 0.0005717374462246148
+    },
+    "Warmest point, 90 mm, K above the air": {
+     "stored": 93.50497053699569,
+     "other": 93.51326007866693,
+     "moves": 8.865348680010838e-05
+    }
+   }
   }
  },
  "getfem": {
@@ -96,6 +146,56 @@
     "stored": 93.50497053830581,
     "other": 93.48871956720157,
     "moves": 0.00017379793834151644
+   }
+  },
+  "finer": {
+   "grid": "cells 1.6 times smaller",
+   "checks": {
+    "Power taken up, 16 mm, W per m": {
+     "stored": 82.45512697855354,
+     "other": 82.45266088390346,
+     "moves": 2.99083239628744e-05
+    },
+    "Largest error of the heating, 16 mm": {
+     "stored": 0.0005123450897024257,
+     "other": 8.943024486681946e-05,
+     "moves": 0.00042291484483560624
+    },
+    "Warmest point, 16 mm, K above the air": {
+     "stored": 100.24383201151072,
+     "other": 100.26318431684956,
+     "moves": 0.00019305233000888904
+    },
+    "Power taken up, 40 mm, W per m": {
+     "stored": 146.84676446561022,
+     "other": 146.84839704074906,
+     "moves": 1.111754245851644e-05
+    },
+    "Largest error of the heating, 40 mm": {
+     "stored": 0.0006106667452127999,
+     "other": 0.0001220247196568508,
+     "moves": 0.0004886420255559491
+    },
+    "Warmest point, 40 mm, K above the air": {
+     "stored": 89.94669712374343,
+     "other": 89.95332244277556,
+     "moves": 7.365828033696549e-05
+    },
+    "Power taken up, 90 mm, W per m": {
+     "stored": 240.60923234631971,
+     "other": 240.6171038295831,
+     "moves": 3.271480145058025e-05
+    },
+    "Largest error of the heating, 90 mm": {
+     "stored": 0.0007783262871277666,
+     "other": 0.00020658860306104425,
+     "moves": 0.0005717376840667224
+    },
+    "Warmest point, 90 mm, K above the air": {
+     "stored": 93.50497053830581,
+     "other": 93.5132600787915,
+     "moves": 8.865347411981015e-05
+    }
    }
   }
  }

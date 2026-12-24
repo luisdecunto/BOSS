@@ -17,6 +17,26 @@
     "other": 0.005081453345002697,
     "moves": 0.0015510870837306076
    }
+  },
+  "finer": {
+   "grid": "twice the cells in each direction",
+   "checks": {
+    "Tip moves for 1 volt, m": {
+     "stored": 3.441432796277854e-07,
+     "other": 3.441446751785735e-07,
+     "moves": 4.055144675897233e-06
+    },
+    "Voltage when the tip is lifted by 1 cm, one electrode, V": {
+     "stored": 162.113405268118,
+     "other": 162.1134941935109,
+     "moves": 5.485381838389963e-07
+    },
+    "Voltages of five electrodes, largest error": {
+     "stored": 0.0035303662612720895,
+     "other": 0.003413416924433693,
+     "moves": 0.00011694933683839646
+    }
+   }
   }
  },
  "getfem": {
@@ -36,6 +56,26 @@
     "stored": 0.0035326327422477402,
     "other": 0.005081490105857592,
     "moves": 0.0015488573636098517
+   }
+  },
+  "finer": {
+   "grid": "twice the cells in each direction",
+   "checks": {
+    "Tip moves for 1 volt, m": {
+     "stored": 3.441434478912345e-07,
+     "other": 3.441452471720411e-07,
+     "moves": 5.228287266996352e-06
+    },
+    "Voltage when the tip is lifted by 1 cm, one electrode, V": {
+     "stored": 162.1133645106479,
+     "other": 162.11331710784341,
+     "moves": 2.9240528457689567e-07
+    },
+    "Voltages of five electrodes, largest error": {
+     "stored": 0.0035326327422477402,
+     "other": 0.0034167634139364105,
+     "moves": 0.00011586932831132973
+    }
    }
   }
  }

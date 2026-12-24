@@ -47,6 +47,56 @@
     "other": 0.004728968238724919,
     "moves": 1.325576919983945e-07
    }
+  },
+  "finer": {
+   "grid": "cells at the drop 1.6 times smaller",
+   "checks": {
+    "Fastest speed on the surface, drop that conducts badly": {
+     "stored": 0.19383382946855204,
+     "other": 0.19399831271676127,
+     "moves": 0.0008485786441933247
+    },
+    "Change of shape, drop that conducts badly": {
+     "stored": -0.7452087219889928,
+     "other": -0.7452073519503344,
+     "moves": 1.8384629943053463e-06
+    },
+    "Largest error of the flow, drop that conducts badly": {
+     "stored": 0.0046267482401100134,
+     "other": 0.004611792738588807,
+     "moves": 1.4955501521206165e-05
+    },
+    "Fastest speed on the surface, drop that conducts well": {
+     "stored": -0.025015473329574642,
+     "other": -0.025037015977108515,
+     "moves": 0.0008611728928752373
+    },
+    "Change of shape, drop that conducts well": {
+     "stored": 0.42606578532844197,
+     "other": 0.42607746891812864,
+     "moves": 2.7422032204877443e-05
+    },
+    "Largest error of the flow, drop that conducts well": {
+     "stored": 0.004797112454099663,
+     "other": 0.004786529854397498,
+     "moves": 1.0582599702164963e-05
+    },
+    "Fastest speed on the surface, thin liquid drop": {
+     "stored": 0.2749378158467538,
+     "other": 0.27520936554965103,
+     "moves": 0.0009876768027013796
+    },
+    "Change of shape, thin liquid drop": {
+     "stored": -0.4714347592810213,
+     "other": -0.47143442133029667,
+     "moves": 7.168557641834903e-07
+    },
+    "Largest error of the flow, thin liquid drop": {
+     "stored": 0.004728835681032921,
+     "other": 0.004716918213441964,
+     "moves": 1.1917467590956583e-05
+    }
+   }
   }
  },
  "getfem": {
@@ -96,6 +146,56 @@
     "stored": 0.004728836159786603,
     "other": 0.004728974273869523,
     "moves": 1.381140829195479e-07
+   }
+  },
+  "finer": {
+   "grid": "cells at the drop 1.6 times smaller",
+   "checks": {
+    "Fastest speed on the surface, drop that conducts badly": {
+     "stored": 0.19383382985688835,
+     "other": 0.19399831310988908,
+     "moves": 0.00084857866721287
+    },
+    "Change of shape, drop that conducts badly": {
+     "stored": -0.7452087220426382,
+     "other": -0.7452073519359027,
+     "moves": 1.8385543472362427e-06
+    },
+    "Largest error of the flow, drop that conducts badly": {
+     "stored": 0.004626749128074116,
+     "other": 0.004611793743975431,
+     "moves": 1.4955384098684806e-05
+    },
+    "Fastest speed on the surface, drop that conducts well": {
+     "stored": -0.025015473592844662,
+     "other": -0.025037016241811587,
+     "moves": 0.0008611729410986133
+    },
+    "Change of shape, drop that conducts well": {
+     "stored": 0.42606578539249335,
+     "other": 0.42607746897299725,
+     "moves": 2.7422010648295355e-05
+    },
+    "Largest error of the flow, drop that conducts well": {
+     "stored": 0.004797117101062272,
+     "other": 0.004786534180867728,
+     "moves": 1.0582920194544126e-05
+    },
+    "Fastest speed on the surface, thin liquid drop": {
+     "stored": 0.2749378161133784,
+     "other": 0.2752093658123973,
+     "moves": 0.0009876767876373148
+    },
+    "Change of shape, thin liquid drop": {
+     "stored": -0.47143475969390214,
+     "other": -0.4714344217341081,
+     "moves": 7.168750014495715e-07
+    },
+    "Largest error of the flow, thin liquid drop": {
+     "stored": 0.004728836159786603,
+     "other": 0.0047169182913867486,
+     "moves": 1.1917868399854807e-05
+    }
    }
   }
  }

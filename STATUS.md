@@ -28,7 +28,7 @@ Nearly all numbers were calculated on a second, coarser or finer grid. More than
 - `blast_sedov`: highest density behind the shock in OpenFOAM (2.8 %, limit 1 %). In Laghos it has settled (0.2 %).
 - `contact_hertz`: friction in GetFEM (1.3 %, limit 1 %).
 - `grain_column`: how far the grains run (7 to 12 % between 4000 and 8000 grains, limit 5 %).
-- `thread_anna2001`: breaking of the polymer threads (11 to 16 %, limit 10 %).
+- `thread_anna2001`: breaking of the polymer threads (polymer 1: 15 %, limit 10 %; the finer the grid, the later it breaks, so closer to the measurement).
 
 A run on another grid that changes a number by more than half counts as broken and is not used (`boss.py refine` says REJECTED). This caught two runs that had become unstable or had stopped early.
 

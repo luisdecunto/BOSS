@@ -57,6 +57,26 @@
     "other": 0.2906254090651663,
     "moves": 0.019279732876308492
    }
+  },
+  "finer": {
+   "grid": "1.4 times the cells in each direction, smaller steps",
+   "checks": {
+    "Largest drag coefficient": {
+     "stored": 3.2038770765,
+     "other": 3.2164765748,
+     "moves": 0.003932578560025219
+    },
+    "Largest lift coefficient": {
+     "stored": 0.95639074622,
+     "other": 0.97194346609,
+     "moves": 0.016261888701317954
+    },
+    "Strouhal number": {
+     "stored": 0.296338740829256,
+     "other": 0.2993182972035262,
+     "moves": 0.010054562444088188
+    }
+   }
   }
  }
 }
