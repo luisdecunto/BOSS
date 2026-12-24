@@ -20,7 +20,7 @@ checks:
 failures:
   - {tool: code_aster, what: "With the friction setting COEF_FROT = 100 the finer mesh jumps between states and stops halfway. With 1000 it converges."}
 notes:
-  - The exact friction has corners where sticking turns into slipping and falls steeply to zero at the edge. That is where most of the mean error of 1.5 to 1.8 % comes from. It shrinks with the cells: GetFEM 4.3, 3.1 and 1.8 %, code_aster 11.6, 2.3 and 1.5 %, each time with cells half as large.
+  - "The exact friction has corners where sticking turns into slipping and falls steeply to zero at the edge. That is where most of the mean error of 1.5 to 1.8 % comes from. It shrinks with the cells: GetFEM 4.3, 3.1 and 1.8 %, code_aster 11.6, 2.3 and 1.5 %, each time with cells half as large."
   - In code_aster the pressure in the nodes of quadratic cells jumps up and down (7 % above, 15 % below the exact value). Its average over each cell, used here, follows Hertz within 0.2 %.
   - Pressing is done without friction, as the exact solution assumes. With friction from the start a little friction builds up already while pressing, because a curved and a flat body do not spread in the same way.
   - Contact width / radius is 0.05, so the bodies are close to the half spaces of the exact solution.
