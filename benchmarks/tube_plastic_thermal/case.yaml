@@ -8,10 +8,13 @@ references: []
 runs:
   code_aster: {steps: [python mesh.py, N=20 run_aster tube.py], results: [tube_20.json], cost: "2 s, 0.4 GB"}
   fenicsx: {steps: [python tube_fx.py 20], results: [tube_20.json], cost: "410 unknowns, 2 s"}
+  calculix: {steps: [python tube.py 20], results: [tube_20.json], cost: "330 unknowns, 2 s"}
 checks:
   - {quantity: "Collapse pressure, Pa", tool: code_aster, value: "r('tube_20')['collapse']", reference: "r('tube_20')['collapse_exact']", source: Plasticity theory}
   - {quantity: Largest error of the thermal stress, tool: code_aster, value: "r('tube_20')['thermal_max_error']", error: true, source: Elasticity theory}
   - {quantity: "Collapse pressure, Pa", tool: fenicsx, value: "r('tube_20')['collapse']", reference: "r('tube_20')['collapse_exact']", source: Plasticity theory}
   - {quantity: Largest error of the thermal stress, tool: fenicsx, value: "r('tube_20')['thermal_max_error']", error: true, source: Elasticity theory}
+  - {quantity: "Collapse pressure, Pa", tool: calculix, value: "r('tube_20')['collapse']", reference: "r('tube_20')['collapse_exact']", source: Plasticity theory}
+  - {quantity: Largest error of the thermal stress, tool: calculix, value: "r('tube_20')['thermal_max_error']", error: true, source: Elasticity theory}
 failures:
   - {tool: fenicsx, what: "Cells with 9 nodes and only 2 x 2 integration points gave a thermal stress 165 times too high, without a warning. Such cells have movements that cost no energy. The 8-node cells of code_aster do not have this problem. With 3 x 3 points it works."}

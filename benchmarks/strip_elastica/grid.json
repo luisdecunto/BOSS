@@ -38,5 +38,15 @@
     }
    }
   }
+ },
+ "calculix": {
+  "grid": "half the cells",
+  "checks": {
+   "Largest error of the tip position / length": {
+    "stored": 0.00012058382378529911,
+    "other": 0.002976564677210536,
+    "moves": 0.002855980853425237
+   }
+  }
  }
 }

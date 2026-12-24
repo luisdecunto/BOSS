@@ -78,5 +78,25 @@
     }
    }
   }
+ },
+ "calculix": {
+  "grid": "half the cells",
+  "checks": {
+   "Growth per cycle, pull 0.8, heat 2": {
+    "stored": 1.4704499999999996,
+    "other": 1.4667499999999993,
+    "moves": 0.0025162365262336424
+   },
+   "Growth per cycle, pull 0.5, heat 3": {
+    "stored": 1.0000000000000018,
+    "other": 1.0000000000000018,
+    "moves": 0.0
+   },
+   "Growth in the two cases where it should be zero": {
+    "stored": 0.0,
+    "other": 0.0,
+    "moves": 0.0
+   }
+  }
  }
 }

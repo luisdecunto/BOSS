@@ -8,10 +8,13 @@ references: [bisshopp1945]
 runs:
   code_aster: {steps: [python mesh.py, N=20 run_aster strip.py], results: [strip_20.json], cost: "1k unknowns, 5 s, 0.4 GB"}
   getfem: {steps: [python strip_gf.py 20 2, python strip_gf.py 40 2], results: ["strip_*.json"], cost: "486 unknowns, 6 s"}
+  calculix: {steps: [python strip.py 40], results: [strip_40.json], cost: "1k unknowns, 3 s"}
 checks:
   - {quantity: "Largest error of the tip position / length", tool: code_aster, value: "r('strip_20')['max_error_over_length']", error: true, source: "Exact curve of a bent strip, solved in the script"}
   - {quantity: "Largest error of the tip position / length", tool: getfem, value: "r('strip_40_2')['max_error_over_length']", error: true, source: "Exact curve of a bent strip, solved in the script"}
+  - {quantity: "Largest error of the tip position / length", tool: calculix, value: "r('strip_40')['max_error_over_length']", error: true, source: "Exact curve of a bent strip, solved in the script"}
 notes:
   - code_aster uses shell elements. GetFEM treats the strip as an ordinary solid, one cell thick, without any theory of thin strips.
 failures:
+  - {tool: calculix, what: "With reduced integration (S8R), which works well for small bending, the strip stops at the first steps of the load. With full integration (S8) it goes through."}
   - {tool: code_aster, what: "The same strip bent into a circle by an end moment stops at about 17 % of the load (rollup_fails.py)."}

@@ -122,3 +122,7 @@ creep_tube/calculix: {grid: half the cells, swap: {creep.py 20: creep.py 10, cre
 plate_vibration_buckling/calculix: {grid: half the cells in each direction, swap: {plate.py 24: plate.py 12, plate_24: plate_12}}
 rubber_rivlin/calculix: {grid: half the cells, swap: {rubber.py 4: rubber.py 2}}
 contact_hertz/calculix: {grid: cells at the contact twice as large, swap: {hertz_mesh.py .00125: hertz_mesh.py .0025}}
+strip_elastica/calculix: {grid: half the cells, swap: {strip.py 40: strip.py 20, strip_40: strip_20}}
+roof_scordelis/calculix: {grid: half the cells in each direction, stored: true, swap: {roof_24: roof_12}}
+tube_plastic_thermal/calculix: {grid: half the cells, swap: {tube.py 20: tube.py 10, tube_20: tube_10}}
+bree_ratchet/calculix: {grid: half the cells, swap: {bree_cx.py 20: bree_cx.py 10, bree_20: bree_10}}

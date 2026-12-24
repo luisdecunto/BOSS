@@ -38,5 +38,15 @@
     }
    }
   }
+ },
+ "calculix": {
+  "grid": "half the cells in each direction",
+  "checks": {
+   "Sag of the free edge, 24 quadratic cells": {
+    "stored": 0.30192,
+    "other": 0.301924,
+    "moves": 1.3248542660320614e-05
+   }
+  }
  }
 }

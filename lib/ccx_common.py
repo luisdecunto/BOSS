@@ -39,3 +39,15 @@ def read_frd(name):
     return out
 def fields(name, field): return [(q["t"], np.array(list(q["v"])), np.array(list(q["v"].values()))) for q in read_frd(name) if q["name"] == field]
 def save(name, **d): json.dump(d, open(name+".json", "w")); print("RESULT", name, {k: v for k, v in d.items() if not isinstance(v, (list, dict))}, flush=True)
+def quad8(f, nx, ny):
+    """cells of eight nodes from a map of the unit square: coordinates, cells, node number at (i, j) in half cells"""
+    N, X = {}, []
+    def node(i, j):
+        if (i, j) not in N: X.append(f(i/2/nx, j/2/ny)); N[i, j] = len(X)
+        return N[i, j]
+    E = [[node(2*i+a, 2*j+b) for a, b in ((0, 0), (2, 0), (2, 2), (0, 2), (1, 0), (2, 1), (1, 2), (0, 1))] for j in range(ny) for i in range(nx)]; return np.array(X, float), E, N
+def edge_load(ids, total):
+    """a load spread evenly along an edge of cells with middle nodes, as forces on the nodes"""
+    n = (len(ids)-1)//2; w = np.zeros(len(ids))
+    for k in range(n): w[2*k:2*k+3] += np.array([1, 4, 1])/6/n
+    return list(zip(ids, total*w))

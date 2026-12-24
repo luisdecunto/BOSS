@@ -58,5 +58,20 @@
     }
    }
   }
+ },
+ "calculix": {
+  "grid": "half the cells",
+  "checks": {
+   "Collapse pressure, Pa": {
+    "stored": 199893000.0,
+    "other": 199723000.0,
+    "moves": 0.0008504549934214804
+   },
+   "Largest error of the thermal stress": {
+    "stored": 0.0016335375047690226,
+    "other": 0.00570044369192424,
+    "moves": 0.004066906187155217
+   }
+  }
  }
 }

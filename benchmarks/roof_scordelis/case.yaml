@@ -8,10 +8,13 @@ references: [scordelis1964, casquero2023]
 runs:
   code_aster: {steps: [python mesh.py, N=12 run_aster shells.py, N=24 run_aster shells.py, N=48 run_aster shells.py], results: ["shells_*.json"], cost: "14k unknowns, 3 s, 0.4 GB"}
   fenicsx: {steps: [python roof_fx.py 1 12 24 48, python roof_fx.py 2 12 24 48, python roof_fx.py 4 6 12 24], results: ["roof_*.json"], cost: "47k unknowns, 15 s"}
+  calculix: {steps: [python roof.py 12, python roof.py 24], results: ["roof_*.json"], cost: "11k unknowns, 1 s"}
 checks:
   - {quantity: "Sag of the free edge, 48 cells", tool: code_aster, value: "r('shells_48')['roof']", reference: 0.30059, source: "Casquero and Mathews, text, R/t = 100"}
   - {quantity: "Sag of the free edge, 48 quadratic cells", tool: fenicsx, value: "r('roof_2')['sag']", reference: 0.30059, source: "Casquero and Mathews, text, R/t = 100"}
+  - {quantity: "Sag of the free edge, 24 quadratic cells", tool: calculix, value: "r('roof_24')['sag']", reference: 0.30059, source: "Casquero and Mathews, text, R/t = 100"}
 failures:
+  - {tool: calculix, what: "Holding all rotations that vanish by symmetry, also the turning within the surface of the shell, makes the roof 7.7 times too stiff (sag 0.039), without a warning. Only the rotation that bends the shell may be held."}
   - {tool: fenicsx, what: "Linear cells are far too stiff: 32 % too little sag with 48 cells, 83 % with 12 (locking)."}
 notes:
   - FEniCSx has no shell elements. The equations of a shell with shear are written in the script (about 10 lines).

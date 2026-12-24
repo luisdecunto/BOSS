@@ -8,6 +8,7 @@ references: [bree1967]
 runs:
   fenicsx: {steps: [python bree_fx.py 20], results: [bree_20.json], cost: "410 unknowns, 660 steps, 1 min"}
   code_aster: {steps: [{fenicsx: python mesh.py 20}, N=20 run_aster bree_ca.py], results: [bree_20.json], cost: "330 unknowns, 660 steps, 20 s"}
+  calculix: {steps: [python bree_cx.py 20], results: [bree_20.json], cost: "330 unknowns, 640 steps, 20 s"}
 checks:
   - {quantity: "Growth per cycle, pull 0.8, heat 2", tool: fenicsx, value: "r('bree_20')['cases']['grows']['growth']", reference: "r('bree_20')['cases']['grows']['exact']", source: "Bree 1967, formula checked with a stack of 4000 bars (bree.py)"}
   - {quantity: "Growth per cycle, pull 0.5, heat 3", tool: fenicsx, value: "r('bree_20')['cases']['grows_fast']['growth']", reference: "r('bree_20')['cases']['grows_fast']['exact']", source: "Bree 1967, formula checked with a stack of 4000 bars (bree.py)"}
@@ -15,6 +16,11 @@ checks:
   - {quantity: "Growth per cycle, pull 0.8, heat 2", tool: code_aster, value: "r('bree_20')['cases']['grows']['growth']", reference: "r('bree_20')['cases']['grows']['exact']", source: "Bree 1967, formula checked with a stack of 4000 bars (bree.py)"}
   - {quantity: "Growth per cycle, pull 0.5, heat 3", tool: code_aster, value: "r('bree_20')['cases']['grows_fast']['growth']", reference: "r('bree_20')['cases']['grows_fast']['exact']", source: "Bree 1967, formula checked with a stack of 4000 bars (bree.py)"}
   - {quantity: "Growth in the two cases where it should be zero", tool: code_aster, value: "max(abs(r('bree_20')['cases'][k]['growth']) for k in ('settles', 'cycles'))", error: true, source: "Bree 1967, formula checked with a stack of 4000 bars (bree.py)"}
+  - {quantity: "Growth per cycle, pull 0.8, heat 2", tool: calculix, value: "r('bree_20')['cases']['grows']['growth']", reference: "r('bree_20')['cases']['grows']['exact']", source: "Bree 1967, formula checked with a stack of 4000 bars (bree.py)"}
+  - {quantity: "Growth per cycle, pull 0.5, heat 3", tool: calculix, value: "r('bree_20')['cases']['grows_fast']['growth']", reference: "r('bree_20')['cases']['grows_fast']['exact']", source: "Bree 1967, formula checked with a stack of 4000 bars (bree.py)"}
+  - {quantity: "Growth in the two cases where it should be zero", tool: calculix, value: "max(abs(r('bree_20')['cases'][k]['growth']) for k in ('settles', 'cycles'))", error: true, source: "Bree 1967, formula checked with a stack of 4000 bars (bree.py)"}
+failures:
+  - {tool: calculix, what: "CalculiX calculates flat cells as a slice of a 3D body. With a slice as thick as the wall is wide the growth came out 10 to 19 % too large; a thin slice gives the exact value."}
 notes:
   - Pull and heat are given as multiples of the yield stress (heat as the thermal stress at the surface if the steel stayed elastic). Growth is in units of the strain at first yield.
   - The formulas were first derived here from Bree's assumptions (pull in one direction, no hardening, yield stress independent of temperature) and later compared with the paper. They are the same as his equations 17, 25 and 28.
