@@ -17,6 +17,46 @@
     "other": 0.3020136073645014,
     "moves": 0.001011015560508416
    }
+  },
+  "finer": {
+   "grid": "cells at the cylinder 1.5 times smaller, steps too",
+   "checks": {
+    "Largest drag coefficient": {
+     "stored": 3.2310741144094632,
+     "other": 3.2295595666482346,
+     "moves": 0.00046874435794408377
+    },
+    "Largest lift coefficient": {
+     "stored": 0.9959032977161877,
+     "other": 0.9925136668534674,
+     "moves": 0.003403574293300751
+    },
+    "Strouhal number": {
+     "stored": 0.30231925683740535,
+     "other": 0.3019677939430958,
+     "moves": 0.001162555432248119
+    }
+   }
+  }
+ },
+ "openfoam": {
+  "grid": "half the cells",
+  "checks": {
+   "Largest drag coefficient": {
+    "stored": 3.2038770765,
+    "other": 3.183194416,
+    "moves": 0.006455509998090869
+   },
+   "Largest lift coefficient": {
+    "stored": 0.95639074622,
+    "other": 0.93675014609,
+    "moves": 0.02053616705057711
+   },
+   "Strouhal number": {
+    "stored": 0.296338740829256,
+    "other": 0.2906254090651663,
+    "moves": 0.019279732876308492
+   }
   }
  }
 }

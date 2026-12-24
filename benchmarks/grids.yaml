@@ -100,3 +100,12 @@ melting_wax/fenicsx: {grid: '1.4 times larger cells and steps', swap: {'exact 32
 melting_wax/openfoam: {grid: '1.4 times larger cells and steps', swap: {'exact 320 .01': 'exact 230 .014', 'flow 56 .002': 'flow 40 .0028'}}
 thread_anna2001/fenicsx: {grid: '1.4 times fewer cells', swap: {'anna_oil 100 5': 'anna_oil 70 4', 'anna_sm1 240 5': 'anna_sm1 170 4', 'anna_sm2 240 5': 'anna_sm2 170 4'}}
 grain_column/lammps: {grid: 'half the grains', stored: true, swap: {'grains_8000': 'grains_4000'}}
+mhd_duct/fenicsx: {grid: 'half the cells in each direction', swap: {'mhd_fx.py 32': 'mhd_fx.py 16'}}
+mhd_duct/getfem: {grid: 'half the cells in each direction', swap: {'mhd_gf.py 32': 'mhd_gf.py 16'}}
+mhd_duct/openfoam: {grid: '24 instead of 40 cells in each direction', swap: {'make 40': 'make 24', 'read 40': 'read 24'}}
+piezo_bimorph/fenicsx: {grid: 'half the cells in each direction', swap: {'piezo_fx.py 2': 'piezo_fx.py 1'}}
+piezo_bimorph/getfem: {grid: 'half the cells in each direction', swap: {'piezo_gf.py 2': 'piezo_gf.py 1'}}
+microwave_food/fenicsx: {grid: 'cells 1.7 times larger', swap: {'mesh.py 10': 'mesh.py 6'}}
+microwave_food/getfem: {grid: 'cells 1.7 times larger', swap: {'mesh.py 10': 'mesh.py 6'}}
+drop_electric_field/fenicsx: {grid: 'cells at the drop 1.7 times larger', swap: {'mesh.py .06': 'mesh.py .1'}}
+drop_electric_field/getfem: {grid: 'cells at the drop 1.7 times larger', swap: {'mesh.py .06': 'mesh.py .1'}}

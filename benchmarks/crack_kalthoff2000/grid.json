@@ -17,6 +17,81 @@
     "other": 0.5272211739818813,
     "moves": 0.055347945736987314
    }
+  },
+  "finer": {
+   "grid": "cells 1.4 and 2 times smaller",
+   "checks": {
+    "Direction of the crack at 32.5 m/s, degrees": {
+     "stored": 70.2227180881505,
+     "other": 70.61992658251337,
+     "moves": 0.005656410135880189
+    },
+    "Direction of the crack at 22.4 m/s, degrees": {
+     "stored": 75.78728138322063,
+     "other": 72.56172193695764,
+     "moves": 0.04256069603490399
+    },
+    "Start of the crack at 32.5 m/s, microseconds / published calculation": {
+     "stored": 25.07768855902286,
+     "other": 24.966232165427204,
+     "moves": 0.004444444444444401
+    },
+    "Crack speed / speed of surface waves / published calculation": {
+     "stored": 0.5581114989404246,
+     "other": 0.5594845383675451,
+     "moves": 0.0024601525496737537
+    }
+   }
+  }
+ },
+ "getfem": {
+  "grid": "cells 1.4 times larger",
+  "checks": {
+   "Direction of the crack at 32.5 m/s, degrees": {
+    "stored": 71.67796869394704,
+    "other": 71.82413965360244,
+    "moves": 0.002039273186989058
+   },
+   "Direction of the crack at 22.4 m/s, degrees": {
+    "stored": 71.94280754171916,
+    "other": 70.5818906384159,
+    "moves": 0.018916649902967382
+   },
+   "Start of the crack at 32.5 m/s, microseconds / published calculation": {
+    "stored": 25.526021706519852,
+    "other": 26.040644010464,
+    "moves": 0.020160693658452175
+   },
+   "Crack speed / speed of surface waves / published calculation": {
+    "stored": 0.5322237055994682,
+    "other": 0.5009536282300878,
+    "moves": 0.05875363506057933
+   }
+  },
+  "finer": {
+   "grid": "cells 1.4 times smaller",
+   "checks": {
+    "Direction of the crack at 32.5 m/s, degrees": {
+     "stored": 71.67796869394704,
+     "other": 71.06928365598347,
+     "moves": 0.008491940397509747
+    },
+    "Direction of the crack at 22.4 m/s, degrees": {
+     "stored": 71.94280754171916,
+     "other": 73.22735812062122,
+     "moves": 0.017855163327580092
+    },
+    "Start of the crack at 32.5 m/s, microseconds / published calculation": {
+     "stored": 25.526021706519852,
+     "other": 25.135600094402697,
+     "moves": 0.015295043489578858
+    },
+    "Crack speed / speed of surface waves / published calculation": {
+     "stored": 0.5322237055994682,
+     "other": 0.5494209520806722,
+     "moves": 0.032312064081839356
+    }
+   }
   }
  }
 }

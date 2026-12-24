@@ -32,6 +32,101 @@
     "other": 29.78380735950616,
     "moves": 0.012994347007316148
    }
+  },
+  "finer": {
+   "grid": "1.5 times the cells in each direction",
+   "checks": {
+    "Nusselt number, Ra 1e3": {
+     "stored": 1.1177897707566227,
+     "other": 1.117789725676172,
+     "moves": 4.032999038380093e-08
+    },
+    "Nusselt number, Ra 1e4": {
+     "stored": 2.2448171346247157,
+     "other": 2.2448160411246296,
+     "moves": 4.87122121962292e-07
+    },
+    "Nusselt number, Ra 1e5": {
+     "stored": 4.521634286807943,
+     "other": 4.521635926900452,
+     "moves": 3.6272117665496096e-07
+    },
+    "Nusselt number, Ra 1e6": {
+     "stored": 8.82500104337774,
+     "other": 8.825165783041378,
+     "moves": 1.8667381774470977e-05
+    },
+    "Nusselt number, Ra 1e7": {
+     "stored": 16.51943219584543,
+     "other": 16.522399697591595,
+     "moves": 0.00017963703055802664
+    },
+    "Nusselt number, Ra 1e8": {
+     "stored": 30.175923784427333,
+     "other": 30.215369746237865,
+     "moves": 0.0013071998091037356
+    }
+   }
+  }
+ },
+ "openfoam": {
+  "grid": "80 instead of 120 cells across",
+  "checks": {
+   "Nusselt number, Ra 1e4": {
+    "stored": 2.2438452590448765,
+    "other": 2.2428468445677527,
+    "moves": 0.0004449569207587767
+   },
+   "Nusselt number, Ra 1e5": {
+    "stored": 4.521083109605777,
+    "other": 4.520559212381029,
+    "moves": 0.00011587869810112525
+   },
+   "Nusselt number, Ra 1e6": {
+    "stored": 8.825161289961043,
+    "other": 8.825077316349825,
+    "moves": 9.515249462227035e-06
+   },
+   "Nusselt number, Ra 1e7": {
+    "stored": 16.533023628432773,
+    "other": 16.54442754302667,
+    "moves": 0.0006897658196221854
+   },
+   "Nusselt number, Ra 1e8": {
+    "stored": 29.970915387801668,
+    "other": 30.088268745726452,
+    "moves": 0.003915574696545572
+   }
+  },
+  "finer": {
+   "grid": "1.5 times the cells in each direction",
+   "checks": {
+    "Nusselt number, Ra 1e4": {
+     "stored": 2.2438452590448765,
+     "other": 2.2337131849909566,
+     "moves": 0.004515495893969431
+    },
+    "Nusselt number, Ra 1e5": {
+     "stored": 4.521083109605777,
+     "other": 4.519075001763896,
+     "moves": 0.0004441652128921631
+    },
+    "Nusselt number, Ra 1e6": {
+     "stored": 8.825161289961043,
+     "other": 8.825038784511891,
+     "moves": 1.388138359481299e-05
+    },
+    "Nusselt number, Ra 1e7": {
+     "stored": 16.533023628432773,
+     "other": 16.527554675240886,
+     "moves": 0.00033078965558855887
+    },
+    "Nusselt number, Ra 1e8": {
+     "stored": 29.970915387801668,
+     "other": 29.978466541506634,
+     "moves": 0.0002519493851709233
+    }
+   }
   }
  }
 }

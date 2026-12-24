@@ -7,6 +7,7 @@ import matplotlib.pyplot as plt, numpy as np
 from matplotlib.colors import LinearSegmentedColormap as LSC
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); W = R+"/work/"; INK, MUTED, MAIN, ACC, PALE = "#0C2730", "#4A5F66", "#0B6E7F", "#FF7A3D", "#EAF3F4"
 HEAT = LSC.from_list("heat", ["#EAF3F4", "#FFC896", "#FFA566", "#FF7A3D", "#E9571F", "#C93F12"]); WATER = LSC.from_list("water", ["#FFFFFF", "#0B6E7F"]); FLOW = LSC.from_list("flow", ["#FFFFFF", "#9CC7CC", "#3C9A9B", "#0B6E7F", "#0A3A47"]); BOTH = LSC.from_list("both", ["#0A3A47", "#0B6E7F", "#7DB6BC", "#F4F7F7", "#FFC08A", "#FF7A3D", "#B8370D"])
+WAVE = LSC.from_list("wave", ["#0B6E7F", "#9CC7CC", "#FFFFFF", "#FFC896", "#E9571F"])
 plt.rcParams.update({"font.family": "sans-serif", "font.size": 11, "text.color": INK, "axes.edgecolor": "#C9D3D6", "axes.labelcolor": MUTED, "xtick.color": MUTED, "ytick.color": MUTED, "axes.spines.top": False, "axes.spines.right": False, "axes.titlelocation": "left", "axes.titlesize": 12, "figure.facecolor": "white", "legend.frameon": False})
 J = lambda f: json.load(open(f)); table = lambda f: list(csv.DictReader(l for l in open(R+"/benchmarks/"+f) if l[0] != "#"))
 DONE = []
@@ -721,7 +722,65 @@ def own(case, tool, src, name):                             # videos that the sc
     return go
 
 
-ALL = {f.__name__: f for f in (grain_column, duct_flow, cylinder_3d, fatigue_virkler1979, rubber_balloon, drying_banana, crack_wet_gel, reaction_front, radiation_fin, magnet_wire, drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
+def tri_grid(x, y, cells, X, Y, *vals):
+    """values at the corner points of triangles on a regular grid"""
+    from matplotlib.tri import LinearTriInterpolator as I, Triangulation as T
+    t = T(x, y, cells[:, :3]); f = t.get_trifinder(); return [np.ma.filled(I(t, v, f)(X, Y), np.nan) for v in vals]
+
+
+def mhd_duct():
+    from scipy.interpolate import griddata
+    D = np.load(W+"mhd_duct/fenicsx/fields.npz"); g = np.linspace(-1, 1, 161); X, Y = np.meshgrid(g, g); K = (("shercliff_20", "Weak field, no wall conducts"), ("shercliff_500", "Strong field, no wall conducts"), ("hunt_500", "Strong field, two walls conduct")); film = Film("mhd_duct", "metal")
+    fig, ax = plt.subplots(2, 3, figsize=(11, 8.1), gridspec_kw=dict(hspace=.1, wspace=.08, left=.06, right=.985, top=.86, bottom=.02)); P = []; [(q.set_xticks([]), q.set_yticks([]), q.set_aspect("equal"), [z.set_visible(True) for z in q.spines.values()]) for q in ax.flat]
+    for (k, t), (a, b) in zip(K, ax.T):
+        d = D[k]; u = griddata(d[:, :2], d[:, 2], (abs(X), abs(Y))); a.imshow(np.nan_to_num(u/np.nanmax(u)), extent=(-1, 1, -1, 1), origin="lower", cmap=FLOW, vmin=0, vmax=1, interpolation="bilinear"); a.set_title(t, fontsize=12.5); a.set_xlim(-1, 1); a.set_ylim(-1, 1); c = d[np.isclose(d[:, 1], 0)]; c = c[np.argsort(c[:, 0])]
+        if k[0] == "h": [a.axhline(y, color=ACC, lw=9) for y in (-1, 1)]
+        x = np.tile(np.linspace(-.985, .985, 61), 8); z0 = np.repeat(np.arange(8)*.25, 61); v = np.interp(abs(x), c[:, 0], c[:, 2])/c[:, 2].max(); b.set_xlim(-1, 1); b.set_ylim(0, 2); P.append((b.scatter(x, z0, s=9, c=MAIN if k[0] == "s" else "#E9571F", lw=0), x, z0, v))
+    ax[0, 0].annotate("", (0, .5), (0, -.5), arrowprops=dict(arrowstyle="-|>", color=ACC, lw=3)); ax[0, 0].text(.08, 0, "magnetic field", fontsize=11, color="white", va="center"); fig.text(.06, .94, "Liquid metal in a duct, a magnetic field brakes it", fontsize=15); [fig.text(.03, y, t, rotation=90, fontsize=11, color=MUTED, va="center") for y, t in ((.65, "along the duct, dark = fast"), (.23, "from above, middle plane"))]
+    for i in range(150):
+        for q, x, z0, v in P: q.set_offsets(np.c_[x, (z0+v*i*.0125)%2])
+        film.add(fig)
+        if i == 30: fig.savefig(film.f+".png", dpi=150)
+    film.close()
+
+
+def piezo_bimorph():
+    D = np.load(W+"piezo_bimorph/fenicsx/fields.npz"); x = D["x"]*1e3; r = J(W+"piezo_bimorph/fenicsx/piezo.json"); g = J(W+"piezo_bimorph/getfem/piezo.json"); film = Film("piezo_bimorph", "strip"); fig = plt.figure(figsize=(11, 5.4)); fig.text(.05, .91, "A strip that bends with voltage, and makes voltage when bent", fontsize=15); a, b = fig.add_axes([.05, .1, .44, .68]), fig.add_axes([.58, .13, .39, .65]); xs = np.unique(np.round(x[:, 0], 6)); A, S = (np.interp(xs, *(lambda m: (x[m, 0][np.argsort(x[m, 0])], D[k][m, 1][np.argsort(x[m, 0])]))(np.isclose(x[:, 1], .5))) for k in ("actuator", "sensor"))
+    e = np.arange(5)*20+10; b.bar(e, r["volts_exact"], 19, color=ACC, alpha=.35, label="Theory"); b.plot(e, r["volts"], "o", mfc="none", mec=INK, ms=11, mew=1.6, label="FEniCSx"); b.plot(e, g["volts"], "x", color=MAIN, ms=8, mew=2, label="GetFEM"); b.set_ylim(0, 340); b.set_xlabel("Place along the strip, mm"); b.set_title("Tip lifted by 1 cm: volts on five electrodes", fontsize=12); b.legend(frameon=False)
+    for i in range(100):
+        v = np.sin(2*np.pi*i/50); a.cla(); y = A/A[-1]*v*3.44; a.fill_between(xs, y, y+.55, color="#C93F12" if v > 0 else MAIN, alpha=.25+.75*abs(v), lw=0); a.fill_between(xs, y-.55, y, color=MAIN if v > 0 else "#C93F12", alpha=.25+.75*abs(v), lw=0); a.plot(xs, y, color=INK, lw=1); a.fill_between([-4, 0], -2.2, 2.2, color="#8A9BA1"); a.set_xlim(-4, 104); a.set_ylim(-4.8, 4.8); a.set_xlabel("mm"); a.set_yticks([-3.44, 0, 3.44]); a.set_yticklabels(["-0.34", "0", "0.34"]); a.set_title(f"Voltage {v:+.2f} V: tip at {.344*v:+.2f} thousandths of a mm", fontsize=12); film.add(fig)
+        if i == 12: fig.savefig(film.f+".png", dpi=150)
+    film.close()
+
+
+def microwave_food():
+    D = np.load(W+"microwave_food/fenicsx/fields.npz"); sys.path.insert(0, R+"/benchmarks/microwave_food"); import micro as ex; film = Film("microwave_food", "microwave"); fig, ax = plt.subplots(2, 3, figsize=(11, 7.4), gridspec_kw=dict(left=.03, right=.98, top=.84, bottom=.03, hspace=.12, wspace=.08)); I = []; fig.text(.03, .94, "A microwave runs into a roll of moist food", fontsize=15); fig.text(.03, .895, "Top: the wave. Bottom: heating, each compared with its hottest spot", fontsize=11, color=MUTED)
+    for (k, a), (p, q) in zip(ex.RADII.items(), ax.T):
+        x, t, E = D[k+"_x"], D[k+"_t"], D[k+"_E"]/ex.E0; h = .085; g = np.linspace(-h, h, 260); X, Y = np.meshgrid(g, g); re, im = tri_grid(*x.T, t, X, Y, E.real, E.imag); I.append((p.imshow(re, extent=(-h, h, -h, h), origin="lower", cmap=WAVE, vmin=-1.6, vmax=1.6, interpolation="bilinear"), re, im)); c = np.linspace(0, 2*np.pi, 200); p.plot(a*np.cos(c), a*np.sin(c), color=INK, lw=1.3); p.set_title(f"{2000*a:.0f} mm thick", fontsize=12)
+        G = np.linspace(-a, a, 300); X, Y = np.meshgrid(G, G); re, im = tri_grid(*x.T, t, X, Y, E.real, E.imag); w = np.where(np.hypot(X, Y) <= a*.995, re**2+im**2, np.nan); q.pcolormesh(G, G, w/np.nanmax(w), cmap=HEAT, vmin=0, vmax=1, shading="gouraud"); q.plot(a*np.cos(c), a*np.sin(c), color=INK, lw=1.3); [(z.set_aspect("equal"), z.axis("off")) for z in (p, q)]
+    for i in range(120):
+        w = np.exp(2j*np.pi*i/40)
+        for o, re, im in I: o.set_data(re*w.real-im*w.imag)
+        film.add(fig)
+    film.close(fig)
+
+
+def drop_electric_field():
+    from scipy.interpolate import LinearNDInterpolator
+    sys.path.insert(0, R+"/benchmarks/drop_electric_field"); import drop as ex; D = np.load(W+"drop_electric_field/fenicsx/fields.npz"); x = D["x"]; film = Film("drop_electric_field", "drop"); fig, ax = plt.subplots(1, 2, figsize=(11, 6.2), gridspec_kw=dict(left=.02, right=.98, top=.82, bottom=.03, wspace=.04)); near = np.hypot(*x.T) < 4; rng = np.random.default_rng(4); Q = []; fig.text(.02, .93, "A drop in an electric field starts to turn", fontsize=15)
+    for a, k, t, Ca in zip(ax, ("flat", "long"), ("Conducts badly: flat", "Conducts well: long"), (.25, .4)):
+        u = LinearNDInterpolator(x[near], D[k+"_u"][near]); f = LinearNDInterpolator(x[near], D[k+"_phi"][near]); s = ex.shape(*ex.CASES[k])*Ca*4/3; th = np.linspace(0, 2*np.pi, 300); rad = lambda c: 1+s*(3*c*c-1)/2; g = np.linspace(0, 2.6, 130); X, Y = np.meshgrid(np.linspace(-2.6, 2.6, 260), np.linspace(-1.9, 1.9, 190)); P = f(abs(X), abs(Y))*np.sign(Y); a.contour(X, Y, P, levels=np.linspace(-2.4, 2.4, 25), colors="#FFB38A", linewidths=.9, linestyles="solid"); a.fill(rad(np.cos(th))*np.sin(th), rad(np.cos(th))*np.cos(th), color=FLOW(.35), alpha=.75, lw=0); a.plot(rad(np.cos(th))*np.sin(th), rad(np.cos(th))*np.cos(th), color=INK, lw=1.5)
+        z = np.c_[rng.uniform(-2.5, 2.5, 900), rng.uniform(-1.8, 1.8, 900)]; a.set_xlim(-2.5, 2.5); a.set_ylim(-1.8, 1.8); a.set_aspect("equal"); a.axis("off"); a.set_title(t, fontsize=13); top = abs(ex.surface(*ex.CASES[k])); Q.append([a.scatter(*z.T, s=7, color=INK, lw=0), z, u, 1/top, s]); [a.text(0, y, c, ha="center", va="center", fontsize=13, color="#C93F12") for y, c in ((1.72, "+  +  +  +  +  +  +  +"), (-1.72, "–  –  –  –  –  –  –  –"))]
+    def step(z, u, v, s):
+        d = np.maximum(np.hypot(*z.T), 1e-9); q = z/(1+s*(3*(z[:, 1]/d)**2-1)/2*np.minimum(1, 1/d)**2)[:, None]; w = u(np.abs(q)); w = np.nan_to_num(w)*np.where(q < 0, -1, 1); return z+w*v*.012
+    for i in range(200):
+        for q in Q:
+            q[1] = step(q[1], q[2], q[3], q[4]); o = (abs(q[1][:, 0]) > 2.5)|(abs(q[1][:, 1]) > 1.8); q[1][o] = np.c_[rng.uniform(-2.5, 2.5, o.sum()), rng.uniform(-1.8, 1.8, o.sum())]; q[0].set_offsets(q[1])
+        film.add(fig)
+    film.close(fig)
+
+
+ALL = {f.__name__: f for f in (mhd_duct, piezo_bimorph, microwave_food, drop_electric_field, grain_column, duct_flow, cylinder_3d, fatigue_virkler1979, rubber_balloon, drying_banana, crack_wet_gel, reaction_front, radiation_fin, magnet_wire, drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
 ALL.update(crack_kalthoff2000=lambda f=crack_kalthoff2000: (f(), crack_two_tools()))
 ALL.update(melting_wax=lambda f=melting_wax: (f(), melting_two_tools()))
 ALL.update(viscoelastic_cylinder=lambda f=viscoelastic_cylinder: (f(), viscoelastic_drag()))

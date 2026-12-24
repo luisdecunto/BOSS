@@ -37,6 +37,16 @@
     "other": 1.1815292728531492,
     "moves": 0.0003143124056878149
    }
+  },
+  "finer": {
+   "grid": "twice the cells in each direction",
+   "checks": {
+    "Period, s": {
+     "stored": 1.181158020234312,
+     "other": 1.180764340443169,
+     "moves": 0.0003332998501461506
+    }
+   }
   }
  }
 }

@@ -12,6 +12,21 @@
     "other": 0.11694636231397187,
     "moves": 3.097520045888813e-06
    }
+  },
+  "finer": {
+   "grid": "twice the cells in each direction",
+   "checks": {
+    "Water in the slices over 500 min, mean difference": {
+     "stored": 0.1538710749279571,
+     "other": 0.15387098674246588,
+     "moves": 8.818549121492048e-08
+    },
+    "Temperature of the slices, mean difference / (60 - 38 degrees)": {
+     "stored": 0.11694945983401776,
+     "other": 0.11694965517147163,
+     "moves": 1.9533745386490775e-07
+    }
+   }
   }
  },
  "getfem": {
@@ -36,6 +51,31 @@
     "stored": 45.35079346691776,
     "other": 45.3509444765348,
     "moves": 3.3298120164583556e-06
+   }
+  },
+  "finer": {
+   "grid": "twice the cells in each direction",
+   "checks": {
+    "Water in the slices over 500 min, mean difference": {
+     "stored": 0.15387090521858704,
+     "other": 0.15387097608000502,
+     "moves": 7.086141798340329e-08
+    },
+    "Temperature of the slices, mean difference / (60 - 38 degrees)": {
+     "stored": 0.11694955957677192,
+     "other": 0.11694966139766053,
+     "moves": 1.018208886094385e-07
+    },
+    "Water left after 1 h, kg per kg dry banana / other tool": {
+     "stored": 1.975088047073278,
+     "other": 1.9750883991729202,
+     "moves": 1.7827035248019987e-07
+    },
+    "Mean temperature after 1 h / other tool": {
+     "stored": 45.35079346691776,
+     "other": 45.35078359101055,
+     "moves": 2.1776702137412693e-07
+    }
    }
   }
  }

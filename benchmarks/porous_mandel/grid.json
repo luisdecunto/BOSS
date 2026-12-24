@@ -17,6 +17,26 @@
     "other": 0.0011038685833316686,
     "moves": 0.00039030476591395136
    }
+  },
+  "finer": {
+   "grid": "twice the cells in each direction, and twice the steps",
+   "checks": {
+    "Highest pressure in the middle": {
+     "stored": 0.553879149441218,
+     "other": 0.5534568748751084,
+     "moves": 0.0007623947688508602
+    },
+    "Largest error of the pressure in the middle": {
+     "stored": 0.0028223163551888714,
+     "other": 0.0014699782795320447,
+     "moves": 0.0013523380756568267
+    },
+    "Largest error of the plate movement": {
+     "stored": 0.0007135638174177172,
+     "other": 0.0003975937792058959,
+     "moves": 0.00031597003821182135
+    }
+   }
   }
  },
  "getfem": {
@@ -37,6 +57,26 @@
     "other": 0.0011038685833145712,
     "moves": 0.0003903047659167269
    }
+  },
+  "finer": {
+   "grid": "twice the cells in each direction, and twice the steps",
+   "checks": {
+    "Highest pressure in the middle": {
+     "stored": 0.5538791494410511,
+     "other": 0.5534568748752603,
+     "moves": 0.0007623947682756123
+    },
+    "Largest error of the pressure in the middle": {
+     "stored": 0.002822316354994087,
+     "other": 0.001469978279150652,
+     "moves": 0.001352338075843435
+    },
+    "Largest error of the plate movement": {
+     "stored": 0.0007135638173978442,
+     "other": 0.0003975937790062778,
+     "moves": 0.00031597003839156645
+    }
+   }
   }
  },
  "code_aster": {
@@ -56,6 +96,26 @@
     "stored": 0.0010290492562160525,
     "other": 0.002368385082235136,
     "moves": 0.0013393358260190835
+   }
+  },
+  "finer": {
+   "grid": "twice the cells in each direction, and twice the steps",
+   "checks": {
+    "Highest pressure in the middle": {
+     "stored": 0.5528217855579116,
+     "other": 0.5531919483476846,
+     "moves": 0.0006695879204532535
+    },
+    "Largest error of the pressure in the middle": {
+     "stored": 0.0039381714334401526,
+     "other": 0.0017487857391336931,
+     "moves": 0.0021893856943064594
+    },
+    "Largest error of the plate movement": {
+     "stored": 0.0010290492562160525,
+     "other": 0.00047644817964187514,
+     "moves": 0.0005526010765741773
+    }
    }
   }
  }

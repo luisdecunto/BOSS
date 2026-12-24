@@ -7,6 +7,21 @@
     "other": 6.405388611191337,
     "moves": 0.0017078953089958442
    }
+  },
+  "finer": {
+   "grid": "3/2 and 2 times the cells in each direction",
+   "checks": {
+    "Reattachment / step height, k-omega SST": {
+     "stored": 6.394467530093165,
+     "other": 6.4114040140111035,
+     "moves": 0.002648615203413526
+    },
+    "Reattachment / step height, Spalart-Allmaras": {
+     "stored": 6.061480506975211,
+     "other": 6.039914426393914,
+     "moves": 0.0035578899505622832
+    }
+   }
   }
  }
 }

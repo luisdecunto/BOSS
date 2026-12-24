@@ -17,6 +17,26 @@
     "other": 8.89022039318732e-08,
     "moves": 8.659590267079409e-08
    }
+  },
+  "finer": {
+   "grid": "twice the cells in each direction",
+   "checks": {
+    "Growth per cycle, pull 0.8, heat 2": {
+     "stored": 1.470542811785867,
+     "other": 1.4701772503127195,
+     "moves": 0.00024858948016857267
+    },
+    "Growth per cycle, pull 0.5, heat 3": {
+     "stored": 0.9998841215678578,
+     "other": 0.9998843383529552,
+     "moves": 2.1681022105732844e-07
+    },
+    "Growth in the two cases where it should be zero": {
+     "stored": 2.3063012610791134e-09,
+     "other": 6.610726410727352e-10,
+     "moves": 1.6452286200063782e-09
+    }
+   }
   }
  },
  "code_aster": {
@@ -36,6 +56,26 @@
     "stored": 2.3983892649681593e-09,
     "other": 8.496437564620152e-08,
     "moves": 8.256598638123336e-08
+   }
+  },
+  "finer": {
+   "grid": "twice the cells in each direction",
+   "checks": {
+    "Growth per cycle, pull 0.8, heat 2": {
+     "stored": 1.4706047387744778,
+     "other": 1.470238846276688,
+     "moves": 0.00024880410632618975
+    },
+    "Growth per cycle, pull 0.5, heat 3": {
+     "stored": 0.9999984193770102,
+     "other": 0.9999984065936056,
+     "moves": 1.2783424762901301e-08
+    },
+    "Growth in the two cases where it should be zero": {
+     "stored": 2.3983892649681593e-09,
+     "other": 6.805466190584752e-10,
+     "moves": 1.717842645909684e-09
+    }
    }
   }
  }

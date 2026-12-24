@@ -12,6 +12,21 @@
     "other": 0.009585490645581854,
     "moves": 0.009714637016670422
    }
+  },
+  "finer": {
+   "grid": "12 instead of 10 cells on a quarter circle",
+   "checks": {
+    "Drag coefficient": {
+     "stored": 6.1850726769214175,
+     "other": 6.185207053605268,
+     "moves": 2.1725966834927724e-05
+    },
+    "Lift coefficient (650 times smaller)": {
+     "stored": 0.009493267002549748,
+     "other": 0.00943877500901614,
+     "moves": 0.005740067515110693
+    }
+   }
   }
  },
  "openfoam": {
@@ -26,6 +41,21 @@
     "stored": 0.0096840759085,
     "other": 0.010273819829,
     "moves": 0.06089831658407029
+   }
+  },
+  "finer": {
+   "grid": "54 instead of 36 cells on a quarter circle",
+   "checks": {
+    "Drag coefficient": {
+     "stored": 6.1803369492,
+     "other": 6.1874202253,
+     "moves": 0.001146098693036024
+    },
+    "Lift coefficient (650 times smaller)": {
+     "stored": 0.0096840759085,
+     "other": 0.009466878037,
+     "moves": 0.022428352849791118
+    }
    }
   }
  }

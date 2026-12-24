@@ -27,6 +27,36 @@
     "other": 0.01252491762496384,
     "moves": 0.001025622716536372
    }
+  },
+  "finer": {
+   "grid": "twice the cells in each direction",
+   "checks": {
+    "Water left after 1 hour": {
+     "stored": 0.7471863815804615,
+     "other": 0.747186382345969,
+     "moves": 1.0245202068883072e-09
+    },
+    "Water left after 8 hours": {
+     "stored": 0.15596705371719446,
+     "other": 0.15596705370740424,
+     "moves": 6.277110424008395e-11
+    },
+    "Edge of the spot at the end, along the axis": {
+     "stored": 2.0002837629683836,
+     "other": 1.9998731978948996,
+     "moves": 0.00020525341508284564
+    },
+    "Edge of the spot at the end, across the cells": {
+     "stored": 1.9999873022743664,
+     "other": 1.9997962373586144,
+     "moves": 9.553306440228901e-05
+    },
+    "Water in the middle of the spot at the end": {
+     "stored": 0.012512084946411567,
+     "other": 0.01250927916744072,
+     "moves": 0.00022424551806231197
+    }
+   }
   }
  },
  "code_aster": {
@@ -56,6 +86,36 @@
     "stored": 0.012512146403005242,
     "other": 0.012525407497147742,
     "moves": 0.0010598576547437733
+   }
+  },
+  "finer": {
+   "grid": "twice the cells in each direction",
+   "checks": {
+    "Water left after 1 hour": {
+     "stored": 0.7471346700475098,
+     "other": 0.7471734464785953,
+     "moves": 5.190018967136539e-05
+    },
+    "Water left after 8 hours": {
+     "stored": 0.1559546725878,
+     "other": 0.1559640141924081,
+     "moves": 5.98994852356889e-05
+    },
+    "Edge of the spot at the end, along the axis": {
+     "stored": 2.0002720465852253,
+     "other": 1.9998703587242896,
+     "moves": 0.000200816614730673
+    },
+    "Edge of the spot at the end, across the cells": {
+     "stored": 1.9999952822955938,
+     "other": 1.999797728377605,
+     "moves": 9.877719199520349e-05
+    },
+    "Water in the middle of the spot at the end": {
+     "stored": 0.012512146403005242,
+     "other": 0.012509292501351424,
+     "moves": 0.00022809049398052849
+    }
    }
   }
  }

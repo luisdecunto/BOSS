@@ -1,0 +1,35 @@
+title: Food in the microwave
+area: Electromagnetics
+fields: [electromagnetics, heat]
+topics: [waves, microwave heating]
+about: A long piece of moist food is hit by a microwave (2.45 GHz), as in a kitchen oven. The waves bend into the food, run through each other and leave hot spots. A roll 40 mm thick gets twice the average heating in its middle, one of 90 mm only a third of it. First the waves are calculated, then the temperature.
+compared_with: exact
+references: [ayappa1992]
+runs:
+  fenicsx: {steps: [python mesh.py 10, python micro_fx.py], results: [micro.json], cost: "5k to 20k unknowns, 3 sizes, 5 s"}
+  getfem: {steps: [{fenicsx: python mesh.py 10}, python micro_gf.py], results: [micro.json], cost: "5k to 20k unknowns, 3 sizes, 2 s"}
+checks:
+  - {quantity: "Power taken up, 16 mm, W per m", tool: fenicsx, value: "r('micro')['thin']['power']", reference: "r('micro')['thin']['power_exact']", source: "Exact series (waves on a cylinder), then heat balance"}
+  - {quantity: "Largest error of the heating, 16 mm", tool: fenicsx, value: "r('micro')['thin']['heat_error']", error: true, source: "Exact series (waves on a cylinder), then heat balance"}
+  - {quantity: "Warmest point, 16 mm, K above the air", tool: fenicsx, value: "r('micro')['thin']['warmest']", reference: "r('micro')['thin']['warmest_exact']", source: "Exact series (waves on a cylinder), then heat balance"}
+  - {quantity: "Power taken up, 40 mm, W per m", tool: fenicsx, value: "r('micro')['middle']['power']", reference: "r('micro')['middle']['power_exact']", source: "Exact series (waves on a cylinder), then heat balance"}
+  - {quantity: "Largest error of the heating, 40 mm", tool: fenicsx, value: "r('micro')['middle']['heat_error']", error: true, source: "Exact series (waves on a cylinder), then heat balance"}
+  - {quantity: "Warmest point, 40 mm, K above the air", tool: fenicsx, value: "r('micro')['middle']['warmest']", reference: "r('micro')['middle']['warmest_exact']", source: "Exact series (waves on a cylinder), then heat balance"}
+  - {quantity: "Power taken up, 90 mm, W per m", tool: fenicsx, value: "r('micro')['thick']['power']", reference: "r('micro')['thick']['power_exact']", source: "Exact series (waves on a cylinder), then heat balance"}
+  - {quantity: "Largest error of the heating, 90 mm", tool: fenicsx, value: "r('micro')['thick']['heat_error']", error: true, source: "Exact series (waves on a cylinder), then heat balance"}
+  - {quantity: "Warmest point, 90 mm, K above the air", tool: fenicsx, value: "r('micro')['thick']['warmest']", reference: "r('micro')['thick']['warmest_exact']", source: "Exact series (waves on a cylinder), then heat balance"}
+  - {quantity: "Power taken up, 16 mm, W per m", tool: getfem, value: "r('micro')['thin']['power']", reference: "r('micro')['thin']['power_exact']", source: "Exact series (waves on a cylinder), then heat balance"}
+  - {quantity: "Largest error of the heating, 16 mm", tool: getfem, value: "r('micro')['thin']['heat_error']", error: true, source: "Exact series (waves on a cylinder), then heat balance"}
+  - {quantity: "Warmest point, 16 mm, K above the air", tool: getfem, value: "r('micro')['thin']['warmest']", reference: "r('micro')['thin']['warmest_exact']", source: "Exact series (waves on a cylinder), then heat balance"}
+  - {quantity: "Power taken up, 40 mm, W per m", tool: getfem, value: "r('micro')['middle']['power']", reference: "r('micro')['middle']['power_exact']", source: "Exact series (waves on a cylinder), then heat balance"}
+  - {quantity: "Largest error of the heating, 40 mm", tool: getfem, value: "r('micro')['middle']['heat_error']", error: true, source: "Exact series (waves on a cylinder), then heat balance"}
+  - {quantity: "Warmest point, 40 mm, K above the air", tool: getfem, value: "r('micro')['middle']['warmest']", reference: "r('micro')['middle']['warmest_exact']", source: "Exact series (waves on a cylinder), then heat balance"}
+  - {quantity: "Power taken up, 90 mm, W per m", tool: getfem, value: "r('micro')['thick']['power']", reference: "r('micro')['thick']['power_exact']", source: "Exact series (waves on a cylinder), then heat balance"}
+  - {quantity: "Largest error of the heating, 90 mm", tool: getfem, value: "r('micro')['thick']['heat_error']", error: true, source: "Exact series (waves on a cylinder), then heat balance"}
+  - {quantity: "Warmest point, 90 mm, K above the air", tool: getfem, value: "r('micro')['thick']['warmest']", reference: "r('micro')['thick']['warmest_exact']", source: "Exact series (waves on a cylinder), then heat balance"}
+notes:
+  - "The numbers for the food (permittivity 50 - 15i, heat conduction 0.5 W/(m K)) are typical values that we chose. They stay the same when the food gets warm. In real food they change, and water evaporates."
+  - "The wave comes from one side. In an oven waves come from many sides, and the plate turns."
+  - "The outside is endless. The outer edge lets the waves leave with a formula of Bayliss and Turkel, so the error includes the small echo from there."
+  - "The reference is a series of Bessel functions for the waves. The heat that enters equals the heat that leaves to 12 digits."
+  - "Both tools use the same mesh and elements. The linear systems are solved by SciPy in both."

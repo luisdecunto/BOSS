@@ -1,0 +1,32 @@
+{
+ "openfoam": {
+  "finer": {
+   "grid": "1.4 times the cells in each direction",
+   "checks": {
+    "Mean error in arrival time, height 1": {
+     "stored": -0.0345991831270007,
+     "other": -0.036759538803403054,
+     "moves": 0.0021603556764023535
+    },
+    "Mean error in arrival time, height 2": {
+     "stored": 0.025182660328239192,
+     "other": 0.023319174992203727,
+     "moves": 0.0018634853360354649
+    }
+   }
+  },
+  "grid": "half the cells",
+  "checks": {
+   "Mean error in arrival time, height 1": {
+    "stored": -0.0345991831270007,
+    "other": -0.03310941767646688,
+    "moves": 0.0014897654505338226
+   },
+   "Mean error in arrival time, height 2": {
+    "stored": 0.025182660328239192,
+    "other": 0.02439935418777328,
+    "moves": 0.0007833061404659107
+   }
+  }
+ }
+}

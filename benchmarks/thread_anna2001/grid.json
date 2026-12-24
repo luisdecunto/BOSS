@@ -38,5 +38,105 @@
     }
    }
   }
+ },
+ "fenicsx": {
+  "finer": {
+   "grid": "1.4 times the cells",
+   "checks": {
+    "Oil, thinning coefficient": {
+     "stored": 0.07534854242365337,
+     "other": 0.07538910507589329,
+     "moves": 0.0005383336018878227
+    },
+    "Oil, diameter when the plates stop, mm": {
+     "stored": 3.361226825498671,
+     "other": 3.362020487160207,
+     "moves": 0.00023612261318255477
+    },
+    "Breaking time of the oil thread": {
+     "stored": 5.951020056840858,
+     "other": 5.947000972050684,
+     "moves": 0.0006753606527597543
+    },
+    "Polymer 1, relaxation time from the thinning, s": {
+     "stored": 3.18424920022922,
+     "other": 3.1541772711559037,
+     "moves": 0.00944396219716463
+    },
+    "Polymer 1, diameter when the plates stop, mm": {
+     "stored": 1.462458432896414,
+     "other": 1.462815590933316,
+     "moves": 0.0002442175646623985
+    },
+    "Polymer 1, mean error in diameter": {
+     "stored": 0.397858201287663,
+     "other": 0.4181867676637247,
+     "moves": 0.020328566376061674
+    },
+    "Polymer 1, breaking time": {
+     "stored": 21.753251349684657,
+     "other": 25.105577207575553,
+     "moves": 0.15410688747176607
+    },
+    "Polymer 2, diameter when the plates stop, mm": {
+     "stored": 1.4604327324303656,
+     "other": 1.4608150501526531,
+     "moves": 0.00026178386295905764
+    }
+   }
+  },
+  "grid": "1.4 times fewer cells",
+  "checks": {
+   "Oil, thinning coefficient": {
+    "stored": 0.07534854242365337,
+    "other": 0.07526257656089945,
+    "moves": 0.0011409094322033086
+   },
+   "Oil, diameter when the plates stop, mm": {
+    "stored": 3.361226825498671,
+    "other": 3.3602576712651686,
+    "moves": 0.0002883334817365764
+   },
+   "Breaking time of the oil thread": {
+    "stored": 5.951020056840858,
+    "other": 5.96130705948785,
+    "moves": 0.0017286116579571442
+   },
+   "Polymer 1, relaxation time from the thinning, s": {
+    "stored": 3.18424920022922,
+    "other": 3.1755240109227905,
+    "moves": 0.002740108816169805
+   },
+   "Polymer 1, diameter when the plates stop, mm": {
+    "stored": 1.462458432896414,
+    "other": 1.4621100250888408,
+    "moves": 0.0002382343318184133
+   },
+   "Polymer 1, mean error in diameter": {
+    "stored": 0.397858201287663,
+    "other": 0.3842032852445322,
+    "moves": 0.01365491604313085
+   },
+   "Polymer 1, breaking time": {
+    "stored": 21.753251349684657,
+    "other": 19.71211573676615,
+    "moves": 0.09383128894651856
+   },
+   "Polymer 2, relaxation time from the thinning, s": {
+    "stored": 23.98328016963984,
+    "other": 20.16752302042222,
+    "moves": 0.1591007202612737
+   },
+   "Polymer 2, diameter when the plates stop, mm": {
+    "stored": 1.4604327324303656,
+    "other": 1.4600847067015246,
+    "moves": 0.00023830315571050565
+   },
+   "Polymer 2, breaking time / relaxation time": {
+    "stored": 5.611844692696524,
+    "other": 4.984886768174149,
+    "moves": 0.1117204696235309
+   }
+  }
  }
 }

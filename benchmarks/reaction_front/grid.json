@@ -32,6 +32,41 @@
     "other": 3.5397832958683098,
     "moves": 3.725004825821096e-06
    }
+  },
+  "finer": {
+   "grid": "cells 1.5 times smaller",
+   "checks": {
+    "Speed of the front in still liquid / exact": {
+     "stored": 1.0000012168553025,
+     "other": 1.0000002355932427,
+     "moves": 9.812608657768032e-07
+    },
+    "Front speed relative to the flow, thin tube and fast flow / exact": {
+     "stored": 2.0032443507146027,
+     "other": 2.0039034059504885,
+     "moves": 0.0003289939320935713
+    },
+    "Front speed relative to the mean flow, flow against the front, tube 8.8, mean of 33 points": {
+     "stored": 3.880690720560685,
+     "other": 3.8807143828430974,
+     "moves": 6.0974409239070806e-06
+    },
+    "Front speed relative to the mean flow, flow against the front, tube 5.8, mean of 20 points": {
+     "stored": 2.761536774360759,
+     "other": 2.7615715542340906,
+     "moves": 1.2594390795179386e-05
+    },
+    "Front speed relative to the mean flow, flow against the front, tube 3, mean of 11 points": {
+     "stored": 2.1053251204085495,
+     "other": 2.105388737165886,
+     "moves": 3.021707038024453e-05
+    },
+    "Front speed relative to the mean flow, flow with the front, tube 8.8, mean of 7 points": {
+     "stored": 3.539770110207567,
+     "other": 3.5397677485708536,
+     "moves": 6.671723416414159e-07
+    }
+   }
   }
  },
  "mfem": {
@@ -61,6 +96,36 @@
     "stored": 9.958578984669394,
     "other": 9.958574015536993,
     "moves": 4.989800662529428e-07
+   }
+  },
+  "finer": {
+   "grid": "cells 1.5 times smaller",
+   "checks": {
+    "Speed of the front in still liquid / exact": {
+     "stored": 1.000094161745393,
+     "other": 1.0000193531178858,
+     "moves": 7.480158405937042e-05
+    },
+    "Front speed relative to the flow, thin tube and fast flow / exact": {
+     "stored": 2.0014273624029713,
+     "other": 2.0036224100091573,
+     "moves": 0.001096741079601617
+    },
+    "Front speed, tube 8.8, flow -10 / other tool": {
+     "stored": -2.5136502730321713,
+     "other": -2.513587714957821,
+     "moves": 2.4887342133959355e-05
+    },
+    "Front speed, tube 8.8, flow -5 / other tool": {
+     "stored": -1.0466587554541547,
+     "other": -1.0466350250017102,
+     "moves": 2.2672578164330162e-05
+    },
+    "Front speed, tube 8.8, flow 5 / other tool": {
+     "stored": 9.958578984669394,
+     "other": 9.958580407376566,
+     "moves": 1.4286246801053677e-07
+    }
    }
   }
  }

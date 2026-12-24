@@ -13,5 +13,35 @@
     "moves": 0.0003802540899304942
    }
   }
+ },
+ "fenicsx": {
+  "grid": "cells 1.33 times larger and steps to match",
+  "checks": {
+   "Highest rise speed": {
+    "stored": 0.23680419665779712,
+    "other": 0.23387231691875882,
+    "moves": 0.012381029476750047
+   },
+   "Height at time 3": {
+    "stored": 1.0670714948279598,
+    "other": 1.0618866714683912,
+    "moves": 0.004858927808210764
+   }
+  },
+  "finer": {
+   "grid": "1.5 times the cells, thinner surface, smaller steps",
+   "checks": {
+    "Highest rise speed": {
+     "stored": 0.23680419665779712,
+     "other": 0.23941997146126848,
+     "moves": 0.01104615053444929
+    },
+    "Height at time 3": {
+     "stored": 1.0670714948279598,
+     "other": 1.072379011261772,
+     "moves": 0.0049739089269438515
+    }
+   }
+  }
  }
 }

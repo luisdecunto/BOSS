@@ -1,0 +1,35 @@
+title: Drop in an electric field
+area: Electromagnetics
+fields: [flow, electromagnetics]
+topics: [drops, electric forces]
+about: A drop hangs in another liquid between two charged plates. Charges gather on its surface, the field pulls at them, and both liquids start to turn. Depending on how well the drop conducts, it becomes long or flat. Oil refineries use such fields to separate water from oil.
+compared_with: exact
+references: [taylor1966]
+runs:
+  fenicsx: {steps: [python mesh.py .06, python drop_fx.py], results: [drop.json], cost: "20k unknowns, 3 drops, 4 s"}
+  getfem: {steps: [{fenicsx: python mesh.py .06}, python drop_gf.py], results: [drop.json], cost: "20k unknowns, 3 drops, 2 s"}
+checks:
+  - {quantity: "Fastest speed on the surface, drop that conducts badly", tool: fenicsx, value: "r('drop')['flat']['speed']", reference: "r('drop')['flat']['speed_exact']", source: "Taylor (1966)"}
+  - {quantity: "Change of shape, drop that conducts badly", tool: fenicsx, value: "r('drop')['flat']['shape']", reference: "r('drop')['flat']['shape_exact']", source: "Taylor (1966)"}
+  - {quantity: "Largest error of the flow, drop that conducts badly", tool: fenicsx, value: "r('drop')['flat']['flow_error']", error: true, source: "Taylor (1966)"}
+  - {quantity: "Fastest speed on the surface, drop that conducts well", tool: fenicsx, value: "r('drop')['long']['speed']", reference: "r('drop')['long']['speed_exact']", source: "Taylor (1966)"}
+  - {quantity: "Change of shape, drop that conducts well", tool: fenicsx, value: "r('drop')['long']['shape']", reference: "r('drop')['long']['shape_exact']", source: "Taylor (1966)"}
+  - {quantity: "Largest error of the flow, drop that conducts well", tool: fenicsx, value: "r('drop')['long']['flow_error']", error: true, source: "Taylor (1966)"}
+  - {quantity: "Fastest speed on the surface, thin liquid drop", tool: fenicsx, value: "r('drop')['silicone']['speed']", reference: "r('drop')['silicone']['speed_exact']", source: "Taylor (1966)"}
+  - {quantity: "Change of shape, thin liquid drop", tool: fenicsx, value: "r('drop')['silicone']['shape']", reference: "r('drop')['silicone']['shape_exact']", source: "Taylor (1966)"}
+  - {quantity: "Largest error of the flow, thin liquid drop", tool: fenicsx, value: "r('drop')['silicone']['flow_error']", error: true, source: "Taylor (1966)"}
+  - {quantity: "Fastest speed on the surface, drop that conducts badly", tool: getfem, value: "r('drop')['flat']['speed']", reference: "r('drop')['flat']['speed_exact']", source: "Taylor (1966)"}
+  - {quantity: "Change of shape, drop that conducts badly", tool: getfem, value: "r('drop')['flat']['shape']", reference: "r('drop')['flat']['shape_exact']", source: "Taylor (1966)"}
+  - {quantity: "Largest error of the flow, drop that conducts badly", tool: getfem, value: "r('drop')['flat']['flow_error']", error: true, source: "Taylor (1966)"}
+  - {quantity: "Fastest speed on the surface, drop that conducts well", tool: getfem, value: "r('drop')['long']['speed']", reference: "r('drop')['long']['speed_exact']", source: "Taylor (1966)"}
+  - {quantity: "Change of shape, drop that conducts well", tool: getfem, value: "r('drop')['long']['shape']", reference: "r('drop')['long']['shape_exact']", source: "Taylor (1966)"}
+  - {quantity: "Largest error of the flow, drop that conducts well", tool: getfem, value: "r('drop')['long']['flow_error']", error: true, source: "Taylor (1966)"}
+  - {quantity: "Fastest speed on the surface, thin liquid drop", tool: getfem, value: "r('drop')['silicone']['speed']", reference: "r('drop')['silicone']['speed_exact']", source: "Taylor (1966)"}
+  - {quantity: "Change of shape, thin liquid drop", tool: getfem, value: "r('drop')['silicone']['shape']", reference: "r('drop')['silicone']['shape_exact']", source: "Taylor (1966)"}
+  - {quantity: "Largest error of the flow, thin liquid drop", tool: getfem, value: "r('drop')['silicone']['flow_error']", error: true, source: "Taylor (1966)"}
+notes:
+  - "Taylor's solution holds for small changes of the shape and slow flow. The drop is calculated as a sphere, and the forces that remain on its surface give the change of shape."
+  - "Change of shape: (length - width) / (length + width), divided by the electric pull against surface tension. Positive is long, negative is flat."
+  - "Nothing of the exact solution goes into the calculation. The outer edge is 14 drop radii away."
+  - "The largest error of the flow (0.5 %) comes from the open outer edge."
+  - "Real drops deviate at larger deformations, where Taylor's theory no longer holds. That is not tested here."

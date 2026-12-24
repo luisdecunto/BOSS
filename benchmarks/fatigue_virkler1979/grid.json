@@ -17,6 +17,26 @@
     "other": 0.0006123412676382056,
     "moves": 0.0003939811539729332
    }
+  },
+  "finer": {
+   "grid": "20 instead of 14 rings of cells",
+   "checks": {
+    "Life at 14 crack lengths, mean difference from 68 tests": {
+     "stored": 0.11740172742338559,
+     "other": 0.11779644499540794,
+     "moves": 0.0003947175720223489
+    },
+    "Cycles from 9 to 36.2 mm": {
+     "stored": 199706.1659789349,
+     "other": 199618.71563889002,
+     "moves": 0.0004378950425301978
+    },
+    "Stress intensity, largest error over 9 to 49.8 mm / exact": {
+     "stored": 0.00021836011366527242,
+     "other": 0.0002868317683994981,
+     "moves": 6.847165473422567e-05
+    }
+   }
   }
  },
  "getfem": {
@@ -41,6 +61,31 @@
     "stored": 200684.8366395877,
     "other": 202915.99974246352,
     "moves": 0.011117746314250863
+   }
+  },
+  "finer": {
+   "grid": "cells 1.5 times smaller",
+   "checks": {
+    "Life at 14 crack lengths, mean difference from 68 tests": {
+     "stored": 0.11571382701066546,
+     "other": 0.11748978068645691,
+     "moves": 0.0017759536757914474
+    },
+    "Cycles from 9 to 36.2 mm": {
+     "stored": 200684.8366395877,
+     "other": 200412.36273245665,
+     "moves": 0.0013577204520957434
+    },
+    "Stress intensity, largest error over 9 to 49.8 mm / exact": {
+     "stored": 0.0034355544071008604,
+     "other": 0.0017737038659472182,
+     "moves": 0.0016618505411536422
+    },
+    "Cycles from 9 to 36.2 mm / other tool": {
+     "stored": 200684.8366395877,
+     "other": 200412.36273245665,
+     "moves": 0.0013577204520957434
+    }
    }
   }
  }

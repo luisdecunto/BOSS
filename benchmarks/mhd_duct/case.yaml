@@ -1,0 +1,42 @@
+title: Liquid metal in a magnetic field
+area: Electromagnetics
+fields: [flow, electromagnetics]
+topics: [magnetic forces, laminar flow]
+about: Liquid metal is pushed through a square duct across a magnetic field. The motion drives electric currents, and the currents brake the metal. The flow becomes flat in the middle, with layers at the walls that get thinner the stronger the field is. Where two walls conduct, fast jets run along the other two. Fusion reactors and metal casting have to deal with this.
+compared_with: exact
+references: [shercliff1953, hunt1965, smolentsev2015]
+runs:
+  fenicsx: {steps: [python mhd_fx.py 32], results: [mhd.json], cost: "8k unknowns, 4 cases, 2 s"}
+  getfem: {steps: [python mhd_gf.py 32], results: [mhd.json], cost: "8k unknowns, 4 cases, 1 s"}
+  openfoam: {steps: [{fenicsx: python mhd_of.py make 40}, bash run.sh, {fenicsx: python mhd_of.py read 40}], results: [mhd.json], cost: "1600 cells, 3 cases, 3 to 15 min each"}
+checks:
+  - {quantity: "Flow through the duct, insulating walls, field 20", tool: fenicsx, value: "r('mhd')['shercliff_20']['flow']", reference: "r('mhd')['shercliff_20']['flow_exact']", source: "Exact series, Shercliff (1953)"}
+  - {quantity: "Largest error of the speed, insulating walls, field 20", tool: fenicsx, value: "r('mhd')['shercliff_20']['speed_error']", error: true, source: "Exact series, Shercliff (1953)"}
+  - {quantity: "Flow through the duct, insulating walls, field 500", tool: fenicsx, value: "r('mhd')['shercliff_500']['flow']", reference: "r('mhd')['shercliff_500']['flow_exact']", source: "Exact series, Shercliff (1953)"}
+  - {quantity: "Largest error of the speed, insulating walls, field 500", tool: fenicsx, value: "r('mhd')['shercliff_500']['speed_error']", error: true, source: "Exact series, Shercliff (1953)"}
+  - {quantity: "Flow through the duct, two conducting walls, field 20", tool: fenicsx, value: "r('mhd')['hunt_20']['flow']", reference: "r('mhd')['hunt_20']['flow_exact']", source: "Exact series, Hunt (1965)"}
+  - {quantity: "Largest error of the speed, two conducting walls, field 20", tool: fenicsx, value: "r('mhd')['hunt_20']['speed_error']", error: true, source: "Exact series, Hunt (1965)"}
+  - {quantity: "Flow through the duct, two conducting walls, field 500", tool: fenicsx, value: "r('mhd')['hunt_500']['flow']", reference: "r('mhd')['hunt_500']['flow_exact']", source: "Exact series, Hunt (1965)"}
+  - {quantity: "Largest error of the speed, two conducting walls, field 500", tool: fenicsx, value: "r('mhd')['hunt_500']['speed_error']", error: true, source: "Exact series, Hunt (1965)"}
+  - {quantity: "Flow through the duct, insulating walls, field 20", tool: getfem, value: "r('mhd')['shercliff_20']['flow']", reference: "r('mhd')['shercliff_20']['flow_exact']", source: "Exact series, Shercliff (1953)"}
+  - {quantity: "Largest error of the speed, insulating walls, field 20", tool: getfem, value: "r('mhd')['shercliff_20']['speed_error']", error: true, source: "Exact series, Shercliff (1953)"}
+  - {quantity: "Flow through the duct, insulating walls, field 500", tool: getfem, value: "r('mhd')['shercliff_500']['flow']", reference: "r('mhd')['shercliff_500']['flow_exact']", source: "Exact series, Shercliff (1953)"}
+  - {quantity: "Largest error of the speed, insulating walls, field 500", tool: getfem, value: "r('mhd')['shercliff_500']['speed_error']", error: true, source: "Exact series, Shercliff (1953)"}
+  - {quantity: "Flow through the duct, two conducting walls, field 20", tool: getfem, value: "r('mhd')['hunt_20']['flow']", reference: "r('mhd')['hunt_20']['flow_exact']", source: "Exact series, Hunt (1965)"}
+  - {quantity: "Largest error of the speed, two conducting walls, field 20", tool: getfem, value: "r('mhd')['hunt_20']['speed_error']", error: true, source: "Exact series, Hunt (1965)"}
+  - {quantity: "Flow through the duct, two conducting walls, field 500", tool: getfem, value: "r('mhd')['hunt_500']['flow']", reference: "r('mhd')['hunt_500']['flow_exact']", source: "Exact series, Hunt (1965)"}
+  - {quantity: "Largest error of the speed, two conducting walls, field 500", tool: getfem, value: "r('mhd')['hunt_500']['speed_error']", error: true, source: "Exact series, Hunt (1965)"}
+  - {quantity: "Flow through the duct, insulating walls, field 20", tool: openfoam, value: "r('mhd')['shercliff_20']['flow']", reference: "r('mhd')['shercliff_20']['flow_exact']", source: "Exact series, Shercliff (1953)"}
+  - {quantity: "Largest error of the speed, insulating walls, field 20", tool: openfoam, value: "r('mhd')['shercliff_20']['speed_error']", error: true, source: "Exact series, Shercliff (1953)"}
+  - {quantity: "Flow through the duct, insulating walls, field 500", tool: openfoam, value: "r('mhd')['shercliff_500']['flow']", reference: "r('mhd')['shercliff_500']['flow_exact']", source: "Exact series, Shercliff (1953)"}
+  - {quantity: "Largest error of the speed, insulating walls, field 500", tool: openfoam, value: "r('mhd')['shercliff_500']['speed_error']", error: true, source: "Exact series, Shercliff (1953)"}
+  - {quantity: "Flow through the duct, two conducting walls, field 20", tool: openfoam, value: "r('mhd')['hunt_20']['flow']", reference: "r('mhd')['hunt_20']['flow_exact']", source: "Exact series, Hunt (1965)"}
+  - {quantity: "Largest error of the speed, two conducting walls, field 20", tool: openfoam, value: "r('mhd')['hunt_20']['speed_error']", error: true, source: "Exact series, Hunt (1965)"}
+failures:
+  - {tool: openfoam, what: "Conducting walls in the strong field (500). The solver mhdFoam steps through time, and waves in the magnetic field run to and fro between the conducting walls. They hardly fade, so the flow was still swinging after 100000 steps. The two other tools calculate the steady state directly, in less than a second."}
+  - {tool: openfoam, what: "First try with conducting walls: all parts of the magnetic field were free at the wall. On a coarse grid that worked, on a finer one it blew up. The part through the wall has to stay fixed."}
+notes:
+  - "The strength of the field is the Hartmann number, magnetic braking against friction. At 500 the layers at two walls are only 1/500 of the half width thick."
+  - "A quarter of the duct is calculated. FEniCSx and GetFEM use the same elements and agree in all digits shown."
+  - "The series was checked by putting it into the equations."
+  - "The fusion community uses ducts like these to test its programs (Smolentsev et al. 2015)."

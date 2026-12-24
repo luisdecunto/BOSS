@@ -1,0 +1,102 @@
+{
+ "openfoam": {
+  "grid": "16 instead of 24 cells across the bubble",
+  "checks": {
+   "Rise speed, liquid a": {
+    "stored": 2.388267518764617,
+    "other": 2.388261265432729,
+    "moves": 2.6183548696826127e-06
+   },
+   "Rise speed, liquid b": {
+    "stored": 3.7323887815106445,
+    "other": 3.730066367347429,
+    "moves": 0.0006222326502320281
+   },
+   "Rise speed, liquid c": {
+    "stored": 7.170687634991497,
+    "other": 7.133747368345991,
+    "moves": 0.005151565446142864
+   },
+   "Rise speed, liquid d": {
+    "stored": 13.203242239805755,
+    "other": 12.999531067124606,
+    "moves": 0.015428874891577129
+   },
+   "Rise speed, liquid e": {
+    "stored": 19.09311514958368,
+    "other": 18.898441338750136,
+    "moves": 0.01019602140920366
+   },
+   "Rise speed, liquid f": {
+    "stored": 35.58815129834192,
+    "other": 35.52337168235292,
+    "moves": 0.0018202579686125626
+   }
+  },
+  "finer": {
+   "grid": "36 instead of 24 cells across the bubble",
+   "checks": {
+    "Rise speed, liquid a": {
+     "stored": 2.388267518764617,
+     "other": 2.3767732906583547,
+     "moves": 0.004812789193820236
+    },
+    "Rise speed, liquid b": {
+     "stored": 3.7323887815106445,
+     "other": 3.7170801386111028,
+     "moves": 0.004101567064871975
+    },
+    "Rise speed, liquid c": {
+     "stored": 7.170687634991497,
+     "other": 7.14284584844501,
+     "moves": 0.003882721987585236
+    },
+    "Rise speed, liquid d": {
+     "stored": 13.203242239805755,
+     "other": 13.354590508407478,
+     "moves": 0.011462962343100153
+    },
+    "Rise speed, liquid e": {
+     "stored": 19.09311514958368,
+     "other": 19.941123229102054,
+     "moves": 0.04441433851284676
+    },
+    "Rise speed, liquid f": {
+     "stored": 35.58815129834192,
+     "other": 37.30728830525555,
+     "moves": 0.048306443133328
+    }
+   }
+  }
+ },
+ "fenicsx": {
+  "grid": "16 instead of 22 cells across the bubble",
+  "checks": {
+   "Rise speed, liquid b": {
+    "stored": 3.498324835774566,
+    "other": 3.350522359004064,
+    "moves": 0.04224950046349173
+   },
+   "Rise speed, liquid d": {
+    "stored": 12.01833669485319,
+    "other": 11.930079852477093,
+    "moves": 0.007343515547695788
+   }
+  },
+  "finer": {
+   "grid": "30 instead of 22 cells across the bubble",
+   "checks": {
+    "Rise speed, liquid b": {
+     "stored": 3.498324835774566,
+     "other": 3.6018939874053757,
+     "moves": 0.02960535584680151
+    },
+    "Rise speed, liquid d": {
+     "stored": 12.01833669485319,
+     "other": 12.089597388103941,
+     "moves": 0.005929330743518669
+    }
+   }
+  }
+ }
+}

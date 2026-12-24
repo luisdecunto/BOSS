@@ -36,7 +36,7 @@ creep_tube/fenicsx: {grid: 'twice the cells in each direction', swap: {'creep.py
 cylinder_3d/fenicsx: {grid: '12 instead of 10 cells on a quarter circle', swap: {'3 4 6 8 10': '12', 'flow3d_10': 'flow3d_12'}}
 cylinder_3d/openfoam: {grid: '54 instead of 36 cells on a quarter circle', swap: {'12 16 24 36': '54', 'flow3d_36': 'flow3d_54'}}
 cylinder_vortices/fenicsx: {grid: 'cells at the cylinder 1.5 times smaller, steps too', swap: {'cylinder.py 0.006 0.004': 'cylinder.py 0.004 0.0027'}}
-cylinder_vortices/openfoam: {grid: '1.4 times the cells in each direction, smaller steps', swap: {'make.py 48 1e-3': 'make.py 68 7e-4', 'grid48': 'grid68'}}
+cylinder_vortices/openfoam: {grid: '1.4 times the cells in each direction, smaller steps', swap: {'make.py 48 1e-3': 'make.py 68 4e-4', 'grid48': 'grid68'}}
 dambreak_martin1952/openfoam: {grid: '1.4 times the cells in each direction', swap: {'1 24 dam1_24': '1 34 dam1_34', '2 24 dam2_24': '2 34 dam2_34', 'dam1_24': 'dam1_34', 'dam2_24': 'dam2_34'}}
 drying_banana/fenicsx: {grid: 'twice the cells in each direction', swap: {'banana_fx.py 16': 'banana_fx.py 32'}}
 drying_banana/getfem: {grid: 'twice the cells in each direction', swap: {'banana_gf.py 16': 'banana_gf.py 32'}}
@@ -92,9 +92,18 @@ sound_cylinder/getfem: {grid: 'cells half as large', swap: {' .3 .15': ' .3 .075
 step_driver1985/openfoam: {grid: '3/2 and 2 times the cells in each direction', swap: {'bash step.sh kOmegaSST fine': 'sed ''s/2[*]int/3*int/g; s/endTime 4000/endTime 8000/'' step.sh > step3.sh; bash step3.sh kOmegaSST fine', 'bash step.sh kOmegaSST': 'true', 'bash step.sh SpalartAllmaras': 'bash step.sh SpalartAllmaras fine', 'read_step.py kOmegaSST SpalartAllmaras kOmegaSSTfine': 'read_step.py SpalartAllmarasfine kOmegaSSTfine', '[''SpalartAllmaras'']': '[''SpalartAllmarasfine'']'}}
 strip_elastica/code_aster: {grid: 'twice the cells in each direction', swap: {'python mesh.py': 'sed -i ''s/(10, 20)/(20, 40)/'' mesh.py && grep -q ''(20, 40)'' mesh.py && python mesh.py', 'N=20': 'N=40', 'strip_20': 'strip_40'}}
 strip_elastica/getfem: {grid: 'twice the cells in each direction', swap: {'strip_gf.py 40': 'strip_gf.py 80', 'strip_40_2': 'strip_80_2'}}
-thread_anna2001/fenicsx: {grid: '1.4 times the cells', swap: {'anna_oil 100 5 oil 900': 'anna_oil 140 7 oil 5000', 'anna_sm1 240 5 sm1 14000': 'anna_sm1 340 7 sm1 19000', 'anna_sm2 240 5 sm2 14000': 'anna_sm2 340 7 sm2 19000'}}
+thread_anna2001/fenicsx: {grid: '1.4 times the cells', swap: {'anna_oil 100 5 oil 900': 'anna_oil 140 7 oil 5000', 'anna_sm1 240 5 sm1 14000': 'anna_sm1 340 7 sm1 19000', 'anna_sm2 240 5 sm2 14000': 'anna_sm2 290 6 sm2 19000'}}
 thread_anna2001/getfem: {grid: '1.5 times the cells', swap: {'oil_gf.py 60 3': 'oil_gf.py 90 4'}}
 tube_plastic_thermal/code_aster: {grid: 'twice the cells in each direction', swap: {'python mesh.py': 'sed -i ''s/(10, 20)/(20, 40)/'' mesh.py && grep -q ''(20, 40)'' mesh.py && python mesh.py', 'N=20': 'N=40', 'tube_20': 'tube_40'}}
 tube_plastic_thermal/fenicsx: {grid: 'twice the cells in each direction', swap: {'tube_fx.py 20': 'tube_fx.py 40', 'tube_20': 'tube_40'}}
 viscoelastic_cylinder/fenicsx: {grid: 'cells at the cylinder 1.5 times smaller', swap: {'log .03': 'log .02', 'log_h0.03': 'log_h0.02'}}
 viscoelastic_cylinder/getfem: {grid: 'cells at the cylinder 1.4 times smaller', swap: {'visco_gf.py .02': 'visco_gf.py .014'}}
+mhd_duct/fenicsx: {grid: 'twice the cells in each direction', swap: {'mhd_fx.py 32': 'mhd_fx.py 64'}}
+mhd_duct/getfem: {grid: 'twice the cells in each direction', swap: {'mhd_gf.py 32': 'mhd_gf.py 64'}}
+mhd_duct/openfoam: {grid: '56 instead of 40 cells in each direction', swap: {'make 40': 'make 56', 'read 40': 'read 56'}}
+piezo_bimorph/fenicsx: {grid: 'twice the cells in each direction', swap: {'piezo_fx.py 2': 'piezo_fx.py 4'}}
+piezo_bimorph/getfem: {grid: 'twice the cells in each direction', swap: {'piezo_gf.py 2': 'piezo_gf.py 4'}}
+microwave_food/fenicsx: {grid: 'cells 1.6 times smaller', swap: {'mesh.py 10': 'mesh.py 16'}}
+microwave_food/getfem: {grid: 'cells 1.6 times smaller', swap: {'mesh.py 10': 'mesh.py 16'}}
+drop_electric_field/fenicsx: {grid: 'cells at the drop 1.6 times smaller', swap: {'mesh.py .06': 'mesh.py .0375'}}
+drop_electric_field/getfem: {grid: 'cells at the drop 1.6 times smaller', swap: {'mesh.py .06': 'mesh.py .0375'}}

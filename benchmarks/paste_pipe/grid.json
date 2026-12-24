@@ -1,0 +1,102 @@
+{
+ "fenicsx": {
+  "finer": {
+   "grid": "18 instead of 12 rings of cells",
+   "checks": {
+    "Flow in the pipe, sauce": {
+     "stored": 0.5711976124836957,
+     "other": 0.5711984671779248,
+     "moves": 1.496319680576576e-06
+    },
+    "Flow in the pipe, paste": {
+     "stored": 0.47334877488307836,
+     "other": 0.47335457173692685,
+     "moves": 1.2246474811149861e-05
+    },
+    "Flow in the pipe, gel": {
+     "stored": 0.1664777891804136,
+     "other": 0.16647904476827546,
+     "moves": 7.542074339509388e-06
+    },
+    "Yield stress at which the duct stops": {
+     "stored": 0.5286718750000001,
+     "other": 0.528828125,
+     "moves": 0.00029555194325375805
+    }
+   }
+  },
+  "grid": "8 instead of 12 rings of cells",
+  "checks": {
+   "Flow in the pipe, sauce": {
+    "stored": 0.5711976124836957,
+    "other": 0.5711933911931827,
+    "moves": 7.39024537352997e-06
+   },
+   "Flow in the pipe, paste": {
+    "stored": 0.47334877488307836,
+    "other": 0.4733251962048274,
+    "moves": 4.9812483948656326e-05
+   },
+   "Flow in the pipe, gel": {
+    "stored": 0.1664777891804136,
+    "other": 0.16646937330364042,
+    "moves": 5.055255007048009e-05
+   },
+   "Yield stress at which the duct stops": {
+    "stored": 0.5286718750000001,
+    "other": 0.528828125,
+    "moves": 0.00029555194325375805
+   }
+  }
+ },
+ "openfoam": {
+  "finer": {
+   "grid": "1.4 times the cells in each direction",
+   "checks": {
+    "Flow in the pipe, sauce": {
+     "stored": 0.57048846601176,
+     "other": 0.5706830154806399,
+     "moves": 0.00034102261565436854
+    },
+    "Flow in the pipe, paste": {
+     "stored": 0.472320217426,
+     "other": 0.47267013419584003,
+     "moves": 0.0007408464785754241
+    },
+    "Flow in the pipe, gel": {
+     "stored": 0.16594844569672001,
+     "other": 0.16615559800375998,
+     "moves": 0.0012482931441162597
+    },
+    "Flow in the duct, yield stress 0.3 / other tool": {
+     "stored": 0.1604326825824,
+     "other": 0.16081164828127997,
+     "moves": 0.0023621477418438214
+    }
+   }
+  },
+  "grid": "half the cells",
+  "checks": {
+   "Flow in the pipe, sauce": {
+    "stored": 0.57048846601176,
+    "other": 0.57019729206912,
+    "moves": 0.0005103940920586417
+   },
+   "Flow in the pipe, paste": {
+    "stored": 0.472320217426,
+    "other": 0.47171789978776,
+    "moves": 0.00127523153999722
+   },
+   "Flow in the pipe, gel": {
+    "stored": 0.16594844569672001,
+    "other": 0.16553435936615998,
+    "moves": 0.0024952709187574884
+   },
+   "Flow in the duct, yield stress 0.3 / other tool": {
+    "stored": 0.1604326825824,
+    "other": 0.1598643657224,
+    "moves": 0.0035424007805149502
+   }
+  }
+ }
+}

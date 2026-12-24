@@ -7,6 +7,16 @@
     "other": -0.09586444784166448,
     "moves": 0.000590010845815993
    }
+  },
+  "finer": {
+   "grid": "cells 1.2 times smaller",
+   "checks": {
+    "Deflection of the tip": {
+     "stored": -0.09592104229696166,
+     "other": -0.09593874829749917,
+     "moves": 0.00018458932590297407
+    }
+   }
   }
  },
  "code_aster": {
@@ -17,6 +27,16 @@
     "other": -0.09586444784134127,
     "moves": 0.0005900108505658672
    }
+  },
+  "finer": {
+   "grid": "cells 1.2 times smaller",
+   "checks": {
+    "Deflection of the tip": {
+     "stored": -0.09592104229709414,
+     "other": -0.09593874829727722,
+     "moves": 0.00018458932220775487
+    }
+   }
   }
  },
  "mfem": {
@@ -26,6 +46,16 @@
     "stored": -0.0959210422973249,
     "other": -0.09586444784166401,
     "moves": 0.0005900108496055134
+   }
+  },
+  "finer": {
+   "grid": "cells 1.2 times smaller",
+   "checks": {
+    "Deflection of the tip": {
+     "stored": -0.0959210422973249,
+     "other": -0.0959387482970802,
+     "moves": 0.00018458931774757183
+    }
    }
   }
  }

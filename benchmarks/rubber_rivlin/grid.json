@@ -17,6 +17,26 @@
     "other": 0.010284944325784418,
     "moves": 0.009927649202680744
    }
+  },
+  "finer": {
+   "grid": "1.5 times the cells in each direction",
+   "checks": {
+    "Pressure in the sphere, blown up 3 times": {
+     "stored": 1.1122607253235655,
+     "other": 1.1122497809022518,
+     "moves": 9.83979840740986e-06
+    },
+    "Torque at 2 radians": {
+     "stored": 2.0779583186580908e-05,
+     "other": -9.795945528212613e-05,
+     "moves": 0.00011873903846870704
+    },
+    "Force on the ends at 2 radians": {
+     "stored": 0.0003572951231036736,
+     "other": -0.0001749230908076882,
+     "moves": 0.0005322182139113618
+    }
+   }
   }
  },
  "getfem": {
@@ -37,6 +57,26 @@
     "other": 0.01041193678965846,
     "moves": 0.009886903542533965
    }
+  },
+  "finer": {
+   "grid": "1.5 times the cells in each direction",
+   "checks": {
+    "Pressure in the sphere, blown up 3 times": {
+     "stored": 1.1122952046813104,
+     "other": 1.112253557274685,
+     "moves": 3.7442763800560165e-05
+    },
+    "Torque at 2 radians": {
+     "stored": 2.4345476925757836e-05,
+     "other": -9.753919305699466e-05,
+     "moves": 0.00012188466998275249
+    },
+    "Force on the ends at 2 radians": {
+     "stored": 0.0005250332471244956,
+     "other": -0.00013462172057421284,
+     "moves": 0.0006596549676987085
+    }
+   }
   }
  },
  "code_aster": {
@@ -56,6 +96,26 @@
     "stored": 0.00039172683393884355,
     "other": 0.01818140704500859,
     "moves": 0.017789680211069747
+   }
+  },
+  "finer": {
+   "grid": "1.5 times the cells in each direction",
+   "checks": {
+    "Pressure in the sphere, blown up 3 times": {
+     "stored": 1.1121454542957334,
+     "other": 1.1122233608433263,
+     "moves": 7.005068203260405e-05
+    },
+    "Torque at 2 radians": {
+     "stored": 0.0005579101583412793,
+     "other": -3.450993966702676e-05,
+     "moves": 0.0005924200980083061
+    },
+    "Force on the ends at 2 radians": {
+     "stored": 0.00039172683393884355,
+     "other": -0.0002127924100926437,
+     "moves": 0.0006045192440314873
+    }
    }
   }
  }

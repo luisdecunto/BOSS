@@ -1,0 +1,42 @@
+{
+ "fenicsx": {
+  "grid": "half the cells in each direction",
+  "checks": {
+   "Tip moves for 1 volt, m": {
+    "stored": 3.441432796277854e-07,
+    "other": 3.4414237620337753e-07,
+    "moves": 2.6251403451504697e-06
+   },
+   "Voltage when the tip is lifted by 1 cm, one electrode, V": {
+    "stored": 162.113405268118,
+    "other": 162.1136647340351,
+    "moves": 1.6005210468669942e-06
+   },
+   "Voltages of five electrodes, largest error": {
+    "stored": 0.0035303662612720895,
+    "other": 0.005081453345002697,
+    "moves": 0.0015510870837306076
+   }
+  }
+ },
+ "getfem": {
+  "grid": "half the cells in each direction",
+  "checks": {
+   "Tip moves for 1 volt, m": {
+    "stored": 3.441434478912345e-07,
+    "other": 3.4414232498814067e-07,
+    "moves": 3.2628925545357484e-06
+   },
+   "Voltage when the tip is lifted by 1 cm, one electrode, V": {
+    "stored": 162.1133645106479,
+    "other": 162.11369142277462,
+    "moves": 2.0165649372003687e-06
+   },
+   "Voltages of five electrodes, largest error": {
+    "stored": 0.0035326327422477402,
+    "other": 0.005081490105857592,
+    "moves": 0.0015488573636098517
+   }
+  }
+ }
+}

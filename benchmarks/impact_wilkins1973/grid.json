@@ -1,0 +1,102 @@
+{
+ "code_aster": {
+  "grid": "3 instead of 5 cells across",
+  "checks": {
+   "Mean error in length, steel": {
+    "stored": 0.030532342027287357,
+    "other": 0.030704507360420248,
+    "moves": 0.00017216533313289123
+   },
+   "Mean error in length, tantalum": {
+    "stored": 0.01440497497963102,
+    "other": 0.02046916130762605,
+    "moves": 0.00606418632799503
+   },
+   "Mean error in length, aluminium": {
+    "stored": 0.0093056183935875,
+    "other": 0.010257981987224671,
+    "moves": 0.0009523635936371719
+   },
+   "Mean error in length, copper": {
+    "stored": 0.014958674645135192,
+    "other": 0.013795854666211102,
+    "moves": 0.00116281997892409
+   }
+  },
+  "finer": {
+   "grid": "8 instead of 5 cells across",
+   "checks": {
+    "Mean error in length, steel": {
+     "stored": 0.030532342027287357,
+     "other": 0.02851912170980378,
+     "moves": 0.002013220317483577
+    },
+    "Mean error in length, tantalum": {
+     "stored": 0.01440497497963102,
+     "other": 0.007477929391969762,
+     "moves": 0.006927045587661258
+    },
+    "Mean error in length, aluminium": {
+     "stored": 0.0093056183935875,
+     "other": 0.009525209953727076,
+     "moves": 0.00021959156013957697
+    },
+    "Mean error in length, copper": {
+     "stored": 0.014958674645135192,
+     "other": 0.019833923363686206,
+     "moves": 0.004875248718551014
+    }
+   }
+  }
+ },
+ "fenicsx": {
+  "grid": "4 instead of 6 cells across",
+  "checks": {
+   "Mean error in length, steel": {
+    "stored": 0.020868370891592825,
+    "other": 0.021919493531849354,
+    "moves": 0.00105112264025653
+   },
+   "Mean error in length, tantalum": {
+    "stored": 0.004454449024856866,
+    "other": 0.004195700203566188,
+    "moves": 0.00025874882129067744
+   },
+   "Mean error in length, aluminium": {
+    "stored": 0.0047776549242090705,
+    "other": 0.004783306612829996,
+    "moves": 5.651688620925653e-06
+   },
+   "Mean error in length, copper": {
+    "stored": 0.02195359526322449,
+    "other": 0.019292016273513107,
+    "moves": 0.0026615789897113835
+   }
+  },
+  "finer": {
+   "grid": "9 instead of 6 cells across",
+   "checks": {
+    "Mean error in length, steel": {
+     "stored": 0.020868370891592825,
+     "other": 0.026587451532913,
+     "moves": 0.0057190806413201754
+    },
+    "Mean error in length, tantalum": {
+     "stored": 0.004454449024856866,
+     "other": 0.004565048140194317,
+     "moves": 0.00011059911533745082
+    },
+    "Mean error in length, aluminium": {
+     "stored": 0.0047776549242090705,
+     "other": 0.007065201626248005,
+     "moves": 0.0022875467020389345
+    },
+    "Mean error in length, copper": {
+     "stored": 0.02195359526322449,
+     "other": 0.023561157930021337,
+     "moves": 0.0016075626667968468
+    }
+   }
+  }
+ }
+}

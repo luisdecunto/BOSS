@@ -27,6 +27,21 @@
     "other": 4.7721918169294,
     "moves": 0.09140335340440622
    }
+  },
+  "finer": {
+   "grid": "twice the cells in each direction",
+   "checks": {
+    "Radius of the shock": {
+     "stored": 0.9020454520757926,
+     "other": 0.9000326615044889,
+     "moves": 0.00223136269538504
+    },
+    "Highest density": {
+     "stored": 5.252266596855986,
+     "other": 5.401814046073672,
+     "moves": 0.028472935724017812
+    }
+   }
   }
  }
 }

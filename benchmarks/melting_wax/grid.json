@@ -1,0 +1,72 @@
+{
+ "openfoam": {
+  "finer": {
+   "grid": "1.4 times the cells in each direction, smaller steps",
+   "checks": {
+    "Melt front without flow / exact": {
+     "stored": 0.35188913525461246,
+     "other": 0.35202213053709114,
+     "moves": 0.0003779465438239413
+    },
+    "Front against experiment, time 40": {
+     "stored": 0.0751314042081075,
+     "other": 0.07703742335141064,
+     "moves": 0.001906019143303142
+    },
+    "Front against experiment, time 79": {
+     "stored": 0.06851591180863492,
+     "other": 0.07046722296770437,
+     "moves": 0.0019513111590694493
+    }
+   }
+  },
+  "grid": "1.4 times larger cells and steps",
+  "checks": {
+   "Melt front without flow / exact": {
+    "stored": 0.35188913525461246,
+    "other": 0.3517291995190435,
+    "moves": 0.00045450603484309377
+   },
+   "Front against experiment, time 40": {
+    "stored": 0.0751314042081075,
+    "other": 0.07056645414421471,
+    "moves": 0.004564950063892792
+   },
+   "Front against experiment, time 79": {
+    "stored": 0.06851591180863492,
+    "other": 0.06244390959660809,
+    "moves": 0.0060720022120268335
+   }
+  }
+ },
+ "fenicsx": {
+  "grid": "1.4 times larger cells and steps",
+  "checks": {
+   "Melt front without flow / exact": {
+    "stored": 0.3531712700785916,
+    "other": 0.3535428727534607,
+    "moves": 0.0010521882903623014
+   },
+   "Front, strict setting, against the paper / published calculation": {
+    "stored": 0.02675764252242885,
+    "other": 0.026282974052218508,
+    "moves": 0.0004746684702103404
+   },
+   "Front, loose setting, against the paper / published calculation": {
+    "stored": 0.015341663601460883,
+    "other": 0.011832142922373702,
+    "moves": 0.003509520679087181
+   },
+   "Front against experiment, time 40, finest run": {
+    "stored": 0.07525015531235489,
+    "other": 0.0799554103203509,
+    "moves": 0.004705255007996012
+   },
+   "Front against experiment, time 79, finest run": {
+    "stored": 0.08340311441553414,
+    "other": 0.08624299368265188,
+    "moves": 0.002839879267117748
+   }
+  }
+ }
+}

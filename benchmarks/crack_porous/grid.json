@@ -17,6 +17,26 @@
     "other": 8.09883704982425,
     "moves": 0.006153786029486966
    }
+  },
+  "finer": {
+   "grid": "cells half as large",
+   "checks": {
+    "Opening right after the push, liquid trapped": {
+     "stored": 0.637901395775169,
+     "other": 0.6376323002794339,
+     "moves": 0.000421844970895809
+    },
+    "Opening after a long time, liquid at rest": {
+     "stored": 1.0184858347090784,
+     "other": 1.0185441764843817,
+     "moves": 5.728285393379884e-05
+    },
+    "Leak rate after a long time": {
+     "stored": 8.049303359264902,
+     "other": 8.036575034997139,
+     "moves": 0.0015812951381827694
+    }
+   }
   }
  },
  "fenicsx": {
@@ -36,6 +56,26 @@
     "stored": 8.049303359265528,
     "other": 8.09883704982419,
     "moves": 0.006153786029401525
+   }
+  },
+  "finer": {
+   "grid": "cells half as large",
+   "checks": {
+    "Opening right after the push, liquid trapped": {
+     "stored": 0.6379016568421059,
+     "other": 0.6376323602173603,
+     "moves": 0.000422160096085587
+    },
+    "Opening after a long time, liquid at rest": {
+     "stored": 1.0184858353297823,
+     "other": 1.0185441764863372,
+     "moves": 5.728224638097867e-05
+    },
+    "Leak rate after a long time": {
+     "stored": 8.049303359265528,
+     "other": 8.036575034996526,
+     "moves": 0.0015812951383364637
+    }
    }
   }
  }

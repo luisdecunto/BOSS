@@ -107,6 +107,46 @@
     "other": 384.8196401371875,
     "moves": 0.0002835914551990857
    }
+  },
+  "finer": {
+   "grid": "70 instead of 45 cells",
+   "checks": {
+    "Highest pressure, mm of mercury, three-term law": {
+     "stored": 384.7105395154559,
+     "other": 384.7299057637397,
+     "moves": 5.033979133556889e-05
+    },
+    "Smallest radius at the pole, cm, three-term law": {
+     "stored": 1.3081441481038083,
+     "other": 1.3079568926488803,
+     "moves": 0.0001431458874004589
+    },
+    "Pressure at 16 stages, mean difference, three-term law": {
+     "stored": 0.11059017859734516,
+     "other": 0.11093864481825481,
+     "moves": 0.0003484662209096573
+    },
+    "Radius at 16 stages, mean difference, three-term law": {
+     "stored": 0.08062054335508416,
+     "other": 0.08085935249986825,
+     "moves": 0.00023880914478409399
+    },
+    "Pressure x radius (tension of the rubber), mean difference": {
+     "stored": 0.05731445401433257,
+     "other": 0.057187309375804705,
+     "moves": 0.00012714463852786517
+    },
+    "Pressure at 16 stages, mean difference, one-number law": {
+     "stored": 0.08719618123336319,
+     "other": 0.08731332589540045,
+     "moves": 0.00011714466203725793
+    },
+    "Highest pressure, three-term law / other tool": {
+     "stored": 384.7105395154559,
+     "other": 384.7299057637397,
+     "moves": 5.033979133556889e-05
+    }
+   }
   }
  }
 }

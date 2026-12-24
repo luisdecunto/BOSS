@@ -80,7 +80,7 @@ def swapped(x, sw):
 def refine(names, show=False, again=False, finer=False):
     """How much does each checked number depend on the grid? Every benchmark has a coarser grid (grids.yaml) and a finer one (grids_finer.yaml, with --finer) next to the stored one.
     Stored in benchmarks/CASE/grid.json as parts of the number itself: {tool: {grid, checks, finer: {grid, checks}}}. work/new_grids.json holds only what this machine did, for --merge. again: only read the last runs again."""
-    G = yaml.safe_load(open(B+("/grids_finer.yaml" if finer else "/grids.yaml"), encoding="utf-8")); N = dict(settled=0, moves=0, failed=0); W = "work/finer" if finer else "work/grid"; new = f"{ROOT}/work/new_grids.json"
+    G = yaml.safe_load(open(B+("/grids_finer.yaml" if finer else "/grids.yaml"), encoding="utf-8")); N = dict(settled=0, moves=0, failed=0, rejected=0); W = "work/finer" if finer else "work/grid"; new = f"{ROOT}/work/new_grids.json"
     for case, tool in pairs(names):
         g = G.get(f"{case}/{tool}")
         if not g: continue
@@ -92,6 +92,7 @@ def refine(names, show=False, again=False, finer=False):
             for k in K:
                 a, b = value(k), value(dict(k, value=swapped(k["value"], sw)), False if g.get("stored") else W)
                 if None not in (a, b) and np.isfinite(b): q[check_name(k)] = dict(stored=a, other=b, moves=abs(b-a)/(1 if "error" in k else abs(a) or 1))
+            for n_ in [n_ for n_, v in q.items() if v["moves"] > .5]: print(f"  REJECTED {case+'/'+tool:<36} {n_[:52]:<53} {q[n_]['stored']:.4g} became {q[n_]['other']:.4g}: the other run looks broken, look at its log"); N["rejected"] += 1; del q[n_]
             if not q: print(f"  FAILED   {case}/{tool}: no numbers on the other grid"); N["failed"] += 1; continue
             e = dict(grid=g["grid"], checks=q); merge({case: {tool: dict(finer=e) if finer else e}}); os.makedirs(ROOT+"/work", exist_ok=True); L = json.load(open(new)) if os.path.exists(new) else []; L.append({case: {tool: dict(finer=e) if finer else e}}); json.dump(L, open(new, "w"))
         for k in K:

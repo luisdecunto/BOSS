@@ -1,0 +1,21 @@
+title: Strip that bends with voltage
+area: Electromagnetics
+fields: [solids, electromagnetics]
+topics: [piezoelectric]
+about: Two strips of a piezoelectric plastic (PVDF) are glued together. A voltage makes one longer and the other shorter, so the strip bends. It also works the other way round, bending makes a voltage. That is how some sensors, buzzers and tiny grippers work.
+compared_with: exact
+references: [tzou1990, smits1991, hwang1993]
+runs:
+  fenicsx: {steps: [python piezo_fx.py 2], results: [piezo.json], cost: "11k unknowns, 1 s"}
+  getfem: {steps: [python piezo_gf.py 2], results: [piezo.json], cost: "11k unknowns, 1 s"}
+checks:
+  - {quantity: "Tip moves for 1 volt, m", tool: fenicsx, value: "r('piezo')['tip']", reference: "r('piezo')['tip_exact']", source: "Beam theory with full coupling (Smits et al. 1991)"}
+  - {quantity: "Voltage when the tip is lifted by 1 cm, one electrode, V", tool: fenicsx, value: "r('piezo')['volt']", reference: "r('piezo')['volt_exact']", source: "Beam theory with full coupling (Smits et al. 1991)"}
+  - {quantity: "Voltages of five electrodes, largest error", tool: fenicsx, value: "r('piezo')['volts_error']", error: true, source: "Beam theory with full coupling (Smits et al. 1991)"}
+  - {quantity: "Tip moves for 1 volt, m", tool: getfem, value: "r('piezo')['tip']", reference: "r('piezo')['tip_exact']", source: "Beam theory with full coupling (Smits et al. 1991)"}
+  - {quantity: "Voltage when the tip is lifted by 1 cm, one electrode, V", tool: getfem, value: "r('piezo')['volt']", reference: "r('piezo')['volt_exact']", source: "Beam theory with full coupling (Smits et al. 1991)"}
+  - {quantity: "Voltages of five electrodes, largest error", tool: getfem, value: "r('piezo')['volts_error']", error: true, source: "Beam theory with full coupling (Smits et al. 1991)"}
+notes:
+  - "The strip is 100 mm long and 1 mm thick. One volt moves the tip by 0.34 thousandths of a millimetre. Lifting the tip by 1 cm gives 292 V near the clamp."
+  - "The simple formula (3.45e-7 m) leaves out that the bending changes the electric field. With this effect the tip moves 0.25 % less. Both tools show the difference."
+  - "The five voltages miss by up to 0.4 % of the largest one. The theory knows nothing about the gaps of 1 mm between the electrodes, where the electric field reaches sideways. Finer cells do not change this."

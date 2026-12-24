@@ -22,6 +22,31 @@
     "other": 0.043442949069354184,
     "moves": 0.012162165925892185
    }
+  },
+  "finer": {
+   "grid": "cells at the contact half as large",
+   "checks": {
+    "Highest pressure": {
+     "stored": 0.013006866298044895,
+     "other": 0.013003715323919599,
+     "moves": 0.00024225467173211892
+    },
+    "Half width of the contact": {
+     "stored": 0.047408403361586256,
+     "other": 0.04729526108464116,
+     "moves": 0.0023865447668033374
+    },
+    "Half width of the sticking middle": {
+     "stored": 0.03410244417518941,
+     "other": 0.034020452120166404,
+     "moves": 0.00240428676026262
+    },
+    "Friction, mean error over the contact": {
+     "stored": 0.031280783143462,
+     "other": 0.01787418369071102,
+     "moves": 0.013406599452750977
+    }
+   }
   }
  },
  "code_aster": {
@@ -46,6 +71,31 @@
     "stored": 0.022974070681783653,
     "other": 0.11630447328004714,
     "moves": 0.09333040259826349
+   }
+  },
+  "finer": {
+   "grid": "cells at the contact half as large",
+   "checks": {
+    "Highest pressure": {
+     "stored": 0.012995356077501416,
+     "other": 0.01300046207335608,
+     "moves": 0.00039290926883521867
+    },
+    "Half width of the contact": {
+     "stored": 0.047235014759737896,
+     "other": 0.04727093357203879,
+     "moves": 0.000760427671793859
+    },
+    "Half width of the sticking middle": {
+     "stored": 0.033931654827742457,
+     "other": 0.03397016126356971,
+     "moves": 0.0011348233978784345
+    },
+    "Friction, mean error over the contact": {
+     "stored": 0.022974070681783653,
+     "other": 0.014934001602545491,
+     "moves": 0.008040069079238162
+    }
    }
   }
  }

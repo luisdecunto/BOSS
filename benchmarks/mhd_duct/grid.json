@@ -1,0 +1,92 @@
+{
+ "fenicsx": {
+  "grid": "half the cells in each direction",
+  "checks": {
+   "Flow through the duct, insulating walls, field 20": {
+    "stored": 0.15328713019508064,
+    "other": 0.15328706878926715,
+    "moves": 4.00593405404745e-07
+   },
+   "Largest error of the speed, insulating walls, field 20": {
+    "stored": 8.74697401068241e-06,
+    "other": 3.916468135532187e-05,
+    "moves": 3.0417707344639455e-05
+   },
+   "Flow through the duct, insulating walls, field 500": {
+    "stored": 0.007679892027580186,
+    "other": 0.007679885854804897,
+    "moves": 8.037580824067595e-07
+   },
+   "Largest error of the speed, insulating walls, field 500": {
+    "stored": 4.226161310009478e-05,
+    "other": 0.0005712376443748889,
+    "moves": 0.0005289760312747941
+   },
+   "Flow through the duct, two conducting walls, field 20": {
+    "stored": 0.02101247128290797,
+    "other": 0.021012411852453988,
+    "moves": 2.8283419490024065e-06
+   },
+   "Largest error of the speed, two conducting walls, field 20": {
+    "stored": 3.348269064340223e-05,
+    "other": 0.0001393730055804369,
+    "moves": 0.00010589031493703465
+   },
+   "Flow through the duct, two conducting walls, field 500": {
+    "stored": 0.00012240990580170204,
+    "other": 0.00012240702367542758,
+    "moves": 2.3544877806904737e-05
+   },
+   "Largest error of the speed, two conducting walls, field 500": {
+    "stored": 0.00017756216843856808,
+    "other": 0.001134999903139101,
+    "moves": 0.000957437734700533
+   }
+  }
+ },
+ "getfem": {
+  "grid": "half the cells in each direction",
+  "checks": {
+   "Flow through the duct, insulating walls, field 20": {
+    "stored": 0.15328713019507978,
+    "other": 0.15328706878926657,
+    "moves": 4.0059340359405536e-07
+   },
+   "Largest error of the speed, insulating walls, field 20": {
+    "stored": 8.746974010678067e-06,
+    "other": 3.916468134600859e-05,
+    "moves": 3.0417707335330523e-05
+   },
+   "Flow through the duct, insulating walls, field 500": {
+    "stored": 0.007679892027580073,
+    "other": 0.007679885854804857,
+    "moves": 8.037580728069297e-07
+   },
+   "Largest error of the speed, insulating walls, field 500": {
+    "stored": 4.226161310155846e-05,
+    "other": 0.0005712376443707689,
+    "moves": 0.0005289760312692104
+   },
+   "Flow through the duct, two conducting walls, field 20": {
+    "stored": 0.021012471282907907,
+    "other": 0.021012411852454328,
+    "moves": 2.8283419298492255e-06
+   },
+   "Largest error of the speed, two conducting walls, field 20": {
+    "stored": 3.3482690643442476e-05,
+    "other": 0.00013937300558061438,
+    "moves": 0.0001058903149371719
+   },
+   "Flow through the duct, two conducting walls, field 500": {
+    "stored": 0.0001224099058016174,
+    "other": 0.00012240702367545932,
+    "moves": 2.35448768561066e-05
+   },
+   "Largest error of the speed, two conducting walls, field 500": {
+    "stored": 0.00017756216844311284,
+    "other": 0.0011349999031498859,
+    "moves": 0.0009574377347067731
+   }
+  }
+ }
+}

@@ -1,7 +1,5 @@
 # Pushing a change of this file runs these grid checks on GitHub, one machine per line, at most 10 at once, 5.4 hours each (see workflows/grids.yml).
-finer bubble_hysing2009/aphros bubble_raft/aphros
-finer blast_sedov/mfem
-coarser bubble_raft/aphros
-finer melting_wax/fenicsx
-finer cavity_resonance/mfem
-# this list: what failed in the first run
+finer piezo_bimorph microwave_food drop_electric_field mhd_duct/fenicsx mhd_duct/getfem
+finer cylinder_vortices/openfoam
+finer thread_anna2001/fenicsx
+# new benchmarks of 24 December, and runs that fell over before

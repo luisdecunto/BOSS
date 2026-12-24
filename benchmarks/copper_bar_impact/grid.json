@@ -12,6 +12,21 @@
     "other": 7.1650887720396295,
     "moves": 0.0036571328766043703
    }
+  },
+  "finer": {
+   "grid": "9 instead of 6 cells across",
+   "checks": {
+    "Final length, mm": {
+     "stored": 21.45288782791404,
+     "other": 21.4401867066667,
+     "moves": 0.0005920471569712262
+    },
+    "Largest radius, mm": {
+     "stored": 7.191388635848229,
+     "other": 7.2067860784674975,
+     "moves": 0.0021410944949510876
+    }
+   }
   }
  },
  "code_aster": {
@@ -26,6 +41,21 @@
     "stored": 7.234655347305932,
     "other": 7.212799008318711,
     "moves": 0.003021061534791703
+   }
+  },
+  "finer": {
+   "grid": "14 instead of 9 cells across",
+   "checks": {
+    "Final length, mm": {
+     "stored": 21.41432463954314,
+     "other": 21.42015575961374,
+     "moves": 0.0002722999753086673
+    },
+    "Largest radius, mm": {
+     "stored": 7.234655347305932,
+     "other": 7.343730002046423,
+     "moves": 0.015076689835834316
+    }
    }
   }
  }
