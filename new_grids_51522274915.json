@@ -1,0 +1,87 @@
+[
+ {
+  "channel_moser1999": {
+   "openfoam": {
+    "grid": "0.75 times the cells in each direction (averaged models: half)",
+    "checks": {
+     "Mean speed, Spalart-Allmaras": {
+      "stored": 0.008365127405157527,
+      "other": 0.008044109244299096,
+      "moves": 0.0003210181608584318
+     },
+     "Mean speed, k-omega SST": {
+      "stored": 0.015037082523966664,
+      "other": 0.014167056459782366,
+      "moves": 0.0008700260641842979
+     },
+     "Mean speed, Launder-Sharma k-epsilon": {
+      "stored": 0.0677356565282125,
+      "other": 0.055681750673121685,
+      "moves": 0.012053905855090821
+     },
+     "Mean speed, LES (60k cells)": {
+      "stored": 0.10584362124899398,
+      "other": 0.15374779809539532,
+      "moves": 0.047904176846401345
+     },
+     "Mean speed, our DNS (393k cells)": {
+      "stored": 0.0010782657542201032,
+      "other": 0.01540781229183075,
+      "moves": 0.014329546537610647
+     },
+     "Friction velocity, our DNS": {
+      "stored": -0.0008136201261209619,
+      "other": -0.015441272683787255,
+      "moves": 0.014627652557666293
+     },
+     "Peak energy of the fluctuations, our DNS": {
+      "stored": 3.592835304993409,
+      "other": 4.02293767813117,
+      "moves": 0.11971112968634932
+     },
+     "Friction velocity, our DNS, time step 3 x shorter": {
+      "stored": -0.012377974405318848,
+      "other": -0.011196783934445342,
+      "moves": 0.0011811904708735055
+     },
+     "Peak energy of the fluctuations, our DNS, time step 3 x shorter": {
+      "stored": 3.807702055683933,
+      "other": 3.8241006064407372,
+      "moves": 0.004306679072309616
+     }
+    }
+   }
+  }
+ },
+ {
+  "channel_moser1999": {
+   "openfoam": {
+    "finer": {
+     "grid": "LES: 1.4 times the cells in each direction, averaged models: twice",
+     "checks": {
+      "Mean speed, Spalart-Allmaras": {
+       "stored": 0.008365127405157527,
+       "other": 0.00837209592508782,
+       "moves": 6.968519930292821e-06
+      },
+      "Mean speed, k-omega SST": {
+       "stored": 0.015037082523966664,
+       "other": 0.016584052145266058,
+       "moves": 0.0015469696212993943
+      },
+      "Mean speed, Launder-Sharma k-epsilon": {
+       "stored": 0.0677356565282125,
+       "other": 0.06951736177226352,
+       "moves": 0.00178170524405101
+      },
+      "Mean speed, LES (60k cells)": {
+       "stored": 0.10584362124899398,
+       "other": 0.06090717409447842,
+       "moves": 0.04493644715451556
+      }
+     }
+    }
+   }
+  }
+ }
+]

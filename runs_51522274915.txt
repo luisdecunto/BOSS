@@ -1,0 +1,32 @@
+[channel_moser1999/openfoam] openfoam: for m in kOmegaSST SpalartAllmaras LaunderSharmaKE; do python3 channel.py $m 60 && (cd $m && blockMesh > mesh.log && simpleFoam > run.log); done
+[channel_moser1999/openfoam] openfoam: bash les.sh WALE 2000 .75
+[channel_moser1999/openfoam] fenicsx: TUTORIAL=${TUTORIAL:?folder of the OpenFOAM tutorial periodicPlaneChannel} python dns.py 48 72 48 12 dns; STEP=.33333 python dns.py 48 72 48 12 dns_best
+[channel_moser1999/openfoam] openfoam: bash dns.sh dns
+[channel_moser1999/openfoam] openfoam: bash dns.sh dns_best
+[channel_moser1999/openfoam] fenicsx: python read_channel.py
+  done in 3553 s
+  settled  channel_moser1999/openfoam           Mean speed, Spalart-Allmaras                          moves 0.032 % (limit 5 %), 0.75 times the cells in each direction (averaged models: half)
+  settled  channel_moser1999/openfoam           Mean speed, k-omega SST                               moves 0.087 % (limit 5 %), 0.75 times the cells in each direction (averaged models: half)
+  settled  channel_moser1999/openfoam           Mean speed, Launder-Sharma k-epsilon                  moves 1.2 % (limit 5 %), 0.75 times the cells in each direction (averaged models: half)
+  settled  channel_moser1999/openfoam           Mean speed, LES (60k cells)                           moves 4.8 % (limit 5 %), 0.75 times the cells in each direction (averaged models: half)
+  settled  channel_moser1999/openfoam           Mean speed, our DNS (393k cells)                      moves 1.4 % (limit 5 %), 0.75 times the cells in each direction (averaged models: half)
+  settled  channel_moser1999/openfoam           Friction velocity, our DNS                            moves 1.5 % (limit 5 %), 0.75 times the cells in each direction (averaged models: half)
+  moves    channel_moser1999/openfoam           Peak energy of the fluctuations, our DNS              moves 12 % (limit 5 %), 0.75 times the cells in each direction (averaged models: half)
+  settled  channel_moser1999/openfoam           Friction velocity, our DNS, time step 3 x shorter     moves 0.12 % (limit 5 %), 0.75 times the cells in each direction (averaged models: half)
+  settled  channel_moser1999/openfoam           Peak energy of the fluctuations, our DNS, time step   moves 0.43 % (limit 5 %), 0.75 times the cells in each direction (averaged models: half)
+
+8 settled, 1 moves, 0 failed, 0 rejected   (settled: moves by less than its limit)
+
+[channel_moser1999/openfoam] openfoam: for m in kOmegaSST SpalartAllmaras LaunderSharmaKE; do python3 channel.py $m 240 && (cd $m && blockMesh > mesh.log && simpleFoam > run.log); done
+[channel_moser1999/openfoam] openfoam: bash les.sh WALE 2000 1.4
+[channel_moser1999/openfoam] fenicsx: true
+[channel_moser1999/openfoam] openfoam: true
+[channel_moser1999/openfoam] openfoam: true
+[channel_moser1999/openfoam] fenicsx: python read_channel.py
+  done in 5082 s
+  settled  channel_moser1999/openfoam           Mean speed, Spalart-Allmaras                          moves 0.0007 % (limit 5 %), LES: 1.4 times the cells in each direction, averaged models: twice
+  settled  channel_moser1999/openfoam           Mean speed, k-omega SST                               moves 0.15 % (limit 5 %), LES: 1.4 times the cells in each direction, averaged models: twice
+  settled  channel_moser1999/openfoam           Mean speed, Launder-Sharma k-epsilon                  moves 0.18 % (limit 5 %), LES: 1.4 times the cells in each direction, averaged models: twice
+  settled  channel_moser1999/openfoam           Mean speed, LES (60k cells)                           moves 4.5 % (limit 5 %), LES: 1.4 times the cells in each direction, averaged models: twice
+
+4 settled, 0 moves, 0 failed, 0 rejected   (settled: moves by less than its limit)

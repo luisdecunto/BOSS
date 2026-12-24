@@ -1,0 +1,5 @@
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+RESULT kOmegaSST {'profile_error': 0.0166, 'bulk': 17.3156, 'bulk_dns': 17.5448, 'centre': 19.5231, 'centre_dns': 20.133, 'friction_velocity_error': 0.0, 'energy_peak': 2.6278, 'energy_peak_dns': 4.5684}
+RESULT SpalartAllmaras {'profile_error': 0.0084, 'bulk': 17.6296, 'bulk_dns': 17.5448, 'centre': 19.9784, 'centre_dns': 20.133, 'friction_velocity_error': 0.0, 'energy_peak': None, 'energy_peak_dns': 4.5684, 'k': None}
+RESULT LaunderSharmaKE {'profile_error': 0.0695, 'bulk': 18.7644, 'bulk_dns': 17.5448, 'centre': 21.3111, 'centre_dns': 20.133, 'friction_velocity_error': 0.0, 'energy_peak': 3.0886, 'energy_peak_dns': 4.5684}
+RESULT les_WALE {'profile_error': 0.0609, 'bulk': 18.6055, 'bulk_dns': 17.5448, 'centre': 21.1135, 'centre_dns': 20.133, 'friction_velocity_error': -0.0574, 'energy_peak': 5.501, 'energy_peak_dns': 4.5684, 're_tau': 369.7377}

@@ -1,0 +1,17 @@
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+DNS 165888 cells, dt 0.0024 steps 5000 bulk 15.67873098359455 dy+ first 0.9896010495083141 mid 13.854414693116432 [('bottomWall', 'wall'), ('topWall', 'wall'), ('sides1_half0', 'cyclic'), ('sides1_half1', 'cyclic'), ('sides2_half0', 'cyclic'), ('sides2_half1', 'cyclic'), ('inout1_half0', 'cyclic'), ('inout1_half1', 'cyclic'), ('inout2_half0', 'cyclic'), ('inout2_half1', 'cyclic')]
+DNS 165888 cells, dt 0.0007999919999999999 steps 15000 bulk 15.67873098359455 dy+ first 0.9896010495083141 mid 13.854414693116432 [('bottomWall', 'wall'), ('topWall', 'wall'), ('sides1_half0', 'cyclic'), ('sides1_half1', 'cyclic'), ('sides2_half0', 'cyclic'), ('sides2_half1', 'cyclic'), ('inout1_half0', 'cyclic'), ('inout1_half1', 'cyclic'), ('inout2_half0', 'cyclic'), ('inout2_half1', 'cyclic')]
+RESULT kOmegaSST {'profile_error': 0.0142, 'bulk': 17.5692, 'bulk_dns': 17.5448, 'centre': 19.7891, 'centre_dns': 20.133, 'friction_velocity_error': 0.0, 'energy_peak': 2.6333, 'energy_peak_dns': 4.5684}
+RESULT SpalartAllmaras {'profile_error': 0.008, 'bulk': 17.6285, 'bulk_dns': 17.5448, 'centre': 19.9869, 'centre_dns': 20.133, 'friction_velocity_error': 0.0, 'energy_peak': None, 'energy_peak_dns': 4.5684, 'k': None}
+RESULT LaunderSharmaKE {'profile_error': 0.0557, 'bulk': 18.5217, 'bulk_dns': 17.5448, 'centre': 21.0596, 'centre_dns': 20.133, 'friction_velocity_error': 0.0, 'energy_peak': 3.1079, 'energy_peak_dns': 4.5684}
+RESULT les_WALE {'profile_error': 0.1537, 'bulk': 20.2159, 'bulk_dns': 17.5448, 'centre': 22.9121, 'centre_dns': 20.133, 'friction_velocity_error': -0.1333, 'energy_peak': 7.5081, 'energy_peak_dns': 4.5684, 're_tau': 339.9549}
+RESULT dns {'profile_error': 0.0154, 'bulk': 15.9168, 'bulk_dns': 15.6787, 'centre': 18.5031, 'centre_dns': 18.301, 'friction_velocity_error': -0.0154, 'energy_peak': 4.0229, 'energy_peak_dns': 4.1045, 'friction_uncertainty': 0.0164, 're_tau': 175.3696, 'friction_bottom_over_top': 1.1107, 'wall_check': -0.0002}
+   uu 0.1192
+   vv 0.0686
+   ww 0.127
+   uv 0.0497
+RESULT dns_best {'profile_error': 0.0109, 'bulk': 15.8485, 'bulk_dns': 15.6787, 'centre': 18.3896, 'centre_dns': 18.301, 'friction_velocity_error': -0.0112, 'energy_peak': 3.8241, 'energy_peak_dns': 4.1045, 'friction_uncertainty': 0.0083, 're_tau': 176.1256, 'friction_bottom_over_top': 1.0345, 'wall_check': -0.0}
+   uu 0.035
+   vv 0.0903
+   ww 0.1492
+   uv 0.0828
