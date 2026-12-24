@@ -1,0 +1,28 @@
+title: Heated liquid metal in a magnetic field
+area: Electromagnetics
+fields: [flow, heat, electromagnetics]
+topics: [convection, magnetic forces, 3D flow]
+about: A cube of liquid metal stands between a hot and a cold wall, so the metal turns round and round. A magnetic field drives electric currents in it, and these change the motion. A field from the hot to the cold wall brakes the flow most. A field along the axis of the swirl hardly brakes it. The same happens when crystals for chips are grown.
+compared_with: published calculation
+references: [gelfgat2018]
+runs:
+  openfoam: {steps: [{together: [bash run.sh x 32 .01 60 1, bash run.sh z 32 .01 60 1]}, GRADE=40 bash run.sh y 48 .006 60 4, {fenicsx: python read.py}], results: [cube.json], cost: "33k cells (y: 111k), 50 min on 4 processors"}
+  fenicsx: {steps: [{together: [python cube_fx.py x 10 .02 40, python cube_fx.py z 10 .02 60, python cube_fx.py y 10 .02 40]}], results: ["cube_*.json"], cost: "48k unknowns, 2000 to 3000 steps, 25 min on 3 processors"}
+checks:
+  - {quantity: "Heat flow, field from hot to cold", tool: openfoam, value: "r('cube')['x']['nusselt']", reference: 4.52, source: "Gelfgat and Zikanov (2018), Table 4"}
+  - {quantity: "Energy of the flow, field from hot to cold", tool: openfoam, value: "r('cube')['x']['energy']", reference: 0.0065, source: "Gelfgat and Zikanov (2018), Table 4"}
+  - {quantity: "Heat flow, field along the swirl", tool: openfoam, value: "r('cube')['y']['nusselt']", reference: 6.75, source: "Gelfgat and Zikanov (2018), Table 4"}
+  - {quantity: "Energy of the flow, field along the swirl", tool: openfoam, value: "r('cube')['y']['energy']", reference: 0.025, source: "Gelfgat and Zikanov (2018), Table 4"}
+  - {quantity: "Heat flow, field upwards", tool: openfoam, value: "r('cube')['z']['nusselt']", reference: 5.4, source: "Gelfgat and Zikanov (2018), Table 4"}
+  - {quantity: "Energy of the flow, field upwards", tool: openfoam, value: "r('cube')['z']['energy']", reference: 0.011, source: "Gelfgat and Zikanov (2018), Table 4"}
+  - {quantity: "Heat flow, field from hot to cold", tool: fenicsx, value: "r('cube_x')['nusselt']", reference: 4.52, source: "Gelfgat and Zikanov (2018), Table 4"}
+  - {quantity: "Energy of the flow, field from hot to cold", tool: fenicsx, value: "r('cube_x')['energy']", reference: 0.0065, source: "Gelfgat and Zikanov (2018), Table 4"}
+  - {quantity: "Heat flow, field along the swirl", tool: fenicsx, value: "r('cube_y')['nusselt']", reference: 6.75, source: "Gelfgat and Zikanov (2018), Table 4"}
+  - {quantity: "Energy of the flow, field along the swirl", tool: fenicsx, value: "r('cube_y')['energy']", reference: 0.025, source: "Gelfgat and Zikanov (2018), Table 4"}
+  - {quantity: "Heat flow, field upwards", tool: fenicsx, value: "r('cube_z')['nusselt']", reference: 5.4, source: "Gelfgat and Zikanov (2018), Table 4"}
+  - {quantity: "Energy of the flow, field upwards", tool: fenicsx, value: "r('cube_z')['energy']", reference: 0.011, source: "Gelfgat and Zikanov (2018), Table 4"}
+notes:
+  - "OpenFOAM has no solver for this. We wrote a small one (openfoam/magConvection.C, 50 lines)."
+  - "Heat flow is given as a multiple of pure conduction (Nusselt number). Without a magnetic field the paper gives 6.59, so a field along the swirl lets even a little more heat through (6.75). Our two tools give 6.46 and 6.49 and do not show this."
+  - "The reference comes from two different programs of the authors, which agree on their finest grids of 200 to 250 cells in each direction."
+  - "With the field along the swirl, the layers at two walls get very thin. The paper warns that coarse grids give wrong results there. Our OpenFOAM run keeps wobbling by a few percent in this case, with 32 and with 48 cells in each direction, although the paper says that the flow is steady. FEniCSx becomes steady. We do not know the reason yet. The numbers are means over the last third of the time."
