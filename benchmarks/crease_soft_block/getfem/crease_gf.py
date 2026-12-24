@@ -20,4 +20,4 @@ def newton(e, d):
     z = old; return False
 def energy(): return float(gf.asm_generic(mi, 0, SHAPE, -1, "u", 1, mu, z[:n]))
 print("unknowns", N, flush=True); assert (X[::2] == X[1::2]).all()
-if __name__ == "__main__": out, go = drive(newton, energy); json.dump(dict(out, unknowns=N), open("crease.json", "w"))
+if __name__ == "__main__": out = drive(newton, energy); json.dump(dict(out, unknowns=N), open("crease.json", "w"))

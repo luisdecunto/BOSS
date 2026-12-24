@@ -24,4 +24,10 @@ def newton(e, d):
 energy_ = fem.form(SHAPE)
 def energy(): return float(fem.assemble_scalar(energy_))
 print("unknowns", len(z.x.array), flush=True)
-if __name__ == "__main__": out, go = drive(newton, energy); json.dump(dict(out, unknowns=len(z.x.array)), open("crease.json", "w"))
+SHOTS = []
+if os.environ.get("FIELDS"): AX = SX[0].tabulate_dof_coordinates()[:, :2]; ix, iy = np.asarray(SX[1]).ravel(), np.asarray(SY[1]).ravel(); D = fem.functionspace(m, ("DG", 1)); size = fem.Expression(ufl.sqrt(ufl.inner(F, F)-2), D.element.interpolation_points)
+def shot(e, d):                                              # shape and size of the strain, for the video
+    f = fem.Function(D); f.interpolate(size); SHOTS.append((e, d, (energy()-even(e))/FOLD**2, np.c_[AX[:, 0]+z.x.array[ix], AX[:, 1]+z.x.array[iy]], f.x.array.copy()))
+if __name__ == "__main__":
+    out = drive(newton, energy, shot if os.environ.get("FIELDS") else None); json.dump(dict(out, unknowns=len(z.x.array)), open("crease.json", "w"))
+    if SHOTS: np.savez_compressed("fields.npz", state=np.array([q[:3] for q in SHOTS]), T=SX[0].dofmap.list[:, :3], P=np.array([q[3] for q in SHOTS]).astype("f4"), size=np.array([q[4] for q in SHOTS]).astype("f2"), cells=D.dofmap.list.astype("i4"))

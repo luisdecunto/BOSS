@@ -142,3 +142,5 @@ glass_wavy_crack/getfem: {grid: steps and cells 1.4 times larger, swap: {python 
 glass_wavy_crack/calculix: {grid: steps and cells 1.4 times larger, swap: {python glass_cx.py start: STEP=.028 WAVE=.03 python glass_cx.py start}}
 plate_eddy_team7/fenicsx: {grid: about 1.4 times larger cells near the plate, swap: {FIELDS=1 python: FINE=-1 python}}
 plate_eddy_team7/mfem: {grid: about 1.4 times larger cells near the plate, swap: {python team7_mf.py matrices: FINE=-1 python team7_mf.py matrices, python team7.py solve: FINE=-1 python team7.py solve, python team7_mf.py read: FINE=-1 python team7_mf.py read}}
+crease_soft_block/fenicsx: {grid: cells at the crease 1.4 times larger, swap: {FIELDS=1 python: CELL=.07 python}}
+crease_soft_block/getfem: {grid: cells at the crease 1.4 times larger, swap: {python crease_gf.py: CELL=.07 python crease_gf.py}}

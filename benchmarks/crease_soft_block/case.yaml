@@ -1,0 +1,22 @@
+title: Soft surface that folds into a crease
+area: Contact
+fields: [solids]
+topics: [soft matter, contact, large deformation, buckling]
+about: Squeeze a soft block, and at some point its flat surface suddenly folds into a sharp crease, as in the crook of an arm or in rising dough. The classic theory of small waves expects this at 46 % compression. Rubber does it at about 35 %, and for years nobody knew why.
+compared_with: published calculation
+references: [hong2009, gent1999, liang2016]
+runs:
+  fenicsx: {steps: [FIELDS=1 python crease_fx.py], results: [crease.json], cost: "5k unknowns, 15 s"}
+  getfem: {steps: [python crease_gf.py], results: [crease.json], cost: "5k unknowns, 40 s"}
+checks:
+  - {quantity: "Compression at which a crease can form", tool: fenicsx, value: "r('crease')['critical']", reference: "1-2.4**-.5", source: "Hong, Zhao and Suo 2009: stretch along and across the surface differ by a factor of 2.4 (as given in Liang and others 2016)"}
+  - {quantity: "The same, against bent rubber blocks", tool: fenicsx, value: "r('crease')['critical']", reference: .35, source: "Gent and Cho 1999, about 35 %", compared_with: experiment}
+  - {quantity: "Compression at which a crease can form", tool: getfem, value: "r('crease')['critical']", reference: "1-2.4**-.5", source: "Hong, Zhao and Suo 2009: stretch along and across the surface differ by a factor of 2.4 (as given in Liang and others 2016)"}
+  - {quantity: "The same, against bent rubber blocks", tool: getfem, value: "r('crease')['critical']", reference: .35, source: "Gent and Cho 1999, about 35 %", compared_with: experiment}
+failures:
+  - {tool: fenicsx, what: "First we held only one point of the surface down and looked for the compression at which the holding force becomes zero. This gave 0.37 to more than 0.40, depending on the mesh. A single point in a soft solid carries less and less force the finer the mesh is, so it cannot hold a crease. Now a piece of the surface is held closed, and energies are compared."}
+notes:
+  - "A piece of the surface, 0.05 of the block long, is laid against the middle plane. The energy of this block is compared with an evenly compressed one. Below 35.5 % the crease costs energy, above it sets energy free."
+  - "A real crease starts from nothing. With a fold twice as long the value is 0.361 instead of 0.355, because the block is not endless. Continued to a fold of no length, this gives about 0.353."
+  - "Another theory gives exactly 1 - sqrt(sqrt(2) - 1) = 0.356 (arXiv:2309.14626)."
+  - The two tools share the mesh and the steps (crease.py). They use the same elements, so with the same mesh they give the same numbers to nine digits. That checks the programs, not the choice of the elements.
