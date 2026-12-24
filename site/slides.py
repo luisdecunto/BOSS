@@ -467,6 +467,16 @@ def convection_magnetic():
 
 
 
+def glass_wavy_crack():
+    w = W+"glass_wavy_crack/"; vs = []; R = J(B+"glass_wavy_crack/fenicsx/results/start.json"); end = min(np.load(f"{w}fenicsx/fields_{q}.npz")["state"][-1, 0] for q in ("8.44", "9.52"))
+    for q, n, ref in (("8.44", "Tougher glass", .188), ("9.52", "Weaker glass", .32)):
+        d = np.load(f"{w}fenicsx/fields_{q}.npz"); S_, F = d["state"], d["tension"].astype(float); I = np.unique([min(int(np.searchsorted(S_[:, 0], a)), len(S_)-1) for a in np.linspace(2.2, end, 60)]); r, g = (np.array(J(w+t+f"/{q}.json")["path"]) for t in ("fenicsx", "getfem")); amp = J(w+f"fenicsx/{q}.json")["amplitude"]; k = int((end+.4-1.5)/5.5*440); X1 = 1.5+5.5*k/440; cr = []
+        for i in I: p = r[r[:, 0] <= S_[i, 0]+1e-9]; p = np.vstack([[1.5, p[0, 1]], p]); s_ = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]; z = np.linspace(0, s_[-1], 160); cr.append(np.c_[np.interp(z, s_, p[:, 0]), np.interp(z, s_, p[:, 1])])
+        water = [np.array([[1.5, -1], [S_[i, 2], -1], [S_[i, 2], 1], [1.5, 1]]) for i in I]
+        vs.append(view(n, sheet([np.clip(np.nan_to_num(F[i][:, :k])/.45, 0, None) for i in I], q.replace(".", ""), X1-1.5, 2, "heat", x0=1.5, y0=-1, ov=[paths(water, close=1, c="main", w=1.5), paths(cr, c="ink", w=2.4)]), [chart("Place across the strip, half widths", "Place along the strip, half widths", [2, 6], [-.4, .4], [2, 3, 4, 5, 6], [-.4, -.2, 0, .2, .4], [s(FX, "line", r[:, 0], r[:, 1], "main"), s(GE, "ring", g[::8, 0], g[::8, 1], "ink", small=1)], m=None)], [num("swing of the wave, half widths", f"{amp:.2f}"), num("in the published calculation", f"{ref:.2f}", 1)], t=T(S_[I, 0]-2, "half widths", 1, 6, n="Crack")))
+    return make("peach", "Why does the crack snake?", f"A hot glass strip is lowered into cold water. The cold part shrinks and pulls, and a crack follows the water line. In tough glass it runs straight. In weaker glass it swings from side to side. The snaking begins at a toughness of {R['threshold']:.3f}, and the paper has 0.103.", vs, sm="The box marks the part under water. Orange is under tension. Toughness is counted in units of the thermal stress.")
+
+
 def crack_holes():
     w = W+"crack_holes/"; r, g, c = (J(w+t+"/paths.json") for t in ("fenicsx", "getfem", "calculix")); M = J(B+"crack_holes/data/measured.json"); vs = []; H_ = (2.75, 4.75, 6.75); near = lambda p, q: np.array([np.hypot(*(q-a).T).min() for a in p]); dn = lambda P: np.c_[np.interp(np.linspace(0, len(P)-1, 1500), range(len(P)), P[:, 0]), np.interp(np.linspace(0, len(P)-1, 1500), range(len(P)), P[:, 1])]
     for k, n in (("middle", "Into the middle hole"), ("around", "Around the lower hole"), ("lower", "Into the lower hole")):

@@ -815,6 +815,14 @@ def convection_magnetic():
     film.close(fig)
 
 
+def glass_wavy_crack():
+    w = W+"glass_wavy_crack/fenicsx/"; Q = ("8.44", "9.52"); D = {q: dict(np.load(f"{w}fields_{q}.npz")) for q in Q}; P = {q: np.array(J(f"{w}{q}.json")["path"]) for q in Q}; film = Film("glass_wavy_crack", "snake", fps=20); fig, ax = plt.subplots(2, 1, figsize=(10.5, 6.6), gridspec_kw=dict(left=.02, right=.98, top=.85, bottom=.08, hspace=.18)); fig.text(.02, .945, "Hot glass is lowered into cold water, and a crack snakes after it", fontsize=15); end = min(D[q]["state"][-1, 0] for q in Q); xs = np.linspace(2.2, end, 150)
+    for a in np.r_[xs, np.full(24, end)]:
+        for x, q in zip(ax, Q):
+            s = D[q]["state"]; i = min(int(np.searchsorted(s[:, 0], a)), len(s)-1); tip, front = s[i, 0], s[i, 2]; p = P[q]; p = p[p[:, 0] <= tip+1e-9]; x.clear(); x.imshow(np.clip(D[q]["tension"][i].astype(float), 0, None), origin="lower", extent=(1.5, 7, -1, 1), cmap=HEAT, vmin=0, vmax=.45, interpolation="bilinear", aspect="equal"); x.axvspan(1.5, front, color=MAIN, alpha=.28, lw=0); x.axvline(front, color=MAIN, lw=1.5); x.plot(np.r_[1.5, p[:, 0]], np.r_[p[0, 1], p[:, 1]], color=INK, lw=2.2, solid_capstyle="round"); x.set_xlim(1.5, end+.7); x.set_ylim(-1, 1); x.set_xticks([]); x.set_yticks([]); x.set_title(f"Toughness 1/{q}", fontsize=11); [k.set_visible(False) for k in x.spines.values()]
+        ax[1].text(1.5, -1.17, "Blue: under water. Orange: tension in the glass. Black: the crack.", fontsize=10, va="center"); film.add(fig)
+    film.close(fig)
+
 def crack_holes():
     w = W+"crack_holes/fenicsx/"; r = J(w+"paths.json"); M = J(R+"/benchmarks/crack_holes/data/measured.json"); N = (("middle", "Notch 6 inches from the middle"), ("around", "5 inches"), ("lower", "4.75 inches")); F = {k: np.load(f"{w}fields_{k}.npz")["tension"].astype(float) for k, _ in N}; film = Film("crack_holes", "holes", fps=12); fig, ax = plt.subplots(1, 3, figsize=(10.5, 6.4), gridspec_kw=dict(left=.02, right=.98, top=.86, bottom=.09, wspace=.04)); fig.text(.02, .945, "Three notches in a bent acrylic beam: which hole will the crack find?", fontsize=15); n = max(len(f) for f in F.values())
     for i in range(0, n+14):
@@ -854,7 +862,7 @@ def flag_heat():
     film.close(fig)
 
 
-ALL = {f.__name__: f for f in (crack_holes, wave_bar, flag_heat, convection_magnetic, ringing_beam, benard_marangoni, mhd_duct, piezo_bimorph, microwave_food, drop_electric_field, grain_column, duct_flow, cylinder_3d, fatigue_virkler1979, rubber_balloon, drying_banana, crack_wet_gel, reaction_front, radiation_fin, magnet_wire, drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
+ALL = {f.__name__: f for f in (glass_wavy_crack, crack_holes, wave_bar, flag_heat, convection_magnetic, ringing_beam, benard_marangoni, mhd_duct, piezo_bimorph, microwave_food, drop_electric_field, grain_column, duct_flow, cylinder_3d, fatigue_virkler1979, rubber_balloon, drying_banana, crack_wet_gel, reaction_front, radiation_fin, magnet_wire, drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
 ALL.update(crack_kalthoff2000=lambda f=crack_kalthoff2000: (f(), crack_two_tools()))
 ALL.update(melting_wax=lambda f=melting_wax: (f(), melting_two_tools()))
 ALL.update(viscoelastic_cylinder=lambda f=viscoelastic_cylinder: (f(), viscoelastic_drag()))

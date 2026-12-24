@@ -1,0 +1,44 @@
+title: A crack that snakes through hot glass
+area: Against published calculations
+fields: [solids, heat]
+topics: [fracture, thermal stress, instability]
+about: A hot glass strip is lowered slowly into cold water. The cold side shrinks, the hot side does not, and a crack follows the water line. In tough glass it runs straight. Below a certain toughness it begins to swing from side to side and draws a regular wave.
+compared_with: published calculation
+references: [corson2009, yuse1993, ronsin1995]
+runs:
+  fenicsx: {steps: [{together: [python glass_fx.py start, FIELDS=1 python glass_fx.py 8.44, FIELDS=1 python glass_fx.py 9.52]}], results: [start.json, 8.44.json, 9.52.json], cost: "COST"}
+  getfem: {steps: [{together: [python glass_gf.py start, python glass_gf.py 8.44, python glass_gf.py 9.52]}], results: [start.json, 8.44.json, 9.52.json], cost: "COST"}
+  calculix: {steps: [python glass_cx.py start], results: [start.json], cost: "COST"}
+checks:
+  - {quantity: "Largest stress intensity of a straight crack, speed number 5", tool: fenicsx, value: "r('start')['largest']", reference: 0.2606, source: "Corson and others 2009, figure 7 (read by us)"}
+  - {quantity: "Toughness below which the crack begins to snake, speed number 5", tool: fenicsx, value: "r('start')['threshold']", reference: 0.103, source: "Corson and others 2009, figure 8 (read by us)"}
+  - {quantity: "Wavelength where the snaking begins, half widths, speed number 5", tool: fenicsx, value: "r('start')['wavelength']", reference: 0.638, source: "Corson and others 2009, figure 8 (read by us)"}
+  - {quantity: "Toughness below which the crack begins to snake, speed number 7.89", tool: fenicsx, value: "r('start')['faster']['threshold']", reference: 0.1253, source: "Corson and others 2009, figure 6 (read by us)"}
+  - {quantity: "Wavelength where the snaking begins, half widths, speed number 7.89", tool: fenicsx, value: "r('start')['faster']['wavelength']", reference: 0.522, source: "Corson and others 2009, figure 6 (read by us)"}
+  - {quantity: "Wavelength where the snaking begins, speed number 5, against measurements", tool: fenicsx, value: "r('start')['wavelength']", reference: 0.68, source: "Ronsin and others 1995, their formula for the measurements as given in Corson and others 2009", compared_with: experiment}
+  - {quantity: "Swing of the grown wave, toughness 1/8.44, half widths", tool: fenicsx, value: "r('8.44')['amplitude']", reference: 0.188, source: "Corson and others 2009, figure 4 (read by us)"}
+  - {quantity: "Swing of the grown wave, toughness 1/9.52, half widths", tool: fenicsx, value: "r('9.52')['amplitude']", reference: 0.32, source: "Corson and others 2009, figure 4 (read by us)"}
+  - {quantity: "Wavelength of the grown wave, toughness 1/8.44, half widths", tool: fenicsx, value: "r('8.44')['wavelength']", reference: 0.58, source: "Corson and others 2009, figure 3 (read by us)"}
+  - {quantity: "Largest stress intensity of a straight crack, speed number 5", tool: getfem, value: "r('start')['largest']", reference: 0.2606, source: "Corson and others 2009, figure 7 (read by us)"}
+  - {quantity: "Toughness below which the crack begins to snake, speed number 5", tool: getfem, value: "r('start')['threshold']", reference: 0.103, source: "Corson and others 2009, figure 8 (read by us)"}
+  - {quantity: "Wavelength where the snaking begins, half widths, speed number 5", tool: getfem, value: "r('start')['wavelength']", reference: 0.638, source: "Corson and others 2009, figure 8 (read by us)"}
+  - {quantity: "Toughness below which the crack begins to snake, speed number 7.89", tool: getfem, value: "r('start')['faster']['threshold']", reference: 0.1253, source: "Corson and others 2009, figure 6 (read by us)"}
+  - {quantity: "Wavelength where the snaking begins, half widths, speed number 7.89", tool: getfem, value: "r('start')['faster']['wavelength']", reference: 0.522, source: "Corson and others 2009, figure 6 (read by us)"}
+  - {quantity: "Wavelength where the snaking begins, speed number 5, against measurements", tool: getfem, value: "r('start')['wavelength']", reference: 0.68, source: "Ronsin and others 1995, their formula for the measurements as given in Corson and others 2009", compared_with: experiment}
+  - {quantity: "Swing of the grown wave, toughness 1/8.44, half widths", tool: getfem, value: "r('8.44')['amplitude']", reference: 0.188, source: "Corson and others 2009, figure 4 (read by us)"}
+  - {quantity: "Swing of the grown wave, toughness 1/9.52, half widths", tool: getfem, value: "r('9.52')['amplitude']", reference: 0.32, source: "Corson and others 2009, figure 4 (read by us)"}
+  - {quantity: "Wavelength of the grown wave, toughness 1/8.44, half widths", tool: getfem, value: "r('8.44')['wavelength']", reference: 0.58, source: "Corson and others 2009, figure 3 (read by us)"}
+  - {quantity: "Largest stress intensity of a straight crack, speed number 5", tool: calculix, value: "r('start')['largest']", reference: 0.2606, source: "Corson and others 2009, figure 7 (read by us)"}
+  - {quantity: "Toughness below which the crack begins to snake, speed number 5", tool: calculix, value: "r('start')['threshold']", reference: 0.103, source: "Corson and others 2009, figure 8 (read by us)"}
+  - {quantity: "Wavelength where the snaking begins, half widths, speed number 5", tool: calculix, value: "r('start')['wavelength']", reference: 0.638, source: "Corson and others 2009, figure 8 (read by us)"}
+  - {quantity: "Toughness below which the crack begins to snake, speed number 7.89", tool: calculix, value: "r('start')['faster']['threshold']", reference: 0.1253, source: "Corson and others 2009, figure 6 (read by us)"}
+  - {quantity: "Wavelength where the snaking begins, half widths, speed number 7.89", tool: calculix, value: "r('start')['faster']['wavelength']", reference: 0.522, source: "Corson and others 2009, figure 6 (read by us)"}
+  - {quantity: "Wavelength where the snaking begins, speed number 5, against measurements", tool: calculix, value: "r('start')['wavelength']", reference: 0.68, source: "Ronsin and others 1995, their formula for the measurements as given in Corson and others 2009", compared_with: experiment}
+notes:
+  - "Lengths are in half widths of the strip. The speed number is half width times speed, divided by the heat diffusion of the glass. The toughness is divided by stiffness, expansion, temperature difference and the root of the half width."
+  - "Where the snaking begins is found from cracks with a prescribed small wave. The wave neither grows nor fades when the sliding intensity at the tip is zero for the sine and for the cosine. A growing crack confirms it: started 0.01 off the middle, it kept its wave from the third half wave on, with a wavelength of 0.64."
+  - "The first version put each new step in the direction of the last tip. That made the waves 10 to 40 % too long. Now each step takes the mean direction (second order), and steps of 0.02 are fine enough for the size of the wave."
+  - "The grown wave is 18 % longer than in the drawing of the paper (figure 3), while the small wave at its start has the right length. With steps of 0.01 instead of 0.02 it becomes 2 % shorter. The paper uses a smeared crack for the large waves."
+  - "The strip has no contact between the crack faces and no inertia, as in the paper. The temperature is the formula of the paper."
+  - The three tools solve the same meshes. The growth of the crack and the stress intensities come from a script that they share (glass.py). So the three tools check each other only for the solution of the strip.
+  - CalculiX sets up its equations again for every place of the water, 11 s for each step of the crack. It only calculates where the snaking begins, not the growing cracks.

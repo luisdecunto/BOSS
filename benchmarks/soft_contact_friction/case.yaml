@@ -25,3 +25,4 @@ failures:
 notes:
   - Two codes agreeing does not prove either right. No published reference for this case was found yet.
   - A more experienced code_aster user may find settings that slide.
+  - "CalculiX completes the whole path, up to where everything slides. There its sideways force is 4.6 % larger than in GetFEM: 0.307 of the pressing force against 0.291, with a friction coefficient of 0.3. Cells 1.5 times smaller in both tools, and contact springs half and three times as stiff in CalculiX, do not change that. We do not know which is right."
