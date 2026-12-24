@@ -1,0 +1,6 @@
+error    libmamba Could not set lock (Resource temporarily unavailable)
+warning  libmamba Cannot lock '/home/runner/.cache/mamba/proc'
+    Waiting for other mamba process to finish
+RESULT x {'nusselt': 4.527180249134329, 'energy': 0.006603163577328359, 't_end': 60.0, 'still_changing': 0.00014840040108650857, 'cells': 13824, 'wall': 146.0} paper (4.52, 0.0065)
+RESULT y {'nusselt': 6.185754674409999, 'energy': 0.0232124139202, 't_end': 60.0, 'still_changing': 0.08419998310124167, 'cells': 32768, 'wall': 442.0} paper (6.75, 0.025)
+RESULT z {'nusselt': 5.408814484656716, 'energy': 0.011011135208805969, 't_end': 60.0, 'still_changing': 5.437888547719118e-05, 'cells': 13824, 'wall': 153.0} paper (5.4, 0.011)

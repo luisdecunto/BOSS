@@ -1,0 +1,3 @@
+RESULT {'kind': 'shercliff', 'Ha': 20.0, 'flow': 0.153664, 'flow_exact': 0.153287, 'peak': 0.0499161, 'peak_exact': 0.0499153, 'speed_error': 0.00860911, 'field_error': 0.0108901, 'unknowns': 4608, 'wall': 40.0, 'still_changing': 6.01015e-12}
+RESULT {'kind': 'shercliff', 'Ha': 500.0, 'flow': 0.00768702, 'flow_exact': 0.00767989, 'peak': 0.00200006, 'peak_exact': 0.002, 'speed_error': 0.038608, 'field_error': 0.039189, 'unknowns': 4608, 'wall': 212.0, 'still_changing': 4.00488e-09}
+RESULT {'kind': 'hunt', 'Ha': 20.0, 'flow': 0.0211057, 'flow_exact': 0.0210125, 'peak': 0.0131443, 'peak_exact': 0.0131172, 'speed_error': 0.00953303, 'field_error': 0.00180662, 'unknowns': 4608, 'wall': 43.0, 'still_changing': 0.000677425}

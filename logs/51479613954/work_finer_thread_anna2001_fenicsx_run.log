@@ -1,0 +1,56 @@
+s hmin=0.0082 dt=2.6e-03 H=4.08mm F=-0.048mN vol=-2.2e-04 it=2 wall=5509
+t=477.5621s hmin=0.0082 dt=2.6e-03 H=4.08mm F=-0.048mN vol=-2.2e-04 it=2 wall=5523
+t=477.8057s hmin=0.0082 dt=2.6e-03 H=4.08mm F=-0.048mN vol=-2.2e-04 it=2 wall=5537
+t=478.0492s hmin=0.0082 dt=2.6e-03 H=4.08mm F=-0.048mN vol=-2.2e-04 it=2 wall=5551
+t=478.2930s hmin=0.0082 dt=2.6e-03 H=4.08mm F=-0.048mN vol=-2.2e-04 it=2 wall=5565
+t=478.5370s hmin=0.0082 dt=2.6e-03 H=4.08mm F=-0.048mN vol=-2.2e-04 it=2 wall=5579
+t=478.7790s hmin=0.0080 dt=2.6e-03 H=4.08mm F=-0.048mN vol=-2.2e-04 it=2 wall=5594
+t=479.0180s hmin=0.0080 dt=2.6e-03 H=4.08mm F=-0.048mN vol=-2.2e-04 it=2 wall=5608
+t=479.2532s hmin=0.0078 dt=2.5e-03 H=4.08mm F=-0.048mN vol=-2.2e-04 it=2 wall=5622
+t=479.4824s hmin=0.0076 dt=2.4e-03 H=4.08mm F=-0.048mN vol=-2.2e-04 it=2 wall=5636
+t=479.7070s hmin=0.0075 dt=2.4e-03 H=4.08mm F=-0.048mN vol=-2.2e-04 it=2 wall=5650
+t=479.9286s hmin=0.0074 dt=2.4e-03 H=4.08mm F=-0.048mN vol=-2.2e-04 it=2 wall=5664
+t=480.1448s hmin=0.0071 dt=2.3e-03 H=4.08mm F=-0.048mN vol=-2.2e-04 it=2 wall=5678
+t=480.3530s hmin=0.0068 dt=2.2e-03 H=4.08mm F=-0.048mN vol=-2.2e-04 it=2 wall=5692
+t=480.5549s hmin=0.0067 dt=2.1e-03 H=4.08mm F=-0.047mN vol=-2.2e-04 it=2 wall=5707
+t=480.7551s hmin=0.0067 dt=2.2e-03 H=4.08mm F=-0.047mN vol=-2.2e-04 it=2 wall=5721
+t=480.9521s hmin=0.0065 dt=2.1e-03 H=4.08mm F=-0.047mN vol=-2.2e-04 it=3 wall=5740
+t=481.1426s hmin=0.0062 dt=2.0e-03 H=4.08mm F=-0.047mN vol=-2.2e-04 it=2 wall=5760
+t=481.3237s hmin=0.0059 dt=1.9e-03 H=4.08mm F=-0.047mN vol=-2.2e-04 it=3 wall=5780
+t=481.5003s hmin=0.0059 dt=1.9e-03 H=4.08mm F=-0.047mN vol=-2.2e-04 it=3 wall=5801
+t=481.6752s hmin=0.0057 dt=1.8e-03 H=4.08mm F=-0.047mN vol=-2.2e-04 it=3 wall=5821
+t=481.8439s hmin=0.0057 dt=1.8e-03 H=4.08mm F=-0.047mN vol=-2.2e-04 it=3 wall=5842
+t=482.0071s hmin=0.0052 dt=1.7e-03 H=4.08mm F=-0.047mN vol=-2.2e-04 it=3 wall=5863
+t=482.1621s hmin=0.0052 dt=1.7e-03 H=4.08mm F=-0.047mN vol=-2.2e-04 it=3 wall=5884
+t=482.3121s hmin=0.0049 dt=1.6e-03 H=4.08mm F=-0.047mN vol=-2.2e-04 it=3 wall=5905
+t=482.4514s hmin=0.0044 dt=1.4e-03 H=4.08mm F=-0.047mN vol=-2.2e-04 it=3 wall=5926
+t=482.5777s hmin=0.0042 dt=1.3e-03 H=4.08mm F=-0.047mN vol=-2.2e-04 it=3 wall=5947
+{'tag': 'sm2', 'dofs': 33439, 'steps': 8299, 'status': 'reached the stop radius', 't_end': np.float64(482.69499685474636), 'hmin_mm': np.float64(0.005982938232335401), 'length_mm': np.float64(4.077422742688568), 'volume_drift': np.float64(-0.0002247907861395726), 'wall': 5967.374601941}
+{'tag': 'oil', 'D1': np.float64(3.362020487160207), 'D1_measured': 3.042, 't_end': np.float64(5.947000972050684), 'alpha': 0.07538910507589329}
+  t/tc 1 measured 0.712 ours 0.807
+  t/tc 2 measured 0.521 ours 0.621
+  t/tc 3 measured 0.343 ours 0.465
+  t/tc 4 measured 0.162 ours 0.323
+  t/tc 4.5 measured 0.067 ours 0.25
+{'tag': 'sm1', 'D1': np.float64(1.462815590933316), 'D1_measured': 1.564, 't_end': np.float64(25.105577207575553), 'lambda_fit': 3.1541772711559037, 'lambda_measured': 3.19, 't_end_over_lambda': np.float64(10.557913009456097)}
+  t/tc 1 measured 0.885 ours 0.893
+  t/tc 2 measured 0.830 ours 0.806
+  t/tc 3 measured 0.765 ours 0.723
+  t/tc 4 measured 0.710 ours 0.647
+  t/tc 5 measured 0.655 ours 0.573
+  t/tc 6 measured 0.615 ours 0.496
+  t/tc 7 measured 0.545 ours 0.412
+  t/tc 8 measured 0.460 ours 0.318
+  t/tc 9 measured 0.390 ours 0.219
+  t/tc 10 measured 0.335 ours 0.151
+  t/tc 11 measured 0.285 ours 0.124
+  t/tc 12 measured 0.245 ours 0.106
+  t/tc 13 measured 0.210 ours 0.092
+  t/tc 14 measured 0.185 ours 0.079
+  t/tc 16 measured 0.136 ours 0.058
+  t/tc 18 measured 0.101 ours 0.043
+  t/tc 20 measured 0.073 ours 0.031
+  t/tc 22 measured 0.054 ours 0.022
+  t/tc 24 measured 0.038 ours 0.016
+  t/tc 26 measured 0.024 ours None
+{'tag': 'sm2', 'D1': np.float64(1.4605959233178563), 'D1_measured': 1.364, 't_end': np.float64(103.22404304184), 'lambda_fit': 24.618917598763613, 'lambda_measured': 27.8, 't_end_over_lambda': np.float64(6.073954944262612)}

@@ -1,0 +1,5 @@
+RESULT {'x': 0.8, 'thickness': 5.4255e-06, 'frequency': 626580.0, 'frequency_exact': 628010.0, 'loss': 2.498e-05, 'loss_exact': 2.4989e-05, 'unknowns': 20223.0, 'wall': 0.53634} -0.04%
+RESULT {'x': 1.4, 'thickness': 1.6615e-05, 'frequency': 204600.0, 'frequency_exact': 205060.0, 'loss': 6.7268e-05, 'loss_exact': 6.7264e-05, 'unknowns': 20223.0, 'wall': 0.49869} +0.00%
+RESULT {'x': 2.225, 'thickness': 4.1968e-05, 'frequency': 81002.0, 'frequency_exact': 81187.0, 'loss': 9.8442e-05, 'loss_exact': 9.8314e-05, 'unknowns': 20223.0, 'wall': 0.49273} +0.13%
+RESULT {'x': 4.0, 'thickness': 0.00013564, 'frequency': 25063.0, 'frequency_exact': 25120.0, 'loss': 5.6295e-05, 'loss_exact': 5.6137e-05, 'unknowns': 20223.0, 'wall': 0.4813} +0.28%
+RESULT {'x': 8.0, 'thickness': 0.00054255, 'frequency': 6265.8, 'frequency_exact': 6280.1, 'loss': 1.6407e-05, 'loss_exact': 1.6351e-05, 'unknowns': 20223.0, 'wall': 0.47914} +0.34%

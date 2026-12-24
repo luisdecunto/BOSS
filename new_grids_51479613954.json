@@ -1,0 +1,832 @@
+[
+ {
+  "piezo_bimorph": {
+   "fenicsx": {
+    "finer": {
+     "grid": "twice the cells in each direction",
+     "checks": {
+      "Tip moves for 1 volt, m": {
+       "stored": 3.441432796277854e-07,
+       "other": 3.441446751785735e-07,
+       "moves": 4.055144675897233e-06
+      },
+      "Voltage when the tip is lifted by 1 cm, one electrode, V": {
+       "stored": 162.113405268118,
+       "other": 162.1134941935109,
+       "moves": 5.485381838389963e-07
+      },
+      "Voltages of five electrodes, largest error": {
+       "stored": 0.0035303662612720895,
+       "other": 0.003413416924433693,
+       "moves": 0.00011694933683839646
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "piezo_bimorph": {
+   "getfem": {
+    "finer": {
+     "grid": "twice the cells in each direction",
+     "checks": {
+      "Tip moves for 1 volt, m": {
+       "stored": 3.441434478912345e-07,
+       "other": 3.441452471720411e-07,
+       "moves": 5.228287266996352e-06
+      },
+      "Voltage when the tip is lifted by 1 cm, one electrode, V": {
+       "stored": 162.1133645106479,
+       "other": 162.11331710784341,
+       "moves": 2.9240528457689567e-07
+      },
+      "Voltages of five electrodes, largest error": {
+       "stored": 0.0035326327422477402,
+       "other": 0.0034167634139364105,
+       "moves": 0.00011586932831132973
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "microwave_food": {
+   "fenicsx": {
+    "finer": {
+     "grid": "cells 1.6 times smaller",
+     "checks": {
+      "Power taken up, 16 mm, W per m": {
+       "stored": 82.45512693046875,
+       "other": 82.45266087623662,
+       "moves": 2.9907833799219136e-05
+      },
+      "Largest error of the heating, 16 mm": {
+       "stored": 0.0005123431795590592,
+       "other": 8.943110211592657e-05,
+       "moves": 0.00042291207744313264
+      },
+      "Warmest point, 16 mm, K above the air": {
+       "stored": 100.24383195328481,
+       "other": 100.26318430738561,
+       "moves": 0.00019305281655455748
+      },
+      "Power taken up, 40 mm, W per m": {
+       "stored": 146.84676445396462,
+       "other": 146.84839704015133,
+       "moves": 1.1117617693330279e-05
+      },
+      "Largest error of the heating, 40 mm": {
+       "stored": 0.0006106665967948492,
+       "other": 0.00012202466688782557,
+       "moves": 0.0004886419299070236
+      },
+      "Warmest point, 40 mm, K above the air": {
+       "stored": 89.9466971153593,
+       "other": 89.95332244226327,
+       "moves": 7.365836786063214e-05
+      },
+      "Power taken up, 90 mm, W per m": {
+       "stored": 240.60923234349877,
+       "other": 240.61710382946345,
+       "moves": 3.2714812677817e-05
+      },
+      "Largest error of the heating, 90 mm": {
+       "stored": 0.00077832604510352,
+       "other": 0.0002065885988789052,
+       "moves": 0.0005717374462246148
+      },
+      "Warmest point, 90 mm, K above the air": {
+       "stored": 93.50497053699569,
+       "other": 93.51326007866693,
+       "moves": 8.865348680010838e-05
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "microwave_food": {
+   "getfem": {
+    "finer": {
+     "grid": "cells 1.6 times smaller",
+     "checks": {
+      "Power taken up, 16 mm, W per m": {
+       "stored": 82.45512697855354,
+       "other": 82.45266088390346,
+       "moves": 2.99083239628744e-05
+      },
+      "Largest error of the heating, 16 mm": {
+       "stored": 0.0005123450897024257,
+       "other": 8.943024486681946e-05,
+       "moves": 0.00042291484483560624
+      },
+      "Warmest point, 16 mm, K above the air": {
+       "stored": 100.24383201151072,
+       "other": 100.26318431684956,
+       "moves": 0.00019305233000888904
+      },
+      "Power taken up, 40 mm, W per m": {
+       "stored": 146.84676446561022,
+       "other": 146.84839704074906,
+       "moves": 1.111754245851644e-05
+      },
+      "Largest error of the heating, 40 mm": {
+       "stored": 0.0006106667452127999,
+       "other": 0.0001220247196568508,
+       "moves": 0.0004886420255559491
+      },
+      "Warmest point, 40 mm, K above the air": {
+       "stored": 89.94669712374343,
+       "other": 89.95332244277556,
+       "moves": 7.365828033696549e-05
+      },
+      "Power taken up, 90 mm, W per m": {
+       "stored": 240.60923234631971,
+       "other": 240.6171038295831,
+       "moves": 3.271480145058025e-05
+      },
+      "Largest error of the heating, 90 mm": {
+       "stored": 0.0007783262871277666,
+       "other": 0.00020658860306104425,
+       "moves": 0.0005717376840667224
+      },
+      "Warmest point, 90 mm, K above the air": {
+       "stored": 93.50497053830581,
+       "other": 93.5132600787915,
+       "moves": 8.865347411981015e-05
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "drop_electric_field": {
+   "fenicsx": {
+    "finer": {
+     "grid": "cells at the drop 1.6 times smaller",
+     "checks": {
+      "Fastest speed on the surface, drop that conducts badly": {
+       "stored": 0.19383382946855204,
+       "other": 0.19399831271676127,
+       "moves": 0.0008485786441933247
+      },
+      "Change of shape, drop that conducts badly": {
+       "stored": -0.7452087219889928,
+       "other": -0.7452073519503344,
+       "moves": 1.8384629943053463e-06
+      },
+      "Largest error of the flow, drop that conducts badly": {
+       "stored": 0.0046267482401100134,
+       "other": 0.004611792738588807,
+       "moves": 1.4955501521206165e-05
+      },
+      "Fastest speed on the surface, drop that conducts well": {
+       "stored": -0.025015473329574642,
+       "other": -0.025037015977108515,
+       "moves": 0.0008611728928752373
+      },
+      "Change of shape, drop that conducts well": {
+       "stored": 0.42606578532844197,
+       "other": 0.42607746891812864,
+       "moves": 2.7422032204877443e-05
+      },
+      "Largest error of the flow, drop that conducts well": {
+       "stored": 0.004797112454099663,
+       "other": 0.004786529854397498,
+       "moves": 1.0582599702164963e-05
+      },
+      "Fastest speed on the surface, thin liquid drop": {
+       "stored": 0.2749378158467538,
+       "other": 0.27520936554965103,
+       "moves": 0.0009876768027013796
+      },
+      "Change of shape, thin liquid drop": {
+       "stored": -0.4714347592810213,
+       "other": -0.47143442133029667,
+       "moves": 7.168557641834903e-07
+      },
+      "Largest error of the flow, thin liquid drop": {
+       "stored": 0.004728835681032921,
+       "other": 0.004716918213441964,
+       "moves": 1.1917467590956583e-05
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "drop_electric_field": {
+   "getfem": {
+    "finer": {
+     "grid": "cells at the drop 1.6 times smaller",
+     "checks": {
+      "Fastest speed on the surface, drop that conducts badly": {
+       "stored": 0.19383382985688835,
+       "other": 0.19399831310988908,
+       "moves": 0.00084857866721287
+      },
+      "Change of shape, drop that conducts badly": {
+       "stored": -0.7452087220426382,
+       "other": -0.7452073519359027,
+       "moves": 1.8385543472362427e-06
+      },
+      "Largest error of the flow, drop that conducts badly": {
+       "stored": 0.004626749128074116,
+       "other": 0.004611793743975431,
+       "moves": 1.4955384098684806e-05
+      },
+      "Fastest speed on the surface, drop that conducts well": {
+       "stored": -0.025015473592844662,
+       "other": -0.025037016241811587,
+       "moves": 0.0008611729410986133
+      },
+      "Change of shape, drop that conducts well": {
+       "stored": 0.42606578539249335,
+       "other": 0.42607746897299725,
+       "moves": 2.7422010648295355e-05
+      },
+      "Largest error of the flow, drop that conducts well": {
+       "stored": 0.004797117101062272,
+       "other": 0.004786534180867728,
+       "moves": 1.0582920194544126e-05
+      },
+      "Fastest speed on the surface, thin liquid drop": {
+       "stored": 0.2749378161133784,
+       "other": 0.2752093658123973,
+       "moves": 0.0009876767876373148
+      },
+      "Change of shape, thin liquid drop": {
+       "stored": -0.47143475969390214,
+       "other": -0.4714344217341081,
+       "moves": 7.168750014495715e-07
+      },
+      "Largest error of the flow, thin liquid drop": {
+       "stored": 0.004728836159786603,
+       "other": 0.0047169182913867486,
+       "moves": 1.1917868399854807e-05
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "mhd_duct": {
+   "fenicsx": {
+    "finer": {
+     "grid": "twice the cells in each direction",
+     "checks": {
+      "Flow through the duct, insulating walls, field 20": {
+       "stored": 0.15328713019508064,
+       "other": 0.1532871341649862,
+       "moves": 2.5898492364569855e-08
+      },
+      "Largest error of the speed, insulating walls, field 20": {
+       "stored": 8.74697401068241e-06,
+       "other": 2.1672039034435218e-06,
+       "moves": 6.579770107238888e-06
+      },
+      "Flow through the duct, insulating walls, field 500": {
+       "stored": 0.007679892027580186,
+       "other": 0.007679892412839243,
+       "moves": 5.0164644899188265e-08
+      },
+      "Largest error of the speed, insulating walls, field 500": {
+       "stored": 4.226161310009478e-05,
+       "other": 4.592132636252543e-05,
+       "moves": 3.659713262430645e-06
+      },
+      "Flow through the duct, two conducting walls, field 20": {
+       "stored": 0.02101247128290797,
+       "other": 0.02101247512395055,
+       "moves": 1.827982310840871e-07
+      },
+      "Largest error of the speed, two conducting walls, field 20": {
+       "stored": 3.348269064340223e-05,
+       "other": 8.235728424554568e-06,
+       "moves": 2.5246962218847665e-05
+      },
+      "Flow through the duct, two conducting walls, field 500": {
+       "stored": 0.00012240990580170204,
+       "other": 0.00012241008524088755,
+       "moves": 1.465887783675118e-06
+      },
+      "Largest error of the speed, two conducting walls, field 500": {
+       "stored": 0.00017756216843856808,
+       "other": 0.00018830099073384237,
+       "moves": 1.073882229527429e-05
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "mhd_duct": {
+   "getfem": {
+    "finer": {
+     "grid": "twice the cells in each direction",
+     "checks": {
+      "Flow through the duct, insulating walls, field 20": {
+       "stored": 0.15328713019507978,
+       "other": 0.15328713416498752,
+       "moves": 2.5898506487966367e-08
+      },
+      "Largest error of the speed, insulating walls, field 20": {
+       "stored": 8.746974010678067e-06,
+       "other": 2.1672039034819377e-06,
+       "moves": 6.579770107196129e-06
+      },
+      "Flow through the duct, insulating walls, field 500": {
+       "stored": 0.007679892027580073,
+       "other": 0.007679892412838976,
+       "moves": 5.0164625021869725e-08
+      },
+      "Largest error of the speed, insulating walls, field 500": {
+       "stored": 4.226161310155846e-05,
+       "other": 4.592132636734336e-05,
+       "moves": 3.6597132657848955e-06
+      },
+      "Flow through the duct, two conducting walls, field 20": {
+       "stored": 0.021012471282907907,
+       "other": 0.021012475123945763,
+       "moves": 1.8279800619922354e-07
+      },
+      "Largest error of the speed, two conducting walls, field 20": {
+       "stored": 3.3482690643442476e-05,
+       "other": 8.235728424615697e-06,
+       "moves": 2.524696221882678e-05
+      },
+      "Flow through the duct, two conducting walls, field 500": {
+       "stored": 0.0001224099058016174,
+       "other": 0.00012241008524087945,
+       "moves": 1.4658884089905035e-06
+      },
+      "Largest error of the speed, two conducting walls, field 500": {
+       "stored": 0.00017756216844311284,
+       "other": 0.00018830099073989556,
+       "moves": 1.0738822296782713e-05
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "benard_marangoni": {
+   "fenicsx": {
+    "finer": {
+     "grid": "twice the cells in each direction",
+     "checks": {
+      "Heating at which cells start, surface tension only": {
+       "stored": 79.60744015195395,
+       "other": 79.60645798878905,
+       "moves": 1.2337580043163366e-05
+      },
+      "Wave number of the cells, surface tension only": {
+       "stored": 1.9922488854554126,
+       "other": 1.9922458955890168,
+       "moves": 1.5007494382981048e-06
+      },
+      "Heating at which cells start, both": {
+       "stored": 41.42003906175351,
+       "other": 41.41720654284788,
+       "moves": 6.838523018801602e-05
+      },
+      "Wave number of the cells, both": {
+       "stored": 2.010422134633253,
+       "other": 2.0103973146522147,
+       "moves": 1.2345656472268274e-05
+      },
+      "Heating at which cells start, buoyancy only": {
+       "stored": 669.0464231993717,
+       "other": 668.9984531416126,
+       "moves": 7.169914686896911e-05
+      },
+      "Wave number of the cells, buoyancy only": {
+       "stored": 2.085366062234993,
+       "other": 2.085329892264645,
+       "moves": 1.7344662408766875e-05
+      },
+      "Heating at which cells start, against the experiment / experiment": {
+       "stored": 79.60744015195395,
+       "other": 79.60645798878905,
+       "moves": 1.2337580043163366e-05
+      },
+      "Wave number of the cells, against the experiment / experiment": {
+       "stored": 1.9922488854554126,
+       "other": 1.9922458955890168,
+       "moves": 1.5007494382981048e-06
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "benard_marangoni": {
+   "getfem": {
+    "finer": {
+     "grid": "twice the cells in each direction",
+     "checks": {
+      "Heating at which cells start, surface tension only": {
+       "stored": 79.6074401519486,
+       "other": 79.60645798879453,
+       "moves": 1.2337579906959815e-05
+      },
+      "Wave number of the cells, surface tension only": {
+       "stored": 1.9922488854556646,
+       "other": 1.992245895572215,
+       "moves": 1.5007579983186618e-06
+      },
+      "Heating at which cells start, both": {
+       "stored": 41.42003906175354,
+       "other": 41.41720654285628,
+       "moves": 6.83852299859352e-05
+      },
+      "Wave number of the cells, both": {
+       "stored": 2.0104221346257747,
+       "other": 2.010397314653817,
+       "moves": 1.2345651955483624e-05
+      },
+      "Heating at which cells start, buoyancy only": {
+       "stored": 669.0464231994032,
+       "other": 668.9984531415623,
+       "moves": 7.169914699114086e-05
+      },
+      "Wave number of the cells, buoyancy only": {
+       "stored": 2.0853660622402033,
+       "other": 2.0853298922734904,
+       "moves": 1.7344660665473597e-05
+      },
+      "Heating at which cells start, against the experiment / experiment": {
+       "stored": 79.6074401519486,
+       "other": 79.60645798879453,
+       "moves": 1.2337579906959815e-05
+      },
+      "Wave number of the cells, against the experiment / experiment": {
+       "stored": 1.9922488854556646,
+       "other": 1.992245895572215,
+       "moves": 1.5007579983186618e-06
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "ringing_beam": {
+   "fenicsx": {
+    "finer": {
+     "grid": "10 instead of 6 cells through the thickness",
+     "checks": {
+      "Loss factor 1/Q, beam 5 micrometres thick": {
+       "stored": 2.5009242826390134e-05,
+       "other": 2.498029715181504e-05,
+       "moves": 0.001157399077454246
+      },
+      "Loss factor 1/Q, beam 42 micrometres thick": {
+       "stored": 9.856101703701696e-05,
+       "other": 9.844201496937013e-05,
+       "moves": 0.0012073948831324538
+      },
+      "Loss factor 1/Q, beam 540 micrometres thick": {
+       "stored": 1.6438961392451445e-05,
+       "other": 1.6406958510428948e-05,
+       "moves": 0.0019467703134330883
+      },
+      "Frequency, beam 42 micrometres thick, Hz": {
+       "stored": 81007.2549012893,
+       "other": 81001.84632625322,
+       "moves": 6.676655125116064e-05
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "ringing_beam": {
+   "getfem": {
+    "finer": {
+     "grid": "10 instead of 6 cells through the thickness",
+     "checks": {
+      "Loss factor 1/Q, beam 5 micrometres thick": {
+       "stored": 2.5009242868975355e-05,
+       "other": 2.498029742637034e-05,
+       "moves": 0.0011573898001095173
+      },
+      "Loss factor 1/Q, beam 42 micrometres thick": {
+       "stored": 9.856101660939244e-05,
+       "other": 9.844201441349246e-05,
+       "moves": 0.0012073961896274328
+      },
+      "Loss factor 1/Q, beam 540 micrometres thick": {
+       "stored": 1.643896154147944e-05,
+       "other": 1.6406958736851148e-05,
+       "moves": 0.0019467655878105808
+      },
+      "Frequency, beam 42 micrometres thick, Hz": {
+       "stored": 81007.25508727007,
+       "other": 81001.84658105027,
+       "moves": 6.67657015902158e-05
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "cylinder_vortices": {
+   "openfoam": {
+    "finer": {
+     "grid": "1.4 times the cells in each direction, smaller steps",
+     "checks": {
+      "Largest drag coefficient": {
+       "stored": 3.2038770765,
+       "other": 3.2164765748,
+       "moves": 0.003932578560025219
+      },
+      "Largest lift coefficient": {
+       "stored": 0.95639074622,
+       "other": 0.97194346609,
+       "moves": 0.016261888701317954
+      },
+      "Strouhal number": {
+       "stored": 0.296338740829256,
+       "other": 0.2993182972035262,
+       "moves": 0.010054562444088188
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "thread_anna2001": {
+   "fenicsx": {
+    "finer": {
+     "grid": "1.4 times the cells",
+     "checks": {
+      "Oil, thinning coefficient": {
+       "stored": 0.07534854242365337,
+       "other": 0.07538910507589329,
+       "moves": 0.0005383336018878227
+      },
+      "Oil, diameter when the plates stop, mm": {
+       "stored": 3.361226825498671,
+       "other": 3.362020487160207,
+       "moves": 0.00023612261318255477
+      },
+      "Breaking time of the oil thread": {
+       "stored": 5.951020056840858,
+       "other": 5.947000972050684,
+       "moves": 0.0006753606527597543
+      },
+      "Polymer 1, relaxation time from the thinning, s": {
+       "stored": 3.18424920022922,
+       "other": 3.1541772711559037,
+       "moves": 0.00944396219716463
+      },
+      "Polymer 1, diameter when the plates stop, mm": {
+       "stored": 1.462458432896414,
+       "other": 1.462815590933316,
+       "moves": 0.0002442175646623985
+      },
+      "Polymer 1, mean error in diameter": {
+       "stored": 0.397858201287663,
+       "other": 0.4181867676637247,
+       "moves": 0.020328566376061674
+      },
+      "Polymer 1, breaking time": {
+       "stored": 21.753251349684657,
+       "other": 25.105577207575553,
+       "moves": 0.15410688747176607
+      },
+      "Polymer 2, relaxation time from the thinning, s": {
+       "stored": 23.98328016963984,
+       "other": 24.618917598763613,
+       "moves": 0.02650335669798905
+      },
+      "Polymer 2, diameter when the plates stop, mm": {
+       "stored": 1.4604327324303656,
+       "other": 1.4605959233178563,
+       "moves": 0.00011174146118941313
+      },
+      "Polymer 2, breaking time / relaxation time": {
+       "stored": 5.611844692696524,
+       "other": 6.073954944262612,
+       "moves": 0.08234551682577683
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "mhd_duct": {
+   "openfoam": {
+    "finer": {
+     "grid": "56 instead of 40 cells in each direction",
+     "checks": {
+      "Flow through the duct, insulating walls, field 20": {
+       "stored": 0.15342514503928195,
+       "other": 0.1533580446008035,
+       "moves": 0.00043734968255224667
+      },
+      "Largest error of the speed, insulating walls, field 20": {
+       "stored": 0.003204050750625916,
+       "other": 0.0016583408494793435,
+       "moves": 0.0015457099011465724
+      },
+      "Flow through the duct, insulating walls, field 500": {
+       "stored": 0.007682606300336464,
+       "other": 0.007681309604852861,
+       "moves": 0.00016878327912570498
+      },
+      "Largest error of the speed, insulating walls, field 500": {
+       "stored": 0.015678460396418705,
+       "other": 0.008327548378360597,
+       "moves": 0.007350912018058108
+      },
+      "Flow through the duct, two conducting walls, field 20": {
+       "stored": 0.021045944142227248,
+       "other": 0.021029309267675128,
+       "moves": 0.0007904076167693977
+      },
+      "Largest error of the speed, two conducting walls, field 20": {
+       "stored": 0.003555361341273876,
+       "other": 0.0018379250545601227,
+       "moves": 0.0017174362867137531
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "convection_magnetic": {
+   "openfoam": {
+    "finer": {
+     "grid": "48 instead of 32 cells in each direction, y: 64 instead of 48",
+     "checks": {
+      "Heat flow, field from hot to cold": {
+       "stored": 4.52959717259,
+       "other": 4.528025571389221,
+       "moves": 0.00034696268584089474
+      },
+      "Energy of the flow, field from hot to cold": {
+       "stored": 0.006544504983530001,
+       "other": 0.006500494374035929,
+       "moves": 0.006724818699783997
+      },
+      "Heat flow, field along the swirl": {
+       "stored": 6.459809176898203,
+       "other": 6.699793395121621,
+       "moves": 0.03715035717798889
+      },
+      "Energy of the flow, field along the swirl": {
+       "stored": 0.024015698360838326,
+       "other": 0.024615539986396397,
+       "moves": 0.02497706360836937
+      },
+      "Heat flow, field upwards": {
+       "stored": 5.408853852190001,
+       "other": 5.406034693329341,
+       "moves": 0.0005212118755101609
+      },
+      "Energy of the flow, field upwards": {
+       "stored": 0.010967926554400001,
+       "other": 0.010951024299640719,
+       "moves": 0.0015410619933903219
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "convection_magnetic": {
+   "fenicsx": {
+    "finer": {
+     "grid": "14 instead of 10 cells in each direction",
+     "checks": {
+      "Heat flow, field from hot to cold": {
+       "stored": 4.486176906560903,
+       "other": 4.514883091637469,
+       "moves": 0.006398808088594151
+      },
+      "Energy of the flow, field from hot to cold": {
+       "stored": 0.0065144883201507554,
+       "other": 0.006477273247673129,
+       "moves": 0.0057126623993648176
+      },
+      "Heat flow, field along the swirl": {
+       "stored": 6.486194821751868,
+       "other": 6.6312100228134865,
+       "moves": 0.02235751546890036
+      },
+      "Energy of the flow, field along the swirl": {
+       "stored": 0.02320327778969716,
+       "other": 0.024211995075139905,
+       "moves": 0.043473051289789795
+      },
+      "Heat flow, field upwards": {
+       "stored": 5.29282530516177,
+       "other": 5.368578174199654,
+       "moves": 0.01431236904116347
+      },
+      "Energy of the flow, field upwards": {
+       "stored": 0.011074790214177692,
+       "other": 0.010948697939782464,
+       "moves": 0.011385522610966287
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "mhd_duct": {
+   "openfoam": {
+    "grid": "24 instead of 40 cells in each direction",
+    "checks": {
+     "Flow through the duct, insulating walls, field 20": {
+      "stored": 0.15342514503928195,
+      "other": 0.15366399702653888,
+      "moves": 0.0015567981845203613
+     },
+     "Largest error of the speed, insulating walls, field 20": {
+      "stored": 0.003204050750625916,
+      "other": 0.008609105244744591,
+      "moves": 0.005405054494118676
+     },
+     "Flow through the duct, insulating walls, field 500": {
+      "stored": 0.007682606300336464,
+      "other": 0.007687016666751011,
+      "moves": 0.0005740716421136689
+     },
+     "Largest error of the speed, insulating walls, field 500": {
+      "stored": 0.015678460396418705,
+      "other": 0.0386080199585166,
+      "moves": 0.022929559562097895
+     },
+     "Flow through the duct, two conducting walls, field 20": {
+      "stored": 0.021045944142227248,
+      "other": 0.02110571472013898,
+      "moves": 0.0028400045874780898
+     },
+     "Largest error of the speed, two conducting walls, field 20": {
+      "stored": 0.003555361341273876,
+      "other": 0.009533031894618871,
+      "moves": 0.005977670553344996
+     }
+    }
+   }
+  }
+ },
+ {
+  "convection_magnetic": {
+   "openfoam": {
+    "grid": "24 instead of 32 cells in each direction, y: 32 instead of 48",
+    "checks": {
+     "Heat flow, field from hot to cold": {
+      "stored": 4.52959717259,
+      "other": 4.527180249134329,
+      "moves": 0.000533584635361571
+     },
+     "Energy of the flow, field from hot to cold": {
+      "stored": 0.006544504983530001,
+      "other": 0.006603163577328359,
+      "moves": 0.008963029892402755
+     },
+     "Heat flow, field along the swirl": {
+      "stored": 6.459809176898203,
+      "other": 6.185754674409999,
+      "moves": 0.042424550785228596
+     },
+     "Energy of the flow, field along the swirl": {
+      "stored": 0.024015698360838326,
+      "other": 0.0232124139202,
+      "moves": 0.03344830654386539
+     },
+     "Heat flow, field upwards": {
+      "stored": 5.408853852190001,
+      "other": 5.408814484656716,
+      "moves": 7.278350341981966e-06
+     },
+     "Energy of the flow, field upwards": {
+      "stored": 0.010967926554400001,
+      "other": 0.011011135208805969,
+      "moves": 0.003939546293609532
+     }
+    }
+   }
+  }
+ }
+]

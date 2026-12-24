@@ -1,0 +1,15 @@
+Info    : Reading 'thin.msh'...
+Info    : 11855 nodes
+Info    : 6042 elements
+Info    : Done reading 'thin.msh'
+Info    : Reading 'middle.msh'...
+Info    : 20517 nodes
+Info    : 10451 elements
+Info    : Done reading 'middle.msh'
+Info    : Reading 'thick.msh'...
+Info    : 51250 nodes
+Info    : 25982 elements
+Info    : Done reading 'thick.msh'
+RESULT thin {'radius': 0.008, 'power': 82.453, 'power_exact': 82.457, 'peak': 920130.0, 'peak_exact': 920150.0, 'peak_at': [-0.4991332030858537, 0.016743874512336682], 'heat_error': 8.9431e-05, 'middle_over_mean': 1.5463, 'warmest': 100.26, 'warmest_exact': 100.27, 'warmest_at': -0.30096, 'warm_error': 9.0827e-05, 'unknowns': 11855, 'wall': 3.0646}
+RESULT middle {'radius': 0.02, 'power': 146.85, 'power_exact': 146.85, 'peak': 351020.0, 'peak_exact': 351000.0, 'peak_at': [0.1832425113986868, 0.0034739195945795464], 'heat_error': 0.00012202, 'middle_over_mean': 2.089, 'warmest': 89.953, 'warmest_exact': 89.951, 'warmest_at': -0.4719, 'warm_error': 7.475e-05, 'unknowns': 20517, 'wall': 0.55702}
+RESULT thick {'radius': 0.045, 'power': 240.62, 'power_exact': 240.59, 'peak': 266680.0, 'peak_exact': 266660.0, 'peak_at': [-1.0000000000000002, 1.454095209364679e-15], 'heat_error': 0.00020659, 'middle_over_mean': 0.37036, 'warmest': 93.513, 'warmest_exact': 93.504, 'warmest_at': -0.73034, 'warm_error': 0.00025005, 'unknowns': 51250, 'wall': 2.4995}

@@ -1,0 +1,92 @@
+ 0.000430 wall 6 s
+t 0.50 Nu 6.10959 E 0.000436 wall 8 s
+t 0.50 Nu 6.10548 E 0.000258 wall 8 s
+t 1.00 Nu 4.45317 E 0.002006 wall 9 s
+t 1.50 Nu 3.84167 E 0.004452 wall 12 s
+t 1.00 Nu 4.46402 E 0.002251 wall 12 s
+t 1.00 Nu 4.40749 E 0.000960 wall 12 s
+t 2.00 Nu 3.59431 E 0.007264 wall 14 s
+t 1.50 Nu 3.87644 E 0.005566 wall 15 s
+t 1.50 Nu 3.68857 E 0.002006 wall 16 s
+t 2.00 Nu 3.29322 E 0.003355 wall 18 s
+t 2.50 Nu 3.53040 E 0.009931 wall 18 s
+t 2.00 Nu 3.67404 E 0.010131 wall 19 s
+t 2.50 Nu 3.07667 E 0.004925 wall 20 s
+t 3.00 Nu 3.55326 E 0.011917 wall 22 s
+t 3.00 Nu 2.97353 E 0.006602 wall 23 s
+t 2.50 Nu 3.67200 E 0.015378 wall 23 s
+t 3.50 Nu 2.93971 E 0.008230 wall 25 s
+t 3.50 Nu 3.60260 E 0.012999 wall 26 s
+t 3.00 Nu 3.74087 E 0.020430 wall 27 s
+t 4.00 Nu 2.95221 E 0.009685 wall 27 s
+t 4.50 Nu 3.02018 E 0.010848 wall 30 s
+t 4.00 Nu 3.63805 E 0.013367 wall 30 s
+t 3.50 Nu 3.78370 E 0.024385 wall 31 s
+t 5.00 Nu 3.14946 E 0.011595 wall 32 s
+t 4.50 Nu 3.64938 E 0.013405 wall 34 s
+t 5.50 Nu 3.32879 E 0.011915 wall 35 s
+t 4.00 Nu 3.86255 E 0.027147 wall 36 s
+t 6.00 Nu 3.55046 E 0.011867 wall 37 s
+t 5.00 Nu 3.65732 E 0.013432 wall 38 s
+t 6.50 Nu 3.76721 E 0.011519 wall 39 s
+t 4.50 Nu 4.22171 E 0.029492 wall 40 s
+t 7.00 Nu 3.94384 E 0.010996 wall 42 s
+t 5.50 Nu 3.74519 E 0.013725 wall 42 s
+t 5.00 Nu 5.04731 E 0.031816 wall 44 s
+t 7.50 Nu 4.07541 E 0.010404 wall 44 s
+t 6.00 Nu 3.94281 E 0.014190 wall 46 s
+t 8.00 Nu 4.20489 E 0.009800 wall 47 s
+t 5.50 Nu 6.01098 E 0.033128 wall 48 s
+t 8.50 Nu 4.32085 E 0.009233 wall 49 s
+t 6.50 Nu 4.16729 E 0.014670 wall 50 s
+t 6.00 Nu 6.42065 E 0.033028 wall 52 s
+t 9.00 Nu 4.39105 E 0.008737 wall 52 s
+t 9.50 Nu 4.44789 E 0.008288 wall 54 s
+t 7.00 Nu 4.38073 E 0.014982 wall 55 s
+t 6.50 Nu 6.56262 E 0.030982 wall 56 s
+t 10.00 Nu 4.44786 E 0.007884 wall 57 s
+t 7.50 Nu 4.56507 E 0.014926 wall 59 s
+t 10.50 Nu 4.45527 E 0.007530 wall 59 s
+t 7.00 Nu 6.69691 E 0.028407 wall 60 s
+t 11.00 Nu 4.44663 E 0.007239 wall 61 s
+t 8.00 Nu 4.70017 E 0.014506 wall 63 s
+t 7.50 Nu 6.71012 E 0.026702 wall 64 s
+t 11.50 Nu 4.42492 E 0.007025 wall 64 s
+t 12.00 Nu 4.40120 E 0.006891 wall 66 s
+t 8.50 Nu 4.77485 E 0.014034 wall 67 s
+t 8.00 Nu 6.68171 E 0.025215 wall 68 s
+t 12.50 Nu 4.38066 E 0.006825 wall 68 s
+t 13.00 Nu 4.36350 E 0.006807 wall 71 s
+t 9.00 Nu 4.82157 E 0.013527 wall 72 s
+t 8.50 Nu 6.57524 E 0.023727 wall 72 s
+t 13.50 Nu 4.35008 E 0.006819 wall 73 s
+t 9.50 Nu 4.87718 E 0.013070 wall 75 s
+t 9.00 Nu 6.51335 E 0.022487 wall 76 s
+t 14.00 Nu 4.34199 E 0.006847 wall 77 s
+t 10.00 Nu 4.92749 E 0.012665 wall 78 s
+t 9.50 Nu 6.46833 E 0.021343 wall 80 s
+t 14.50 Nu 4.33915 E 0.006879 wall 80 s
+t 10.50 Nu 4.96945 E 0.012524 wall 81 s
+t 11.00 Nu 5.00956 E 0.012620 wall 83 s
+t 10.00 Nu 6.36728 E 0.020579 wall 83 s
+t 15.00 Nu 4.33943 E 0.006906 wall 84 s
+t 11.50 Nu 5.08418 E 0.015080 wall 86 s
+Traceback (most recent call last):
+  File "/home/runner/work/BOSS/BOSS/work/grid/convection_magnetic/fenicsx/cube_fx.py", line 33, in <module>
+    S["current"](); S["heat"](); S["flow"](); S["pressure"](); S["repair"](); p.x.array[:] += q.x.array
+                    ~~~~~~~~~^^
+  File "/home/runner/work/BOSS/BOSS/work/grid/convection_magnetic/fenicsx/cube_fx.py", line 28, in __call__
+    self.k.solve(self.b, self.x.x.petsc_vec); self.x.x.scatter_forward(); assert self.k.getConvergedReason() > 0, self.k.getConvergedReason()
+                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: -9
+t 10.50 Nu 6.30545 E 0.020520 wall 87 s
+t 15.50 Nu 4.34129 E 0.006925 wall 87 s
+t 16.00 Nu 4.34420 E 0.006932 wall 89 s
+t 11.00 Nu 6.25310 E 0.020907 wall 90 s
+t 16.50 Nu 4.34804 E 0.006925 wall 92 s
+t 11.50 Nu 6.20121 E 0.021200 wall 92 s
+Interrupted system callInterrupted system call ; error code  ; error code 44
+
+error    libmamba Could not set lock (Resource temporarily unavailable)
+warning  libmamba Cannot lock '/home/runner/.cache/mamba/proc'
+    Waiting for other mamba process to finish

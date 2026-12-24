@@ -1,0 +1,209 @@
+[piezo_bimorph/fenicsx] fenicsx: python piezo_fx.py 4
+  done in 2 s
+  settled  piezo_bimorph/fenicsx                Tip moves for 1 volt, m                               moves 0.00041 % (limit 1 %), twice the cells in each direction
+  settled  piezo_bimorph/fenicsx                Voltage when the tip is lifted by 1 cm, one electrod  moves 5.5e-05 % (limit 1 %), twice the cells in each direction
+  settled  piezo_bimorph/fenicsx                Voltages of five electrodes, largest error            moves 0.012 % (limit 1 %), twice the cells in each direction
+[piezo_bimorph/getfem] getfem: python piezo_gf.py 4
+  done in 2 s
+  settled  piezo_bimorph/getfem                 Tip moves for 1 volt, m                               moves 0.00052 % (limit 1 %), twice the cells in each direction
+  settled  piezo_bimorph/getfem                 Voltage when the tip is lifted by 1 cm, one electrod  moves 2.9e-05 % (limit 1 %), twice the cells in each direction
+  settled  piezo_bimorph/getfem                 Voltages of five electrodes, largest error            moves 0.012 % (limit 1 %), twice the cells in each direction
+[microwave_food/fenicsx] fenicsx: python mesh.py 16
+[microwave_food/fenicsx] fenicsx: python micro_fx.py
+  done in 16 s
+  settled  microwave_food/fenicsx               Power taken up, 16 mm, W per m                        moves 0.003 % (limit 1 %), cells 1.6 times smaller
+  settled  microwave_food/fenicsx               Largest error of the heating, 16 mm                   moves 0.042 % (limit 1 %), cells 1.6 times smaller
+  settled  microwave_food/fenicsx               Warmest point, 16 mm, K above the air                 moves 0.019 % (limit 1 %), cells 1.6 times smaller
+  settled  microwave_food/fenicsx               Power taken up, 40 mm, W per m                        moves 0.0011 % (limit 1 %), cells 1.6 times smaller
+  settled  microwave_food/fenicsx               Largest error of the heating, 40 mm                   moves 0.049 % (limit 1 %), cells 1.6 times smaller
+  settled  microwave_food/fenicsx               Warmest point, 40 mm, K above the air                 moves 0.0074 % (limit 1 %), cells 1.6 times smaller
+  settled  microwave_food/fenicsx               Power taken up, 90 mm, W per m                        moves 0.0033 % (limit 1 %), cells 1.6 times smaller
+  settled  microwave_food/fenicsx               Largest error of the heating, 90 mm                   moves 0.057 % (limit 1 %), cells 1.6 times smaller
+  settled  microwave_food/fenicsx               Warmest point, 90 mm, K above the air                 moves 0.0089 % (limit 1 %), cells 1.6 times smaller
+[microwave_food/getfem] fenicsx: python mesh.py 16
+[microwave_food/getfem] getfem: python micro_gf.py
+  done in 13 s
+  settled  microwave_food/getfem                Power taken up, 16 mm, W per m                        moves 0.003 % (limit 1 %), cells 1.6 times smaller
+  settled  microwave_food/getfem                Largest error of the heating, 16 mm                   moves 0.042 % (limit 1 %), cells 1.6 times smaller
+  settled  microwave_food/getfem                Warmest point, 16 mm, K above the air                 moves 0.019 % (limit 1 %), cells 1.6 times smaller
+  settled  microwave_food/getfem                Power taken up, 40 mm, W per m                        moves 0.0011 % (limit 1 %), cells 1.6 times smaller
+  settled  microwave_food/getfem                Largest error of the heating, 40 mm                   moves 0.049 % (limit 1 %), cells 1.6 times smaller
+  settled  microwave_food/getfem                Warmest point, 40 mm, K above the air                 moves 0.0074 % (limit 1 %), cells 1.6 times smaller
+  settled  microwave_food/getfem                Power taken up, 90 mm, W per m                        moves 0.0033 % (limit 1 %), cells 1.6 times smaller
+  settled  microwave_food/getfem                Largest error of the heating, 90 mm                   moves 0.057 % (limit 1 %), cells 1.6 times smaller
+  settled  microwave_food/getfem                Warmest point, 90 mm, K above the air                 moves 0.0089 % (limit 1 %), cells 1.6 times smaller
+[drop_electric_field/fenicsx] fenicsx: python mesh.py .0375
+[drop_electric_field/fenicsx] fenicsx: python drop_fx.py
+  done in 4 s
+  settled  drop_electric_field/fenicsx          Fastest speed on the surface, drop that conducts bad  moves 0.085 % (limit 1 %), cells at the drop 1.6 times smaller
+  settled  drop_electric_field/fenicsx          Change of shape, drop that conducts badly             moves 0.00018 % (limit 1 %), cells at the drop 1.6 times smaller
+  settled  drop_electric_field/fenicsx          Largest error of the flow, drop that conducts badly   moves 0.0015 % (limit 1 %), cells at the drop 1.6 times smaller
+  settled  drop_electric_field/fenicsx          Fastest speed on the surface, drop that conducts wel  moves 0.086 % (limit 1 %), cells at the drop 1.6 times smaller
+  settled  drop_electric_field/fenicsx          Change of shape, drop that conducts well              moves 0.0027 % (limit 1 %), cells at the drop 1.6 times smaller
+  settled  drop_electric_field/fenicsx          Largest error of the flow, drop that conducts well    moves 0.0011 % (limit 1 %), cells at the drop 1.6 times smaller
+  settled  drop_electric_field/fenicsx          Fastest speed on the surface, thin liquid drop        moves 0.099 % (limit 1 %), cells at the drop 1.6 times smaller
+  settled  drop_electric_field/fenicsx          Change of shape, thin liquid drop                     moves 7.2e-05 % (limit 1 %), cells at the drop 1.6 times smaller
+  settled  drop_electric_field/fenicsx          Largest error of the flow, thin liquid drop           moves 0.0012 % (limit 1 %), cells at the drop 1.6 times smaller
+[drop_electric_field/getfem] fenicsx: python mesh.py .0375
+[drop_electric_field/getfem] getfem: python drop_gf.py
+  done in 3 s
+  settled  drop_electric_field/getfem           Fastest speed on the surface, drop that conducts bad  moves 0.085 % (limit 1 %), cells at the drop 1.6 times smaller
+  settled  drop_electric_field/getfem           Change of shape, drop that conducts badly             moves 0.00018 % (limit 1 %), cells at the drop 1.6 times smaller
+  settled  drop_electric_field/getfem           Largest error of the flow, drop that conducts badly   moves 0.0015 % (limit 1 %), cells at the drop 1.6 times smaller
+  settled  drop_electric_field/getfem           Fastest speed on the surface, drop that conducts wel  moves 0.086 % (limit 1 %), cells at the drop 1.6 times smaller
+  settled  drop_electric_field/getfem           Change of shape, drop that conducts well              moves 0.0027 % (limit 1 %), cells at the drop 1.6 times smaller
+  settled  drop_electric_field/getfem           Largest error of the flow, drop that conducts well    moves 0.0011 % (limit 1 %), cells at the drop 1.6 times smaller
+  settled  drop_electric_field/getfem           Fastest speed on the surface, thin liquid drop        moves 0.099 % (limit 1 %), cells at the drop 1.6 times smaller
+  settled  drop_electric_field/getfem           Change of shape, thin liquid drop                     moves 7.2e-05 % (limit 1 %), cells at the drop 1.6 times smaller
+  settled  drop_electric_field/getfem           Largest error of the flow, thin liquid drop           moves 0.0012 % (limit 1 %), cells at the drop 1.6 times smaller
+[mhd_duct/fenicsx] fenicsx: python mhd_fx.py 64
+  done in 4 s
+  settled  mhd_duct/fenicsx                     Flow through the duct, insulating walls, field 20     moves 2.6e-06 % (limit 1 %), twice the cells in each direction
+  settled  mhd_duct/fenicsx                     Largest error of the speed, insulating walls, field   moves 0.00066 % (limit 1 %), twice the cells in each direction
+  settled  mhd_duct/fenicsx                     Flow through the duct, insulating walls, field 500    moves 5e-06 % (limit 1 %), twice the cells in each direction
+  settled  mhd_duct/fenicsx                     Largest error of the speed, insulating walls, field   moves 0.00037 % (limit 1 %), twice the cells in each direction
+  settled  mhd_duct/fenicsx                     Flow through the duct, two conducting walls, field 2  moves 1.8e-05 % (limit 1 %), twice the cells in each direction
+  settled  mhd_duct/fenicsx                     Largest error of the speed, two conducting walls, fi  moves 0.0025 % (limit 1 %), twice the cells in each direction
+  settled  mhd_duct/fenicsx                     Flow through the duct, two conducting walls, field 5  moves 0.00015 % (limit 1 %), twice the cells in each direction
+  settled  mhd_duct/fenicsx                     Largest error of the speed, two conducting walls, fi  moves 0.0011 % (limit 1 %), twice the cells in each direction
+[mhd_duct/getfem] getfem: python mhd_gf.py 64
+  done in 5 s
+  settled  mhd_duct/getfem                      Flow through the duct, insulating walls, field 20     moves 2.6e-06 % (limit 1 %), twice the cells in each direction
+  settled  mhd_duct/getfem                      Largest error of the speed, insulating walls, field   moves 0.00066 % (limit 1 %), twice the cells in each direction
+  settled  mhd_duct/getfem                      Flow through the duct, insulating walls, field 500    moves 5e-06 % (limit 1 %), twice the cells in each direction
+  settled  mhd_duct/getfem                      Largest error of the speed, insulating walls, field   moves 0.00037 % (limit 1 %), twice the cells in each direction
+  settled  mhd_duct/getfem                      Flow through the duct, two conducting walls, field 2  moves 1.8e-05 % (limit 1 %), twice the cells in each direction
+  settled  mhd_duct/getfem                      Largest error of the speed, two conducting walls, fi  moves 0.0025 % (limit 1 %), twice the cells in each direction
+  settled  mhd_duct/getfem                      Flow through the duct, two conducting walls, field 5  moves 0.00015 % (limit 1 %), twice the cells in each direction
+  settled  mhd_duct/getfem                      Largest error of the speed, two conducting walls, fi  moves 0.0011 % (limit 1 %), twice the cells in each direction
+[benard_marangoni/fenicsx] fenicsx: python cells_fx.py 24
+  done in 12 s
+  settled  benard_marangoni/fenicsx             Heating at which cells start, surface tension only    moves 0.0012 % (limit 1 %), twice the cells in each direction
+  settled  benard_marangoni/fenicsx             Wave number of the cells, surface tension only        moves 0.00015 % (limit 1 %), twice the cells in each direction
+  settled  benard_marangoni/fenicsx             Heating at which cells start, both                    moves 0.0068 % (limit 1 %), twice the cells in each direction
+  settled  benard_marangoni/fenicsx             Wave number of the cells, both                        moves 0.0012 % (limit 1 %), twice the cells in each direction
+  settled  benard_marangoni/fenicsx             Heating at which cells start, buoyancy only           moves 0.0072 % (limit 1 %), twice the cells in each direction
+  settled  benard_marangoni/fenicsx             Wave number of the cells, buoyancy only               moves 0.0017 % (limit 1 %), twice the cells in each direction
+  settled  benard_marangoni/fenicsx             Heating at which cells start, against the experiment  moves 0.0012 % (limit 10 %), twice the cells in each direction
+  settled  benard_marangoni/fenicsx             Wave number of the cells, against the experiment      moves 0.00015 % (limit 10 %), twice the cells in each direction
+[benard_marangoni/getfem] getfem: python cells_gf.py 24
+  done in 6 s
+  settled  benard_marangoni/getfem              Heating at which cells start, surface tension only    moves 0.0012 % (limit 1 %), twice the cells in each direction
+  settled  benard_marangoni/getfem              Wave number of the cells, surface tension only        moves 0.00015 % (limit 1 %), twice the cells in each direction
+  settled  benard_marangoni/getfem              Heating at which cells start, both                    moves 0.0068 % (limit 1 %), twice the cells in each direction
+  settled  benard_marangoni/getfem              Wave number of the cells, both                        moves 0.0012 % (limit 1 %), twice the cells in each direction
+  settled  benard_marangoni/getfem              Heating at which cells start, buoyancy only           moves 0.0072 % (limit 1 %), twice the cells in each direction
+  settled  benard_marangoni/getfem              Wave number of the cells, buoyancy only               moves 0.0017 % (limit 1 %), twice the cells in each direction
+  settled  benard_marangoni/getfem              Heating at which cells start, against the experiment  moves 0.0012 % (limit 10 %), twice the cells in each direction
+  settled  benard_marangoni/getfem              Wave number of the cells, against the experiment      moves 0.00015 % (limit 10 %), twice the cells in each direction
+[ringing_beam/fenicsx] fenicsx: python ring_fx.py 10
+  done in 11 s
+  settled  ringing_beam/fenicsx                 Loss factor 1/Q, beam 5 micrometres thick             moves 0.12 % (limit 1 %), 10 instead of 6 cells through the thickness
+  settled  ringing_beam/fenicsx                 Loss factor 1/Q, beam 42 micrometres thick            moves 0.12 % (limit 1 %), 10 instead of 6 cells through the thickness
+  settled  ringing_beam/fenicsx                 Loss factor 1/Q, beam 540 micrometres thick           moves 0.19 % (limit 1 %), 10 instead of 6 cells through the thickness
+  settled  ringing_beam/fenicsx                 Frequency, beam 42 micrometres thick, Hz              moves 0.0067 % (limit 1 %), 10 instead of 6 cells through the thickness
+[ringing_beam/getfem] getfem: python ring_gf.py 10
+  done in 3 s
+  settled  ringing_beam/getfem                  Loss factor 1/Q, beam 5 micrometres thick             moves 0.12 % (limit 1 %), 10 instead of 6 cells through the thickness
+  settled  ringing_beam/getfem                  Loss factor 1/Q, beam 42 micrometres thick            moves 0.12 % (limit 1 %), 10 instead of 6 cells through the thickness
+  settled  ringing_beam/getfem                  Loss factor 1/Q, beam 540 micrometres thick           moves 0.19 % (limit 1 %), 10 instead of 6 cells through the thickness
+  settled  ringing_beam/getfem                  Frequency, beam 42 micrometres thick, Hz              moves 0.0067 % (limit 1 %), 10 instead of 6 cells through the thickness
+
+82 settled, 0 moves, 0 failed, 0 rejected   (settled: moves by less than its limit)
+
+[cylinder_vortices/openfoam] fenicsx: python make.py 68 4e-4 grid68
+[cylinder_vortices/openfoam] openfoam: bash run.sh grid68
+[cylinder_vortices/openfoam] fenicsx: python read.py grid68
+  done in 3556 s
+  settled  cylinder_vortices/openfoam           Largest drag coefficient                              moves 0.39 % (limit 5 %), 1.4 times the cells in each direction, smaller steps
+  settled  cylinder_vortices/openfoam           Largest lift coefficient                              moves 1.6 % (limit 5 %), 1.4 times the cells in each direction, smaller steps
+  settled  cylinder_vortices/openfoam           Strouhal number                                       moves 1 % (limit 5 %), 1.4 times the cells in each direction, smaller steps
+
+3 settled, 0 moves, 0 failed, 0 rejected   (settled: moves by less than its limit)
+
+[thread_anna2001/fenicsx] fenicsx: DT_FACTOR=.25 python thread.py anna_oil 140 7 oil 5000
+[thread_anna2001/fenicsx] fenicsx: LMAX=88 GMOD=.771 GRADE=1.5 python thread.py anna_sm1 340 7 sm1 19000
+[thread_anna2001/fenicsx] fenicsx: LMAX=164 GRADE=1.5 python thread.py anna_sm2 290 6 sm2 19000
+[thread_anna2001/fenicsx] fenicsx: python thread_read.py oil:oil sm1:SM-1 sm2:SM-2
+  done in 6040 s
+  settled  thread_anna2001/fenicsx              Oil, thinning coefficient                             moves 0.054 % (limit 10 %), 1.4 times the cells
+  settled  thread_anna2001/fenicsx              Oil, diameter when the plates stop, mm                moves 0.024 % (limit 10 %), 1.4 times the cells
+  settled  thread_anna2001/fenicsx              Breaking time of the oil thread                       moves 0.068 % (limit 10 %), 1.4 times the cells
+  settled  thread_anna2001/fenicsx              Polymer 1, relaxation time from the thinning, s       moves 0.94 % (limit 10 %), 1.4 times the cells
+  settled  thread_anna2001/fenicsx              Polymer 1, diameter when the plates stop, mm          moves 0.024 % (limit 10 %), 1.4 times the cells
+  settled  thread_anna2001/fenicsx              Polymer 1, mean error in diameter                     moves 2 % (limit 10 %), 1.4 times the cells
+  moves    thread_anna2001/fenicsx              Polymer 1, breaking time                              moves 15 % (limit 10 %), 1.4 times the cells
+  settled  thread_anna2001/fenicsx              Polymer 2, relaxation time from the thinning, s       moves 2.7 % (limit 10 %), 1.4 times the cells
+  settled  thread_anna2001/fenicsx              Polymer 2, diameter when the plates stop, mm          moves 0.011 % (limit 10 %), 1.4 times the cells
+  settled  thread_anna2001/fenicsx              Polymer 2, breaking time / relaxation time            moves 8.2 % (limit 10 %), 1.4 times the cells
+
+9 settled, 1 moves, 0 failed, 0 rejected   (settled: moves by less than its limit)
+
+[mhd_duct/openfoam] fenicsx: python mhd_of.py make 56
+[mhd_duct/openfoam] openfoam: bash run.sh
+[mhd_duct/openfoam] fenicsx: python mhd_of.py read 56
+  done in 2691 s
+  settled  mhd_duct/openfoam                    Flow through the duct, insulating walls, field 20     moves 0.044 % (limit 1 %), 56 instead of 40 cells in each direction
+  settled  mhd_duct/openfoam                    Largest error of the speed, insulating walls, field   moves 0.15 % (limit 1 %), 56 instead of 40 cells in each direction
+  settled  mhd_duct/openfoam                    Flow through the duct, insulating walls, field 500    moves 0.017 % (limit 1 %), 56 instead of 40 cells in each direction
+  settled  mhd_duct/openfoam                    Largest error of the speed, insulating walls, field   moves 0.74 % (limit 1 %), 56 instead of 40 cells in each direction
+  settled  mhd_duct/openfoam                    Flow through the duct, two conducting walls, field 2  moves 0.079 % (limit 1 %), 56 instead of 40 cells in each direction
+  settled  mhd_duct/openfoam                    Largest error of the speed, two conducting walls, fi  moves 0.17 % (limit 1 %), 56 instead of 40 cells in each direction
+
+6 settled, 0 moves, 0 failed, 0 rejected   (settled: moves by less than its limit)
+
+[convection_magnetic/openfoam] openfoam: bash run.sh x 48 .006 60 1
+[convection_magnetic/openfoam] openfoam: bash run.sh z 48 .006 60 1
+[convection_magnetic/openfoam] openfoam: GRADE=40 bash run.sh y 64 .0045 60 4
+[convection_magnetic/openfoam] fenicsx: python read.py
+  done in 8896 s
+  settled  convection_magnetic/openfoam         Heat flow, field from hot to cold                     moves 0.035 % (limit 5 %), 48 instead of 32 cells in each direction, y: 64 instead of 48
+  settled  convection_magnetic/openfoam         Energy of the flow, field from hot to cold            moves 0.67 % (limit 5 %), 48 instead of 32 cells in each direction, y: 64 instead of 48
+  settled  convection_magnetic/openfoam         Heat flow, field along the swirl                      moves 3.7 % (limit 5 %), 48 instead of 32 cells in each direction, y: 64 instead of 48
+  settled  convection_magnetic/openfoam         Energy of the flow, field along the swirl             moves 2.5 % (limit 5 %), 48 instead of 32 cells in each direction, y: 64 instead of 48
+  settled  convection_magnetic/openfoam         Heat flow, field upwards                              moves 0.052 % (limit 5 %), 48 instead of 32 cells in each direction, y: 64 instead of 48
+  settled  convection_magnetic/openfoam         Energy of the flow, field upwards                     moves 0.15 % (limit 5 %), 48 instead of 32 cells in each direction, y: 64 instead of 48
+
+6 settled, 0 moves, 0 failed, 0 rejected   (settled: moves by less than its limit)
+
+[convection_magnetic/fenicsx] fenicsx: python cube_fx.py x 14 .014 40
+[convection_magnetic/fenicsx] fenicsx: python cube_fx.py z 14 .014 60
+[convection_magnetic/fenicsx] fenicsx: python cube_fx.py y 14 .014 40
+  done in 2529 s
+  settled  convection_magnetic/fenicsx          Heat flow, field from hot to cold                     moves 0.64 % (limit 5 %), 14 instead of 10 cells in each direction
+  settled  convection_magnetic/fenicsx          Energy of the flow, field from hot to cold            moves 0.57 % (limit 5 %), 14 instead of 10 cells in each direction
+  settled  convection_magnetic/fenicsx          Heat flow, field along the swirl                      moves 2.2 % (limit 5 %), 14 instead of 10 cells in each direction
+  settled  convection_magnetic/fenicsx          Energy of the flow, field along the swirl             moves 4.3 % (limit 5 %), 14 instead of 10 cells in each direction
+  settled  convection_magnetic/fenicsx          Heat flow, field upwards                              moves 1.4 % (limit 5 %), 14 instead of 10 cells in each direction
+  settled  convection_magnetic/fenicsx          Energy of the flow, field upwards                     moves 1.1 % (limit 5 %), 14 instead of 10 cells in each direction
+
+6 settled, 0 moves, 0 failed, 0 rejected   (settled: moves by less than its limit)
+
+[mhd_duct/openfoam] fenicsx: python mhd_of.py make 24
+[mhd_duct/openfoam] openfoam: bash run.sh
+[mhd_duct/openfoam] fenicsx: python mhd_of.py read 24
+  done in 213 s
+  settled  mhd_duct/openfoam                    Flow through the duct, insulating walls, field 20     moves 0.16 % (limit 1 %), 24 instead of 40 cells in each direction
+  settled  mhd_duct/openfoam                    Largest error of the speed, insulating walls, field   moves 0.54 % (limit 1 %), 24 instead of 40 cells in each direction
+  settled  mhd_duct/openfoam                    Flow through the duct, insulating walls, field 500    moves 0.057 % (limit 1 %), 24 instead of 40 cells in each direction
+  moves    mhd_duct/openfoam                    Largest error of the speed, insulating walls, field   moves 2.3 % (limit 1 %), 24 instead of 40 cells in each direction
+  settled  mhd_duct/openfoam                    Flow through the duct, two conducting walls, field 2  moves 0.28 % (limit 1 %), 24 instead of 40 cells in each direction
+  settled  mhd_duct/openfoam                    Largest error of the speed, two conducting walls, fi  moves 0.6 % (limit 1 %), 24 instead of 40 cells in each direction
+[convection_magnetic/openfoam] openfoam: bash run.sh x 24 .015 60 1
+[convection_magnetic/openfoam] openfoam: bash run.sh z 24 .015 60 1
+[convection_magnetic/openfoam] openfoam: GRADE=40 bash run.sh y 32 .01 60 4
+[convection_magnetic/openfoam] fenicsx: python read.py
+  done in 618 s
+  settled  convection_magnetic/openfoam         Heat flow, field from hot to cold                     moves 0.053 % (limit 5 %), 24 instead of 32 cells in each direction, y: 32 instead of 48
+  settled  convection_magnetic/openfoam         Energy of the flow, field from hot to cold            moves 0.9 % (limit 5 %), 24 instead of 32 cells in each direction, y: 32 instead of 48
+  settled  convection_magnetic/openfoam         Heat flow, field along the swirl                      moves 4.2 % (limit 5 %), 24 instead of 32 cells in each direction, y: 32 instead of 48
+  settled  convection_magnetic/openfoam         Energy of the flow, field along the swirl             moves 3.3 % (limit 5 %), 24 instead of 32 cells in each direction, y: 32 instead of 48
+  settled  convection_magnetic/openfoam         Heat flow, field upwards                              moves 0.00073 % (limit 5 %), 24 instead of 32 cells in each direction, y: 32 instead of 48
+  settled  convection_magnetic/openfoam         Energy of the flow, field upwards                     moves 0.39 % (limit 5 %), 24 instead of 32 cells in each direction, y: 32 instead of 48
+[convection_magnetic/fenicsx] fenicsx: python cube_fx.py x 7 .025 40
+[convection_magnetic/fenicsx] fenicsx: python cube_fx.py z 7 .025 60
+[convection_magnetic/fenicsx] fenicsx: python cube_fx.py y 7 .025 40
+  stopped with code [252, 1, 252], see /home/runner/work/BOSS/BOSS/work/grid/convection_magnetic/fenicsx/run.log
+  FAILED   convection_magnetic/fenicsx on the other grid
+
+11 settled, 1 moves, 1 failed, 0 rejected   (settled: moves by less than its limit)

@@ -1,0 +1,1 @@
+RESULT grid68 {'cells': 43520, 'dt': 0.00039999999999995595, 't_end': np.float64(7.0), 'cd_max': np.float64(3.2164765748), 'cl_max': np.float64(0.97194346609), 'St': np.float64(0.2993182972035262), 'cl_max_prev': np.float64(0.96917466084), 'wall': 3515.0}
