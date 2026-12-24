@@ -8,7 +8,7 @@ references: [shercliff1953, hunt1965, smolentsev2015]
 runs:
   fenicsx: {steps: [python mhd_fx.py 32], results: [mhd.json], cost: "8k unknowns, 4 cases, 2 s"}
   getfem: {steps: [python mhd_gf.py 32], results: [mhd.json], cost: "8k unknowns, 4 cases, 1 s"}
-  openfoam: {steps: [{fenicsx: python mhd_of.py make 40}, bash run.sh, {fenicsx: python mhd_of.py read 40}], results: [mhd.json], cost: "1600 cells, 3 cases, 3 to 15 min each"}
+  openfoam: {steps: [{fenicsx: python mhd_of.py make 40}, bash run.sh, {fenicsx: python mhd_of.py read 40}], results: [mhd.json], cost: "1600 cells, 3 cases, 3 to 18 min each"}
 checks:
   - {quantity: "Flow through the duct, insulating walls, field 20", tool: fenicsx, value: "r('mhd')['shercliff_20']['flow']", reference: "r('mhd')['shercliff_20']['flow_exact']", source: "Exact series, Shercliff (1953)"}
   - {quantity: "Largest error of the speed, insulating walls, field 20", tool: fenicsx, value: "r('mhd')['shercliff_20']['speed_error']", error: true, source: "Exact series, Shercliff (1953)"}
@@ -33,8 +33,9 @@ checks:
   - {quantity: "Flow through the duct, two conducting walls, field 20", tool: openfoam, value: "r('mhd')['hunt_20']['flow']", reference: "r('mhd')['hunt_20']['flow_exact']", source: "Exact series, Hunt (1965)"}
   - {quantity: "Largest error of the speed, two conducting walls, field 20", tool: openfoam, value: "r('mhd')['hunt_20']['speed_error']", error: true, source: "Exact series, Hunt (1965)"}
 failures:
-  - {tool: openfoam, what: "Conducting walls in the strong field (500). The solver mhdFoam steps through time, and waves in the magnetic field run to and fro between the conducting walls. They hardly fade, so the flow was still swinging after 100000 steps. The two other tools calculate the steady state directly, in less than a second."}
+  - {tool: openfoam, what: "Conducting walls in the strong field (500). The solver mhdFoam steps through time, and waves in the magnetic field run to and fro between the conducting walls. They hardly fade, so the flow was still swinging after 50000 steps. The two other tools calculate the steady state directly, in less than a second."}
   - {tool: openfoam, what: "First try with conducting walls: all parts of the magnetic field were free at the wall. On a coarse grid that worked, on a finer one it blew up. The part through the wall has to stay fixed."}
+  - {tool: openfoam, what: "First runs with one pressure correction per step instead of three, to save time. With 24 cells the result was right, with 40 cells it was nonsense, 38 times too much flow. No message appeared. Tiny disturbances across the duct had grown until they covered everything. The script now stops when the flow is still changing at the end."}
 notes:
   - "The strength of the field is the Hartmann number, magnetic braking against friction. At 500 the layers at two walls are only 1/500 of the half width thick."
   - "A quarter of the duct is calculated. FEniCSx and GetFEM use the same elements and agree in all digits shown."
