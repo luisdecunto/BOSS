@@ -37,6 +37,26 @@
     "other": 2.960809819541055e-09,
     "moves": 1.9766210890281855e-09
    }
+  },
+  "finer": {
+   "grid": "cells 1.25 times smaller",
+   "checks": {
+    "Largest error, order 2, 35k unknowns": {
+     "stored": 0.0001199517484644641,
+     "other": 4.311074689899996e-05,
+     "moves": 7.684100156546414e-05
+    },
+    "Largest error, order 4, 5k unknowns": {
+     "stored": 1.1163126092395004e-05,
+     "other": 1.1773688672889193e-06,
+     "moves": 9.985757225106084e-06
+    },
+    "Largest error, order 6, 17k unknowns": {
+     "stored": 9.841887305128694e-10,
+     "other": 3.230504752593788e-11,
+     "moves": 9.518836829869315e-10
+    }
+   }
   }
  }
 }

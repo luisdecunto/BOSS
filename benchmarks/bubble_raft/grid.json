@@ -1,0 +1,32 @@
+{
+ "aphros": {
+  "finer": {
+   "grid": "12 instead of 8 cells across a bubble",
+   "checks": {
+    "Separate bubbles at the end, of 50": {
+     "stored": 50.0,
+     "other": 50.0,
+     "moves": 0.0
+    },
+    "Largest change in area of a bubble": {
+     "stored": 0.00048516149695276845,
+     "other": 1.023699456226268e-05,
+     "moves": 0.00047492450239050576
+    }
+   }
+  },
+  "grid": "6 instead of 8 cells across a bubble",
+  "checks": {
+   "Separate bubbles at the end, of 50": {
+    "stored": 50.0,
+    "other": 50.0,
+    "moves": 0.0
+   },
+   "Largest change in area of a bubble": {
+    "stored": 0.00048516149695276845,
+    "other": 0.0033981590323484134,
+    "moves": 0.002912997535395645
+   }
+  }
+ }
+}

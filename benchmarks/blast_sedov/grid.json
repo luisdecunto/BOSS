@@ -12,6 +12,21 @@
     "other": 5.31190012547375,
     "moves": 0.03310576028164003
    }
+  },
+  "finer": {
+   "grid": "twice the cells in each direction",
+   "checks": {
+    "Radius of the shock": {
+     "stored": 0.8979587828655903,
+     "other": 0.8991378421841569,
+     "moves": 0.0013130439181228447
+    },
+    "Highest density": {
+     "stored": 5.4937757484427845,
+     "other": 5.483038032164779,
+     "moves": 0.0019545239503176272
+    }
+   }
   }
  },
  "openfoam": {

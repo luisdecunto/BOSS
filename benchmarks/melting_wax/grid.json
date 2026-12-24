@@ -67,6 +67,36 @@
     "other": 0.08624299368265188,
     "moves": 0.002839879267117748
    }
+  },
+  "finer": {
+   "grid": "1.4 times the cells in each direction, smaller steps",
+   "checks": {
+    "Melt front without flow / exact": {
+     "stored": 0.3531712700785916,
+     "other": 0.3532439480966996,
+     "moves": 0.0002057868922685434
+    },
+    "Front, strict setting, against the paper / published calculation": {
+     "stored": 0.02675764252242885,
+     "other": 0.03407582797973438,
+     "moves": 0.007318185457305532
+    },
+    "Front, loose setting, against the paper / published calculation": {
+     "stored": 0.015341663601460883,
+     "other": 0.019982366327114875,
+     "moves": 0.004640702725653992
+    },
+    "Front against experiment, time 40, finest run": {
+     "stored": 0.07525015531235489,
+     "other": 0.08109001642034418,
+     "moves": 0.005839861107989286
+    },
+    "Front against experiment, time 79, finest run": {
+     "stored": 0.08340311441553414,
+     "other": 0.08030597698829674,
+     "moves": 0.003097137427237398
+    }
+   }
   }
  }
 }
