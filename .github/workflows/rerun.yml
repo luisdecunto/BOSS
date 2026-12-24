@@ -38,7 +38,7 @@ jobs:
             "foam, wax, threads, blast": "blast_sedov drying_slice/code_aster foam_rising_yazhgur2016 melting_wax thread_anna2001",
             "turbulence": "channel_moser1999",
             "grains": "grain_column",
-            "liquid metal": "mhd_duct/openfoam convection_magnetic"}
+            "liquid metal, hot flag": "mhd_duct/openfoam convection_magnetic flag_heat"}
           assert re.fullmatch(r"[\w /.-]+", what), "only names of benchmarks, please"
           g = quick if what == "quick" else {**quick, **slow} if what == "everything" else {"chosen": what}
           changed = subprocess.run(["git", "diff", "--name-only", "HEAD~1"], capture_output=True, text=True).stdout.split()

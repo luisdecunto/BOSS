@@ -815,7 +815,24 @@ def convection_magnetic():
     film.close(fig)
 
 
-ALL = {f.__name__: f for f in (convection_magnetic, ringing_beam, benard_marangoni, mhd_duct, piezo_bimorph, microwave_food, drop_electric_field, grain_column, duct_flow, cylinder_3d, fatigue_virkler1979, rubber_balloon, drying_banana, crack_wet_gel, reaction_front, radiation_fin, magnet_wire, drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
+def flag_heat():
+    from matplotlib.tri import Triangulation as Tr
+    w = W+"flag_heat/"; D, r, g = {k: np.load(f"{w}fenicsx/fields_{k}.npz") for k in ("flag", "plate", "cylinder", "channel")}, {k: J(f"{w}fenicsx/{k}.json") for k in ("flag", "plate", "cylinder", "channel")}, J(w+"getfem/flag.json"); film = Film("flag_heat", "flagheat", fps=12); N = dict(flag="Flapping flag", plate="Stiff plate", cylinder="Bare cylinder", channel="Empty channel"); col = dict(flag=ACC, plate=MAIN, cylinder="#7DB6BC", channel="#7B5EA7")
+    fig, ax = plt.subplots(5, 1, figsize=(11, 8.4), gridspec_kw=dict(left=.07, right=.98, top=.93, bottom=.08, hspace=.3, height_ratios=[1, 1, 1, 1, 1.5])); fig.text(.02, .965, "Cold liquid between hot walls: who stirs best?", fontsize=15); loop = None
+    for i, z in enumerate(D["flag"]["shots"][:52]):
+        for x, k in zip(ax, N):
+            d = D[k]; X, S = d["x"], d["shots"]; n = len(X); q = S[min(i, len(S)-1)]; u, T = q[1+2*n:1+4*n].reshape(-1, 2), q[1+4*n:]; x.clear(); Y = X+u; x.tripcolor(Tr(Y[:, 0], Y[:, 1], d["tri"]), T, cmap=HEAT, vmin=0, vmax=1, shading="gouraud", rasterized=True); x.set_xlim(0, 3); x.set_ylim(0, .41); x.set_aspect("equal"); x.axis("off"); x.set_title(f"{N[k]}: heat transfer {r[k]['nusselt']:.1f}, pumping effort {r[k]['pumping']:.1f}", fontsize=11)
+            if k != "channel": x.add_patch(plt.Circle((.2, .2), .05, color="#4A5F66", zorder=3))
+            if k in ("flag", "plate"): e = [np.where((X[:, 0] > .245) & (X[:, 0] < .6+1e-6) & (np.abs(X[:, 1]-y) < 1e-6))[0] for y in (.19, .21)]; P = np.vstack([Y[e[0][np.argsort(X[e[0], 0])]], Y[e[1][np.argsort(-X[e[1], 0])]]]); x.fill(P[:, 0], P[:, 1], color="#4A5F66", zorder=3)
+        x = ax[4]
+        if i == 0:
+            for k in N: x.plot(r[k]["x"], r[k]["local"], color=col[k], lw=2, label=N[k]+", FEniCSx")
+            x.plot(g["x"][::4], g["local"][::4], "o", mfc="none", color=INK, ms=4, label="Flapping flag, GetFEM"); x.set_xlim(0, 41); x.set_ylim(0, 45); x.set_xlabel("Distance / cylinder diameter"); x.set_ylabel("Local heat transfer (Nusselt)"); x.legend(fontsize=9, ncol=2)
+        film.add(fig)
+    film.close(fig)
+
+
+ALL = {f.__name__: f for f in (flag_heat, convection_magnetic, ringing_beam, benard_marangoni, mhd_duct, piezo_bimorph, microwave_food, drop_electric_field, grain_column, duct_flow, cylinder_3d, fatigue_virkler1979, rubber_balloon, drying_banana, crack_wet_gel, reaction_front, radiation_fin, magnet_wire, drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
 ALL.update(crack_kalthoff2000=lambda f=crack_kalthoff2000: (f(), crack_two_tools()))
 ALL.update(melting_wax=lambda f=melting_wax: (f(), melting_two_tools()))
 ALL.update(viscoelastic_cylinder=lambda f=viscoelastic_cylinder: (f(), viscoelastic_drag()))

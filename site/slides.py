@@ -467,6 +467,18 @@ def convection_magnetic():
 
 
 
+def flag_heat():
+    w = W+"flag_heat/"; m = ex("flag_heat", "heat"); K = (("flag", "Flapping flag"), ("plate", "Stiff plate"), ("cylinder", "Bare cylinder"), ("channel", "Empty channel")); a, b = ({k: J(f"{w}{t}/{k}.json") for k, _ in K} for t in ("fenicsx", "getfem")); vs = []; GX, GY = grid(0, 2.2, 880, 0, .41, 164); PAPER = dict(flag=(18.71, 4.1), plate=(12.15, 2.8), cylinder=(13.27, 3.2), channel=(11.04, 1.2))
+    for k, n in K:
+        d = np.load(f"{w}fenicsx/fields_{k}.npz"); X, N = d["x"], len(d["x"]); S_ = d["shots"][-27:-1] if k == "flag" else d["shots"][-26:] if k == "cylinder" else d["shots"][-1:]; F, L = [], []; e = [np.where((X[:, 0] > .245) & (X[:, 0] < .6+1e-6) & (np.abs(X[:, 1]-y) < 1e-6))[0] for y in (.19, .21)]
+        for z in S_: Y = X+z[1+2*N:1+4*N].reshape(-1, 2); F.append(np.nan_to_num(tri(Y, d["tri"], z[1+4*N:], GX, GY))); L.append(np.vstack([Y[e[0][np.argsort(X[e[0], 0])]][::2], Y[e[1][np.argsort(-X[e[1], 0])]][::2]]) if k in ("flag", "plate") else None)
+        ov = ([circ(.2, .2, .05, fill="grey")] if k != "channel" else [])+([paths(L, fill="grey", close=1)] if k == "flag" else [path(L[0], fill="grey", close=1)] if k == "plate" else []); c = [s(FX, "line", a[k]["x"][::2], a[k]["local"][::2], "main"), s(GE, "ring", b[k]["x"][1::6], b[k]["local"][1::6], "ink", small=1)]
+        if k != "channel": c.insert(0, s("Empty channel", "dash", a["channel"]["x"][::3], a["channel"]["local"][::3], "acc"))
+        t_ = S_[:, 0]-S_[0, 0]; vs.append(view(n, sheet(F, k, 2.2, .41, "heat", ov=ov), [chart("Heat from the walls (Nusselt number)", "Distance / cylinder diameter", [0, 41], [0, 45], [0, 10, 20, 30, 40], [0, 10, 20, 30, 40], c)], [num("mean heat transfer", f"{a[k]['nusselt']:.1f}"), num("exact" if k == "channel" else "paper", f"{PAPER[k][0]:.1f}", 1), num("pumping effort", f"{a[k]['pumping']:.2f}"), num("exact" if k == "channel" else "paper", f"{PAPER[k][1]:.1f}", 1)], t=T(t_, "s", 2, 3.2, cyc=1) if len(S_) > 1 else None))
+    return make("peach", "A flapping flag stirs a hot channel", "TEXT", vs, None, sm="Orange is warm, pale is cold. Only the first half of the channel is shown. Slowed down about 6 times.")
+
+
+
 ALL = [f for n, f in list(globals().items()) if callable(f) and os.path.isdir(B+n)]
 if __name__ == "__main__":
     for f in ALL:
