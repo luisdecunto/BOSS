@@ -3,49 +3,49 @@
   "grid": "steps and cells 1.4 times larger",
   "checks": {
    "Largest stress intensity of a straight crack, speed number 5": {
-    "stored": 0.2542844252928929,
-    "other": 0.25404745728509825,
-    "moves": 0.0009319013837426754
+    "stored": 0.254627843698886,
+    "other": 0.2545361269972477,
+    "moves": 0.0003601990273568959
    },
    "Toughness below which the crack begins to snake, speed number 5": {
-    "stored": 0.10270454980606657,
-    "other": 0.10158292411768062,
-    "moves": 0.010920895817214265
+    "stored": 0.10168318791353763,
+    "other": 0.10111947846908116,
+    "moves": 0.005543782173074626
    },
    "Wavelength where the snaking begins, half widths, speed number 5": {
-    "stored": 0.6409345536633045,
-    "other": 0.6146692610713043,
-    "moves": 0.040979679503748444
+    "stored": 0.6480258023292426,
+    "other": 0.6499757958014385,
+    "moves": 0.003009129366742713
    },
    "Toughness below which the crack begins to snake, speed number 7.89": {
-    "stored": 0.12486569195407404,
-    "other": 0.1241770706030984,
-    "moves": 0.005514896367441864
+    "stored": 0.12342342074271447,
+    "other": 0.1235233669346294,
+    "moves": 0.0008097830323733887
    },
    "Wavelength where the snaking begins, half widths, speed number 7.89": {
-    "stored": 0.5322414282453194,
-    "other": 0.5048418832662073,
-    "moves": 0.05147954203685774
+    "stored": 0.5360510225015217,
+    "other": 0.5355159616724555,
+    "moves": 0.000998152800025042
    },
    "Wavelength where the snaking begins, speed number 5, against measurements / experiment": {
-    "stored": 0.6409345536633045,
-    "other": 0.6146692610713043,
-    "moves": 0.040979679503748444
+    "stored": 0.6480258023292426,
+    "other": 0.6499757958014385,
+    "moves": 0.003009129366742713
    },
    "Swing of the grown wave, toughness 1/8.44, half widths": {
-    "stored": 0.1851963674539575,
-    "other": 0.1866942051343098,
-    "moves": 0.00808783509603481
+    "stored": 0.1826240927319518,
+    "other": 0.18515525410185318,
+    "moves": 0.013859953153150098
    },
    "Swing of the grown wave, toughness 1/9.52, half widths": {
-    "stored": 0.2933259796875926,
-    "other": 0.2990529999732624,
-    "moves": 0.019524422254617087
+    "stored": 0.2928004875455349,
+    "other": 0.2985520084718858,
+    "moves": 0.0196431398545962
    },
    "Wavelength of the grown wave, toughness 1/8.44, half widths": {
-    "stored": 0.6837974049745773,
-    "other": 0.6908383821860138,
-    "moves": 0.010296876180304103
+    "stored": 0.6859335817678774,
+    "other": 0.6921316622474413,
+    "moves": 0.009035977599448224
    }
   }
  },

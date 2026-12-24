@@ -1,0 +1,92 @@
+{
+ "lammps": {
+  "grid": "half the beads",
+  "checks": {
+   "Metal Slinky: time until the top reaches the lower end, s": {
+    "stored": 0.2705799875160827,
+    "other": 0.27052710927177964,
+    "moves": 0.0001954255552617809
+   },
+   "Metal Slinky: fall of the top after half of that time, mm": {
+    "stored": 659.3457700389147,
+    "other": 655.8751203219796,
+    "moves": 0.005263777936620814
+   },
+   "Metal Slinky: how far the lower end has moved after 95 % of that time, share of the length": {
+    "stored": -4.747732663622827e-06,
+    "other": -4.63948401728391e-06,
+    "moves": 1.0824864633891624e-07
+   },
+   "Metal Slinky: time for one swing up and down, s / experiment": {
+    "stored": 2.2301479120091274,
+    "other": 2.2273437989025284,
+    "moves": 0.0012573664246658847
+   },
+   "Plastic Slinky: time until the top reaches the lower end, s": {
+    "stored": 0.2713703372994124,
+    "other": 0.2713751097011869,
+    "moves": 1.758630593889571e-05
+   },
+   "Plastic Slinky: fall of the top after half of that time, mm": {
+    "stored": 590.2217486529306,
+    "other": 587.6054154294776,
+    "moves": 0.004432797045219525
+   },
+   "Plastic Slinky: how far the lower end has moved after 95 % of that time, share of the length": {
+    "stored": 0.0,
+    "other": 0.0,
+    "moves": 0.0
+   },
+   "Plastic Slinky: time for one swing up and down, s / experiment": {
+    "stored": 1.8796206929722092,
+    "other": 1.8772718147130396,
+    "moves": 0.0012496554586528793
+   }
+  }
+ },
+ "chrono": {
+  "grid": "half the beads",
+  "checks": {
+   "Metal Slinky: time until the top reaches the lower end, s": {
+    "stored": 0.27070359520829734,
+    "other": 0.2707140555409815,
+    "moves": 3.864127728373554e-05
+   },
+   "Metal Slinky: fall of the top after half of that time, mm": {
+    "stored": 659.5956722907339,
+    "other": 656.197883744753,
+    "moves": 0.005151320253786099
+   },
+   "Metal Slinky: how far the lower end has moved after 95 % of that time, share of the length": {
+    "stored": -1.25400540841587e-06,
+    "other": -1.6332704703694186e-07,
+    "moves": 1.0906783613789282e-06
+   },
+   "Metal Slinky: time for one swing up and down, s / experiment": {
+    "stored": 2.230147106026849,
+    "other": 2.22734128492416,
+    "moves": 0.001258132746089604
+   },
+   "Plastic Slinky: time until the top reaches the lower end, s": {
+    "stored": 0.2707838929814676,
+    "other": 0.27143242261126854,
+    "moves": 0.002395008147125382
+   },
+   "Plastic Slinky: fall of the top after half of that time, mm": {
+    "stored": 590.5431893848966,
+    "other": 587.8328388392696,
+    "moves": 0.004589589033191692
+   },
+   "Plastic Slinky: how far the lower end has moved after 95 % of that time, share of the length": {
+    "stored": 1.880257359823805e-15,
+    "other": -5.983517774821896e-16,
+    "moves": 2.4786091373059947e-15
+   },
+   "Plastic Slinky: time for one swing up and down, s / experiment": {
+    "stored": 1.8796206574011984,
+    "other": 1.877271778937304,
+    "moves": 0.001249655591220273
+   }
+  }
+ }
+}

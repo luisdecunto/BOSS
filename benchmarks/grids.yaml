@@ -175,3 +175,5 @@ ketchup_bostwick/fenicsx: {grid: half the cells, swap: {python ketchup_fx.py: N=
 ketchup_bostwick/getfem: {grid: half the cells, swap: {python ketchup_gf.py: N=400 python ketchup_gf.py}}
 bridge_snaps/fenicsx: {grid: half the cells in each direction, swap: {python bridge_fx.py: CELLS='30 2' python bridge_fx.py}}
 bridge_snaps/getfem: {grid: half the cells in each direction, swap: {python bridge_gf.py: CELLS='30 2' python bridge_gf.py}}
+falling_slinky/lammps: {grid: half the beads, swap: {python slinky_lmp.py: BEADS=200 python slinky_lmp.py}}
+falling_slinky/chrono: {grid: half the beads, swap: {python slinky_ch.py: BEADS=200 python slinky_ch.py}}

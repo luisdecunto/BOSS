@@ -1,0 +1,32 @@
+title: A Slinky that hangs in the air
+area: Structures
+fields: [solids]
+topics: [vibration, contact]
+about: Hold a Slinky at its top, let it hang, and let go. The top falls, but the lower end stays where it is, in mid-air, until the top arrives a quarter of a second later. The lower end cannot know earlier that you have let go, because the news travels down the spring as a wave.
+compared_with: exact
+references: [calkin1993, cross2012]
+runs:
+  lammps: {steps: [python slinky_lmp.py], results: [slinky.json], cost: "400 beads, 2 springs, 2 min", size: 400 beads}
+  chrono: {steps: [python slinky_ch.py], results: [slinky.json], cost: "400 beads, 2 springs, 2 min", size: 400 beads}
+checks:
+  - {quantity: "Metal Slinky: time until the top reaches the lower end, s", tool: lammps, value: "r('slinky')['metal']['end']", reference: "r('slinky')['metal']['end_exact']", source: "Exact solution (Calkin 1993)"}
+  - {quantity: "Metal Slinky: fall of the top after half of that time, mm", tool: lammps, value: "r('slinky')['metal']['half']", reference: "r('slinky')['metal']['half_exact']", source: "Exact solution (Calkin 1993)"}
+  - {quantity: "Metal Slinky: how far the lower end has moved after 95 % of that time, share of the length", tool: lammps, value: "r('slinky')['metal']['low']", error: true, source: "Exact solution (Calkin 1993): not at all"}
+  - {quantity: "Metal Slinky: time for one swing up and down, s", tool: lammps, value: "r('slinky')['metal']['period']", reference: "r('slinky')['metal']['period_measured']", compared_with: experiment, source: "Cross and Wheatland 2012, measured"}
+  - {quantity: "Plastic Slinky: time until the top reaches the lower end, s", tool: lammps, value: "r('slinky')['plastic']['end']", reference: "r('slinky')['plastic']['end_exact']", source: "Exact solution (Calkin 1993)"}
+  - {quantity: "Plastic Slinky: fall of the top after half of that time, mm", tool: lammps, value: "r('slinky')['plastic']['half']", reference: "r('slinky')['plastic']['half_exact']", source: "Exact solution (Calkin 1993)"}
+  - {quantity: "Plastic Slinky: how far the lower end has moved after 95 % of that time, share of the length", tool: lammps, value: "r('slinky')['plastic']['low']", error: true, source: "Exact solution (Calkin 1993): not at all"}
+  - {quantity: "Plastic Slinky: time for one swing up and down, s", tool: lammps, value: "r('slinky')['plastic']['period']", reference: "r('slinky')['plastic']['period_measured']", compared_with: experiment, source: "Cross and Wheatland 2012, measured"}
+  - {quantity: "Metal Slinky: time until the top reaches the lower end, s", tool: chrono, value: "r('slinky')['metal']['end']", reference: "r('slinky')['metal']['end_exact']", source: "Exact solution (Calkin 1993)"}
+  - {quantity: "Metal Slinky: fall of the top after half of that time, mm", tool: chrono, value: "r('slinky')['metal']['half']", reference: "r('slinky')['metal']['half_exact']", source: "Exact solution (Calkin 1993)"}
+  - {quantity: "Metal Slinky: how far the lower end has moved after 95 % of that time, share of the length", tool: chrono, value: "r('slinky')['metal']['low']", error: true, source: "Exact solution (Calkin 1993): not at all"}
+  - {quantity: "Metal Slinky: time for one swing up and down, s", tool: chrono, value: "r('slinky')['metal']['period']", reference: "r('slinky')['metal']['period_measured']", compared_with: experiment, source: "Cross and Wheatland 2012, measured"}
+  - {quantity: "Plastic Slinky: time until the top reaches the lower end, s", tool: chrono, value: "r('slinky')['plastic']['end']", reference: "r('slinky')['plastic']['end_exact']", source: "Exact solution (Calkin 1993)"}
+  - {quantity: "Plastic Slinky: fall of the top after half of that time, mm", tool: chrono, value: "r('slinky')['plastic']['half']", reference: "r('slinky')['plastic']['half_exact']", source: "Exact solution (Calkin 1993)"}
+  - {quantity: "Plastic Slinky: how far the lower end has moved after 95 % of that time, share of the length", tool: chrono, value: "r('slinky')['plastic']['low']", error: true, source: "Exact solution (Calkin 1993): not at all"}
+  - {quantity: "Plastic Slinky: time for one swing up and down, s", tool: chrono, value: "r('slinky')['plastic']['period']", reference: "r('slinky')['plastic']['period_measured']", compared_with: experiment, source: "Cross and Wheatland 2012, measured"}
+notes:
+  - "The spring is a chain of 400 beads. LAMMPS lets touching beads press against stiff dampers, Chrono treats them as hard and without bounce."
+  - "The stiffness of the two springs comes from the paper. It was chosen there so that the fall of the top fits the film. So the collapse time does not test the model against nature, but the time for one swing does."
+  - "In the calculation the plastic Slinky swings 6 % more slowly than measured, the metal one 2 %. The formula in the paper gives the same."
+  - "The turns are only counted along the height. A real Slinky also tilts its turns, so its top starts a little more slowly."

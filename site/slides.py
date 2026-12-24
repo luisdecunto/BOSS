@@ -467,6 +467,16 @@ def convection_magnetic():
 
 
 
+def falling_slinky():
+    w = W+"falling_slinky/"; vs = []; L, C = (np.load(f"{w}{t}/fields.npz") for t in ("lammps", "chrono")); r, g = (J(f"{w}{t}/slinky.json") for t in ("lammps", "chrono"))
+    for k, n, turns, rad, tint in (("metal", "Metal", 86, 35, "#b9c9ce"), ("plastic", "Plastic", 39, 40, "#ff7a3d")):
+        tt, z = L[k+"_t"], L[k+"_z"].astype(float); T_ = np.linspace(0, .3, 41); I = [int(np.abs(tt-q).argmin()) for q in T_]; m = 34; seg = 11; p = np.linspace(0, 1, m*seg+1); ph = 2*np.pi*m*p; th = np.array([0, 2.1, 4.2]); wire = 4.5; P = []
+        for i in I: y = np.interp(p, np.linspace(0, 1, z.shape[1]), z[i]); P.append(np.concatenate([np.c_[(rad+wire*np.cos(a))*np.cos(ph), y+620+wire*np.sin(a), (rad+wire*np.cos(a))*np.sin(ph)] for a in th])/200)
+        N_ = len(p); F = [f for a in range(3) for i in range(N_-1) for f in ((a*N_+i, a*N_+i+1, (a+1) % 3*N_+i), (a*N_+i+1, (a+1) % 3*N_+i+1, (a+1) % 3*N_+i))]; q = r[k]; c = chart("Height, m", "Seconds", [0, .3], [-1.5, .05], [0, .1, .2, .3], [-1.5, -1, -.5, 0], [s("Top, LAMMPS", "line", tt[::4], z[::4, 0]/1e3, "main"), s("Lower end, LAMMPS", "dash", tt[::4], z[::4, -1]/1e3, "ink"), s("Chrono", "ring", C[k+"_t"][::14], C[k+"_z"][::14, 0]/1e3, "acc")])
+        vs.append(view(n, solid([mesh(np.array(P), F, tint=tint)], 2.2, 8.2, look=(0, -.4, 0), yaw=.4, pitch=.12, sway=.05), [c], [num("seconds until the top arrives, LAMMPS", f"{q['end']:.3f}"), num("Chrono", f"{g[k]['end']:.3f}"), num("exact", f"{q['end_exact']:.3f}", 1)]))
+    return make("petrol", "Why does the lower end wait in the air?", "Let a Slinky hang and let go of its top. The top falls, but the lower end stays where it is until the top arrives. It cannot know earlier that you have let go, because the news travels down the spring as a wave. That takes a quarter of a second.", vs, t=T(T_, "s", 2, 6), sm="Twenty times slower than in reality. The picture shows fewer turns than the real springs have.")
+
+
 def bridge_snaps():
     w = W+"bridge_snaps/"; r, g = (J(f"{w}{t}/bridge.json") for t in ("fenicsx", "getfem")); vs = []; geo = {"610": (610., 2.12, 2.07, 0, "Silicon, 610 µm"), "710": (710., 2.12, 2.07, 0, "Silicon, 710 µm"), "gold": (225., 1.7, 1.7, .385, "Gold, 225 µm")}
     for k, (L, h, d_, pad, n) in geo.items():
