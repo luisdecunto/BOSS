@@ -116,3 +116,5 @@ ringing_beam/getfem: {grid: '4 instead of 6 cells through the thickness', swap: 
 convection_magnetic/openfoam: {grid: '32 instead of 48 cells in each direction, y: 48 instead of 64', swap: {'x 48 .006': 'x 32 .01', 'z 48 .006': 'z 32 .01', 'y 64 .0045': 'y 48 .006'}}
 convection_magnetic/fenicsx: {grid: '10 instead of 14 cells in each direction', swap: {'x 14 .014': 'x 10 .02', 'z 14 .014': 'z 10 .02', 'y 14 .014': 'y 10 .02'}}
 channel_moser1999/openfoam: {grid: '0.75 times the cells in each direction (averaged models: half)', swap: {'channel.py $m &&': 'channel.py $m 60 &&', 'les.sh WALE': 'les.sh WALE 2000 .75', '64 96 64 12': '48 72 48 12'}}
+flag_heat/fenicsx: {grid: '0.7 times the cells in each direction', swap: {'.005 .018': '.007 .025'}}
+flag_heat/getfem: {grid: '0.7 times the cells in each direction', swap: {'.005 .018': '.007 .025'}}
