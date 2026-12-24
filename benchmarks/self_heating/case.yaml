@@ -1,0 +1,27 @@
+title: A heap that sets itself on fire
+area: Flow and heat
+fields: [heat]
+topics: [conduction, chemistry]
+about: Hay, milk powder and oily rags can catch fire by themselves. A slow reaction warms the heap, and the warmth makes the reaction faster. A small heap loses the heat through its surface. Above a certain size it cannot, and it ignites. There is no steady state any more, only a waiting time.
+compared_with: exact
+references: [frankkamenetskii1955]
+runs:
+  fenicsx: {steps: [FIELDS=1 python heap_fx.py], results: [heap.json], cost: "3k unknowns, 4 shapes and 2 heaps in time, 40 s"}
+  getfem: {steps: [python heap_gf.py], results: [heap.json], cost: "3k unknowns, 4 shapes and 2 heaps in time, 40 s"}
+checks:
+  - {quantity: "Largest size number of a slab that does not ignite", tool: fenicsx, value: "r('heap')['slab']['limit']", reference: "r('heap')['slab']['exact']", source: "Exact solution (ordinary equation along the radius)"}
+  - {quantity: "Largest size number of a long roll that does not ignite", tool: fenicsx, value: "r('heap')['roll']['limit']", reference: "r('heap')['roll']['exact']", source: "Exact solution (ordinary equation along the radius)"}
+  - {quantity: "Largest size number of a ball that does not ignite", tool: fenicsx, value: "r('heap')['ball']['limit']", reference: "r('heap')['ball']['exact']", source: "Exact solution (ordinary equation along the radius)"}
+  - {quantity: "Temperature in the middle of a roll at the limit", tool: fenicsx, value: "r('heap')['roll']['middle']", reference: "2*np.log(2)", source: "Exact solution"}
+  - {quantity: "Time until a roll ignites, size number 2.2", tool: fenicsx, value: "r('heap')['time']['ignites']", reference: "r('heap')['time']['exact']", source: "Very fine calculation along the radius (heap.py)"}
+  - {quantity: "Largest size number of a slab that does not ignite", tool: getfem, value: "r('heap')['slab']['limit']", reference: "r('heap')['slab']['exact']", source: "Exact solution (ordinary equation along the radius)"}
+  - {quantity: "Largest size number of a long roll that does not ignite", tool: getfem, value: "r('heap')['roll']['limit']", reference: "r('heap')['roll']['exact']", source: "Exact solution (ordinary equation along the radius)"}
+  - {quantity: "Largest size number of a ball that does not ignite", tool: getfem, value: "r('heap')['ball']['limit']", reference: "r('heap')['ball']['exact']", source: "Exact solution (ordinary equation along the radius)"}
+  - {quantity: "Temperature in the middle of a roll at the limit", tool: getfem, value: "r('heap')['roll']['middle']", reference: "2*np.log(2)", source: "Exact solution"}
+  - {quantity: "Time until a roll ignites, size number 2.2", tool: getfem, value: "r('heap')['time']['ignites']", reference: "r('heap')['time']['exact']", source: "Very fine calculation along the radius (heap.py)"}
+  - {quantity: "Largest size number of a cube that does not ignite", tool: getfem, value: "r('heap')['cube']['limit']", reference: "r('heap', 'fenicsx')['cube']['limit']", source: FEniCSx, compared_with: other tool}
+notes:
+  - "The size number (Frank-Kamenetskii number) grows with the square of the size and with the speed of the reaction at the temperature of the surroundings. Lengths are half thicknesses or radii."
+  - "The steady states are followed by the temperature in the middle. Beyond the limit there are still steady states on paper, but they are unstable."
+  - "Real heaps also run out of fuel and air, and they lose heat through a boundary layer. That is left out, as in the theory."
+  - "The two tools share the search for the limit and the steps in time (heap.py). The matrices are their own."

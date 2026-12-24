@@ -1,0 +1,23 @@
+{
+ "code_aster": {
+  "wall": 84.8,
+  "cpu": 83.6,
+  "memory": 0.492,
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+  "date": "2026-12-24"
+ },
+ "fenicsx": {
+  "wall": 84.7,
+  "cpu": 84.6,
+  "memory": 0.103,
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+  "date": "2026-12-24"
+ },
+ "calculix": {
+  "wall": 224.0,
+  "cpu": 223.0,
+  "memory": 0.0883,
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+  "date": "2026-12-24"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "fenicsx": {
+  "wall": 5.83,
+  "cpu": 5.76,
+  "memory": 0.209,
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+  "date": "2026-12-24"
+ },
+ "mfem": {
+  "wall": 2.67,
+  "cpu": 2.62,
+  "memory": 0.131,
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+  "date": "2026-12-24"
+ }
+}

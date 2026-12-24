@@ -1,0 +1,23 @@
+title: Sound that leaves an open pipe
+area: Flow and heat
+fields: [flow]
+topics: [sound]
+about: At the open end of a pipe, most of a deep tone turns around and goes back. That is why a flute sounds at all. High tones leave more easily. The air just outside swings along, so the pipe sounds as if it were 0.61 radii longer than it is.
+compared_with: exact
+references: [levine1948, aarts2026]
+runs:
+  fenicsx: {steps: [FIELDS=1 python pipe_fx.py], results: [pipe.json], cost: "40k unknowns, 11 tones, 10 s"}
+  getfem: {steps: [python pipe_gf.py], results: [pipe.json], cost: "40k unknowns, 11 tones, 10 s"}
+checks:
+  - {quantity: "Reflected sound, ka = 0.01 to 3.5: largest error", tool: fenicsx, value: "r('pipe')['worst_R']", error: true, source: "Levine and Schwinger 1948, their formula evaluated (pipe.py)"}
+  - {quantity: "Length correction, ka = 0.01 to 3.5: largest error", tool: fenicsx, value: "r('pipe')['worst_l']", error: true, source: "Levine and Schwinger 1948, their formula evaluated (pipe.py)"}
+  - {quantity: "Length correction for deep tones (ka = 0.01), radii", tool: fenicsx, value: "r('pipe')['rows'][0]['l']", reference: 0.612701, source: "Aarts 2026, equation 8"}
+  - {quantity: "Reflected sound, ka = 0.01 to 3.5: largest error", tool: getfem, value: "r('pipe')['worst_R']", error: true, source: "Levine and Schwinger 1948, their formula evaluated (pipe.py)"}
+  - {quantity: "Length correction, ka = 0.01 to 3.5: largest error", tool: getfem, value: "r('pipe')['worst_l']", error: true, source: "Levine and Schwinger 1948, their formula evaluated (pipe.py)"}
+  - {quantity: "Length correction for deep tones (ka = 0.01), radii", tool: getfem, value: "r('pipe')['rows'][0]['l']", reference: 0.612701, source: "Aarts 2026, equation 8"}
+notes:
+  - "ka is the circumference of the pipe divided by the wavelength."
+  - "Many books give 0.6133 radii for deep tones, the number printed in the paper of 1948. The formula of the same paper gives 0.612701 when it is evaluated carefully (Aarts 2026, and our own evaluation). Our two tools agree with the corrected number."
+  - "The pressure rises steeply at the sharp edge of the pipe. With cells of 0.03 radii there, the length correction was 0.0014 radii too small. Now they are 0.0001 radii small."
+  - "For the deepest tone the open air around the pipe must be wide. With 3 radii of it the length correction came out as 0.6133, by chance the old number. With 6 radii and more it is 0.6127."
+  - The two tools share mesh, equations and solver (pipe.py). Each builds its own matrices.

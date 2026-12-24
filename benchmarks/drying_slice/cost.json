@@ -1,0 +1,9 @@
+{
+ "fenicsx": {
+  "wall": 29.7,
+  "cpu": 29.6,
+  "memory": 0.186,
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+  "date": "2026-12-24"
+ }
+}

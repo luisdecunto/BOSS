@@ -15,10 +15,10 @@ DONE = []
 
 class Film:
     """Frames of a figure to mp4, one frame to png, a small gif for the README."""
-    def __init__(self, case, name, fps=25): self.d = f"{R}/benchmarks/{case}/media"; os.makedirs(self.d, exist_ok=True); self.f, self.fps, self.p, self.case = f"{self.d}/{name}", fps, None, case
+    def __init__(self, case, name, fps=25, crf=23): self.crf = str(crf); self.d = f"{R}/benchmarks/{case}/media"; os.makedirs(self.d, exist_ok=True); self.f, self.fps, self.p, self.case = f"{self.d}/{name}", fps, None, case
     def add(self, fig, n=1):
         fig.canvas.draw(); a = np.asarray(fig.canvas.buffer_rgba())[:, :, :3]; h, w = a.shape[0]//2*2, a.shape[1]//2*2
-        if not self.p: self.p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(self.fps), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "23", "-movflags", "+faststart", self.f+".mp4"], stdin=subprocess.PIPE)
+        if not self.p: self.p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(self.fps), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", self.crf, "-movflags", "+faststart", self.f+".mp4"], stdin=subprocess.PIPE)
         for _ in range(n): self.p.stdin.write(np.ascontiguousarray(a[:h, :w]).tobytes())
     def close(self, still=None, width=480, fps=10):
         self.p.stdin.close(); assert self.p.wait() == 0
@@ -815,6 +815,50 @@ def convection_magnetic():
     film.close(fig)
 
 
+def organ_pipe():
+    d = np.load(W+"organ_pipe/fenicsx/fields.npz"); r = J(W+"organ_pipe/fenicsx/pipe.json")["rows"]; X, C = d["X"], d["cells"]; film = Film("organ_pipe", "pipe", fps=20); K = (.5, 1.5, 3.); fig, ax = plt.subplots(3, 1, figsize=(9.6, 8.4), gridspec_kw=dict(left=.01, right=.99, top=.88, bottom=.02, hspace=.2)); fig.text(.02, .95, "Sound leaves a pipe. High tones get out, deep tones turn around", fontsize=15); near = np.where((np.abs(X[C][:, :, 0]).max(1) < 5.95) & (X[C][:, :, 1].max(1) < 2.7))[0]
+    for i in range(60):
+        for x, k in zip(ax, K):
+            q = next(q for q in r if q["k"] == k); p = ((d[f"p{k:g}r"]+1j*d[f"p{k:g}i"])*np.exp(-2j*np.pi*i/60)).real; x.clear(); [x.tripcolor(X[:, 0], s*X[:, 1], C[near], np.sign(p)*np.abs(p)**.7, cmap=BOTH, vmin=-1.3, vmax=1.3, shading="gouraud") for s in (1, -1)]; [x.plot([-4, 0], [s, s], color=INK, lw=3, solid_capstyle="butt") for s in (1, -1)]; x.set_xlim(-4, 5.6); x.set_ylim(-2.4, 2.4); x.set_aspect("equal"); x.axis("off"); x.set_title(f"Wavelength {2*np.pi/k:.1f} radii: {100*q['R']**2:.0f} % of the sound goes back, the pipe seems {q['l']:.2f} radii longer", fontsize=10.5)
+        film.add(fig)
+    film.close(fig)
+
+def self_heating():
+    d = np.load(W+"self_heating/fenicsx/fields.npz"); r = J(W+"self_heating/fenicsx/heap.json"); X, C = d["X"], d["cells"]; film = Film("self_heating", "heap", fps=20); fig = plt.figure(figsize=(11, 5.8)); fig.text(.02, .935, "Two heaps that heat themselves. Only 7 % more size decides which one ignites", fontsize=15); A = [fig.add_axes([.01, .1, .27, .72]), fig.add_axes([.28, .1, .27, .72])]; b = fig.add_axes([.63, .13, .35, .7]); mid = int(np.hypot(*X.T).argmin()); end = d["t2.2"][-1]; F = {k: [np.interp(t, d[f"t{k}"], np.arange(len(d[f"t{k}"]))) for t in np.linspace(0, end, 110)] for k in (1.9, 2.2)}
+    for i in list(range(110))+[109]*24:
+        t = end*i/109
+        for x, k, n in zip(A, (1.9, 2.2), ("Radius 97 % of the limit", "Radius 105 % of the limit")):
+            j = F[k][i]; q = d[f"T{k}"]; T = q[int(j)]*(1-j % 1)+q[min(int(j)+1, len(q)-1)]*(j % 1); x.clear()
+            for sx in (1, -1):
+                for sy in (1, -1): x.tripcolor(sx*X[:, 0], sy*X[:, 1], C, T, cmap=HEAT, vmin=0, vmax=3.2, shading="gouraud")
+            x.set_xlim(-1.06, 1.06); x.set_ylim(-1.06, 1.06); x.set_aspect("equal"); x.axis("off"); x.set_title(n, fontsize=11)
+        b.clear(); b.axhline(1.386, color=ACC, lw=1.2, ls=(0, (4, 3))); b.text(end*.02, 1.46, "Hottest steady state that can exist", color=ACC, fontsize=10)
+        for k, c, n in ((1.9, MAIN, "97 %: settles"), (2.2, ACC, "105 %: ignites")): v = d[f"t{k}"]; m = v <= t+1e-9; b.plot(v[m], d[f"T{k}"][m, mid], color=c, lw=2.6, label=n)
+        b.plot(np.array(r["time"]["exact"])*np.ones(2), [0, 5], color=INK, lw=1, ls=":"); b.text(r["time"]["exact"]-.02, 4.7, "Ignition, very\nfine calculation", fontsize=9.5, ha="right", va="top"); b.set_xlim(0, end*1.04); b.set_ylim(0, 5); b.set_xlabel("Time / time that heat needs to cross the radius"); b.set_title("Temperature in the middle (1: reaction runs 2.7 times faster)", fontsize=10); b.legend(loc="upper left", bbox_to_anchor=(0, .9), frameon=False, fontsize=10); [b.spines[z].set_visible(False) for z in ("top", "right")]; film.add(fig)
+    film.close(fig)
+
+def sand(W, frames, n=4000, seed=1):                         # grains that hop where the plate moves, and stay where it rests
+    from scipy.ndimage import zoom, map_coordinates
+    r = np.random.default_rng(seed); Z = zoom(W/np.abs(W).max(), 161/len(W), order=3); p = r.random((n, 2)); yield p
+    for _ in range(frames-1):
+        for _ in range(5): a = np.abs(map_coordinates(Z, p.T*160, order=1)); p = p+r.normal(size=p.shape)*(.03*np.minimum(a, .5)+.0006)[:, None]; p = np.abs(p); p = np.where(p > 1, 2-p, p)
+        yield p
+def chladni_plate():
+    d = np.load(W+"chladni_plate/fenicsx/shapes.npz"); T = J(W+"chladni_plate/fenicsx/chladni.json")["ritz"]["rows"]; K = ("a+_14.1", "s+_23.91", "s+_65.24", "a-_71.12", "s+_122.7", "s-_165.02", "a+_217.07", "s+_300.4"); film = Film("chladni_plate", "sand", fps=10, crf=33); fig, ax = plt.subplots(2, 4, figsize=(11, 6.3), gridspec_kw=dict(left=.02, right=.98, top=.84, bottom=.03, wspace=.08, hspace=.24)); fig.text(.02, .935, "Sand on a ringing plate shows where it stands still", fontsize=15); G = [list(sand(d["ritz_"+k], 40, seed=i)) for i, k in enumerate(K)]
+    for i in list(range(40))+[39]*14:
+        for x, k, g in zip(ax.ravel(), K, G): w0 = float(k[3:]); w = min((q for q in T if q["shape"] == k[:2]), key=lambda q: abs(q["table"]-w0)); x.clear(); x.set_facecolor(INK); x.plot(*g[i].T, ".", ms=2, color="#FFD9B8", mew=0); x.set_xlim(0, 1); x.set_ylim(0, 1); x.set_aspect("equal"); x.set_xticks([]); x.set_yticks([]); x.set_title(f"Tone {w['w']:.1f} (Ritz by hand, 1909: {w0:.1f})", fontsize=9.5)
+        film.add(fig)
+    film.close(fig)
+
+def paste_box():
+    d = np.load(W+"paste_box/fenicsx/fields.npz"); J_ = J(W+"paste_box/fenicsx/box.json")["runs"]; T = np.array([[float(v) for v in l.split(",")] for l in open(R+"/benchmarks/paste_box/data/speed.csv") if l[0] in "0123456789"]); bn, U, S, G = d["bn"], d["u"], np.abs(d["psi"]), d["rate"]; film = Film("paste_box", "paste", fps=12); fig, (a, b) = plt.subplots(1, 2, figsize=(11, 5.8), gridspec_kw=dict(left=.02, right=.97, top=.84, bottom=.13, wspace=.14)); fig.text(.02, .935, "A lid slides over a box of paste. The stiffer the paste, the less of it moves", fontsize=15); c = np.linspace(.002, .998, 200)
+    for i in list(range(1, len(bn)))+[len(bn)-1]*16:
+        s = np.hypot(U[i, ..., 0], U[i, ..., 1]); tau = G[i]+bn[i]*(1-np.exp(-400*G[i])); rest = tau < bn[i]; a.clear(); a.imshow(np.sqrt(s), origin="lower", extent=(0, 1, 0, 1), cmap=WATER, vmin=0, vmax=1, interpolation="bilinear"); a.imshow(np.ma.masked_where(~rest, np.ones_like(s)), origin="lower", extent=(0, 1, 0, 1), cmap=LSC.from_list("r", [ACC, ACC]), alpha=.42, interpolation="nearest"); a.contour(c, c, S[i], levels=np.linspace(0, S[i].max(), 9)[1:-1], colors=INK, linewidths=.8); a.annotate("", (.75, 1.035), (.25, 1.035), arrowprops=dict(arrowstyle="-|>", color=INK, lw=2), annotation_clip=False); a.set_xlim(0, 1); a.set_ylim(0, 1); a.set_xticks([]); a.set_yticks([]); a.set_xlabel(f"Yield stress number {bn[i]:.3g}. Orange: not flowing. Lines: path of the paste", fontsize=10.5)
+        b.clear(); q = J_[f"{bn[i]:g}"]; b.axvline(0, color="#C5D2D5", lw=1); b.plot(q["u"], q["y"], color=MAIN, lw=2.4, label="Calculated")
+        for k, m in ((2, "o"), (50, "s")): t = T[T[:, 0] == k]; on = abs(np.log(bn[i]/k)) < .08; b.plot(t[:, 2], t[:, 1], m, mfc=ACC if on else "none", mec=ACC, ms=5, alpha=1 if on else .45, label=f"Published, number {k}")
+        b.set_xlim(-.25, 1.02); b.set_ylim(0, 1); b.set_xlabel("Speed / speed of the lid"); b.set_ylabel("Height in the middle of the box"); b.legend(loc="lower right", frameon=False, fontsize=10); [b.spines[z].set_visible(False) for z in ("top", "right")]; film.add(fig)
+    film.close(fig)
+
 def crease_soft_block():
     d = np.load(W+"crease_soft_block/fenicsx/fields.npz"); s, T, P, Z, C = d["state"], d["T"], d["P"], np.nan_to_num(d["size"].astype(float)), d["cells"]; count = np.maximum(np.bincount(T.ravel(), minlength=P.shape[1]), 1); film = Film("crease_soft_block", "crease", fps=16); fig, (a, b) = plt.subplots(1, 2, figsize=(11, 5.6), gridspec_kw=dict(left=.02, right=.98, top=.84, bottom=.13, wspace=.2, width_ratios=(1.25, 1))); fig.text(.02, .935, "Squeeze a soft block, and its surface folds into a crease", fontsize=15); A = next(i for i, q in enumerate(s) if q[1] > 1-1e-9); top = np.where(np.isclose(P[0][:, 1], P[0][:, 1].max(), atol=1e-6))[0]; order = [v for v in top if P[A][v, 0] < 1e-7]; near = np.where((P[A][T].min(axis=1)[:, 0] < .3) & (P[A][T].max(axis=1)[:, 1] > -.05))[0]; fr = list(range(0, len(s)))+[len(s)-1]*24
     for i in fr:
@@ -880,7 +924,7 @@ def flag_heat():
     film.close(fig)
 
 
-ALL = {f.__name__: f for f in (crease_soft_block, plate_eddy_team7, glass_wavy_crack, crack_holes, wave_bar, flag_heat, convection_magnetic, ringing_beam, benard_marangoni, mhd_duct, piezo_bimorph, microwave_food, drop_electric_field, grain_column, duct_flow, cylinder_3d, fatigue_virkler1979, rubber_balloon, drying_banana, crack_wet_gel, reaction_front, radiation_fin, magnet_wire, drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
+ALL = {f.__name__: f for f in (organ_pipe, self_heating, chladni_plate, paste_box, crease_soft_block, plate_eddy_team7, glass_wavy_crack, crack_holes, wave_bar, flag_heat, convection_magnetic, ringing_beam, benard_marangoni, mhd_duct, piezo_bimorph, microwave_food, drop_electric_field, grain_column, duct_flow, cylinder_3d, fatigue_virkler1979, rubber_balloon, drying_banana, crack_wet_gel, reaction_front, radiation_fin, magnet_wire, drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
 ALL.update(crack_kalthoff2000=lambda f=crack_kalthoff2000: (f(), crack_two_tools()))
 ALL.update(melting_wax=lambda f=melting_wax: (f(), melting_two_tools()))
 ALL.update(viscoelastic_cylinder=lambda f=viscoelastic_cylinder: (f(), viscoelastic_drag()))

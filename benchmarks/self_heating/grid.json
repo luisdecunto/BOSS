@@ -1,0 +1,67 @@
+{
+ "fenicsx": {
+  "grid": "cells 1.7 times larger",
+  "checks": {
+   "Largest size number of a slab that does not ignite": {
+    "stored": 0.8784581228973138,
+    "other": 0.8784584942092418,
+    "moves": 4.2268597478249734e-07
+   },
+   "Largest size number of a long roll that does not ignite": {
+    "stored": 2.000001120954783,
+    "other": 2.0000038775706503,
+    "moves": 1.378307161053858e-06
+   },
+   "Largest size number of a ball that does not ignite": {
+    "stored": 3.321993196890278,
+    "other": 3.322000504149881,
+    "moves": 2.1996612184590173e-06
+   },
+   "Temperature in the middle of a roll at the limit": {
+    "stored": 1.3862141457952697,
+    "other": 1.3862279778362885,
+    "moves": 9.978285866398692e-06
+   },
+   "Time until a roll ignites, size number 2.2": {
+    "stored": 1.7606045434726239,
+    "other": 1.760613521423292,
+    "moves": 5.099356753063796e-06
+   }
+  }
+ },
+ "getfem": {
+  "grid": "cells 1.7 times larger",
+  "checks": {
+   "Largest size number of a slab that does not ignite": {
+    "stored": 0.8784581258065188,
+    "other": 0.8784585326757552,
+    "moves": 4.63162926565078e-07
+   },
+   "Largest size number of a long roll that does not ignite": {
+    "stored": 2.0000011209541535,
+    "other": 2.000003877570498,
+    "moves": 1.3783073997521083e-06
+   },
+   "Largest size number of a ball that does not ignite": {
+    "stored": 3.321993196890281,
+    "other": 3.3220005041498717,
+    "moves": 2.1996612147159317e-06
+   },
+   "Temperature in the middle of a roll at the limit": {
+    "stored": 1.386214145795441,
+    "other": 1.3862279778362214,
+    "moves": 9.9782856943635e-06
+   },
+   "Time until a roll ignites, size number 2.2": {
+    "stored": 1.7606045434693895,
+    "other": 1.7606135214225047,
+    "moves": 5.099358142897787e-06
+   },
+   "Largest size number of a cube that does not ignite / other tool": {
+    "stored": 2.475041674259588,
+    "other": 2.475047103135303,
+    "moves": 2.1934482038071276e-06
+   }
+  }
+ }
+}

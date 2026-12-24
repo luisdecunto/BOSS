@@ -1,0 +1,52 @@
+{
+ "fenicsx": {
+  "grid": "34 instead of 48 cells",
+  "checks": {
+   "Speed across the box, yield stress number 2: mean distance from the table, share of the backward speed": {
+    "stored": 0.0011200467912619017,
+    "other": 0.0009897301696934415,
+    "moves": 0.00013031662156846023
+   },
+   "Backward speed, yield stress number 2, share of the speed of the lid": {
+    "stored": -0.20674211998773062,
+    "other": -0.20667399893352784,
+    "moves": 0.00032949770567714117
+   },
+   "Speed across the box, yield stress number 50: mean distance from the table, share of the backward speed": {
+    "stored": 0.06976887319501306,
+    "other": 0.06765393275706826,
+    "moves": 0.002114940437944801
+   },
+   "Backward speed, yield stress number 50, share of the speed of the lid": {
+    "stored": -0.09464423811783768,
+    "other": -0.09273109661386975,
+    "moves": 0.020214030373259022
+   }
+  }
+ },
+ "getfem": {
+  "grid": "34 instead of 48 cells",
+  "checks": {
+   "Speed across the box, yield stress number 2: mean distance from the table, share of the backward speed": {
+    "stored": 0.0011045572454636728,
+    "other": 0.0010130003290267817,
+    "moves": 9.155691643689102e-05
+   },
+   "Backward speed, yield stress number 2, share of the speed of the lid": {
+    "stored": -0.20669461624782867,
+    "other": -0.2065182914378177,
+    "moves": 0.00085306919556901
+   },
+   "Speed across the box, yield stress number 50: mean distance from the table, share of the backward speed": {
+    "stored": 0.06977843495800756,
+    "other": 0.06906237895464899,
+    "moves": 0.00071605600335857
+   },
+   "Backward speed, yield stress number 50, share of the speed of the lid": {
+    "stored": -0.09451406535621781,
+    "other": -0.0929928140128789,
+    "moves": 0.016095502162618965
+   }
+  }
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "fenicsx": {
+  "grid": "14 instead of 20 cells",
+  "checks": {
+   "Largest error of the first 28 to 32 tones, Poisson's ratio 0.3 / exact": {
+    "stored": 7.255425076069244e-06,
+    "other": 5.89856999477778e-05,
+    "moves": 5.173027487170856e-05
+   },
+   "Lowest tone, Poisson's ratio 0.225 / exact": {
+    "stored": 14.116079199554694,
+    "other": 14.116079877400814,
+    "moves": 4.801943308651641e-08
+   },
+   "Mean distance from 17 published tones, Poisson's ratio 0.3": {
+    "stored": 0.0032388552105324783,
+    "other": 0.003237747415868575,
+    "moves": 1.1077946639034483e-06
+   },
+   "Mean distance from the tones that Ritz calculated by hand": {
+    "stored": 0.012072825517067905,
+    "other": 0.012064044383026688,
+    "moves": 8.781134041216734e-06
+   }
+  }
+ },
+ "code_aster": {
+  "grid": "28 instead of 40 cells",
+  "checks": {
+   "Largest error of the first 28 to 32 tones, Poisson's ratio 0.3 / exact": {
+    "stored": 0.0014727535239127398,
+    "other": 0.002916601356901971,
+    "moves": 0.0014438478329892313
+   },
+   "Lowest tone, Poisson's ratio 0.225 / exact": {
+    "stored": 14.116936612331674,
+    "other": 14.117800227531728,
+    "moves": 6.117582190593689e-05
+   },
+   "Mean distance from 17 published tones, Poisson's ratio 0.3": {
+    "stored": 0.003672374822759571,
+    "other": 0.004099604569767924,
+    "moves": 0.0004272297470083535
+   },
+   "Mean distance from the tones that Ritz calculated by hand": {
+    "stored": 0.011722991476356833,
+    "other": 0.012459346333079177,
+    "moves": 0.0007363548567223439
+   }
+  }
+ },
+ "calculix": {
+  "grid": "17 instead of 24 cells",
+  "checks": {
+   "Largest error of the first 28 to 32 tones, Poisson's ratio 0.3 / exact": {
+    "stored": 0.0033937785794889708,
+    "other": 0.003838975516969878,
+    "moves": 0.0004451969374809073
+   },
+   "Lowest tone, Poisson's ratio 0.225 / exact": {
+    "stored": 14.09143,
+    "other": 14.0918,
+    "moves": 2.6257093850547965e-05
+   },
+   "Mean distance from 17 published tones, Poisson's ratio 0.3": {
+    "stored": 0.004721578669635022,
+    "other": 0.004435767734454251,
+    "moves": 0.00028581093518077055
+   },
+   "Mean distance from the tones that Ritz calculated by hand": {
+    "stored": 0.01207311156657648,
+    "other": 0.010731923654515588,
+    "moves": 0.001341187912060891
+   }
+  }
+ }
+}

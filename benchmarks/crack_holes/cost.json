@@ -1,0 +1,23 @@
+{
+ "fenicsx": {
+  "wall": 75.0,
+  "cpu": 74.4,
+  "memory": 0.327,
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+  "date": "2026-12-24"
+ },
+ "getfem": {
+  "wall": 114.0,
+  "cpu": 114.0,
+  "memory": 0.192,
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+  "date": "2026-12-24"
+ },
+ "calculix": {
+  "wall": 226.0,
+  "cpu": 225.0,
+  "memory": 0.225,
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+  "date": "2026-12-24"
+ }
+}

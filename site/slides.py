@@ -467,6 +467,45 @@ def convection_magnetic():
 
 
 
+def organ_pipe():
+    d = np.load(W+"organ_pipe/fenicsx/fields.npz"); r, g = (J(f"{W}organ_pipe/{t}/pipe.json")["rows"] for t in ("fenicsx", "getfem")); X, C = d["X"].astype(float), d["cells"]; inside = X[C][:, :, 0].mean(1) < 0; inside &= X[C][:, :, 1].mean(1) < 1; gx, gy = np.meshgrid(np.linspace(-4, 5.6, 240), np.linspace(0, 2.4, 61)); pipe = (gx < 0) & (gy < 1); vs = []; k_ = [q["k"] for q in r]
+    ch = lambda q: chart("Sound that goes back, %", "Circumference / wavelength", [0, 3.6], [0, 100], [0, 1, 2, 3], [0, 25, 50, 75, 100], [s("Exact, 1948", "line", k_, [100*z["R_exact"]**2 for z in r], "acc"), s(FX, "dots", k_, [100*z["R"]**2 for z in r], "main", small=1), s(GE, "ring", k_, [100*z["R"]**2 for z in g], "ink"), s("This tone", "cross", [q["k"]], [100*q["R"]**2], "deep")], m=None)
+    for k, n in ((.5, "Deep"), (1.5, "Middle"), (3., "High")):
+        q = next(z for z in r if z["k"] == k); p = d[f"p{k:g}r"]+1j*d[f"p{k:g}i"]; A = [np.where(pipe, tri(X, C[inside], f(p), gx, gy), tri(X, C[~inside], f(p), gx, gy)) for f in (np.real, np.imag)]; F = []
+        for i in range(32): a = 2*np.pi*i/32; v = A[0]*np.cos(a)+A[1]*np.sin(a); v = .5+np.sign(v)*np.abs(v)**.7/2.6; v = np.nan_to_num(v, nan=.5); F.append(np.vstack([v[:0:-1], v]))
+        vs.append(view(n, sheet(F, n.lower(), 9.6, 4.8, "both", qual=93, x0=-4, y0=-2.4, ov=[path([[-4, y], [0, y]], c="ink", w=4) for y in (1, -1)]), [ch(q)], [num("of the sound goes back", f"{100*q['R']**2:.0f} %"), num("the pipe seems longer by", f"{q['l']:.2f} radii", 1)], t=T(np.arange(32)/32, "of a swing", 2, 3, cyc=1)))
+    return make("mist", "Why does an open pipe sing?", "A flute is open at its end, and still most of a deep tone does not get out. It turns around at the opening and runs back. High tones escape. The air outside swings along, so the pipe sounds longer than it is. Books say 0.6133 radii for the deepest tones. Our tools give 0.6127, as does a careful new look at the formula of 1948.", vs, sm="Blue: low pressure. Orange: high pressure. The two dark lines are the wall of the pipe, cut open.")
+
+
+def self_heating():
+    d = np.load(W+"self_heating/fenicsx/fields.npz"); r, g = (J(f"{W}self_heating/{t}/heap.json") for t in ("fenicsx", "getfem")); X, C = d["X"].astype(float), d["cells"]; gx, gy = np.meshgrid(np.linspace(0, 1, 90), np.linspace(0, 1, 90)); end = float(d["t2.2"][-1]); tt = np.linspace(0, end, 48); mid = int(np.hypot(*X.T).argmin()); fr = []; c = {}
+    for t in tt:
+        row = []
+        for k in ("1.9", "2.2"): q = d["T"+k]; j = np.interp(t, d["t"+k], np.arange(len(q))); a = q[int(j)]*(1-j % 1)+q[min(int(j)+1, len(q)-1)]*(j % 1); z = tri(X, C, a, gx, gy)/3.2; z = np.hstack([z[:, :0:-1], z]); row += [np.vstack([z[:0:-1], z]), np.full((179, 12), np.nan)]
+        fr.append(np.hstack(row[:-1]))
+    w = fr[0].shape[1]; hot = lambda k: s("Radius 97 % of the limit" if k == "1.9" else "105 %", "line", d["t"+k][d["t"+k] <= end], d["T"+k][d["t"+k] <= end, mid], "main" if k == "1.9" else "acc"); c1 = chart("Temperature in the middle", "Time", [0, end*1.02], [0, 5], [0, .5, 1, 1.5], [0, 1, 2, 3, 4, 5], [hot("1.9"), hot("2.2")])
+    return make("peach", "When does a heap catch fire?", "Hay, milk powder or oily rags can light themselves. A slow reaction warms the heap, and warmth speeds up the reaction. A small heap loses its heat through the surface and settles. Make it a little larger, and it cannot. Then it only waits, and ignites.", [view("", sheet(fr, "", w, 179, "heat", mask=True, ov=[text(90, -14, "97 % of the limit"), text(w-90, -14, "105 % of the limit")]), [c1], [num("limit for a long roll, exact 2", f"{r['roll']['limit']:.4f}"), num("limit for a ball, exact 3.3220", f"{r['ball']['limit']:.4f}", 1)])], t=T(tt, "", 2, 6, n="Time"), sm="Two long rolls, cut through. Orange: hot. The numbers compare the heat made with the heat lost. Time is counted in the time that heat needs to cross the radius.")
+
+
+def paste_box():
+    d = np.load(W+"paste_box/fenicsx/fields.npz"); r, g = (J(f"{W}paste_box/{t}/box.json")["runs"] for t in ("fenicsx", "getfem")); M = np.array([[float(v) for v in l.split(",")] for l in open(B+"paste_box/data/speed.csv") if l[0] in "0123456789"]); bn = d["bn"]; I = [i for i in range(len(bn)) if bn[i] >= .1]; F = []; con = []; c = np.linspace(.002, .998, 200)
+    for i in I: v = np.hypot(d["u"][i, ..., 0], d["u"][i, ..., 1]); G = d["rate"][i].astype(float); rest = G+bn[i]*(1-np.exp(-400*G)) < bn[i]; F.append(np.where(rest, .5+.2, .5-.5*np.sqrt(np.clip(v, 0, 1)))); p = np.abs(d["psi"][i]).astype(float); con.append([contour(c, c, p, p.max()*q, 90) for q in (.12, .3, .5, .7, .88)])
+    y = np.array(r["2"]["y"])[::4]; ch = chart("Speed / speed of the lid", "Height in the box", [0, 1], [-.25, 1], [0, .5, 1], [0, .5, 1], [s("Calculated", "line", y, np.array(r[f"{bn[I[0]]:g}"]["u"])[::4], "main", fr=[rnd(np.array(r[f"{bn[i]:g}"]["u"])[::4]) for i in I])]+[s(f"Published, number {k}", kd, M[M[:, 0] == k][:, 1], M[M[:, 0] == k][:, 2], cl, small=1) for k, kd, cl in ((2, "ring", "acc"), (50, "dots", "acc"))], m=None)
+    return make("white", "Which part of the paste moves?", "Toothpaste and mayonnaise only flow when they are pushed hard enough. Here a lid slides over a box of paste. The stiffer the paste, the thinner the layer that follows. The rest lies still at the bottom, or turns with the flow like a solid lump.", [view("", sheet(F, "", 1, 1, "both", ov=[paths([q[j] for q in con], c="ink", w=1) for j in range(5)]), [ch], [num("does not flow", [f"{100*r[f'{bn[i]:g}']['solid']:.0f} %" for i in I]), num("mean difference from the paper, soft paste", f"{100*r['2']['error']:.1f} %", 1)])], t=T(bn[I], "", 1, 8, n="Stiffness"), sm="Blue: moving paste. Orange: paste that does not flow. Lines: its path. Stiffness compares the stress that makes the paste flow with the drag of the lid.")
+
+
+def chladni_plate():
+    from scipy.ndimage import gaussian_filter, zoom, map_coordinates
+    d = np.load(W+"chladni_plate/fenicsx/shapes.npz"); T3 = {t: J(f"{W}chladni_plate/{t}/chladni.json")["ritz"]["rows"] for t in ("fenicsx", "code_aster", "calculix")}; vs = []; find = lambda R_, k, w0: min((q for q in R_ if q["shape"] == k), key=lambda q: abs(q["table"]-w0)); Q = sorted(T3["fenicsx"], key=lambda q: q["table"]); ch = lambda w: chart("Calculated by hand in 1909, % too high", "Tone", [0, 700], [-1, 6], [0, 200, 400, 600], [0, 2, 4, 6], [s("Ritz against FEniCSx", "dots", [q["table"] for q in Q], [-100*q["error"]/(1+q["error"]) for q in Q], "acc"), s("This figure", "ring", [w["table"]], [-100*w["error"]/(1+w["error"])], "ink")], m=None)
+    for k, w0 in (("s+", 122.7), ("a+", 217.07), ("s+", 300.4), ("s-", 165.02), ("a-", 71.12), ("s+", 65.24), ("s+", 23.91)):
+        A = d[f"ritz_{k}_{w0:g}"].astype(float); Z = zoom(A/np.abs(A).max(), 161/len(A), order=3); r = np.random.default_rng(3); p = r.random((16000, 2)); F = []
+        for i in range(24):
+            F.append(np.clip(gaussian_filter(np.histogram2d(p[:, 1], p[:, 0], 150, [[0, 1], [0, 1]])[0], .7)/2.6, 0, 1))
+            for _ in range(2+i*3): a = np.abs(map_coordinates(Z, p.T*160, order=1)); p = np.abs(p+r.normal(size=p.shape)*(.03*np.minimum(a, .5)+.0006)[:, None]); p = np.where(p > 1, 2-p, p)
+        w = find(T3["fenicsx"], k, w0); vs.append(view(f"Tone {w['w']:.0f}", sheet(F, f"{k[0]}{'p' if k[1] == '+' else 'm'}{int(w0)}", 1, 1, "heat", qual=45), [ch(w)], [num("the tone today", f"{w['w']:.1f}"), num("Ritz by hand, 1909", f"{w0:.1f}", 1)], t=T(np.arange(24)/8, "s", 1, 5, n="Time")))
+    return make("white", "Can you see a tone?", "Scatter sand on a metal plate and make it ring. The sand hops away from where the plate shakes and gathers where it stands still. Every tone draws its own figure. Walther Ritz calculated these figures by hand in 1909. On average he was 1.2 % off, and his method became the root of the tools we test here.", vs, sm="A free square plate from above. The sand is drawn for show, the shapes and tones are calculated. Two tones in a well-known table of 1969 turned out not to exist.")
+
+
 def crease_soft_block():
     d = np.load(W+"crease_soft_block/fenicsx/fields.npz"); S_, T_, P, Z, C = d["state"], d["T"], d["P"].astype(float), np.nan_to_num(d["size"].astype(float)), d["cells"]; A = next(i for i, q in enumerate(S_) if q[1] > 1-1e-9); I = np.arange(A, len(S_)); n = np.maximum(np.bincount(T_.ravel(), minlength=P.shape[1]), 1); gx, gy = np.meshgrid(np.linspace(0, .2, 130), np.linspace(-.22, .02, 156)); F = []; edge = []; top = np.where(np.isclose(P[0][:, 1], P[0][:, 1].max(), atol=1e-6))[0]; top = top[np.isin(top, T_)]; top = top[np.argsort(P[0][top, 0])]
     for i in I: q = P[i]-[0, P[i][:, 1].max()]; v = np.bincount(T_.ravel(), Z[i][C].ravel(), P.shape[1])/n; g = tri(q, T_, v, gx, gy)/2; F.append(np.hstack([g[:, :0:-1], g])); e = q[top]; e = e[e[:, 0] < .2]; edge.append(np.vstack([e[::-1]*[-1, 1], e]))

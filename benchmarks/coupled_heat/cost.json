@@ -1,0 +1,9 @@
+{
+ "precice": {
+  "wall": 4.42,
+  "cpu": 2.67,
+  "memory": 0.107,
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+  "date": "2026-12-24"
+ }
+}

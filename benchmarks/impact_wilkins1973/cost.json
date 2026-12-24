@@ -1,0 +1,9 @@
+{
+ "code_aster": {
+  "wall": 346.0,
+  "cpu": 1190.0,
+  "memory": 0.426,
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+  "date": "2026-12-24"
+ }
+}

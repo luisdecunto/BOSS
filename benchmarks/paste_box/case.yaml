@@ -1,0 +1,24 @@
+title: Paste in a box with a sliding lid
+area: Complex liquids
+fields: [flow]
+topics: [yield stress, laminar flow]
+about: A box full of paste, such as mayonnaise or toothpaste, has a lid that slides. Paste only flows where it is pushed hard enough. The stiffer it is, the thinner the layer that flows, and the rest rests in the corners or turns with the flow like a solid lump.
+compared_with: published calculation
+references: [syrakos2013]
+runs:
+  fenicsx: {steps: [FIELDS=1 python box_fx.py], results: [box.json], cost: "28k unknowns, 48 stiffnesses, 6 min"}
+  getfem: {steps: [python box_gf.py], results: [box.json], cost: "21k unknowns, 10 stiffnesses, 3 min"}
+checks:
+  - {quantity: "Speed across the box, yield stress number 2: mean distance from the table, share of the backward speed", tool: fenicsx, value: "r('box')['runs']['2']['error']", error: true, source: "Syrakos and others 2013, table 1"}
+  - {quantity: "Backward speed, yield stress number 2, share of the speed of the lid", tool: fenicsx, value: "r('box')['runs']['2']['back']", reference: "r('box')['runs']['2']['back_paper']", source: "Syrakos and others 2013, table 1"}
+  - {quantity: "Speed across the box, yield stress number 50: mean distance from the table, share of the backward speed", tool: fenicsx, value: "r('box')['runs']['50']['error']", error: true, source: "Syrakos and others 2013, table 2"}
+  - {quantity: "Backward speed, yield stress number 50, share of the speed of the lid", tool: fenicsx, value: "r('box')['runs']['50']['back']", reference: "r('box')['runs']['50']['back_paper']", source: "Syrakos and others 2013, table 2"}
+  - {quantity: "Speed across the box, yield stress number 2: mean distance from the table, share of the backward speed", tool: getfem, value: "r('box')['runs']['2']['error']", error: true, source: "Syrakos and others 2013, table 1"}
+  - {quantity: "Backward speed, yield stress number 2, share of the speed of the lid", tool: getfem, value: "r('box')['runs']['2']['back']", reference: "r('box')['runs']['2']['back_paper']", source: "Syrakos and others 2013, table 1"}
+  - {quantity: "Speed across the box, yield stress number 50: mean distance from the table, share of the backward speed", tool: getfem, value: "r('box')['runs']['50']['error']", error: true, source: "Syrakos and others 2013, table 2"}
+  - {quantity: "Backward speed, yield stress number 50, share of the speed of the lid", tool: getfem, value: "r('box')['runs']['50']['back']", reference: "r('box')['runs']['50']['back_paper']", source: "Syrakos and others 2013, table 2"}
+notes:
+  - "The yield stress number compares the stress that makes the paste flow with the drag of the lid: yield stress times width, divided by viscosity and lid speed."
+  - "The step between solid and liquid is smoothed as in the paper (Papanastasiou, M = 400). So the resting parts creep a little."
+  - "For the stiff paste the values of the paper itself still move by 4 to 5 % between its two finest grids."
+  - "We look for the flow that needs the least power. That makes the calculation safe: a step is shortened until the power falls."

@@ -1,0 +1,30 @@
+title: Sand figures on a ringing plate
+area: Structures
+fields: [solids]
+topics: [vibration, shells]
+about: Scatter sand on a metal plate and stroke its edge with a bow, and the sand draws a figure. It gathers where the plate stands still. Chladni showed this in 1787. In 1909 Ritz found a way to calculate the figures, by hand. The same idea is at the heart of the tools tested here.
+compared_with: published calculation
+references: [leissa1969, ritz1909]
+runs:
+  fenicsx: {steps: [python chladni_fx.py 20 4], results: [chladni.json], cost: "7k unknowns, 154 vibrations, 10 s"}
+  code_aster: {steps: [python mesh.py 40, N=40 run_aster chladni_ca.py], results: [chladni.json], cost: "10k unknowns, 154 vibrations, 40 s"}
+  calculix: {steps: [python chladni_cx.py 24], results: [chladni.json], cost: "5k unknowns, 154 vibrations, 15 s"}
+checks:
+  - {quantity: "Largest error of the first 28 to 32 tones, Poisson's ratio 0.3", tool: fenicsx, value: "r('chladni')['exact']['worst_tone']", error: true, source: "Ritz's method with polynomials up to degree 30 (ritz.py)", compared_with: exact}
+  - {quantity: "Lowest tone, Poisson's ratio 0.225", tool: fenicsx, value: "r('chladni')['ritz']['lowest']", reference: [14.1028, 14.1165], source: "Upper and lower bound, Leissa 1969, page 102", compared_with: exact}
+  - {quantity: "Mean distance from 17 published tones, Poisson's ratio 0.3", tool: fenicsx, value: "r('chladni')['exact']['mean']", error: true, source: "Leissa 1969, table 4.65"}
+  - {quantity: "Mean distance from the tones that Ritz calculated by hand", tool: fenicsx, value: "r('chladni')['ritz']['mean']", error: true, source: "Ritz 1909, as given in Leissa 1969, tables 4.62 and 4.63"}
+  - {quantity: "Largest error of the first 28 to 32 tones, Poisson's ratio 0.3", tool: code_aster, value: "r('chladni')['exact']['worst_tone']", error: true, source: "Ritz's method with polynomials up to degree 30 (ritz.py)", compared_with: exact}
+  - {quantity: "Lowest tone, Poisson's ratio 0.225", tool: code_aster, value: "r('chladni')['ritz']['lowest']", reference: [14.1028, 14.1165], source: "Upper and lower bound, Leissa 1969, page 102", compared_with: exact}
+  - {quantity: "Mean distance from 17 published tones, Poisson's ratio 0.3", tool: code_aster, value: "r('chladni')['exact']['mean']", error: true, source: "Leissa 1969, table 4.65"}
+  - {quantity: "Mean distance from the tones that Ritz calculated by hand", tool: code_aster, value: "r('chladni')['ritz']['mean']", error: true, source: "Ritz 1909, as given in Leissa 1969, tables 4.62 and 4.63"}
+  - {quantity: "Largest error of the first 28 to 32 tones, Poisson's ratio 0.3", tool: calculix, value: "r('chladni')['exact']['worst_tone']", error: true, source: "Ritz's method with polynomials up to degree 30 (ritz.py)", compared_with: exact}
+  - {quantity: "Lowest tone, Poisson's ratio 0.225", tool: calculix, value: "r('chladni')['ritz']['lowest']", reference: [14.1028, 14.1165], source: "Upper and lower bound, Leissa 1969, page 102", compared_with: exact}
+  - {quantity: "Mean distance from 17 published tones, Poisson's ratio 0.3", tool: calculix, value: "r('chladni')['exact']['mean']", error: true, source: "Leissa 1969, table 4.65"}
+  - {quantity: "Mean distance from the tones that Ritz calculated by hand", tool: calculix, value: "r('chladni')['ritz']['mean']", error: true, source: "Ritz 1909, as given in Leissa 1969, tables 4.62 and 4.63"}
+notes:
+  - "The tones are given as 2 pi x frequency x side^2 x sqrt(mass per area / bending stiffness)."
+  - "Two of the 19 tones in table 4.65 (65.3680 and 173.6954) do not exist: none of the three tools finds them, nor does a very accurate calculation without a mesh (ritz.py), and they are missing in the list of Ritz. One real tone, 281.111, is missing in the table. The other 17 are 0 to 2.2 % above ours, as expected from upper bounds."
+  - "Ritz was within 0.7 % on average for the tones below 250. One of his values (179.78) and, for two tools, a second one (317.57) are more than 5 % too high. They are left out of the mean."
+  - "Tones are matched by the symmetry of the figure, then by the nearest value."
+  - FEniCSx has no plate elements. It uses ordinary cells of degree 4 and holds the kinks between them closed.

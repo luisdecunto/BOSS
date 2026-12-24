@@ -5,5 +5,12 @@
   "memory": 0.0913,
   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
   "date": "2026-12-24"
+ },
+ "fenicsx": {
+  "wall": 1.71,
+  "cpu": 1.67,
+  "memory": 0.131,
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+  "date": "2026-12-24"
  }
 }

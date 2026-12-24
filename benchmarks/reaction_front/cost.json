@@ -1,0 +1,9 @@
+{
+ "mfem": {
+  "wall": 159.0,
+  "cpu": 159.0,
+  "memory": 0.393,
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+  "date": "2026-12-24"
+ }
+}
