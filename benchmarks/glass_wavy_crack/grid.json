@@ -1,0 +1,52 @@
+{
+ "fenicsx": {
+  "grid": "steps and cells 1.4 times larger",
+  "checks": {
+   "Largest stress intensity of a straight crack, speed number 5": {
+    "stored": 0.2542844252928929,
+    "other": 0.25404745728509825,
+    "moves": 0.0009319013837426754
+   },
+   "Toughness below which the crack begins to snake, speed number 5": {
+    "stored": 0.10270454980606657,
+    "other": 0.10158292411768062,
+    "moves": 0.010920895817214265
+   },
+   "Wavelength where the snaking begins, half widths, speed number 5": {
+    "stored": 0.6409345536633045,
+    "other": 0.6146692610713043,
+    "moves": 0.040979679503748444
+   },
+   "Toughness below which the crack begins to snake, speed number 7.89": {
+    "stored": 0.12486569195407404,
+    "other": 0.1241770706030984,
+    "moves": 0.005514896367441864
+   },
+   "Wavelength where the snaking begins, half widths, speed number 7.89": {
+    "stored": 0.5322414282453194,
+    "other": 0.5048418832662073,
+    "moves": 0.05147954203685774
+   },
+   "Wavelength where the snaking begins, speed number 5, against measurements / experiment": {
+    "stored": 0.6409345536633045,
+    "other": 0.6146692610713043,
+    "moves": 0.040979679503748444
+   },
+   "Swing of the grown wave, toughness 1/8.44, half widths": {
+    "stored": 0.1851963674539575,
+    "other": 0.1866942051343098,
+    "moves": 0.00808783509603481
+   },
+   "Swing of the grown wave, toughness 1/9.52, half widths": {
+    "stored": 0.2933259796875926,
+    "other": 0.2990529999732624,
+    "moves": 0.019524422254617087
+   },
+   "Wavelength of the grown wave, toughness 1/8.44, half widths": {
+    "stored": 0.6837974049745773,
+    "other": 0.6908383821860138,
+    "moves": 0.010296876180304103
+   }
+  }
+ }
+}

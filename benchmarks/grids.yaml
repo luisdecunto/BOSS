@@ -137,6 +137,6 @@ crack_holes/getfem: {grid: cells at the tip 1.7 times larger, swap: {python crac
 crack_holes/calculix: {grid: cells at the tip 1.7 times larger, swap: {python crack_cx.py: CELL=.2 python crack_cx.py}}
 copper_bar_impact/calculix: {grid: 4 instead of 6 cells across, swap: {bar.py 6: bar.py 4, bar_6: bar_4}}
 soft_contact_friction/calculix: {grid: cells 1.5 times larger, swap: {mesh.py .06: mesh.py .09}}
-glass_wavy_crack/fenicsx: {grid: steps and cells 1.4 times larger, swap: {FIELDS=1 python glass_fx.py 8.44: STEP=.028 python glass_fx.py 8.44, FIELDS=1 python glass_fx.py 9.52: STEP=.028 python glass_fx.py 9.52, python glass_fx.py start: STEP=.028 WAVE=.014 python glass_fx.py start}}
-glass_wavy_crack/getfem: {grid: steps and cells 1.4 times larger, swap: {python glass_gf.py 8.44: STEP=.028 python glass_gf.py 8.44, python glass_gf.py 9.52: STEP=.028 python glass_gf.py 9.52, python glass_gf.py start: STEP=.028 WAVE=.014 python glass_gf.py start}}
-glass_wavy_crack/calculix: {grid: steps and cells 1.4 times larger, swap: {python glass_cx.py start: STEP=.028 WAVE=.014 python glass_cx.py start}}
+glass_wavy_crack/fenicsx: {grid: steps and cells 1.4 times larger, swap: {FIELDS=1 python glass_fx.py 8.44: STEP=.028 python glass_fx.py 8.44, FIELDS=1 python glass_fx.py 9.52: STEP=.028 python glass_fx.py 9.52, python glass_fx.py start: STEP=.028 WAVE=.03 python glass_fx.py start}}
+glass_wavy_crack/getfem: {grid: steps and cells 1.4 times larger, swap: {python glass_gf.py 8.44: STEP=.028 python glass_gf.py 8.44, python glass_gf.py 9.52: STEP=.028 python glass_gf.py 9.52, python glass_gf.py start: STEP=.028 WAVE=.03 python glass_gf.py start}}
+glass_wavy_crack/calculix: {grid: steps and cells 1.4 times larger, swap: {python glass_cx.py start: STEP=.028 WAVE=.03 python glass_cx.py start}}

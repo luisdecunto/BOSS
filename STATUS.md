@@ -1,6 +1,6 @@
 # Status
 
-Draft, 24 December 2026: 58 benchmarks, all but the two turbulence cases in two or more tools.
+Draft, 24 December 2026: 62 benchmarks, all but the two turbulence cases in two or more tools.
 
 ## Repeated elsewhere
 - **Clean copy, same machine:** all environments created from `envs/`, every benchmark of 22 December run again, all numbers the same. Tested on Linux only (x86-64).
@@ -21,6 +21,8 @@ OpenFOAM 2412 from conda-forge (build h946d6a9_1) gets one part of the friction 
 - `fatigue_virkler1979`: the crack grows 9 to 16 % too early. The growth law comes from other sheets of the same alloy.
 - `flag_flapping`: swings 1.5 to 4 % more than published. A finer mesh and shorter time steps removed only a small part of it.
 - `crack_holes`: in the second test the real crack curls into the middle hole at the very end. Ours passes it at 0.05 to 0.09 inches and runs on.
+- `glass_wavy_crack`: where the snaking begins fits the paper within 3 %. The grown wave is 18 % longer than in its drawing, and in the weaker glass it swings 8 % less.
+- `soft_contact_friction`: when everything slides, CalculiX needs 4.6 % more sideways force than GetFEM. Finer cells and other contact springs do not change it.
 - `flag_heat`: the pumping effort with the flapping flag is 9 % below the paper. The flag of the paper swings 10 % further than in the original benchmark and in our runs, which explains about half of it.
 - `drying_banana`: dries too fast at first and too slowly later, and the calculated slice cools down far too much at the start. The law of the paper for evaporation causes the cooling. Shrinkage, which we suspected, is not the reason: with it the slice dries far too fast (tested on 24 December). Most likely water moves more slowly in drier fruit.
 
