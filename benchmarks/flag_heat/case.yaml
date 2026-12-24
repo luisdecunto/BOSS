@@ -7,7 +7,7 @@ compared_with: published calculation
 references: [soti2015, turek2006]
 runs:
   fenicsx: {steps: [{together: [python flag_heat.py flag .005 .018 .005 15, python flag_heat.py cylinder .005 .018 .01 15, python flag_heat.py plate .005 .018 .01 15, python flag_heat.py channel .005 .018 .02 12 1]}], results: [flag.json, cylinder.json, plate.json, channel.json], cost: "46k to 101k unknowns, 40 min on 4 processors"}
-  getfem: {steps: [{together: [python flag_heat.py flag .005 .018 .005 15, python flag_heat.py cylinder .005 .018 .01 15, python flag_heat.py plate .005 .018 .01 15, python flag_heat.py channel .005 .018 .02 12 1]}], results: [flag.json, cylinder.json, plate.json, channel.json], cost: "TIME_getfem"}
+  getfem: {steps: [{together: [python flag_heat.py flag .005 .018 .005 15, python flag_heat.py cylinder .005 .018 .01 15, python flag_heat.py plate .005 .018 .01 15, python flag_heat.py channel .005 .018 .02 12 1]}], results: [flag.json, cylinder.json, plate.json, channel.json], cost: "43k to 96k unknowns, 2.2 h on 4 processors"}
 checks:
   - {quantity: "Heat transfer with the flapping flag (mean Nusselt number)", tool: fenicsx, value: "r('flag')['nusselt']", reference: 18.71, source: "Soti et al. 2015, section 3.3.4"}
   - {quantity: "Heat transfer with a bare cylinder (mean Nusselt number)", tool: fenicsx, value: "r('cylinder')['nusselt']", reference: 13.27, source: "Soti et al. 2015, section 3.3 (the flag gives 41 % more)"}
@@ -30,4 +30,5 @@ notes:
   - The numbers for the cylinder and the stiff plate follow from the percentages in the text of the paper. The bars of its Fig. 15a show the same.
   - "The empty channel is checked against the exact solution, which ignores that heat also creeps along the liquid. At the inlet, where a cold liquid meets a hot wall, that is wrong: the calculated heat flow grows without end towards the corner, and the finer the cells, the more of it they catch. So the exact check starts one cylinder diameter behind the inlet, and from there it agrees within 0.3 %. With the inlet the mean of the empty channel is 11.36 in our run, 11.07 in the paper and 11.04 in the exact solution. The same 0.3 is in our numbers for the flag, the cylinder and the plate."
   - "The pumping effort with the flag is 9 % below the paper. A part of it is the swing. The flag in the paper swings by 0.91 cylinder diameters (read from its Fig. 2), ours by 0.83, and the original benchmark of Turek and Hron, with the same flag, gives 0.82. In the paper a stiffer flag that swings 17 % less needs 9 % less pumping, so our 9 % less swing explains about half of the gap."
+  - Both tools use a mesh of the same size, the same elements and the same time steps, and agree to 4 digits. This checks the programs, not the mesh.
   - The authors state that their own number still moves by 2 to 4 % between their finest grids.

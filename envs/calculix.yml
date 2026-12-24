@@ -1,0 +1,7 @@
+name: bloss-calculix
+channels: [conda-forge]
+dependencies:
+  - calculix=2.24
+  - numpy
+  - scipy
+  - python-gmsh

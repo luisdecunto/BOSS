@@ -4,6 +4,7 @@ fenicsx: micromamba run -n bloss-fenicsx
 getfem: micromamba run -n bloss-getfem
 code_aster: micromamba run -n bloss-code_aster
 openfoam: micromamba run -n bloss-openfoam
+calculix: micromamba run -n bloss-calculix
 aphros: micromamba run -n bloss-fenicsx bash ../../../envs/aphros_run.sh      # built from source, see envs/aphros.sh
 laghos: micromamba run -n bloss-laghos bash ../../../envs/laghos_run.sh      # built from source, see envs/laghos.sh
 mfem: micromamba run -n bloss-mfem
