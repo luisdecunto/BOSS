@@ -1,0 +1,16 @@
+{
+ "fenicsx": {
+  "wall": 3.87,
+  "cpu": 3.86,
+  "memory": 0.18,
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+  "date": "2026-12-24"
+ },
+ "openfoam": {
+  "wall": 104.0,
+  "cpu": 196.0,
+  "memory": 0.0898,
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+  "date": "2026-12-24"
+ }
+}

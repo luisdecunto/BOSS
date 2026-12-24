@@ -1,0 +1,38 @@
+{
+ "fenicsx": {
+  "coarser": {
+   "wall": 10.2,
+   "cpu": 10.2,
+   "memory": 0.239,
+   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+   "date": "2026-12-24",
+   "size": [
+    2197,
+    "unknowns"
+   ]
+  },
+  "wall": 32.9,
+  "cpu": 32.8,
+  "memory": 0.279,
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+  "date": "2026-12-24"
+ },
+ "getfem": {
+  "coarser": {
+   "wall": 11.9,
+   "cpu": 11.9,
+   "memory": 0.149,
+   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+   "date": "2026-12-24",
+   "size": [
+    2197,
+    "unknowns"
+   ]
+  },
+  "wall": 24.5,
+  "cpu": 24.5,
+  "memory": 0.171,
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+  "date": "2026-12-24"
+ }
+}

@@ -4,20 +4,49 @@
   "cpu": 3.08,
   "memory": 0.37,
   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
-  "date": "2026-12-24"
+  "date": "2026-12-24",
+  "coarser": {
+   "wall": 3.77,
+   "cpu": 2.65,
+   "memory": 0.369,
+   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+   "date": "2026-12-24"
+  }
  },
  "fenicsx": {
   "wall": 1.31,
   "cpu": 1.28,
   "memory": 0.113,
   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
-  "date": "2026-12-24"
+  "date": "2026-12-24",
+  "coarser": {
+   "wall": 1.16,
+   "cpu": 1.14,
+   "memory": 0.112,
+   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+   "date": "2026-12-24",
+   "size": [
+    210,
+    "unknowns"
+   ]
+  }
  },
  "calculix": {
   "wall": 1.91,
   "cpu": 1.85,
   "memory": 0.0375,
   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
-  "date": "2026-12-24"
+  "date": "2026-12-24",
+  "coarser": {
+   "wall": 1.0,
+   "cpu": 1.0,
+   "memory": 0.0328,
+   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+   "date": "2026-12-24",
+   "size": [
+    170,
+    "unknowns"
+   ]
+  }
  }
 }

@@ -4,6 +4,30 @@
   "cpu": 159.0,
   "memory": 0.393,
   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
-  "date": "2026-12-24"
+  "date": "2026-12-24",
+  "coarser": {
+   "wall": 44.1,
+   "cpu": 43.9,
+   "memory": 0.335,
+   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+   "date": "2026-12-24",
+   "size": [
+    12493,
+    "unknowns"
+   ]
+  }
+ },
+ "fenicsx": {
+  "coarser": {
+   "wall": 185.0,
+   "cpu": 249.0,
+   "memory": 0.51,
+   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+   "date": "2026-12-24",
+   "size": [
+    56767,
+    "unknowns"
+   ]
+  }
  }
 }

@@ -4,13 +4,44 @@
   "cpu": 35.4,
   "memory": 0.0841,
   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
-  "date": "2026-12-24"
+  "date": "2026-12-24",
+  "coarser": {
+   "wall": 25.2,
+   "cpu": 25.1,
+   "memory": 0.0764,
+   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+   "date": "2026-12-24",
+   "size": [
+    2804,
+    "unknowns"
+   ]
+  }
  },
  "code_aster": {
   "wall": 27.1,
   "cpu": 24.7,
   "memory": 0.381,
   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
-  "date": "2026-12-24"
+  "date": "2026-12-24",
+  "coarser": {
+   "wall": 36.1,
+   "cpu": 33.2,
+   "memory": 0.38,
+   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+   "date": "2026-12-24"
+  }
+ },
+ "calculix": {
+  "coarser": {
+   "wall": 233.0,
+   "cpu": 451.0,
+   "memory": 0.265,
+   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+   "date": "2026-12-24",
+   "size": [
+    2804,
+    "unknowns"
+   ]
+  }
  }
 }

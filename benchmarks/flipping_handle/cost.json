@@ -1,0 +1,16 @@
+{
+ "chrono": {
+  "wall": 1.26,
+  "cpu": 1.21,
+  "memory": 0.102,
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+  "date": "2026-12-24"
+ },
+ "lammps": {
+  "wall": 1.01,
+  "cpu": 0.956,
+  "memory": 0.099,
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+  "date": "2026-12-24"
+ }
+}

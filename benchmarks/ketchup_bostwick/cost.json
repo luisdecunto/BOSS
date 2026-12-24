@@ -10,7 +10,12 @@
     401,
     "unknowns"
    ]
-  }
+  },
+  "wall": 118.0,
+  "cpu": 118.0,
+  "memory": 0.187,
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+  "date": "2026-12-24"
  },
  "getfem": {
   "coarser": {
@@ -23,6 +28,11 @@
     401,
     "unknowns"
    ]
-  }
+  },
+  "wall": 459.0,
+  "cpu": 459.0,
+  "memory": 0.185,
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+  "date": "2026-12-24"
  }
 }
