@@ -1,8 +1,4 @@
 # Pushing a change of this file runs these grid checks on GitHub, one machine per line, at most 10 at once, 5.4 hours each (see workflows/grids.yml).
 coarser channel_moser1999
 finer channel_moser1999
-finer blast_sedov/openfoam
-finer contact_hertz/getfem
-finer grain_column/lammps
-finer thread_anna2001/fenicsx
-# the numbers that still move, and the channel, which had no other grid yet
+# the channel again: the time steps of the LES were not exact, so its folders had odd names
