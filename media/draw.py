@@ -815,6 +815,19 @@ def convection_magnetic():
     film.close(fig)
 
 
+def wave_bar():
+    w = W+"wave_bar/"; m = {k: J(w+f) for k, f in (("FEniCSx", "fenicsx/wave.json"), ("code_aster", "code_aster/wave.json"), ("CalculiX, CAX8", "calculix/wave_CAX8.json"), ("CalculiX, CAX8R", "calculix/wave_CAX8R.json"))}; T = m["FEniCSx"]["half_exact"]/1.5*1e-6; film = Film("wave_bar", "wave", fps=20); fig = plt.figure(figsize=(8, 5.2)); z = np.linspace(0, 1, 300)
+    def path(z, t, c=1.): s = lambda q: np.clip(q, 0, None); t = np.asarray(t)*c; return s(t-z)+s(t-2+z)-s(t-2-z)-s(t-4+z)          # exact, in units of speed x time of flight, until t = 4
+    A, x = fig.add_axes([.06, .62, .9, .26]), fig.add_axes([.1, .12, .86, .4]); fig.text(.03, .94, "The foot of a steel bar is pushed. When does the other end notice?", fontsize=13); fig.text(.03, .895, "Colour is the speed: pale at rest, orange as fast as the foot, red twice as fast", fontsize=9, color="#4A5F66")
+    for t in np.linspace(0, 3.35, 110):
+        A.clear(); x.clear()
+        for y, c, n in ((1.25, 1., "Right: three tools and the exact wave"), (0, 2**.5, "CalculiX with the cells CAX8R: half of the mass is missing")):
+            u = path(z, t, c)/c; q = z+.09*u; v = (path(z, t+1e-3, c)-path(z, t-1e-3, c))/2e-3/c; A.pcolormesh(np.vstack([q, q]), np.vstack([y+0*q, y+.62+0*q]), np.vstack([v, v]), cmap=HEAT, vmin=0, vmax=2, shading="gouraud"); A.text(0, y+.7, n, fontsize=9.5, color=INK); [A.plot([q[i], q[i]], [y, y+.62], color="white", lw=.6) for i in range(0, 300, 15)]
+        A.set_xlim(-.02, 1.4); A.set_ylim(-.1, 2.2); A.axis("off"); g = np.linspace(0, 3.4, 300); x.plot(g, 2*np.clip(g-1, 0, 2), color=ACC, lw=7, alpha=.35, label="Exact")
+        for (n, d), (s, c) in zip(m.items(), (("-", MAIN), ("o", INK), ("x", INK), ("--", "#C93F12"))): q, u = np.array(d["t"])/T, np.array(d["u"])/T; i = q <= t+1e-9; e = 9 if s in "ox" else 1; x.plot(q[i][::e], u[i][::e], s, color=c, ms=5, mfc="none", lw=2, label=n)
+        x.set_xlim(0, 3.4); x.set_ylim(-.15, 4.4); x.set_xlabel("Time / time of flight of the wave"); x.set_ylabel("Path of the free end"); x.legend(loc="upper left", fontsize=8.5, frameon=False); film.add(fig)
+    film.close(fig)
+
 def flag_heat():
     from matplotlib.tri import Triangulation as Tr
     w = W+"flag_heat/"; D, r, g = {k: np.load(f"{w}fenicsx/fields_{k}.npz") for k in ("flag", "plate", "cylinder", "channel")}, {k: J(f"{w}fenicsx/{k}.json") for k in ("flag", "plate", "cylinder", "channel")}, J(w+"getfem/flag.json"); film = Film("flag_heat", "flagheat", fps=12); N = dict(flag="Flapping flag", plate="Stiff plate", cylinder="Bare cylinder", channel="Empty channel"); col = dict(flag=ACC, plate=MAIN, cylinder="#7DB6BC", channel="#7B5EA7")
@@ -832,7 +845,7 @@ def flag_heat():
     film.close(fig)
 
 
-ALL = {f.__name__: f for f in (flag_heat, convection_magnetic, ringing_beam, benard_marangoni, mhd_duct, piezo_bimorph, microwave_food, drop_electric_field, grain_column, duct_flow, cylinder_3d, fatigue_virkler1979, rubber_balloon, drying_banana, crack_wet_gel, reaction_front, radiation_fin, magnet_wire, drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
+ALL = {f.__name__: f for f in (wave_bar, flag_heat, convection_magnetic, ringing_beam, benard_marangoni, mhd_duct, piezo_bimorph, microwave_food, drop_electric_field, grain_column, duct_flow, cylinder_3d, fatigue_virkler1979, rubber_balloon, drying_banana, crack_wet_gel, reaction_front, radiation_fin, magnet_wire, drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
 ALL.update(crack_kalthoff2000=lambda f=crack_kalthoff2000: (f(), crack_two_tools()))
 ALL.update(melting_wax=lambda f=melting_wax: (f(), melting_two_tools()))
 ALL.update(viscoelastic_cylinder=lambda f=viscoelastic_cylinder: (f(), viscoelastic_drag()))

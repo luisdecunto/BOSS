@@ -1,0 +1,24 @@
+title: A push that runs through a bar
+area: Structures
+fields: [solids]
+topics: [waves, vibration]
+about: The foot of a steel bar suddenly starts to move. The rest of the bar does not know it yet. The push runs through it as a wave, at 5.2 km per second. The free end rests until the wave arrives, then jumps ahead twice as fast as the foot, and stops when the wave comes back.
+compared_with: exact
+references: [graff1975]
+runs:
+  calculix: {steps: [python wave_cx.py CAX8, python wave_cx.py CAX8R], results: ["wave_*.json"], cost: "900 unknowns, 270 time steps, 2 s"}
+  fenicsx: {steps: [python wave_fx.py 80], results: [wave.json], cost: "1k unknowns, 270 time steps, 2 s"}
+  code_aster: {steps: [{fenicsx: python mesh.py 80}, N=80 run_aster wave_ca.py], results: [wave.json], cost: "900 unknowns, 270 time steps, 10 s"}
+checks:
+  - {quantity: "Speed of the wave, m/s", tool: calculix, value: "r('wave_CAX8')['speed']", reference: "r('wave_CAX8')['speed_exact']", source: "Speed of sound in a thin bar"}
+  - {quantity: "How far the free end moves, mm", tool: calculix, value: "r('wave_CAX8')['stop']", reference: "r('wave_CAX8')['stop_exact']", source: "Exact wave in a thin bar"}
+  - {quantity: "Speed of the wave, m/s", tool: fenicsx, value: "r('wave')['speed']", reference: "r('wave')['speed_exact']", source: "Speed of sound in a thin bar"}
+  - {quantity: "How far the free end moves, mm", tool: fenicsx, value: "r('wave')['stop']", reference: "r('wave')['stop_exact']", source: "Exact wave in a thin bar"}
+  - {quantity: "Speed of the wave, m/s", tool: code_aster, value: "r('wave')['speed']", reference: "r('wave')['speed_exact']", source: "Speed of sound in a thin bar"}
+  - {quantity: "How far the free end moves, mm", tool: code_aster, value: "r('wave')['stop']", reference: "r('wave')['stop_exact']", source: "Exact wave in a thin bar"}
+failures:
+  - {tool: calculix, what: "With the flat cells CAX8R the wave is 41 % too fast and the end moves only 71 % of the way, without a warning. CalculiX 2.20 to 2.24 loses half of the mass in dynamic steps (*DYNAMIC) for CAX8R, CAX4, CPS8R and CPE8R. The cells CAX8 and all 3D cells are right, and so are natural frequencies and everything without inertia."}
+notes:
+  - "How the defect in CalculiX was found: the benchmark copper_bar_impact came out 21 % too long. The cause is one line in the source file e_c3d.f. Flat cells are calculated over half of their thickness, and the other half is added by symmetry. That second part is left out when the mass for the time steps is calculated. We compiled the program twice, as it is and with this line corrected. With the correction all four kinds of cells give the exact speed."
+  - Poisson's ratio is 0, so that the bar does not swell and the simple wave is exact.
+  - A sudden start contains all frequencies. No grid can follow them, so each calculation rings a little after the front.

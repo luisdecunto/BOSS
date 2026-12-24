@@ -25,6 +25,7 @@ def side_of(E, edges):
     """(element, side) for edges given by their nodes; E: flat elements"""
     k = len(E[0]); c = {tuple(sorted((e[a], e[b]))): (i, s+1) for i, e in enumerate(E) for s, (a, b) in enumerate(FACES[k])}; return [c[tuple(sorted(q[:2]))] for q in edges]
 def run(name, text):
+    long = [w for l in text.split("\n") if l[:1] != "*" for w in l.replace(" ", "").split(",") if len(w) > 20 and "e" in w.lower()]; assert not long, f"ccx reads only 20 characters of a number and would lose the exponent of {long[0]}"
     open(name+".inp", "w").write(text); t = time.time(); p = subprocess.run(["ccx", "-i", name], capture_output=True, text=True); open(name+".log", "w").write(p.stdout+p.stderr); ok = "Job finished" in p.stdout; print(name, "finished" if ok else "STOPPED", "%.1f s" % (time.time()-t), flush=True)
     if not ok: print("\n".join(l for l in p.stdout.split("\n") if "ERROR" in l or "divergence" in l.lower())[-1500:])
     return ok

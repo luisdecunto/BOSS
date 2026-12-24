@@ -22,7 +22,7 @@ FLAT, 2, 2
 {out}*END STEP
 *STEP, INC=100000
 *VISCO, CETOL=1e-6
-{ex.TEND*1e-7}, {ex.TEND}, , {ex.TEND/60}
+{ex.TEND*1e-7:.10g}, {ex.TEND:.12g}, , {ex.TEND/60:.10g}
 {out}*END STEP
 """
 assert run("creep", t); U, S = fields("creep", "DISP"), fields("creep", "STRESS"); L, hoop, u = [], [], []

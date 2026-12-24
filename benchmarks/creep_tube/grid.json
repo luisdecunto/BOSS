@@ -63,9 +63,9 @@
   "grid": "half the cells",
   "checks": {
    "Steady speed of the inner wall, 1/h": {
-    "stored": 0.0005188669909270941,
-    "other": 0.0005191498699871676,
-    "moves": 0.0005451860785518379
+    "stored": 0.0005189298978449668,
+    "other": 0.0005196639789080088,
+    "moves": 0.001414605452664221
    },
    "Largest error of the steady hoop stress": {
     "stored": 0.0004863728834992864,

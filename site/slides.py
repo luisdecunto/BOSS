@@ -467,6 +467,15 @@ def convection_magnetic():
 
 
 
+def wave_bar():
+    w = W+"wave_bar/"; f, a, c, h = (J(w+q) for q in ("fenicsx/wave.json", "code_aster/wave.json", "calculix/wave_CAX8.json", "calculix/wave_CAX8R.json")); T0 = f["half_exact"]/1.5*1e-6; t_ = np.linspace(0, 3.35, 68); z = np.linspace(0, 1, 440); g = np.linspace(0, 3.4, 120); vs = []
+    def speed(t, c): return ((t*c > z)*1.+(t*c > 2-z)*1.-(t*c > 2+z)*1.-(t*c > 4-z)*1.)/2          # exact speed / twice the speed of the foot
+    for n, s_, ser, v, e in (("As it should be", 1., [s(FX, "line", np.array(f["t"])[::4]/T0, np.array(f["u"])[::4]/T0, "main"), s(CA, "ring", np.array(a["t"])[::12]/T0, np.array(a["u"])[::12]/T0, "ink", small=1), s(CX, "cross", np.array(c["t"])[::12]/T0, np.array(c["u"])[::12]/T0, "deep")], c["speed"], "speed of the wave, m/s"), ("Half the mass lost", 2**.5, [s(CX+", cells CAX8R", "line", np.array(h["t"])[::4]/T0, np.array(h["u"])[::4]/T0, "deep")], h["speed"], "speed of the wave, m/s")):
+        vs.append(view(n, sheet([np.tile(speed(q, s_), (44, 1)) for q in t_], n[:2].lower(), 1, .1, "heat"), [chart("Path of the free end", "Time / time of flight of the wave", [0, 3.4], [0, 4.3], [0, 1, 2, 3], [0, 1, 2, 3, 4], [s("Exact", "band", g, 2*np.clip(g-1, 0, 2), "acc")]+ser, m=1)], [num(e, f"{v:.0f}"), num("exact", f"{f['speed_exact']:.0f}", 1)], t=T(t_, "x flight", 2, 5)))
+    return make("mist", "How fast does a push run through steel?", "The left end of a steel bar is pushed. The other end does not notice until the wave arrives, at 5.2 km per second. Three tools get this within 0.03 %. But with some flat cells CalculiX loses half of the mass in such calculations, without a warning, and the wave is 41 % too fast. We found the line in its source code that causes it.", vs, sm="Colour is the speed: pale at rest, orange as fast as the push, red twice as fast.")
+
+
+
 def flag_heat():
     w = W+"flag_heat/"; m = ex("flag_heat", "heat"); K = (("flag", "Flapping flag"), ("plate", "Stiff plate"), ("cylinder", "Bare cylinder"), ("channel", "Empty channel")); a, b = ({k: J(f"{w}{t}/{k}.json") for k, _ in K} for t in ("fenicsx", "getfem")); vs = []; GX, GY = grid(0, 2.2, 880, 0, .41, 164); PAPER = dict(flag=(18.71, 4.1), plate=(12.15, 2.8), cylinder=(13.27, 3.2), channel=(11.04, 1.2))
     for k, n in K:

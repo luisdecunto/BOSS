@@ -1,0 +1,47 @@
+{
+ "fenicsx": {
+  "grid": "half the cells and time steps",
+  "checks": {
+   "Speed of the wave, m/s": {
+    "stored": 5187.676922261661,
+    "other": 5195.839932912947,
+    "moves": 0.001573538748385842
+   },
+   "How far the free end moves, mm": {
+    "stored": 0.770789841412974,
+    "other": 0.7716961100271728,
+    "moves": 0.0011757661628459038
+   }
+  }
+ },
+ "code_aster": {
+  "grid": "half the cells and time steps",
+  "checks": {
+   "Speed of the wave, m/s": {
+    "stored": 5187.676922258515,
+    "other": 5195.839932913682,
+    "moves": 0.0015735387491348793
+   },
+   "How far the free end moves, mm": {
+    "stored": 0.7709190085235765,
+    "other": 0.77169611002829,
+    "moves": 0.0010080196442447357
+   }
+  }
+ },
+ "calculix": {
+  "grid": "half the cells and time steps",
+  "checks": {
+   "Speed of the wave, m/s": {
+    "stored": 5187.690379278699,
+    "other": 5195.757028411873,
+    "moves": 0.001554959633943225
+   },
+   "How far the free end moves, mm": {
+    "stored": 0.7709189599999999,
+    "other": 0.7721695384615384,
+    "moves": 0.0016221918598790473
+   }
+  }
+ }
+}
