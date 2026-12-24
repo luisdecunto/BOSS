@@ -1,7 +1,7 @@
 title: Currents that swirl around a hole
 area: Against experiments
 fields: [electromagnetics]
-topics: [eddy currents, 3D]
+topics: [eddy currents]
 about: A coil with alternating current lies over a thick aluminium plate with a hole that is not in the middle. The field drives currents in the plate, which must find their way around the hole and push back against the field. This is problem 7 of the TEAM workshops, a classic test for programs that calculate electromagnetic fields in 3D.
 compared_with: experiment
 references: [fujiwara1990]

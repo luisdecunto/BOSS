@@ -28,5 +28,40 @@
     }
    }
   }
+ },
+ "calculix": {
+  "grid": "cells 1.5 times larger",
+  "checks": {
+   "Force after pressing, Poisson ratio 0.3": {
+    "stored": 0.1632931,
+    "other": 0.16329740999999998,
+    "moves": 2.639425670759884e-05
+   },
+   "Sideways force at drag 0.05, Poisson ratio 0.3": {
+    "stored": 0.014986315999999998,
+    "other": 0.014997353000000001,
+    "moves": 0.0007364718587279002
+   },
+   "Sideways force when all of it slides (drag 1), Poisson ratio 0.3": {
+    "stored": 0.050017941,
+    "other": 0.049818739,
+    "moves": 0.003982610959535549
+   },
+   "Force after pressing, Poisson ratio 0.49": {
+    "stored": 0.28087016,
+    "other": 0.28092474,
+    "moves": 0.0001943246658884172
+   },
+   "Sideways force at drag 0.125, Poisson ratio 0.49": {
+    "stored": 0.039496091,
+    "other": 0.039487199,
+    "moves": 0.0002251362039852617
+   },
+   "Sideways force when all of it slides (drag 1), Poisson ratio 0.49": {
+    "stored": 0.095367969,
+    "other": 0.095161938,
+    "moves": 0.002160379445639609
+   }
+  }
  }
 }

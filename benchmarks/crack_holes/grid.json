@@ -68,5 +68,40 @@
     "moves": 3.104763788733269e-05
    }
   }
+ },
+ "calculix": {
+  "grid": "cells at the tip 1.7 times larger",
+  "checks": {
+   "Notch 6 inches from the middle: sideways path at height 4, inches": {
+    "stored": 1.3930147127875427,
+    "other": 1.392920063958968,
+    "moves": 6.794531867167672e-05
+   },
+   "Notch 6 inches from the middle: height where the crack ends, inches": {
+    "stored": 4.634289929779841,
+    "other": 4.634333583242199,
+    "moves": 9.419665799776444e-06
+   },
+   "Notch 5 inches from the middle: sideways path at height 3.25, inches": {
+    "stored": 0.8948821127946438,
+    "other": 0.8955288421516006,
+    "moves": 0.0007226978254566643
+   },
+   "Notch 5 inches from the middle: height where the crack ends, inches": {
+    "stored": 7.825219557975251,
+    "other": 7.832967469315136,
+    "moves": 0.000990120632716183
+   },
+   "Notch 4.75 inches from the middle: sideways path at height 2.5, inches": {
+    "stored": 0.3509577749631241,
+    "other": 0.3509520795933314,
+    "moves": 1.6228076990934706e-05
+   },
+   "Notch 4.75 inches from the middle: height where the crack ends, inches": {
+    "stored": 2.7042135518823547,
+    "other": 2.704140887599524,
+    "moves": 2.6870763509129698e-05
+   }
+  }
  }
 }

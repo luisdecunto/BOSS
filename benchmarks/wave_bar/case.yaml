@@ -1,7 +1,7 @@
 title: A push that runs through a bar
 area: Structures
 fields: [solids]
-topics: [waves, vibration]
+topics: [elasticity, vibration]
 about: The foot of a steel bar suddenly starts to move. The rest of the bar does not know it yet. The push runs through it as a wave, at 5.2 km per second. The free end rests until the wave arrives, then jumps ahead twice as fast as the foot, and stops when the wave comes back.
 compared_with: exact
 references: [graff1975]

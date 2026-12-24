@@ -1,0 +1,112 @@
+{
+ "fenicsx": {
+  "grid": "about 1.4 times larger cells near the plate",
+  "checks": {
+   "Field over the plate along y = 72 mm, 50 Hz: mean distance from the measured points, share of the largest value": {
+    "stored": 0.01730529149762973,
+    "other": 0.017874185617950893,
+    "moves": 0.0005688941203211631
+   },
+   "Field over the plate along y = 144 mm, 50 Hz: mean distance from the measured points, share of the largest value": {
+    "stored": 0.01923478094201045,
+    "other": 0.022791477532189918,
+    "moves": 0.0035566965901794693
+   },
+   "Current on the top of the plate, 50 Hz: mean distance from the measured points, share of the largest value": {
+    "stored": 0.014723956228028783,
+    "other": 0.017884717634430763,
+    "moves": 0.0031607614064019796
+   },
+   "Current on the bottom of the plate, 50 Hz: mean distance from the measured points, share of the largest value": {
+    "stored": 0.24480797672382637,
+    "other": 0.2446835430686649,
+    "moves": 0.00012443365516146
+   },
+   "Largest field along y = 72 mm, 50 Hz, 0.0001 T": {
+    "stored": 79.85105043747214,
+    "other": 80.96541741414471,
+    "moves": 0.013955570660215457
+   },
+   "Field over the plate along y = 72 mm, 200 Hz: mean distance from the measured points, share of the largest value": {
+    "stored": 0.031257119004600535,
+    "other": 0.03167949968896758,
+    "moves": 0.0004223806843670422
+   },
+   "Field over the plate along y = 144 mm, 200 Hz: mean distance from the measured points, share of the largest value": {
+    "stored": 0.04628883249979413,
+    "other": 0.04929347174469858,
+    "moves": 0.0030046392449044473
+   },
+   "Current on the top of the plate, 200 Hz: mean distance from the measured points, share of the largest value": {
+    "stored": 0.017516892924526357,
+    "other": 0.01885958868259665,
+    "moves": 0.001342695758070292
+   },
+   "Current on the bottom of the plate, 200 Hz: mean distance from the measured points, share of the largest value": {
+    "stored": 0.013301659395159841,
+    "other": 0.012877464714546526,
+    "moves": 0.00042419468061331497
+   },
+   "Largest field along y = 72 mm, 200 Hz, 0.0001 T": {
+    "stored": 77.25978594719314,
+    "other": 79.03900353157422,
+    "moves": 0.02302902554761383
+   }
+  }
+ },
+ "mfem": {
+  "grid": "about 1.4 times larger cells near the plate",
+  "checks": {
+   "Field over the plate along y = 72 mm, 50 Hz: mean distance from the measured points, share of the largest value": {
+    "stored": 0.017931768383005142,
+    "other": 0.017727506192408763,
+    "moves": 0.00020426219059637915
+   },
+   "Field over the plate along y = 144 mm, 50 Hz: mean distance from the measured points, share of the largest value": {
+    "stored": 0.020657396165628162,
+    "other": 0.02271592666496783,
+    "moves": 0.0020585304993396697
+   },
+   "Current on the top of the plate, 50 Hz: mean distance from the measured points, share of the largest value": {
+    "stored": 0.014905028665236573,
+    "other": 0.017884717647297113,
+    "moves": 0.00297968898206054
+   },
+   "Current on the bottom of the plate, 50 Hz: mean distance from the measured points, share of the largest value": {
+    "stored": 0.24484862134347443,
+    "other": 0.2446835430678694,
+    "moves": 0.00016507827560502397
+   },
+   "Largest field along y = 72 mm, 50 Hz, 0.0001 T": {
+    "stored": 79.4751066308578,
+    "other": 80.96541741403507,
+    "moves": 0.01875191926573189
+   },
+   "Field over the plate along y = 72 mm, 200 Hz: mean distance from the measured points, share of the largest value": {
+    "stored": 0.03179017122539124,
+    "other": 0.031614107887692554,
+    "moves": 0.0001760633376986856
+   },
+   "Field over the plate along y = 144 mm, 200 Hz: mean distance from the measured points, share of the largest value": {
+    "stored": 0.04707645724381049,
+    "other": 0.04924695782246775,
+    "moves": 0.00217050057865726
+   },
+   "Current on the top of the plate, 200 Hz: mean distance from the measured points, share of the largest value": {
+    "stored": 0.017763134998058292,
+    "other": 0.018859588465209357,
+    "moves": 0.001096453467151065
+   },
+   "Current on the bottom of the plate, 200 Hz: mean distance from the measured points, share of the largest value": {
+    "stored": 0.0133442251350259,
+    "other": 0.012877464273206967,
+    "moves": 0.0004667608618189323
+   },
+   "Largest field along y = 72 mm, 200 Hz, 0.0001 T": {
+    "stored": 76.82461551243703,
+    "other": 79.03900352893486,
+    "moves": 0.028823938808250033
+   }
+  }
+ }
+}

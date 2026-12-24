@@ -1,7 +1,7 @@
 title: A crack that snakes through hot glass
-area: Against published calculations
+area: Metals and cracks
 fields: [solids, heat]
-topics: [fracture, thermal stress, instability]
+topics: [fracture, thermal stress]
 about: A hot glass strip is lowered slowly into cold water. The cold side shrinks, the hot side does not, and a crack follows the water line. In tough glass it runs straight. Below a certain toughness it begins to swing from side to side and draws a regular wave.
 compared_with: published calculation
 references: [corson2009, yuse1993, ronsin1995]
