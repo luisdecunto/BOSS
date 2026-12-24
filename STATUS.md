@@ -1,6 +1,6 @@
 # Status
 
-Draft, 23 December 2026: 50 benchmarks, all but the two turbulence cases in two or more tools.
+Draft, 24 December 2026: 58 benchmarks, all but the two turbulence cases in two or more tools.
 
 ## Repeated elsewhere
 - **Clean copy, same machine:** all environments created from `envs/`, every benchmark of 22 December run again, all numbers the same. Tested on Linux only (x86-64).
@@ -16,13 +16,23 @@ OpenFOAM 2412 from conda-forge (build h946d6a9_1) gets one part of the friction 
 - `reaction_front`: with the flow, the measured fronts are about half as fast relative to the liquid as calculated.
 - `crack_injected`: the volume that we get from the published thickness profile is smaller than the injected volume. We may have misread the data; the authors have not been asked yet.
 - `bubble_bhaga1981`: the bubble in the thinnest liquid is 16 % too slow, 14 % with a finer mesh. The defect in OpenFOAM is not the reason.
-- `thread_anna2001`: the polymer threads break too early.
+- `thread_anna2001`: the polymer threads break too early. The grid is a part of it: with finer cells polymer 1 breaks later and later (19.7, 21.8, 25.1, measured 29 to 37.5), and this has not settled.
+- `convection_magnetic`: with the magnetic field along the swirl, our OpenFOAM solver keeps wobbling by a few percent on grids of 32 and 48 cells in each direction. The paper finds a steady flow, FEniCSx too.
 - `rubber_balloon`: the sheet behaves as if it were about 10 % wider than stated in the paper.
 - `fatigue_virkler1979`: the crack grows 9 to 16 % too early. The growth law comes from other sheets of the same alloy.
 - `flag_flapping`: swings 1.5 to 4 % more than published. A finer mesh and shorter time steps removed only a small part of it.
 - `drying_banana`: dries too fast at first and too slowly later, and the calculated slice cools down far too much at the start. The simple law of the paper for evaporation and the missing shrinkage are the likely reasons.
 
+## Do the numbers depend on the grid?
+Nearly all numbers were calculated on a second, coarser or finer grid. More than nine out of ten move by less than their limit. These do not:
+- `blast_sedov`: highest density behind the shock (2.8 and 3.3 %, limit 1 %).
+- `contact_hertz`: friction in GetFEM (1.3 %, limit 1 %).
+- `grain_column`: how far the grains run (7 to 12 % between 4000 and 8000 grains, limit 5 %).
+- `thread_anna2001`: breaking of the polymer threads (11 to 16 %, limit 10 %).
+
+A run on another grid that changes a number by more than half counts as broken and is not used (`boss.py refine` says REJECTED). This caught two runs that had become unstable or had stopped early.
+
 ## Next
 - **Refinement:** `python boss.py refine` repeats a benchmark on a coarser grid (`benchmarks/grids.yaml`), `refine --finer` on a finer one (`grids_finer.yaml`), and stores how far every number moves (`grid.json`). The slow ones run on GitHub (`.github/workflows/grids.yml`, list in `.github/grids.txt`, results on the branch `grid-results`, taken over with `boss.py merge`). Mostly only the cells change, not the time steps. No other grid for `channel_moser1999` and the FEniCSx version of `dambreak_martin1952`.
-- More comparisons with experiments: sand, microwave heating.
+- More comparisons with experiments: microwave heating of real food.
 - The logo has not been checked against existing trademarks.
