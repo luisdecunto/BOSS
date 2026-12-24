@@ -1,0 +1,6 @@
+nodes 222372
+Traceback (most recent call last):
+  File "/home/runner/work/BOSS/BOSS/work/finer/contact_hertz/getfem/hertz.py", line 14, in <module>
+    md.set_variable("top", t); md.set_variable("fr", MU if t[0] > 0 else 0.); n, ok = md.solve("max_res", 1e-10, "max_iter", 60, "lsearch", "simplest", "alpha min", .2)[:2]; its += n; assert ok, (t, n); md.set_variable("w1", md.variable("u1")); md.set_variable("w2", md.variable("u2"))
+                                                                                                                                                                                               ^^
+AssertionError: ((0.0, -0.000575), 1)

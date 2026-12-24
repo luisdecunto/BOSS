@@ -1,0 +1,54 @@
+[channel_moser1999/openfoam] openfoam: for m in kOmegaSST SpalartAllmaras LaunderSharmaKE; do python3 channel.py $m 60 && (cd $m && blockMesh > mesh.log && simpleFoam > run.log); done
+[channel_moser1999/openfoam] openfoam: bash les.sh WALE 2000 .75
+[channel_moser1999/openfoam] fenicsx: TUTORIAL=${TUTORIAL:?folder of the OpenFOAM tutorial periodicPlaneChannel} python dns.py 48 72 48 12 dns; STEP=.33333 python dns.py 48 72 48 12 dns_best
+  stopped with code [1], see /home/runner/work/BOSS/BOSS/work/grid/channel_moser1999/openfoam/run.log
+  FAILED   channel_moser1999/openfoam on the other grid
+
+0 settled, 0 moves, 1 failed, 0 rejected   (settled: moves by less than its limit)
+
+[channel_moser1999/openfoam] openfoam: for m in kOmegaSST SpalartAllmaras LaunderSharmaKE; do python3 channel.py $m 240 && (cd $m && blockMesh > mesh.log && simpleFoam > run.log); done
+[channel_moser1999/openfoam] openfoam: bash les.sh WALE 2000 1.4
+[channel_moser1999/openfoam] fenicsx: true
+[channel_moser1999/openfoam] openfoam: true
+[channel_moser1999/openfoam] openfoam: true
+[channel_moser1999/openfoam] fenicsx: python read_channel.py
+  stopped with code [1], see /home/runner/work/BOSS/BOSS/work/finer/channel_moser1999/openfoam/run.log
+  FAILED   channel_moser1999/openfoam on the other grid
+
+0 settled, 0 moves, 1 failed, 0 rejected   (settled: moves by less than its limit)
+
+[contact_hertz/getfem] getfem: python hertz_mesh.py .000625 h2
+[contact_hertz/getfem] getfem: python hertz.py h2
+  stopped with code [1], see /home/runner/work/BOSS/BOSS/work/finer/contact_hertz/getfem/run.log
+  FAILED   contact_hertz/getfem on the other grid
+
+0 settled, 0 moves, 1 failed, 0 rejected   (settled: moves by less than its limit)
+
+[grain_column/lammps] lammps: bash all.sh 16000 1
+[grain_column/lammps] lammps: python average.py 16000
+[grain_column/lammps] lammps: true
+[grain_column/lammps] lammps: true
+  done in 5867 s
+  settled  grain_column/lammps                  Distance the heap runs / half width, column 1 : 1     moves 3.8 % (limit 5 %), twice the grains
+  moves    grain_column/lammps                  Distance the heap runs / half width, column 3 : 1     moves 13 % (limit 5 %), twice the grains
+  moves    grain_column/lammps                  Distance the heap runs / half width, column 6 : 1     moves 8.4 % (limit 5 %), twice the grains
+  settled  grain_column/lammps                  Height of the heap / half width, column 1 : 1         moves 3 % (limit 5 %), twice the grains
+  settled  grain_column/lammps                  Height of the heap / half width, column 3 : 1         moves 1.5 % (limit 5 %), twice the grains
+  settled  grain_column/lammps                  Height of the heap / half width, column 6 : 1         moves 2.6 % (limit 5 %), twice the grains
+
+4 settled, 2 moves, 0 failed, 0 rejected   (settled: moves by less than its limit)
+
+[thread_anna2001/fenicsx] fenicsx: DT_FACTOR=.25 python thread.py anna_oil 140 7 oil 5000
+[thread_anna2001/fenicsx] fenicsx: LMAX=88 GMOD=.771 GRADE=1.5 python thread.py anna_sm1 430 9 sm1 19000
+[thread_anna2001/fenicsx] fenicsx: LMAX=164 GRADE=1.5 python thread.py anna_sm2 340 7 sm2 19000
+[thread_anna2001/fenicsx] fenicsx: python thread_read.py oil:oil sm1:SM-1 sm2:SM-2
+  done in 3057 s
+  REJECTED thread_anna2001/fenicsx              Polymer 1, breaking time                              21.75 became 0.03907: the other run looks broken, look at its log
+  REJECTED thread_anna2001/fenicsx              Polymer 2, breaking time / relaxation time            5.612 became 0.07225: the other run looks broken, look at its log
+  settled  thread_anna2001/fenicsx              Oil, thinning coefficient                             moves 0.054 % (limit 10 %), polymer 1: 1.8 times the cells, polymer 2: 1.4 times
+  settled  thread_anna2001/fenicsx              Oil, diameter when the plates stop, mm                moves 0.024 % (limit 10 %), polymer 1: 1.8 times the cells, polymer 2: 1.4 times
+  settled  thread_anna2001/fenicsx              Breaking time of the oil thread                       moves 0.068 % (limit 10 %), polymer 1: 1.8 times the cells, polymer 2: 1.4 times
+  settled  thread_anna2001/fenicsx              Polymer 1, diameter when the plates stop, mm          moves 0.25 % (limit 10 %), polymer 1: 1.8 times the cells, polymer 2: 1.4 times
+  settled  thread_anna2001/fenicsx              Polymer 2, diameter when the plates stop, mm          moves 0.026 % (limit 10 %), polymer 1: 1.8 times the cells, polymer 2: 1.4 times
+
+5 settled, 0 moves, 0 failed, 2 rejected   (settled: moves by less than its limit)

@@ -1,0 +1,79 @@
+[
+ {
+  "grain_column": {
+   "lammps": {
+    "finer": {
+     "grid": "twice the grains",
+     "checks": {
+      "Distance the heap runs / half width, column 1 : 1": {
+       "stored": 2.3416762555864783,
+       "other": 2.430681353560669,
+       "moves": 0.038009138864458114
+      },
+      "Distance the heap runs / half width, column 3 : 1": {
+       "stored": 6.650591323532506,
+       "other": 7.500413566047438,
+       "moves": 0.12778145598992294
+      },
+      "Distance the heap runs / half width, column 6 : 1": {
+       "stored": 11.787696371884751,
+       "other": 12.78357771679498,
+       "moves": 0.08448481480109554
+      },
+      "Height of the heap / half width, column 1 : 1": {
+       "stored": 0.6410683897456713,
+       "other": 0.6218906597678663,
+       "moves": 0.029915263776167923
+      },
+      "Height of the heap / half width, column 3 : 1": {
+       "stored": 0.9632099960963835,
+       "other": 0.9490754543685775,
+       "moves": 0.014674413456140624
+      },
+      "Height of the heap / half width, column 6 : 1": {
+       "stored": 1.1932125375339375,
+       "other": 1.1623303729423944,
+       "moves": 0.025881528747065133
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "thread_anna2001": {
+   "fenicsx": {
+    "finer": {
+     "grid": "polymer 1: 1.8 times the cells, polymer 2: 1.4 times",
+     "checks": {
+      "Oil, thinning coefficient": {
+       "stored": 0.07534854242365337,
+       "other": 0.07538910507589329,
+       "moves": 0.0005383336018878227
+      },
+      "Oil, diameter when the plates stop, mm": {
+       "stored": 3.361226825498671,
+       "other": 3.362020487160207,
+       "moves": 0.00023612261318255477
+      },
+      "Breaking time of the oil thread": {
+       "stored": 5.951020056840858,
+       "other": 5.947000972050684,
+       "moves": 0.0006753606527597543
+      },
+      "Polymer 1, diameter when the plates stop, mm": {
+       "stored": 1.462458432896414,
+       "other": 1.4660804078381349,
+       "moves": 0.0024766344534985696
+      },
+      "Polymer 2, diameter when the plates stop, mm": {
+       "stored": 1.4604327324303656,
+       "other": 1.4608150501526531,
+       "moves": 0.00026178386295905764
+      }
+     }
+    }
+   }
+  }
+ }
+]

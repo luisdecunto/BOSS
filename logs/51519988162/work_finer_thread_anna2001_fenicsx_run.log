@@ -1,0 +1,56 @@
+l=290
+t=6.6678s hmin=0.3985 dt=1.4e-04 H=4.08mm F=-0.093mN vol=1.2e-04 it=7 wall=305
+t=6.6947s hmin=0.3974 dt=2.3e-04 H=4.08mm F=-0.085mN vol=1.3e-04 it=8 wall=382
+t=1.0112s hmin=0.2849 dt=9.4e-05 H=4.08mm F=-0.082mN vol=-1.4e-04 it=5 wall=401
+t=6.7242s hmin=0.3890 dt=1.7e-04 H=4.08mm F=-0.066mN vol=1.4e-04 it=7 wall=455
+t=1.0258s hmin=0.3496 dt=6.9e-05 H=4.08mm F=-0.095mN vol=-1.4e-04 it=6 wall=529
+t=6.7296s hmin=0.3925 dt=2.6e-05 H=4.08mm F=-0.091mN vol=1.4e-04 it=3 wall=537
+{'tag': 'sm2', 'dofs': 44982, 'steps': 215, 'status': 'Newton failed', 't_end': np.float64(6.730015893550099), 'hmin_mm': np.float64(0.5890996865694604), 'length_mm': np.float64(4.077422742688568), 'volume_drift': np.float64(0.00013664206159424985), 'wall': 636.554504469}
+t=1.0308s hmin=0.3495 dt=5.1e-05 H=4.08mm F=-0.100mN vol=-1.4e-04 it=7 wall=674
+t=1.0416s hmin=0.3845 dt=1.8e-04 H=4.08mm F=-0.085mN vol=-1.3e-04 it=7 wall=789
+t=1.0450s hmin=0.3838 dt=2.7e-05 H=4.08mm F=-0.062mN vol=-1.1e-04 it=8 wall=925
+t=1.0530s hmin=0.3816 dt=2.0e-04 H=4.08mm F=-0.099mN vol=-9.1e-05 it=7 wall=1041
+t=1.0574s hmin=0.3825 dt=3.2e-05 H=4.08mm F=-0.058mN vol=-7.7e-05 it=4 wall=1181
+t=1.0630s hmin=0.3834 dt=1.1e-04 H=4.08mm F=-0.090mN vol=-6.1e-05 it=4 wall=1282
+t=1.0736s hmin=0.3896 dt=8.0e-05 H=4.08mm F=-0.111mN vol=-3.9e-05 it=9 wall=1412
+t=1.0852s hmin=0.4015 dt=1.3e-04 H=4.08mm F=-0.115mN vol=-2.2e-05 it=5 wall=1507
+t=1.0993s hmin=0.4003 dt=9.4e-05 H=4.08mm F=-0.118mN vol=-6.7e-06 it=5 wall=1623
+t=1.1068s hmin=0.4065 dt=3.2e-05 H=4.08mm F=-0.095mN vol=-5.8e-07 it=3 wall=1750
+t=1.1163s hmin=0.4080 dt=5.0e-05 H=4.08mm F=-0.148mN vol=3.3e-06 it=9 wall=1864
+t=1.1240s hmin=0.4071 dt=8.0e-05 H=4.08mm F=-0.094mN vol=7.2e-06 it=6 wall=1989
+t=1.1364s hmin=0.4081 dt=2.8e-04 H=4.08mm F=-0.137mN vol=1.1e-05 it=12 wall=2122
+t=1.1462s hmin=0.4136 dt=9.4e-05 H=4.08mm F=-0.056mN vol=1.4e-05 it=7 wall=2273
+t=1.1476s hmin=0.4153 dt=6.5e-07 H=4.08mm F=-0.108mN vol=1.4e-05 it=3 wall=2457
+t=1.1479s hmin=0.4151 dt=1.1e-05 H=4.08mm F=-0.104mN vol=1.4e-05 it=3 wall=2508
+t=1.1531s hmin=0.4122 dt=1.7e-04 H=4.08mm F=-0.075mN vol=1.5e-05 it=9 wall=2581
+t=1.1592s hmin=0.4102 dt=5.9e-05 H=4.08mm F=-0.108mN vol=1.6e-05 it=4 wall=2727
+t=1.1605s hmin=0.4103 dt=8.9e-07 H=4.08mm F=0.005mN vol=1.6e-05 it=4 wall=2901
+{'tag': 'sm1', 'dofs': 71508, 'steps': 510, 'status': 'Newton failed', 't_end': np.float64(1.1605048505715907), 'hmin_mm': np.float64(0.6153704869235073), 'length_mm': np.float64(4.077422742688568), 'volume_drift': np.float64(1.593208167705029e-05), 'wall': 2984.210587711}
+{'tag': 'oil', 'D1': np.float64(3.362020487160207), 'D1_measured': 3.042, 't_end': np.float64(5.947000972050684), 'alpha': 0.07538910507589329}
+  t/tc 1 measured 0.712 ours 0.807
+  t/tc 2 measured 0.521 ours 0.621
+  t/tc 3 measured 0.343 ours 0.465
+  t/tc 4 measured 0.162 ours 0.323
+  t/tc 4.5 measured 0.067 ours 0.25
+{'tag': 'sm1', 'D1': np.float64(1.4660804078381349), 'D1_measured': 1.564, 't_end': np.float64(0.039072809693559314), 'lambda_fit': None, 'lambda_measured': 3.19, 't_end_over_lambda': np.float64(0.016431700508967105)}
+  t/tc 1 measured 0.885 ours None
+  t/tc 2 measured 0.830 ours None
+  t/tc 3 measured 0.765 ours None
+  t/tc 4 measured 0.710 ours None
+  t/tc 5 measured 0.655 ours None
+  t/tc 6 measured 0.615 ours None
+  t/tc 7 measured 0.545 ours None
+  t/tc 8 measured 0.460 ours None
+  t/tc 9 measured 0.390 ours None
+  t/tc 10 measured 0.335 ours None
+  t/tc 11 measured 0.285 ours None
+  t/tc 12 measured 0.245 ours None
+  t/tc 13 measured 0.210 ours None
+  t/tc 14 measured 0.185 ours None
+  t/tc 16 measured 0.136 ours None
+  t/tc 18 measured 0.101 ours None
+  t/tc 20 measured 0.073 ours None
+  t/tc 22 measured 0.054 ours None
+  t/tc 24 measured 0.038 ours None
+  t/tc 26 measured 0.024 ours None
+{'tag': 'sm2', 'D1': np.float64(1.4608150501526531), 'D1_measured': 1.364, 't_end': np.float64(1.2279044023465335), 'lambda_fit': None, 'lambda_measured': 27.8, 't_end_over_lambda': np.float64(0.07225289570077674)}
