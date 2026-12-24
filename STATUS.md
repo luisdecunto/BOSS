@@ -20,6 +20,7 @@ OpenFOAM 2412 from conda-forge (build h946d6a9_1) gets one part of the friction 
 - `rubber_balloon`: the sheet behaves as if it were about 10 % wider than stated in the paper.
 - `fatigue_virkler1979`: the crack grows 9 to 16 % too early. The growth law comes from other sheets of the same alloy.
 - `flag_flapping`: swings 1.5 to 4 % more than published. A finer mesh and shorter time steps removed only a small part of it.
+- `flag_heat`: the pumping effort with the flapping flag is 9 % below the paper. The flag of the paper swings 10 % further than in the original benchmark and in our runs, which explains about half of it.
 - `drying_banana`: dries too fast at first and too slowly later, and the calculated slice cools down far too much at the start. The law of the paper for evaporation causes the cooling. Shrinkage, which we suspected, is not the reason: with it the slice dries far too fast (tested on 24 December). Most likely water moves more slowly in drier fruit.
 
 ## Do the numbers depend on the grid?

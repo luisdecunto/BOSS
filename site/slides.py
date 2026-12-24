@@ -475,7 +475,7 @@ def flag_heat():
         ov = ([circ(.2, .2, .05, fill="grey")] if k != "channel" else [])+([paths(L, fill="grey", close=1)] if k == "flag" else [path(L[0], fill="grey", close=1)] if k == "plate" else []); c = [s(FX, "line", a[k]["x"][::2], a[k]["local"][::2], "main"), s(GE, "ring", b[k]["x"][1::6], b[k]["local"][1::6], "ink", small=1)]
         if k != "channel": c.insert(0, s("Empty channel", "dash", a["channel"]["x"][::3], a["channel"]["local"][::3], "acc"))
         t_ = S_[:, 0]-S_[0, 0]; vs.append(view(n, sheet(F, k, 2.2, .41, "heat", ov=ov), [chart("Heat from the walls (Nusselt number)", "Distance / cylinder diameter", [0, 41], [0, 45], [0, 10, 20, 30, 40], [0, 10, 20, 30, 40], c)], [num("mean heat transfer", f"{a[k]['nusselt']:.1f}"), num("exact" if k == "channel" else "paper", f"{PAPER[k][0]:.1f}", 1), num("pumping effort", f"{a[k]['pumping']:.2f}"), num("exact" if k == "channel" else "paper", f"{PAPER[k][1]:.1f}", 1)], t=T(t_, "s", 2, 3.2, cyc=1) if len(S_) > 1 else None))
-    return make("peach", "A flapping flag stirs a hot channel", "TEXT", vs, None, sm="Orange is warm, pale is cold. Only the first half of the channel is shown. Slowed down about 6 times.")
+    return make("peach", "A flapping flag stirs a hot channel", "Both walls are hot, the liquid comes in cold. A flag behind the cylinder flaps by itself, about twice per second. It throws cold liquid at the walls, and they give off 60 % more heat than in the empty channel. The price: pushing the liquid through takes three times the effort.", vs, None, sm="Orange is warm, pale is cold. Only the first half of the channel is shown. Slowed down about 6 times.")
 
 
 
