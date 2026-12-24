@@ -1,0 +1,72 @@
+{
+ "openfoam": {
+  "grid": "32 instead of 48 cells in each direction, y: 48 instead of 64",
+  "checks": {
+   "Heat flow, field from hot to cold": {
+    "stored": 4.5280255713772455,
+    "other": 4.52959717259,
+    "moves": 0.0003470831133748302
+   },
+   "Energy of the flow, field from hot to cold": {
+    "stored": 0.006500494374065869,
+    "other": 0.006544504983530001,
+    "moves": 0.006770348058405333
+   },
+   "Heat flow, field along the swirl": {
+    "stored": 6.699793395121621,
+    "other": 6.459809176898203,
+    "moves": 0.035819644587571975
+   },
+   "Energy of the flow, field along the swirl": {
+    "stored": 0.024615539986396397,
+    "other": 0.024015698360838326,
+    "moves": 0.024368412226161568
+   },
+   "Heat flow, field upwards": {
+    "stored": 5.406034693329341,
+    "other": 5.408853852190001,
+    "moves": 0.0005214836789965387
+   },
+   "Energy of the flow, field upwards": {
+    "stored": 0.010951024299640719,
+    "other": 0.010967926554400001,
+    "moves": 0.0015434405309315987
+   }
+  }
+ },
+ "fenicsx": {
+  "grid": "10 instead of 14 cells in each direction",
+  "checks": {
+   "Heat flow, field from hot to cold": {
+    "stored": 4.514883091637469,
+    "other": 4.486176906560903,
+    "moves": 0.006358123675391772
+   },
+   "Energy of the flow, field from hot to cold": {
+    "stored": 0.006477273247673129,
+    "other": 0.0065144883201507554,
+    "moves": 0.005745484412132142
+   },
+   "Heat flow, field along the swirl": {
+    "stored": 6.6312100228134865,
+    "other": 6.486194821751868,
+    "moves": 0.02186858817059331
+   },
+   "Energy of the flow, field along the swirl": {
+    "stored": 0.024211995075139905,
+    "other": 0.02320327778969716,
+    "moves": 0.0416618821502431
+   },
+   "Heat flow, field upwards": {
+    "stored": 5.368578174199654,
+    "other": 5.2905326004696285,
+    "moves": 0.014537475509828193
+   },
+   "Energy of the flow, field upwards": {
+    "stored": 0.010948697939782464,
+    "other": 0.011065190029587276,
+    "moves": 0.010639812190044465
+   }
+  }
+ }
+}
