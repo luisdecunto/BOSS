@@ -1,0 +1,16 @@
+{
+ "getfem": {
+  "wall": 35.6,
+  "cpu": 35.4,
+  "memory": 0.0841,
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+  "date": "2026-12-24"
+ },
+ "code_aster": {
+  "wall": 27.1,
+  "cpu": 24.7,
+  "memory": 0.381,
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+  "date": "2026-12-24"
+ }
+}

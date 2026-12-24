@@ -1,0 +1,39 @@
+title: The perfect soft-boiled egg
+area: Flow and heat
+fields: [heat]
+topics: [conduction]
+about: The white of an egg sets well at 85 C, but the yolk should stop at 65 C. In boiling water the yolk gets too hot, in a bath of 65 C the white stays runny. Three ways out are compared, one of them with 16 changes between hot and lukewarm water, which made the news in 2025.
+compared_with: published calculation
+references: [lorig2026, dilorenzo2025]
+runs:
+  fenicsx: {steps: [FIELDS=1 python egg_fx.py], results: [egg.json], cost: "2k unknowns, 6300 steps in time, 1 min"}
+  calculix: {steps: [DT=3 CELL=2 python egg_cx.py], results: [egg.json], cost: "600 unknowns, 2500 steps in time, 2 min"}
+  code_aster: {steps: [{getfem: CELL=2 python mesh.py}, DT=6 run_aster egg_ca.py], results: [egg.json], cost: "600 unknowns, 1300 steps in time, 3 min"}
+checks:
+  - {quantity: "Yolk after 32 min, changing between 100 and 30 C every 2 min, C", tool: fenicsx, value: "r('egg')['periodic']['end'][0]", reference: 65.4, source: "Lorig 2026, table 2"}
+  - {quantity: "White at the end of that", tool: fenicsx, value: "r('egg')['periodic']['end'][1]", reference: 43.2, source: "Lorig 2026, table 2"}
+  - {quantity: "Hottest white during that", tool: fenicsx, value: "r('egg')['periodic']['top'][1]", reference: 86.8, source: "Lorig 2026, table 2"}
+  - {quantity: "Yolk after 32 min in boiling water, C", tool: fenicsx, value: "r('egg')['boil']['end'][0]", reference: 99.7, source: "Lorig 2026, table 2"}
+  - {quantity: "Hottest yolk with the three baths, C", tool: fenicsx, value: "r('egg')['three']['top'][0]", reference: 65.0, source: "Lorig 2026, table 2"}
+  - {quantity: "Hottest white with the three baths, C", tool: fenicsx, value: "r('egg')['three']['top'][1]", reference: 85.0, source: "Lorig 2026, table 2"}
+  - {quantity: "Time when the yolk is hottest with the three baths, min", tool: fenicsx, value: "r('egg')['three']['when'][0]", reference: 20.67, source: "Lorig 2026, section 4.2"}
+  - {quantity: "Yolk after 32 min, changing between 100 and 30 C every 2 min, C", tool: calculix, value: "r('egg')['periodic']['end'][0]", reference: 65.4, source: "Lorig 2026, table 2"}
+  - {quantity: "White at the end of that", tool: calculix, value: "r('egg')['periodic']['end'][1]", reference: 43.2, source: "Lorig 2026, table 2"}
+  - {quantity: "Hottest white during that", tool: calculix, value: "r('egg')['periodic']['top'][1]", reference: 86.8, source: "Lorig 2026, table 2"}
+  - {quantity: "Yolk after 32 min in boiling water, C", tool: calculix, value: "r('egg')['boil']['end'][0]", reference: 99.7, source: "Lorig 2026, table 2"}
+  - {quantity: "Hottest yolk with the three baths, C", tool: calculix, value: "r('egg')['three']['top'][0]", reference: 65.0, source: "Lorig 2026, table 2"}
+  - {quantity: "Hottest white with the three baths, C", tool: calculix, value: "r('egg')['three']['top'][1]", reference: 85.0, source: "Lorig 2026, table 2"}
+  - {quantity: "Time when the yolk is hottest with the three baths, min", tool: calculix, value: "r('egg')['three']['when'][0]", reference: 20.67, source: "Lorig 2026, section 4.2"}
+  - {quantity: "Yolk after 32 min, changing between 100 and 30 C every 2 min, C", tool: code_aster, value: "r('egg')['periodic']['end'][0]", reference: 65.4, source: "Lorig 2026, table 2"}
+  - {quantity: "White at the end of that", tool: code_aster, value: "r('egg')['periodic']['end'][1]", reference: 43.2, source: "Lorig 2026, table 2"}
+  - {quantity: "Hottest white during that", tool: code_aster, value: "r('egg')['periodic']['top'][1]", reference: 86.8, source: "Lorig 2026, table 2"}
+  - {quantity: "Yolk after 32 min in boiling water, C", tool: code_aster, value: "r('egg')['boil']['end'][0]", reference: 99.7, source: "Lorig 2026, table 2"}
+  - {quantity: "Hottest yolk with the three baths, C", tool: code_aster, value: "r('egg')['three']['top'][0]", reference: 65.0, source: "Lorig 2026, table 2"}
+  - {quantity: "Hottest white with the three baths, C", tool: code_aster, value: "r('egg')['three']['top'][1]", reference: 85.0, source: "Lorig 2026, table 2"}
+  - {quantity: "Time when the yolk is hottest with the three baths, min", tool: code_aster, value: "r('egg')['three']['when'][0]", reference: 20.67, source: "Lorig 2026, section 4.2"}
+notes:
+  - "The paper solves the equations by hand up to one last integral, and checks them with a second program. It gives its own accuracy as 0.1 to 0.3 C."
+  - "The egg is a ball of 22 mm radius with a yolk of 11 mm in its middle. Yolk and white conduct heat differently. That they set, which changes them a little, is left out. The white is read 19.25 mm from the middle."
+  - "The three baths: 17.26 min at 65 C, 66 s in boiling water, then ice water."
+  - "According to this calculation, the 32-minute method leaves the outer white at 43 C at the end, but it was at 87 C several times before. What counts for the texture is the highest temperature, not the last one."
+  - "The egg in the video has the shape and volume of a real egg. It is our own addition and is not compared with the paper."

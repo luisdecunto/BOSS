@@ -153,3 +153,9 @@ self_heating/fenicsx: {grid: cells 1.7 times larger, swap: {FIELDS=1 python: CEL
 self_heating/getfem: {grid: cells 1.7 times larger, swap: {python heap_gf.py: CELL=.1 python heap_gf.py}}
 organ_pipe/fenicsx: {grid: cells 1.5 times larger, swap: {FIELDS=1 python: CELL=1.5 python}}
 organ_pipe/getfem: {grid: cells 1.5 times larger, swap: {python pipe_gf.py: CELL=1.5 python pipe_gf.py}}
+perfect_egg/fenicsx: {grid: cells and steps in time twice as large, swap: {FIELDS=1 python: DT=2.4 CELL=2.4 python}}
+perfect_egg/calculix: {grid: steps in time twice as long, swap: {DT=3 CELL=2: DT=6 CELL=2}}
+perfect_egg/code_aster: {grid: cells 1.5 times larger, swap: {CELL=2: CELL=3}}
+spaghetti/fenicsx: {grid: half the cells, swap: {python rod_fx.py: N=400 python rod_fx.py}}
+spaghetti/getfem: {grid: half the cells, swap: {python rod_gf.py: N=400 python rod_gf.py}}
+spaghetti/code_aster: {grid: half the cells, swap: {python mesh.py: N=400 python mesh.py, run_aster rod_ca.py: N=400 run_aster rod_ca.py}}

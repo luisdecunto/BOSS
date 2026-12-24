@@ -1,0 +1,26 @@
+title: Why spaghetti does not break in half
+area: Structures
+fields: [solids]
+topics: [vibration, impact]
+about: Take a stick of dry spaghetti by its ends and bend it until it breaks. Nearly always there are three pieces or more. After the first break each half springs back. This sends a wave of bending through it, and in that wave the stick is bent 1.43 times as much as before. So it breaks again. The explanation won an Ig Nobel Prize in 2006.
+compared_with: exact
+references: [audoly2005]
+runs:
+  fenicsx: {steps: [python rod_fx.py], results: [rod.json], cost: "1.6k unknowns, 8000 steps in time, 3 s"}
+  getfem: {steps: [python rod_gf.py], results: [rod.json], cost: "1.6k unknowns, 8000 steps in time, 4 s"}
+  code_aster: {steps: [python mesh.py, run_aster rod_ca.py], results: [rod.json], cost: "1.6k unknowns, 8000 steps in time, 30 s"}
+checks:
+  - {quantity: "Strongest bending in the wave / first bending", tool: fenicsx, value: "r('rod')['peak']", reference: "r('rod')['peak_exact']", source: "Exact solution (Audoly and Neukirch 2005)"}
+  - {quantity: "Place of the strongest bending / root of time", tool: fenicsx, value: "r('rod')['place']", reference: "r('rod')['place_exact']", source: "Exact solution (Audoly and Neukirch 2005)"}
+  - {quantity: "Bending along the wave, share of the first bending", tool: fenicsx, value: "r('rod')['error']", error: true, source: "Exact solution (Audoly and Neukirch 2005)"}
+  - {quantity: "Strongest bending in the wave / first bending", tool: getfem, value: "r('rod')['peak']", reference: "r('rod')['peak_exact']", source: "Exact solution (Audoly and Neukirch 2005)"}
+  - {quantity: "Place of the strongest bending / root of time", tool: getfem, value: "r('rod')['place']", reference: "r('rod')['place_exact']", source: "Exact solution (Audoly and Neukirch 2005)"}
+  - {quantity: "Bending along the wave, share of the first bending", tool: getfem, value: "r('rod')['error']", error: true, source: "Exact solution (Audoly and Neukirch 2005)"}
+  - {quantity: "Strongest bending in the wave / first bending", tool: code_aster, value: "r('rod')['peak']", reference: "r('rod')['peak_exact']", source: "Exact solution (Audoly and Neukirch 2005)"}
+  - {quantity: "Place of the strongest bending / root of time", tool: code_aster, value: "r('rod')['place']", reference: "r('rod')['place_exact']", source: "Exact solution (Audoly and Neukirch 2005)"}
+  - {quantity: "Bending along the wave, share of the first bending", tool: code_aster, value: "r('rod')['error']", error: true, source: "Exact solution (Audoly and Neukirch 2005)"}
+notes:
+  - "The stick is bent evenly, held at one end, and set free at the other at time 0. The exact solution keeps its shape: it only spreads, with the root of time. The peak is 1.428, however thick or stiff the stick is."
+  - "The exact solution is for an endless stick. The comparison uses early times, before the held end matters."
+  - "Later the wave comes back from the held end. Then the bending reaches about twice the first value. This depends a little on how much the time steps damp the shortest waves (2.06 in FEniCSx and GetFEM, 1.98 in code_aster), so it is not part of the comparison."
+  - "FEniCSx has no beam elements. It uses ordinary cells of degree 4 and holds the kinks between them closed. FEniCSx and GetFEM share the steps in time (rod.py), code_aster has its own."

@@ -815,6 +815,25 @@ def convection_magnetic():
     film.close(fig)
 
 
+def spaghetti():
+    from matplotlib.collections import LineCollection
+    d = np.load(W+"spaghetti/getfem/fields.npz"); s, T, C = d["s"], d["T"], d["C"].astype(float); K = 1.1; film = Film("spaghetti", "spaghetti", fps=20); fig, (a, b) = plt.subplots(2, 1, figsize=(10.5, 7.4), gridspec_kw=dict(left=.07, right=.97, top=.87, bottom=.09, hspace=.2, height_ratios=(1.25, 1))); fig.text(.02, .94, "Spaghetti breaks once, and the wave of bending breaks it again", fontsize=15); times = np.r_[np.zeros(12), np.geomspace(3e-5, 5e-2, 140)]; x = np.linspace(0, 1, 700)
+    for n, t in enumerate(times):
+        i = np.searchsorted(T, t); f = 0 if t == 0 or i == 0 else (t-T[i-1])/(T[min(i, len(T)-1)]-T[i-1]); c = C[0] if t == 0 else C[max(i-1, 0)]*(1-f)+C[min(i, len(T)-1)]*f; c = np.interp(x, s, c); h = x[1]-x[0]; ang = K-K*np.cumsum(c[::-1])[::-1]*h; P = np.c_[np.sin(K)/K-np.cumsum(np.cos(ang)[::-1])[::-1]*h, np.cumsum(np.sin(ang)[::-1])[::-1]*h]; a.clear()
+        for m in (1, -1): Q = P*[m, 1]; a.add_collection(LineCollection(np.stack([Q[:-1], Q[1:]], 1), array=c[:-1], cmap=HEAT, clim=(.2, 1.5), lw=5, capstyle="round"))
+        a.set_xlim(-1.02, 1.02); a.set_ylim(-.04, 1.02); a.set_aspect("equal"); a.axis("off"); a.set_title("Bent until it breaks in the middle" if t == 0 else "The halves spring back. Dark orange: bent more than before", fontsize=11)
+        b.clear(); b.axhline(1, color="#8FA0A6", lw=1, ls=(0, (4, 3))); b.axhline(1.428, color=ACC, lw=1.4); b.text(.995, 1.46, "1.43 times: exact peak of the wave", color=ACC, fontsize=10.5, ha="right"); b.text(.995, .74, "bending when it first broke", color="#5c7077", fontsize=10, ha="right"); b.plot(x, c, color=MAIN, lw=2.2); b.set_xlim(0, 1); b.set_ylim(-.1, 2.1); b.set_xlabel("Place along one half, from the break to the hand"); b.set_ylabel("Bending / first bending"); [b.spines[z].set_visible(False) for z in ("top", "right")]; film.add(fig)
+    film.close(fig)
+
+def perfect_egg():
+    d = np.load(W+"perfect_egg/fenicsx/fields.npz"); X, C = d["X"].astype(float), d["cells"]; Q = (("boil", "Boiling water"), ("bath65", "Bath of 65 °C"), ("periodic", "100 and 30 °C in turn"), ("three", "Three baths")); film = Film("perfect_egg", "egg", fps=16); fig = plt.figure(figsize=(11.4, 6.6)); fig.text(.02, .94, "Four ways to cook an egg", fontsize=15); fig.text(.02, .905, "Temperature in °C. Shaded: where the yolk (orange) and the white (blue) are just right", fontsize=10.5); A = [fig.add_axes([.01+.245*i, .46, .235, .36]) for i in range(4)]; B_ = [fig.add_axes([.045+.245*i, .09, .19, .33]) for i in range(4)]; yolk = np.hypot(X[C].mean(1)[:, 0], X[C].mean(1)[:, 1]+1) < 11; top = {k: np.maximum.accumulate(d[k].astype(float), 0) for k, _ in Q}; n = len(d["boil"])
+    from matplotlib.collections import PolyCollection
+    for i in list(range(0, n))+[n-1]*24:
+        for x, b, (k, name) in zip(A, B_, Q):
+            j = min(i, len(d[k])-1); T = d[k][j].astype(float); x.clear(); [x.tripcolor(s*X[:, 0], X[:, 1], C, T, cmap=HEAT, vmin=20, vmax=100, shading="gouraud") for s in (1, -1)]; a = np.linspace(0, 2*np.pi, 80); x.plot(11*np.cos(a), 11*np.sin(a)-1, color=INK, lw=1); x.set_xlim(-24, 24); x.set_ylim(-30, 30); x.set_aspect("equal"); x.axis("off"); x.set_title(name, fontsize=11); h = d["h_"+k]; m = h[:, 0] <= j*15+1e-6; b.clear(); b.axhspan(60, 68, color=ACC, alpha=.16, lw=0); b.axhspan(80, 90, color=MAIN, alpha=.14, lw=0); b.plot(h[m, 0]/60, h[m, 1], color=ACC, lw=2.2, label="Yolk"); b.plot(h[m, 0]/60, h[m, 2], color=MAIN, lw=1.6, label="White"); b.set_xlim(0, 32); b.set_ylim(0, 102); b.set_xticks([0, 10, 20, 30]); b.set_xlabel("Minutes", fontsize=9.5); [b.spines[z].set_visible(False) for z in ("top", "right")]
+        B_[0].legend(loc="lower right", frameon=False, fontsize=9.5); film.add(fig)
+    film.close(fig)
+
 def organ_pipe():
     d = np.load(W+"organ_pipe/fenicsx/fields.npz"); r = J(W+"organ_pipe/fenicsx/pipe.json")["rows"]; X, C = d["X"], d["cells"]; film = Film("organ_pipe", "pipe", fps=20); K = (.5, 1.5, 3.); fig, ax = plt.subplots(3, 1, figsize=(9.6, 8.4), gridspec_kw=dict(left=.01, right=.99, top=.88, bottom=.02, hspace=.2)); fig.text(.02, .95, "Sound leaves a pipe. High tones get out, deep tones turn around", fontsize=15); near = np.where((np.abs(X[C][:, :, 0]).max(1) < 5.95) & (X[C][:, :, 1].max(1) < 2.7))[0]
     for i in range(60):
@@ -924,7 +943,7 @@ def flag_heat():
     film.close(fig)
 
 
-ALL = {f.__name__: f for f in (organ_pipe, self_heating, chladni_plate, paste_box, crease_soft_block, plate_eddy_team7, glass_wavy_crack, crack_holes, wave_bar, flag_heat, convection_magnetic, ringing_beam, benard_marangoni, mhd_duct, piezo_bimorph, microwave_food, drop_electric_field, grain_column, duct_flow, cylinder_3d, fatigue_virkler1979, rubber_balloon, drying_banana, crack_wet_gel, reaction_front, radiation_fin, magnet_wire, drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
+ALL = {f.__name__: f for f in (spaghetti, perfect_egg, organ_pipe, self_heating, chladni_plate, paste_box, crease_soft_block, plate_eddy_team7, glass_wavy_crack, crack_holes, wave_bar, flag_heat, convection_magnetic, ringing_beam, benard_marangoni, mhd_duct, piezo_bimorph, microwave_food, drop_electric_field, grain_column, duct_flow, cylinder_3d, fatigue_virkler1979, rubber_balloon, drying_banana, crack_wet_gel, reaction_front, radiation_fin, magnet_wire, drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
 ALL.update(crack_kalthoff2000=lambda f=crack_kalthoff2000: (f(), crack_two_tools()))
 ALL.update(melting_wax=lambda f=melting_wax: (f(), melting_two_tools()))
 ALL.update(viscoelastic_cylinder=lambda f=viscoelastic_cylinder: (f(), viscoelastic_drag()))

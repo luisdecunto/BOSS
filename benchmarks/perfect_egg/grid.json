@@ -1,0 +1,122 @@
+{
+ "fenicsx": {
+  "grid": "cells and steps in time twice as large",
+  "checks": {
+   "Yolk after 32 min, changing between 100 and 30 C every 2 min, C": {
+    "stored": 65.3954194208865,
+    "other": 65.38807029517689,
+    "moves": 0.00011237982376579449
+   },
+   "White at the end of that": {
+    "stored": 43.19724703654613,
+    "other": 43.20092135423872,
+    "moves": 8.50590707663345e-05
+   },
+   "Hottest white during that": {
+    "stored": 86.77295352475745,
+    "other": 86.75500748494292,
+    "moves": 0.00020681605368442504
+   },
+   "Yolk after 32 min in boiling water, C": {
+    "stored": 99.73684800212035,
+    "other": 99.73686167105836,
+    "moves": 1.3705002999115838e-07
+   },
+   "Hottest yolk with the three baths, C": {
+    "stored": 65.0055106395985,
+    "other": 65.06901036066174,
+    "moves": 0.000976835970342436
+   },
+   "Hottest white with the three baths, C": {
+    "stored": 84.80851012339664,
+    "other": 84.93709953851729,
+    "moves": 0.0015162324504173635
+   },
+   "Time when the yolk is hottest with the three baths, min": {
+    "stored": 20.6600000000004,
+    "other": 20.720000000000024,
+    "moves": 0.0029041626330891077
+   }
+  }
+ },
+ "calculix": {
+  "grid": "steps in time twice as long",
+  "checks": {
+   "Yolk after 32 min, changing between 100 and 30 C every 2 min, C": {
+    "stored": 65.39007,
+    "other": 65.3881,
+    "moves": 3.0126898472505497e-05
+   },
+   "White at the end of that": {
+    "stored": 43.383939638381335,
+    "other": 43.56826001075717,
+    "moves": 0.004248585396167435
+   },
+   "Hottest white during that": {
+    "stored": 86.57053237622961,
+    "other": 86.38471173285998,
+    "moves": 0.0021464652956280795
+   },
+   "Yolk after 32 min in boiling water, C": {
+    "stored": 99.72772,
+    "other": 99.71864,
+    "moves": 9.104790523649316e-05
+   },
+   "Hottest yolk with the three baths, C": {
+    "stored": 64.79906,
+    "other": 64.6189,
+    "moves": 0.002780287244907577
+   },
+   "Hottest white with the three baths, C": {
+    "stored": 84.52176477969891,
+    "other": 84.26529909288256,
+    "moves": 0.0030343153326816857
+   },
+   "Time when the yolk is hottest with the three baths, min": {
+    "stored": 20.61,
+    "other": 20.56,
+    "moves": 0.0024260067928190544
+   }
+  }
+ },
+ "code_aster": {
+  "grid": "cells 1.5 times larger",
+  "checks": {
+   "Yolk after 32 min, changing between 100 and 30 C every 2 min, C": {
+    "stored": 65.47862595823038,
+    "other": 65.4699667081942,
+    "moves": 0.00013224544512736825
+   },
+   "White at the end of that": {
+    "stored": 42.943821607711314,
+    "other": 42.93506652875996,
+    "moves": 0.00020387284185673706
+   },
+   "Hottest white during that": {
+    "stored": 86.46374765309118,
+    "other": 86.47354289982374,
+    "moves": 0.00011328732559529874
+   },
+   "Yolk after 32 min in boiling water, C": {
+    "stored": 99.73442449485292,
+    "other": 99.73441206402944,
+    "moves": 1.246392460530572e-07
+   },
+   "Hottest yolk with the three baths, C": {
+    "stored": 64.9154869717137,
+    "other": 64.90183875984702,
+    "moves": 0.00021024585200489374
+   },
+   "Hottest white with the three baths, C": {
+    "stored": 84.34722468490442,
+    "other": 84.36294666948491,
+    "moves": 0.0001863959915602098
+   },
+   "Time when the yolk is hottest with the three baths, min": {
+    "stored": 20.567586206896554,
+    "other": 20.567586206896554,
+    "moves": 0.0
+   }
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "fenicsx": {
+  "grid": "cells 1.5 times larger",
+  "checks": {
+   "Reflected sound, ka = 0.01 to 3.5: largest error": {
+    "stored": 7.648974053475754e-06,
+    "other": 3.542603463546623e-05,
+    "moves": 2.7777060581990476e-05
+   },
+   "Length correction, ka = 0.01 to 3.5: largest error": {
+    "stored": 4.4225025090938175e-05,
+    "other": 0.0002635631420634388,
+    "moves": 0.0002193381169725006
+   },
+   "Length correction for deep tones (ka = 0.01), radii": {
+    "stored": 0.6126877748571579,
+    "other": 0.6126686553317445,
+    "moves": 3.120598483916766e-05
+   }
+  }
+ },
+ "getfem": {
+  "grid": "cells 1.5 times larger",
+  "checks": {
+   "Reflected sound, ka = 0.01 to 3.5: largest error": {
+    "stored": 7.648974141627463e-06,
+    "other": 3.542603455408688e-05,
+    "moves": 2.777706041245942e-05
+   },
+   "Length correction, ka = 0.01 to 3.5: largest error": {
+    "stored": 4.422502507617221e-05,
+    "other": 0.0002635631421038509,
+    "moves": 0.0002193381170276787
+   },
+   "Length correction for deep tones (ka = 0.01), radii": {
+    "stored": 0.6126877748573666,
+    "other": 0.6126686553320019,
+    "moves": 3.1205984759789084e-05
+   }
+  }
+ }
+}
