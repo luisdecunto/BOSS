@@ -1,0 +1,146 @@
+[
+ {
+  "bubble_hysing2009": {
+   "aphros": {
+    "finer": {
+     "grid": "twice the cells across the bubble",
+     "checks": {
+      "Highest rise speed": {
+       "stored": 0.2452140546849068,
+       "other": 0.2447198161041471,
+       "moves": 0.0020155393678180835
+      },
+      "Height at time 3": {
+       "stored": 1.0834993778044495,
+       "other": 1.0828235738137937,
+       "moves": 0.0006237234690667071
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "bubble_raft": {
+   "aphros": {
+    "finer": {
+     "grid": "12 instead of 8 cells across a bubble",
+     "checks": {
+      "Separate bubbles at the end, of 50": {
+       "stored": 50.0,
+       "other": 50.0,
+       "moves": 0.0
+      },
+      "Largest change in area of a bubble": {
+       "stored": 0.00048516149695276845,
+       "other": 1.023699456226268e-05,
+       "moves": 0.00047492450239050576
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "blast_sedov": {
+   "mfem": {
+    "finer": {
+     "grid": "twice the cells in each direction",
+     "checks": {
+      "Radius of the shock": {
+       "stored": 0.8979587828655903,
+       "other": 0.8991378421841569,
+       "moves": 0.0013130439181228447
+      },
+      "Highest density": {
+       "stored": 5.4937757484427845,
+       "other": 5.483038032164779,
+       "moves": 0.0019545239503176272
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "bubble_raft": {
+   "aphros": {
+    "grid": "6 instead of 8 cells across a bubble",
+    "checks": {
+     "Separate bubbles at the end, of 50": {
+      "stored": 50.0,
+      "other": 50.0,
+      "moves": 0.0
+     },
+     "Largest change in area of a bubble": {
+      "stored": 0.00048516149695276845,
+      "other": 0.0033981590323484134,
+      "moves": 0.002912997535395645
+     }
+    }
+   }
+  }
+ },
+ {
+  "melting_wax": {
+   "fenicsx": {
+    "finer": {
+     "grid": "1.4 times the cells in each direction, smaller steps",
+     "checks": {
+      "Melt front without flow / exact": {
+       "stored": 0.3531712700785916,
+       "other": 0.3532439480966996,
+       "moves": 0.0002057868922685434
+      },
+      "Front, strict setting, against the paper / published calculation": {
+       "stored": 0.02675764252242885,
+       "other": 0.03407582797973438,
+       "moves": 0.007318185457305532
+      },
+      "Front, loose setting, against the paper / published calculation": {
+       "stored": 0.015341663601460883,
+       "other": 0.019982366327114875,
+       "moves": 0.004640702725653992
+      },
+      "Front against experiment, time 40, finest run": {
+       "stored": 0.07525015531235489,
+       "other": 0.08109001642034418,
+       "moves": 0.005839861107989286
+      },
+      "Front against experiment, time 79, finest run": {
+       "stored": 0.08340311441553414,
+       "other": 0.08030597698829674,
+       "moves": 0.003097137427237398
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "cavity_resonance": {
+   "mfem": {
+    "finer": {
+     "grid": "cells 1.25 times smaller",
+     "checks": {
+      "Largest error, order 2, 35k unknowns": {
+       "stored": 0.0001199517484644641,
+       "other": 4.311074689899996e-05,
+       "moves": 7.684100156546414e-05
+      },
+      "Largest error, order 4, 5k unknowns": {
+       "stored": 1.1163126092395004e-05,
+       "other": 1.1773688672889193e-06,
+       "moves": 9.985757225106084e-06
+      },
+      "Largest error, order 6, 17k unknowns": {
+       "stored": 9.841887305128694e-10,
+       "other": 3.230504752593788e-11,
+       "moves": 9.518836829869315e-10
+      }
+     }
+    }
+   }
+  }
+ }
+]

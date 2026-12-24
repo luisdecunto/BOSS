@@ -1,0 +1,2 @@
+RESULT 128 {'cells': 16384, 'shock_radius': 0.8991378421841569, 'shock_radius_exact': 0.8980242247045066, 'density_peak': 5.483038032164779, 'density_peak_exact': 6.0, 'density_error': 0.018375538320687567, 'mass_error': -2.408203192416636e-09, 'steps': 11961}
+89 frames

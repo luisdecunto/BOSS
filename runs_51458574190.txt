@@ -1,0 +1,56 @@
+[bubble_hysing2009/aphros] aphros: true
+[bubble_hysing2009/aphros] aphros: python bubble.py 160
+  done in 1765 s
+  settled  bubble_hysing2009/aphros             Highest rise speed                                    moves 0.2 % (limit 5 %), twice the cells across the bubble
+  settled  bubble_hysing2009/aphros             Height at time 3                                      moves 0.062 % (limit 5 %), twice the cells across the bubble
+[bubble_raft/aphros] aphros: python raft_conf.py 12 ap_12
+[bubble_raft/aphros] aphros: cd ap_12 && $APHROS a.conf > run.log 2>&1
+[bubble_raft/aphros] aphros: python read_raft.py aphros ap_12 12
+  done in 3780 s
+  settled  bubble_raft/aphros                   Separate bubbles at the end, of 50                    moves 0 % (limit 1 %), 12 instead of 8 cells across a bubble
+  settled  bubble_raft/aphros                   Largest change in area of a bubble                    moves 0.047 % (limit 1 %), 12 instead of 8 cells across a bubble
+
+4 settled, 0 moves, 0 failed   (settled: moves by less than its limit)
+
+[blast_sedov/mfem] laghos: for n in 128; do mkdir r$n; (cd r$n; $LAGHOS -dim 2 -nx $n -ny $n -nz 1 -rs 0 -rp 0 -ok 2 -ot 1 -p 1 -tf 0.8 -pa -print -vs 100000 -k blast > run.log); done; mkdir video; cd video; $LAGHOS -dim 2 -nx 32 -ny 32 -nz 1 -rs 0 -rp 0 -ok 2 -ot 1 -p 1 -tf 0.8 -pa -print -vs 25 -k blast > run.log
+[blast_sedov/mfem] mfem: python read_blast.py 128
+  done in 5828 s
+  settled  blast_sedov/mfem                     Radius of the shock                                   moves 0.13 % (limit 1 %), twice the cells in each direction
+  settled  blast_sedov/mfem                     Highest density                                       moves 0.2 % (limit 1 %), twice the cells in each direction
+
+2 settled, 0 moves, 0 failed   (settled: moves by less than its limit)
+
+[bubble_raft/aphros] aphros: python raft_conf.py 6 ap_6
+[bubble_raft/aphros] aphros: cd ap_6 && $APHROS a.conf > run.log 2>&1
+[bubble_raft/aphros] aphros: python read_raft.py aphros ap_6 6
+  done in 216 s
+  settled  bubble_raft/aphros                   Separate bubbles at the end, of 50                    moves 0 % (limit 1 %), 6 instead of 8 cells across a bubble
+  settled  bubble_raft/aphros                   Largest change in area of a bubble                    moves 0.29 % (limit 1 %), 6 instead of 8 cells across a bubble
+
+2 settled, 0 moves, 0 failed   (settled: moves by less than its limit)
+
+[melting_wax/fenicsx] fenicsx: python melt.py exact 450 0.09
+[melting_wax/fenicsx] fenicsx: python melt.py flow 80 0.7
+[melting_wax/fenicsx] fenicsx: python melt.py flow 80 0.7 .00875 1e-8
+[melting_wax/fenicsx] fenicsx: true
+[melting_wax/fenicsx] fenicsx: python melt.py flow 80 0.7 .00875 1e-8 -.0219
+[melting_wax/fenicsx] fenicsx: python melt.py flow 160 0.35 .002 1e-14
+[melting_wax/fenicsx] fenicsx: python compare.py
+  done in 912 s
+  settled  melting_wax/fenicsx                  Melt front without flow                               moves 0.021 % (limit 1 %), 1.4 times the cells in each direction, smaller steps
+  settled  melting_wax/fenicsx                  Front, strict setting, against the paper              moves 0.73 % (limit 5 %), 1.4 times the cells in each direction, smaller steps
+  settled  melting_wax/fenicsx                  Front, loose setting, against the paper               moves 0.46 % (limit 5 %), 1.4 times the cells in each direction, smaller steps
+  settled  melting_wax/fenicsx                  Front against experiment, time 40, finest run         moves 0.58 % (limit 10 %), 1.4 times the cells in each direction, smaller steps
+  settled  melting_wax/fenicsx                  Front against experiment, time 79, finest run         moves 0.31 % (limit 10 %), 1.4 times the cells in each direction, smaller steps
+
+5 settled, 0 moves, 0 failed   (settled: moves by less than its limit)
+
+[cavity_resonance/mfem] mfem: python cavity.py 15 2 tet
+[cavity_resonance/mfem] mfem: python cavity.py 5 4 hex
+[cavity_resonance/mfem] mfem: python cavity.py 5 6 hex
+  done in 73 s
+  settled  cavity_resonance/mfem                Largest error, order 2, 35k unknowns                  moves 0.0077 % (limit 1 %), cells 1.25 times smaller
+  settled  cavity_resonance/mfem                Largest error, order 4, 5k unknowns                   moves 0.001 % (limit 1 %), cells 1.25 times smaller
+  settled  cavity_resonance/mfem                Largest error, order 6, 17k unknowns                  moves 9.5e-08 % (limit 1 %), cells 1.25 times smaller
+
+3 settled, 0 moves, 0 failed   (settled: moves by less than its limit)

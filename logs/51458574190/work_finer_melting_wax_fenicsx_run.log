@@ -1,0 +1,43 @@
+o 0.211 6 s
+t 31.9 melted 0.2308 front 0.224 to 0.224 7 s
+t 35.5 melted 0.2432 front 0.237 to 0.237 7 s
+t 39.1 melted 0.2549 front 0.249 to 0.249 8 s
+t 42.7 melted 0.2661 front 0.260 to 0.260 8 s
+t 46.3 melted 0.2768 front 0.271 to 0.271 9 s
+t 49.9 melted 0.2872 front 0.281 to 0.281 10 s
+t 53.5 melted 0.2971 front 0.291 to 0.291 10 s
+t 57.1 melted 0.3067 front 0.300 to 0.300 11 s
+t 60.7 melted 0.3161 front 0.310 to 0.310 11 s
+t 64.3 melted 0.3251 front 0.319 to 0.319 12 s
+t 67.9 melted 0.3339 front 0.328 to 0.328 13 s
+t 71.5 melted 0.3425 front 0.336 to 0.336 13 s
+t 75.1 melted 0.3509 front 0.344 to 0.344 14 s
+t 78.7 melted 0.3590 front 0.353 to 0.353 14 s
+RESULT {'liquid_at_start': 0.006209665325776159, 'mode': 'exact', 'n': 450, 'dt': 0.09, 'steps': 884, 'newton': 3626, 'melted': 0.35971272463036097, 'front_top': 0.3532439480966996, 'front_bottom': 0.35324394809670023, 'dofs': 11716, 'wall': 14.404069662094116, 'front_exact': np.float64(0.35271532691358864), 'error': np.float64(0.0014987190597592903), 'mean_error': 0.0018309432633556739}
+t 14.7 melted 0.2712 front 0.145 to 0.195 29 s
+t 14.7 melted 0.1602 front 0.137 to 0.175 33 s
+t 42.7 melted 0.4170 front 0.198 to 0.485 55 s
+t 42.7 melted 0.3055 front 0.188 to 0.431 60 s
+t 70.7 melted 0.5696 front 0.242 to 0.750 79 s
+RESULT {'liquid_at_start': 0.1265489544735578, 'mode': 'flow', 'n': 80, 'dt': 0.7, 'steps': 132, 'newton': 690, 'melted': 0.6149650352945691, 'front_top': 0.8241486352903569, 'front_bottom': 0.25797743557567687, 'dofs': 64964, 'wall': 86.85571026802063}
+t 70.7 melted 0.4564 front 0.225 to 0.667 88 s
+RESULT {'liquid_at_start': 0.006209665325776159, 'mode': 'flow', 'n': 80, 'dt': 0.7, 'steps': 132, 'newton': 952, 'melted': 0.5014291837755029, 'front_top': 0.7335979374262774, 'front_bottom': 0.23810330805215923, 'dofs': 64964, 'wall': 95.4364697933197}
+error    libmamba Could not set lock (Resource temporarily unavailable)
+warning  libmamba Cannot lock '/home/runner/.cache/mamba/proc'
+    Waiting for other mamba process to finish
+t 14.7 melted 0.1607 front 0.136 to 0.175 25 s
+t 42.7 melted 0.3065 front 0.188 to 0.434 50 s
+t 70.7 melted 0.4587 front 0.224 to 0.674 75 s
+RESULT {'liquid_at_start': 0.006159762970107119, 'mode': 'flow', 'n': 80, 'dt': 0.7, 'steps': 132, 'newton': 707, 'melted': 0.5041898181905801, 'front_top': 0.7413721686054032, 'front_bottom': 0.23647282512472279, 'dofs': 64964, 'wall': 82.20339679718018}
+t 9.0 melted 0.1200 front 0.112 to 0.129 150 s
+t 23.0 melted 0.1983 front 0.156 to 0.256 286 s
+t 37.0 melted 0.2718 front 0.177 to 0.389 418 s
+t 51.0 melted 0.3480 front 0.193 to 0.517 551 s
+t 65.0 melted 0.4254 front 0.210 to 0.638 682 s
+t 79.0 melted 0.5031 front 0.230 to 0.755 812 s
+RESULT {'liquid_at_start': 2.8665157186802404e-07, 'mode': 'flow', 'n': 160, 'dt': 0.35, 'steps': 240, 'newton': 1932, 'melted': 0.5030541515676112, 'front_top': 0.7547601353402873, 'front_bottom': 0.2295343844710016, 'dofs': 257924, 'wall': 812.0743021965027}
+160_0.35_0.002_1e-14_0.01 {'experiment_40': 8.1, 'experiment_bias_40': -8.1, 'paper_a_40': 3.8, 'paper_b_40': 7.6, 'experiment_79': 8.0, 'experiment_bias_79': -8.0, 'paper_a_79': 5.0, 'paper_b_79': 8.3} top 0.755 bottom 0.230
+80_0.7_0.004_1e-12_0.01 {'experiment_40': 8.3, 'experiment_bias_40': -8.3, 'paper_a_40': 2.8, 'paper_b_40': 7.8, 'experiment_79': 9.1, 'experiment_bias_79': -9.1, 'paper_a_79': 3.4, 'paper_b_79': 9.1} top 0.734 bottom 0.238
+80_0.7_0.00875_1e-08_0.01 {'experiment_40': 4.9, 'experiment_bias_40': 1.2, 'paper_a_40': 13.1, 'paper_b_40': 1.8, 'experiment_79': 3.4, 'experiment_bias_79': 2.1, 'paper_a_79': 15.8, 'paper_b_79': 2.0} top 0.824 bottom 0.258
+80_0.7_0.00875_1e-08_0.0219 {'experiment_40': 8.6, 'experiment_bias_40': -8.6, 'paper_a_40': 2.8, 'paper_b_40': 8.2, 'experiment_79': 8.9, 'experiment_bias_79': -8.9, 'paper_a_79': 3.9, 'paper_b_79': 9.1} top 0.741 bottom 0.236
+{'paper_a_experiment_40': 10.6, 'paper_a_experiment_79': 11.1, 'paper_b_experiment_40': 3.6, 'paper_b_experiment_79': 1.8}
