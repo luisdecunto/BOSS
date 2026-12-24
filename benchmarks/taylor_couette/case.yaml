@@ -1,0 +1,25 @@
+title: Rings of liquid between two cylinders
+area: Flow and heat
+fields: [flow]
+topics: [laminar flow, 3D flow]
+about: Liquid fills the gap between two cylinders, and the inner one turns. Slowly, the liquid just goes round. Above a certain speed it breaks up into rings that lie on each other like doughnuts. G. I. Taylor calculated and measured this speed in 1923. It was one of the first proofs that the equations of flow are right.
+compared_with: exact
+references: [recktenwald1993, taylor1923]
+runs:
+  fenicsx: {steps: [python couette_fx.py], results: [couette.json], cost: "3.6k unknowns, 6 eigenvalue problems and one full flow, 5 s"}
+  getfem: {steps: [python couette_gf.py], results: [couette.json], cost: "3.6k unknowns, 6 eigenvalue problems and one full flow, 5 s"}
+  openfoam: {steps: ["mkdir -p base/0 base/system base/constant", {fenicsx: python couette_of.py make}, "for q in 66 71 100; do cd $q && blockMesh > mesh.log && icoFoam > run.log; cd ..; done", {fenicsx: python couette_of.py read}], results: [couette.json], cost: "1.6k cells, 3 runs, 2 min"}
+checks:
+  - {quantity: "Critical Reynolds number", tool: fenicsx, value: "r('couette')['critical']", reference: "r('couette')['critical_exact']", source: "Own exact solution (Chebyshev points), as in Recktenwald et al. 1993"}
+  - {quantity: "Wave number of the first rings", tool: fenicsx, value: "r('couette')['wave']", reference: "r('couette')['wave_exact']", source: "Own exact solution (Chebyshev points), as in Recktenwald et al. 1993"}
+  - {quantity: "Critical Reynolds number", tool: getfem, value: "r('couette')['critical']", reference: "r('couette')['critical_exact']", source: "Own exact solution (Chebyshev points), as in Recktenwald et al. 1993"}
+  - {quantity: "Wave number of the first rings", tool: getfem, value: "r('couette')['wave']", reference: "r('couette')['wave_exact']", source: "Own exact solution (Chebyshev points), as in Recktenwald et al. 1993"}
+  - {quantity: "Critical Reynolds number", tool: openfoam, value: "r('couette')['critical']", reference: "r('couette')['critical_exact']", source: "Own exact solution (Chebyshev points), as in Recktenwald et al. 1993"}
+  - {quantity: "Re = 100: torque with rings / without", tool: getfem, value: "r('couette')['torque']", reference: "r('couette', 'fenicsx')['torque']", compared_with: other tool, source: "FEniCSx"}
+  - {quantity: "Re = 100: fastest outward flow / speed of the wall", tool: getfem, value: "r('couette')['radial']", reference: "r('couette', 'fenicsx')['radial']", compared_with: other tool, source: "FEniCSx"}
+  - {quantity: "Re = 100: torque with rings / without", tool: openfoam, value: "r('couette')['torque']", reference: "r('couette', 'fenicsx')['torque']", compared_with: other tool, source: "FEniCSx"}
+  - {quantity: "Re = 100: fastest outward flow / speed of the wall", tool: openfoam, value: "r('couette')['radial']", reference: "r('couette', 'fenicsx')['radial']", compared_with: other tool, source: "FEniCSx"}
+notes:
+  - "The inner radius is half of the outer one. Re is the speed of the inner wall times the gap over the viscosity."
+  - "FEniCSx and GetFEM solve for the critical speed directly. OpenFOAM cannot do that. It lets weak rings grow at Re = 71 and fade at Re = 66, and the critical speed is where the growth would be zero."
+  - "Our exact solution gives 68.186 and the wave number 3.1625, the values that are usually quoted for this gap."

@@ -467,6 +467,58 @@ def convection_magnetic():
 
 
 
+def taylor_couette():
+    from scipy.interpolate import griddata; w = W+"taylor_couette/"; d = np.load(w+"fenicsx/fields.npz"); e, g, o = (J(f"{w}{t}/couette.json") for t in ("fenicsx", "getfem", "openfoam")); f = np.load(w+"openfoam/fields.npz"); H = float(d["H"]); r, z = np.linspace(1, 2, 26), np.linspace(0, H, 25); RR, ZZ = np.meshgrid(r, z); v = griddata(d["x"], d["v"], (RR, ZZ), method="cubic"); base = -RR/3+4/3/RR; rep = 6; Z6 = np.concatenate([q*H+z[(0 if q == 0 else 1):] for q in range(rep)]); V6 = np.vstack([(v if q % 2 == 0 else v[::-1])[(0 if q == 0 else 1):] for q in range(rep)]); B6 = np.tile(base[0], (len(Z6), 1)); top = Z6[-1]; S_ = np.r_[np.zeros(6), (lambda q: q*q*(3-2*q))(np.linspace(0, 1, 26)), np.ones(12)]; F = np.array([B6+q*(V6-B6) for q in S_]); up = np.tile(Z6[:, None], (1, len(r)))-top/2
+    zz = np.linspace(0, H, 25); mean = np.trapezoid(v, zz, axis=0)/H; fr = f["r"]; k = np.arange(1, 40, 4)
+    c = chart("Speed around, share of the inner wall", "Place in the gap: 1 inner, 2 outer wall", [1, 2], [0, 1], [1, 1.5, 2], [0, .5, 1], [s("Without rings, exact", "dash", r, base[0], "mid"), s(FX+", with rings", "line", r, mean, "main"), s(OF+", with rings", "ring", fr[k], f["U"][..., 1].mean(0)[k], "acc")], m=None)
+    return make("mist", "When does a turning liquid break up into rings?", "Liquid fills the gap between two cylinders, and the inner one turns. Slowly, the liquid just goes round. A little faster, and it breaks up into rings that lie on each other like doughnuts. G. I. Taylor calculated and measured this speed in 1923.", [view("", solid([cut(np.tile(r, (len(Z6), 1)), up, F, map="heat"), turn([0, .985, .985, 0], [-top/2, -top/2, top/2+.5, top/2+.5], tint="#55707a")], 5, 7.2, yaw=.5, pitch=.3), [c], [num("critical Reynolds number, FEniCSx and GetFEM", f"{e['critical']:.2f}"), num("OpenFOAM", f"{o['critical']:.2f}"), num("exact", f"{e['critical_exact']:.2f}", 1)])], t=T(np.arange(len(S_)), "", 0, 6, n="Rings grow"), sm="Colour: speed around the axis. The rings carry fast liquid outwards, so turning the cylinder takes 30 % more force at Re = 100. How the rings grow is drawn, not calculated; the first and the last picture are.")
+
+
+def flipping_handle():
+    w = W+"flipping_handle/"; d = np.load(w+"chrono/fields.npz"); e, l = (J(f"{w}{t}/handle.json") for t in ("chrono", "lammps")); n = np.array([4.65636364*.01, 7.7, 0]); n /= np.linalg.norm(n); u = np.array([1, 0, 0])-n*n[0]; u /= np.linalg.norm(u); Q = np.array([u, n, np.cross(u, n)]); t = d["t"]; I = np.arange(0, 1153, 5); M = Q@d["R"].astype(float)[I]; K = 18; th = np.linspace(0, 2*np.pi, K, endpoint=False); parts = []
+    for p, q, c in (((-1.05, .236, 0), (1.05, .236, 0), "#ff7a3d"), ((0, .2, 0), (0, -.99, 0), "#8fd0d8")):
+        p, q = np.array(p, float), np.array(q, float); k = (q-p)/np.linalg.norm(q-p); s_ = np.cross(k, [0, 0, 1.]); v = np.cross(k, s_); C_ = .13*(np.cos(th)[:, None]*s_+np.sin(th)[:, None]*v); X = np.vstack([p+C_, q+C_, p+C_, q+C_, [p], [q]]); F = [f for i in range(K) for j in [(i+1) % K] for f in ((i, i+K, j+K), (i, j+K, j), (2*K+i, 2*K+j, 4*K), (3*K+j, 3*K+i, 4*K+1))]; parts.append(mesh(X, F, np.einsum("fij,nj->fni", M, X)-X, tint=c))
+    tt = t[I]; up = (M[:, 1, 1]); T_ = np.array(l["t"]); j = np.unique(np.searchsorted(T_, np.arange(0, 11.5, .5)).clip(0, len(T_)-1)); c1 = chart("Place of the bar: 1 above, -1 below", "Seconds", [0, 11.5], [-1.15, 1.15], [0, 4, 8], [-1, 0, 1], [s("Chrono", "line", tt, up, "main"), s("LAMMPS", "ring", T_[j], np.array(l["up"])[j], "acc")]+[s("Exact flips" if q == 0 else "", "dash", [e["first_exact"]+q*e["flip_exact"]]*2, [-1.15, 1.15], "mid") for q in range(3)])
+    return make("ink", "Why does it flip over?", "This handle floats in space and spins about its stem. Nothing touches it, and still it flips over every 3.8 seconds. Every body with three different main axes does this when it spins about the middle one. Try it with your phone.", [view("", solid(parts, 3.1, 2.9, yaw=.3, pitch=.2, sway=.1), [c1], [num("seconds from flip to flip, both tools", f"{l['flip']:.4f}"), num("exact", f"{e['flip_exact']:.4f}", 1)])], t=T(tt, "s", 1, float(tt[-1])), sm="Real time. Chrono moves one body, LAMMPS 33 beads tied together.")
+
+
+def steel_team13():
+    r, g = (J(f"{W}steel_team13/{t}/team13.json") for t in ("fenicsx", "getfem")); B_, m = np.array(r["B"]), np.array(r["measured"]); P, I, C = [], [], []; zc = np.array([0, 10, 20, 30, 40, 50, 60]); xc = np.array([2.1, 10, 20, 30, 40, 50, 60, 80, 100, 110, 122.1])
+    def box(x, y, z, f, P=P, I=I, C=C):
+        o = 0
+        for a, b, c in ((0, 1, 2), (1, 2, 0), (2, 0, 1)):
+            for side in (0, 1):
+                q = [None]*3; q[a] = np.array([(x, y, z)[a][side]]*2); n = len(P)
+                for i in (0, 1):
+                    for j in (0, 1): e = [0]*3; e[a] = (x, y, z)[a][side]; e[b] = (x, y, z)[b][i]; e[c] = (x, y, z)[c][j]; P.append((e[0], e[2], -e[1])); C.append(f(e))
+                I.extend([(n, n+2, n+3), (n, n+3, n+1)] if side else [(n, n+3, n+2), (n, n+1, n+3)])
+    up = lambda e: np.interp(abs(e[2]), zc, B_[:7])/1.4; top = lambda e: np.interp(abs(e[0]), xc, B_[7:18])/1.4; out = lambda e: np.interp(60-min(abs(e[2]), 60), zc, B_[18:])/1.4; Z_ = np.linspace(-63.2, 63.2, 19); X_ = np.linspace(2.1, 122.1, 15)
+    for a, b in zip(Z_, Z_[1:]): box((-1.6, 1.6), (-25, 25), (a, b), up); box((122.1, 125.3), (15, 65), (a, b), out); box((-125.3, -122.1), (-65, -15), (a, b), out)
+    for a, b in zip(X_, X_[1:]): [(box((a, b), (15, 65), z, top), box((-b, -a), (-65, -15), z, top)) for z in ((60, 63.2), (-63.2, -60))]
+    K, L = [], []; th = np.linspace(0, np.pi/2, 10); line = lambda k: np.vstack([[[k+50, 0]], np.c_[50+k*np.cos(th), 50+k*np.sin(th)], np.c_[-50+k*np.cos(th+np.pi/2), 50+k*np.sin(th+np.pi/2)], [[-50-k, 0]]]); i_, o_ = line(25), line(50); n = len(i_); ring = [(i_, -50), (o_, -50), (o_, 50), (i_, 50)]
+    for q in range(4):
+        (p0, z0), (p1, z1) = ring[q], ring[(q+1) % 4]; b = len(K); K += [(x, z0, -y) for x, y in p0]+[(x, z1, -y) for x, y in p1]; L += [t for k in range(n-1) for t in ((b+k, b+n+k, b+n+k+1), (b+k, b+n+k+1, b+k+1))]
+    for k in (0, n-1): b = len(K); K += [(p[k][0], z, -p[k][1]) for p, z in ring]; L += [(b, b+1, b+2), (b, b+2, b+3)]
+    k = np.arange(1, 26); c = chart("Magnetism in the steel, T", "The 25 places of the measurement", [0, 26], [0, 1.6], [1, 8, 19, 25], [0, .5, 1, 1.5], [s("Measured", "ring", k, m, "acc"), s(FX, "line", k, B_, "main"), s(GE, "dash", k, g["B"], "mid")], m=None)
+    return make("ink", "Steel leads magnetism around a coil", "A current runs through a square coil. Thin steel sheets stand inside and around it, half a millimetre apart. They collect the magnetism and carry it around the outside. Steel can only take so much, so the law of the material is curved. "+f"FEniCSx is {100*np.abs(B_/m-1).mean():.1f} % away from the measurement on average.", [view("", solid([mesh(np.array(P)/50, I, v=np.array(C)), mesh(np.array(K)/50, L, tint="#5fb3bf")], 5.6, 3.6, yaw=.45, pitch=.4), [c], [num("mean distance from the measurement, FEniCSx", f"{100*np.abs(B_/m-1).mean():.1f} %"), num("the same for GetFEM", f"{100*np.abs(np.array(g['B'])/m-1).mean():.0f} %", 1)])], sm="Orange: strong magnetism. The front half of the coil is left out. Places 1 to 7: sheet in the coil, from the middle up. 8 to 18: top sheet, going out. 19 to 25: outer sheet, going down.")
+
+
+def honey_spreading():
+    w = W+"honey_spreading/"; d = np.load(w+"fenicsx/fields.npz"); r, g = (J(f"{w}{t}/honey.json")["round"] for t in ("fenicsx", "getfem")); x, t, h = (d["round_"+k].astype(float) for k in "xth"); tt = np.r_[0, np.geomspace(3e-3, 3e4, 59)]; RR, ZZ = [], []; u = 1-(1-np.linspace(0, 1, 44))**1.6
+    for q in tt: H = h[int(np.abs(t-q).argmin())]; e = x[np.where(H > 1.2e-3)[0][-1]]; RR.append(np.r_[u*e, e]); ZZ.append(np.r_[np.interp(u*e, x, H), 0])
+    k = np.geomspace(1e-3, 3e4, 40); T_ = np.array(r["t"]); E_ = np.array(r["edge"]); m = T_ > 5e-4; Tg, Eg = np.array(g["t"]), np.array(g["edge"]); I = [int(np.abs(Tg-v).argmin()) for v in np.geomspace(1e-2, 3e4, 9)]
+    ch = chart("Radius of the blob", "Time", [1e-3, 3e4], [.4, 4], [.01, 1, 100, 1e4], [.5, 1, 2, 4], [s("Exact law, power 1/8", "band", k, r["c_exact"]*k**.125, "acc"), s(FX, "line", T_[m], E_[m], "main"), s(GE, "ring", Tg[I], Eg[I], "ink")], lx=1, ly=1, m=None)
+    return make("peach", "How fast does honey spread?", "A spoonful of honey on a plate gets wider and flatter, and ever more slowly. After a while it forgets how it was poured and follows a simple law, found in 1982: the radius grows with time to the power 1/8. To get twice as wide, the honey needs 256 times as long.", [view("", solid([turn(np.array(RR), np.array(ZZ), tint="#e8930c"), turn([0, 3.5, 3.5, 0], [-.01, -.01, -.14, -.14], tint="#f4f7f7")], 7.4, 4.2, look=(0, .3, 0), yaw=.4, pitch=.42), [ch], [num("number in the law, calculated", f"{r['c']:.3f}"), num("exact", f"{r['c_exact']:.3f}", 1)])], t=T(tt, "", 2, 8, n="Time"), sm="Volume 1, thickness and weight of the honey counted out of the units. The plate is slightly wet, as a dry edge would need a rule of its own.")
+
+
+def capillary_wave():
+    w = W+"capillary_wave/"; Q = {t: J(w+t+"/wave.json") for t in ("fenicsx", "openfoam")}; vs = []; x = np.linspace(0, 1, 61)
+    for k, n in (("water_air", "Water and air"), ("novec_water", "Oil and water")):
+        T_ = Q["fenicsx"][k]["t"][-1]; tt = np.linspace(0, T_, 100); h = [np.interp(tt, q[k]["t"], q[k]["h"]) for q in Q.values()]; Y = [.5+.28*v*np.cos(2*np.pi*(x-.5)) for v in h[0]]; e = Q["fenicsx"][k]; F = [np.zeros((8, 8))]*len(tt)
+        vs.append(view(n, sheet(F, k[:3], 1, 1, "water", ov=[paths([np.r_[np.c_[x, y], [[1, 0], [0, 0]]] for y in Y], close=1, fill="main" if k == "water_air" else "acc", c="ink", w=1)]), [chart("Height in the middle / first height", "Milliseconds", [0, 1e3*T_], [-1, 1], [0, 10, 20, 30] if k == "water_air" else [0, 20, 40, 60], [-1, 0, 1], [s(FX, "line", 1e3*tt, h[0], "main"), s(OF, "line", 1e3*tt, h[1], "acc")])], [num(f"swings per second, {a}", f"{Q[t][k]['frequency']:.1f}") for t, a in (("fenicsx", FX), ("openfoam", OF))]+[num("exact", f"{e['frequency_paper']:.1f}", 1)], t=T(tt*1e3, "ms", 1, 8, n="Time")))
+    return make("mist", "What moves a wave as small as a lentil?", "On a wave of 2.6 mm, weight hardly matters. Surface tension pulls it flat, but it overshoots and swings until friction stops it. Its rhythm is known exactly. For programs that follow a surface through a fixed grid this is hard, because they must read its curve from the filling of the cells.", vs, sm="The height is drawn 13 times larger. The oil is Novec 7500, heavier than water.")
+
+
 def spaghetti():
     d = np.load(W+"spaghetti/getfem/fields.npz"); r = {t: J(f"{W}spaghetti/{t}/rod.json") for t in ("fenicsx", "getfem", "code_aster")}; s_, T_, C = d["s"], d["T"], d["C"].astype(float); from scipy.special import fresnel; tt = np.r_[0, np.geomspace(3e-5, 5e-2, 69)]; x = np.linspace(0, 1, 500); h = x[1]; K = 1.1; c = [np.interp(x, s_, C[int(np.abs(T_-t).argmin())]) for t in tt]; L = []
     for v in c: a = K-K*np.cumsum(v[::-1])[::-1]*h; L.append(np.c_[np.sin(K)/K-np.cumsum(np.cos(a)[::-1])[::-1]*h, np.cumsum(np.sin(a)[::-1])[::-1]*h])

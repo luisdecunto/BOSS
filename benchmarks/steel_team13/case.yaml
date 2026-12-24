@@ -1,0 +1,24 @@
+title: Steel sheets that lead magnetism around a coil
+area: Against experiments
+fields: [electromagnetics]
+topics: [magnetic steel]
+about: A direct current runs through a coil. Thin steel sheets stand in its middle and wrap around it, with gaps of half a millimetre. They collect the magnetism, and the steel saturates, so the law of the material is a curve. This is problem 13 of the TEAM workshops, with the flux measured at 25 places.
+compared_with: experiment
+references: [nakata1992]
+runs:
+  fenicsx: {steps: [FIELDS=1 python team13_fx.py], results: [team13.json], cost: "154k unknowns, 3 min"}
+  getfem: {steps: [FINE=.8 python team13_gf.py], results: [team13.json], cost: "GFCOST"}
+checks:
+  - {quantity: "Sheet in the coil, 7 places: mean distance from the measured flux", tool: fenicsx, value: "r('team13')['middle']", error: true, source: "Nakata and Fujiwara 1992, measured values"}
+  - {quantity: "Sheet above the coil, 11 places: mean distance from the measured flux", tool: fenicsx, value: "r('team13')['top']", error: true, source: "Nakata and Fujiwara 1992, measured values"}
+  - {quantity: "Sheet outside, 7 places: mean distance from the measured flux", tool: fenicsx, value: "r('team13')['side']", error: true, source: "Nakata and Fujiwara 1992, measured values"}
+  - {quantity: "Mean flux density in the middle of the coil, T", tool: fenicsx, value: "r('team13')['strongest']", reference: 1.33, source: "Nakata and Fujiwara 1992, measured values"}
+  - {quantity: "Sheet in the coil, 7 places: mean distance from the measured flux", tool: getfem, value: "r('team13')['middle']", error: true, source: "Nakata and Fujiwara 1992, measured values"}
+  - {quantity: "Sheet above the coil, 11 places: mean distance from the measured flux", tool: getfem, value: "r('team13')['top']", error: true, source: "Nakata and Fujiwara 1992, measured values"}
+  - {quantity: "Sheet outside, 7 places: mean distance from the measured flux", tool: getfem, value: "r('team13')['side']", error: true, source: "Nakata and Fujiwara 1992, measured values"}
+  - {quantity: "Mean flux density in the middle of the coil, T", tool: getfem, value: "r('team13')['strongest']", reference: 1.33, source: "Nakata and Fujiwara 1992, measured values"}
+notes:
+  - "The two tools solve for different things. FEniCSx uses the vector potential, GetFEM the scalar potential. On a coarse grid the first gives a little too little flux and the second too much, so the truth lies between them."
+  - "The scalar potential needs far finer cells at the edges of the sheets. That is why GetFEM is further away here. It says something about the method, not about the tool."
+  - "Only the upper half is calculated, as the lower half mirrors it."
+  - "The magnetisation curve and the measured values were read from an open solution of the problem by V. Hanser (TU Wien), who copied them from the problem description. We did not have the paper itself."

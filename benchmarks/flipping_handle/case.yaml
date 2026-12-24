@@ -1,0 +1,21 @@
+title: The handle that flips over in space
+area: Structures
+fields: [solids]
+topics: [rigid bodies]
+about: A T-shaped handle floats in space and spins about its stem. Suddenly it flips over, spins on upside down, and flips back again, for ever. Nothing pushes it. Every body with three different main axes does this when it spins about the middle one, a tennis racket too.
+compared_with: exact
+references: [ashbaugh1991]
+runs:
+  chrono: {steps: [python handle_ch.py], results: [handle.json], cost: "1 body, 80k steps in time, 2 s", size: 1 body}
+  lammps: {steps: [python handle_lmp.py], results: [handle.json], cost: "33 beads as one body, 80k steps in time, 2 s", size: 33 beads}
+checks:
+  - {quantity: "Time from flip to flip, s", tool: chrono, value: "r('handle')['flip']", reference: "r('handle')['flip_exact']", source: "Exact solution (elliptic integral)"}
+  - {quantity: "Turn about the fixed axis from flip to flip, degrees", tool: chrono, value: "r('handle')['turn']", reference: "r('handle')['turn_exact']", source: "Exact solution (Euler's equations)"}
+  - {quantity: "Time of the tenth flip, s", tool: chrono, value: "r('handle')['last']", reference: "r('handle')['last_exact']", source: "Exact solution (elliptic integral)"}
+  - {quantity: "Time from flip to flip, s", tool: lammps, value: "r('handle')['flip']", reference: "r('handle')['flip_exact']", source: "Exact solution (elliptic integral)"}
+  - {quantity: "Turn about the fixed axis from flip to flip, degrees", tool: lammps, value: "r('handle')['turn']", reference: "r('handle')['turn_exact']", source: "Exact solution (Euler's equations)"}
+  - {quantity: "Time of the tenth flip, s", tool: lammps, value: "r('handle')['last']", reference: "r('handle')['last_exact']", source: "Exact solution (elliptic integral)"}
+notes:
+  - "Chrono uses the inertia of the handle and Runge-Kutta steps. LAMMPS moves 33 beads as one rigid body. Both use steps of 0.0005 s."
+  - "The standard time stepper of Chrono is made for contact, not for this. With the same steps it gets the time between flips right, but turns the handle 11 degrees too far from flip to flip (0.7 %). With steps ten times longer it is 120 degrees."
+  - "The first spin is not perfectly about the stem: a hundredth of it is about the bar. The smaller this part, the longer the wait between flips."

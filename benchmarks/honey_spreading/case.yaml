@@ -1,0 +1,28 @@
+title: Honey that spreads on a plate
+area: Complex liquids
+fields: [flow]
+topics: [free surface, laminar flow]
+about: A spoonful of honey on a plate gets wider and flatter, and ever more slowly. Weight drives it, and its thickness holds it back. After a while it forgets how it was poured. The radius then grows with time to the power 1/8, so twice the radius takes 256 times as long.
+compared_with: exact
+references: [huppert1982]
+runs:
+  fenicsx: {steps: [python honey_fx.py], results: [honey.json], cost: "800 unknowns, 2 shapes, 4500 steps in time, 1 min"}
+  getfem: {steps: [python honey_gf.py], results: [honey.json], cost: "800 unknowns, 2 shapes, 4500 steps in time, 3 min"}
+checks:
+  - {quantity: "Round blob: edge / (volume^3 x time)^1/8", tool: fenicsx, value: "r('honey')['round']['c']", reference: "r('honey')['round']['c_exact']", source: "Exact solution (Huppert 1982)"}
+  - {quantity: "Round blob: power of time with which it grows", tool: fenicsx, value: "r('honey')['round']['power']", reference: "r('honey')['round']['power_exact']", source: "Exact solution (Huppert 1982)"}
+  - {quantity: "Round blob: shape at the end, share of the height", tool: fenicsx, value: "r('honey')['round']['shape']", error: true, source: "Exact solution (Huppert 1982)"}
+  - {quantity: "Long strip: edge / (volume^3 x time)^1/5", tool: fenicsx, value: "r('honey')['line']['c']", reference: "r('honey')['line']['c_exact']", source: "Exact solution (Huppert 1982)"}
+  - {quantity: "Long strip: power of time with which it grows", tool: fenicsx, value: "r('honey')['line']['power']", reference: "r('honey')['line']['power_exact']", source: "Exact solution (Huppert 1982)"}
+  - {quantity: "Long strip: shape at the end, share of the height", tool: fenicsx, value: "r('honey')['line']['shape']", error: true, source: "Exact solution (Huppert 1982)"}
+  - {quantity: "Round blob: edge / (volume^3 x time)^1/8", tool: getfem, value: "r('honey')['round']['c']", reference: "r('honey')['round']['c_exact']", source: "Exact solution (Huppert 1982)"}
+  - {quantity: "Round blob: power of time with which it grows", tool: getfem, value: "r('honey')['round']['power']", reference: "r('honey')['round']['power_exact']", source: "Exact solution (Huppert 1982)"}
+  - {quantity: "Round blob: shape at the end, share of the height", tool: getfem, value: "r('honey')['round']['shape']", error: true, source: "Exact solution (Huppert 1982)"}
+  - {quantity: "Long strip: edge / (volume^3 x time)^1/5", tool: getfem, value: "r('honey')['line']['c']", reference: "r('honey')['line']['c_exact']", source: "Exact solution (Huppert 1982)"}
+  - {quantity: "Long strip: power of time with which it grows", tool: getfem, value: "r('honey')['line']['power']", reference: "r('honey')['line']['power_exact']", source: "Exact solution (Huppert 1982)"}
+  - {quantity: "Long strip: shape at the end, share of the height", tool: getfem, value: "r('honey')['line']['shape']", error: true, source: "Exact solution (Huppert 1982)"}
+notes:
+  - "The honey is treated as a thin layer: its speed follows from height and slope. Huppert compared the same law with silicone oil in 1982, and it fitted."
+  - "The plate is wet with a film of 0.0001 of the first height. A dry plate would need a rule for the edge, which the law does not give."
+  - "The two tools share the steps in time (honey.py). The matrices are their own."
+  - "We also tried the full flow of honey and air in OpenFOAM. Fast air near the honey made the steps so short that the run would have taken days, so there is no result."

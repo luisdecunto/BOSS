@@ -30,15 +30,15 @@ jobs:
           what = os.environ["WHAT"].strip()
           quick = {
             "solids": "bree_ratchet chladni_plate contact_hertz copper_bar_impact crack_centre crack_holes crack_wet_gel crease_soft_block creep_tube plate_vibration_buckling porous_mandel radiation_fin fatigue_virkler1979 glass_wavy_crack roof_scordelis rubber_balloon rubber_rivlin soft_contact_friction spaghetti strip_elastica tube_plastic_thermal wave_bar",
-            "flow, heat, fields": "cavity_resonance/fenicsx convection_cavity/fenicsx coupled_heat cylinder_vortices/fenicsx dambreak_martin1952/openfoam eddy_current_bar flag_steady drying_banana drying_slice/fenicsx duct_flow foam_drainage magnet_wire microwave_food mhd_duct/fenicsx mhd_duct/getfem organ_pipe paste_box perfect_egg piezo_bimorph self_heating drop_electric_field benard_marangoni ringing_beam pores_sangani1982 reaction_front sloshing_tank viscoelastic_cylinder"}
+            "flow, heat, fields": "cavity_resonance/fenicsx convection_cavity/fenicsx coupled_heat cylinder_vortices/fenicsx dambreak_martin1952/openfoam eddy_current_bar flag_steady drying_banana honey_spreading flipping_handle taylor_couette drying_slice/fenicsx duct_flow foam_drainage magnet_wire microwave_food mhd_duct/fenicsx mhd_duct/getfem organ_pipe paste_box perfect_egg piezo_bimorph self_heating drop_electric_field benard_marangoni ringing_beam pores_sangani1982 reaction_front sloshing_tank viscoelastic_cylinder"}
           slow = {
             "solids, slow": "beam_bending cavity_resonance/mfem crack_kalthoff2000 impact_wilkins1973",
-            "bubbles": "bubble_bhaga1981 bubble_hysing2009 bubble_raft dambreak_martin1952/fenicsx",
+            "bubbles": "bubble_bhaga1981 bubble_hysing2009 bubble_raft capillary_wave dambreak_martin1952/fenicsx",
             "flow, slow": "convection_cavity/openfoam cylinder_3d cylinder_vortices/openfoam flag_flapping paste_pipe step_driver1985",
             "foam, wax, threads, blast": "blast_sedov drying_slice/code_aster foam_rising_yazhgur2016 melting_wax thread_anna2001",
             "turbulence": "channel_moser1999",
             "grains": "grain_column",
-            "liquid metal, hot flag, plate": "mhd_duct/openfoam convection_magnetic flag_heat plate_eddy_team7"}
+            "liquid metal, hot flag, plate": "mhd_duct/openfoam convection_magnetic flag_heat plate_eddy_team7 steel_team13"}
           assert re.fullmatch(r"[\w /.-]+", what), "only names of benchmarks, please"
           g = quick if what == "quick" else {**quick, **slow} if what == "everything" else {"chosen": what}
           changed = subprocess.run(["git", "diff", "--name-only", "HEAD~1"], capture_output=True, text=True).stdout.split()

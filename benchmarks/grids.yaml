@@ -159,3 +159,13 @@ perfect_egg/code_aster: {grid: cells 1.5 times larger, swap: {CELL=2: CELL=3}}
 spaghetti/fenicsx: {grid: half the cells, swap: {python rod_fx.py: N=400 python rod_fx.py}}
 spaghetti/getfem: {grid: half the cells, swap: {python rod_gf.py: N=400 python rod_gf.py}}
 spaghetti/code_aster: {grid: half the cells, swap: {python mesh.py: N=400 python mesh.py, run_aster rod_ca.py: N=400 run_aster rod_ca.py}}
+capillary_wave/fenicsx: {grid: half the cells, swap: {wave_fx.py 48: wave_fx.py 24}}
+capillary_wave/openfoam: {grid: half the cells in each direction, swap: {make $p 64: make $p 32, read 64: read 32}}
+honey_spreading/fenicsx: {grid: half the cells, swap: {python honey_fx.py: N=400 python honey_fx.py}}
+honey_spreading/getfem: {grid: half the cells, swap: {python honey_gf.py: N=400 python honey_gf.py}}
+steel_team13/fenicsx: {grid: twice the cells in height, swap: {"FIELDS=1 python": "FINE=.6,.6,.8 python"}}
+steel_team13/getfem: {grid: wider cells, swap: {FINE=.8 python: FINE=.6 python}}
+flipping_handle/chrono: {grid: steps twice as long, swap: {python handle_ch.py: STEP=1e-3 python handle_ch.py}}
+flipping_handle/lammps: {grid: steps twice as long, swap: {python handle_lmp.py: STEP=1e-3 python handle_lmp.py}}
+taylor_couette/fenicsx: {grid: half the cells in each direction, swap: {python couette_fx.py: N=8 python couette_fx.py}}
+taylor_couette/getfem: {grid: half the cells in each direction, swap: {python couette_gf.py: N=8 python couette_gf.py}}

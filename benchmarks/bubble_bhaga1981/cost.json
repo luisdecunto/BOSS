@@ -1,0 +1,28 @@
+{
+ "openfoam": {
+  "coarser": {
+   "wall": 191.0,
+   "cpu": 504.0,
+   "memory": 0.0838,
+   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+   "date": "2026-12-24",
+   "size": [
+    4176,
+    "cells"
+   ]
+  }
+ },
+ "fenicsx": {
+  "coarser": {
+   "wall": 501.0,
+   "cpu": 805.0,
+   "memory": 0.288,
+   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+   "date": "2026-12-24",
+   "size": [
+    66707,
+    "unknowns"
+   ]
+  }
+ }
+}

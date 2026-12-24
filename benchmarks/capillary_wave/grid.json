@@ -1,0 +1,62 @@
+{
+ "fenicsx": {
+  "grid": "half the cells",
+  "checks": {
+   "Water and air: swings per second": {
+    "stored": 160.74575994437714,
+    "other": 160.74612016425996,
+    "moves": 2.240929296962564e-06
+   },
+   "Water and air: fading per second": {
+    "stored": 11.450383781540628,
+    "other": 11.474567342969932,
+    "moves": 0.0021120306437492986
+   },
+   "Oil and water: swings per second": {
+    "stored": 79.32372513221442,
+    "other": 79.32366595981901,
+    "moves": 7.459608750291797e-07
+   },
+   "Oil and water: fading per second": {
+    "stored": 18.97807741646154,
+    "other": 18.985395911100248,
+    "moves": 0.00038562887473304067
+   },
+   "Water and air: swings per second, with the walls of the box / exact": {
+    "stored": 160.74575994437714,
+    "other": 160.74612016425996,
+    "moves": 2.240929296962564e-06
+   },
+   "Oil and water: swings per second, with the walls of the box / exact": {
+    "stored": 79.32372513221442,
+    "other": 79.32366595981901,
+    "moves": 7.459608750291797e-07
+   }
+  }
+ },
+ "openfoam": {
+  "grid": "half the cells in each direction",
+  "checks": {
+   "Water and air: swings per second": {
+    "stored": 159.78408816243402,
+    "other": 156.8432605527577,
+    "moves": 0.01840500918143188
+   },
+   "Water and air: fading per second": {
+    "stored": 11.988781898682397,
+    "other": 12.379657060281929,
+    "moves": 0.032603409162234386
+   },
+   "Oil and water: swings per second": {
+    "stored": 77.99479834040012,
+    "other": 76.09579630819749,
+    "moves": 0.024347803604987037
+   },
+   "Oil and water: fading per second": {
+    "stored": 16.19946039284342,
+    "other": 13.807085756229315,
+    "moves": 0.147682365868866
+   }
+  }
+ }
+}

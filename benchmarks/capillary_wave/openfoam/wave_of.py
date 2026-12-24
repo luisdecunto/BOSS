@@ -1,0 +1,17 @@
+"""OpenFOAM (interFoam) case built from its dam-break tutorial. python wave_of.py make PAIR CELLS, then blockMesh and interFoam in the folder PAIR, then python wave_of.py read CELLS"""
+import re, shutil, sys
+from wave import *
+def make(name, n):
+    P = PAIRS[name]; d = name; shutil.copytree("base", d); shutil.copytree(d+"/0.orig", d+"/0", dirs_exist_ok=True); H = "FoamFile { version 2.0; format ascii; class %s; object %s; }\n"; W = lambda f, c, s: open(f"{d}/{f}", "w").write(H % (c, os.path.basename(f))+s); (r1, m1), (r2, m2) = P["lower"], P["upper"]; T = PERIODS/P["paper"][1]; dx = L/n; dt = min(.5*np.sqrt((r1+r2)*dx**3/(4*np.pi*P["sigma"])), T/2000); N = int(np.ceil(T/dt/200))*200; dt = T/N
+    W("system/blockMeshDict", "dictionary", f"scale {L}; vertices ((0 0 0)(1 0 0)(1 1 0)(0 1 0)(0 0 .1)(1 0 .1)(1 1 .1)(0 1 .1)); blocks (hex (0 1 2 3 4 5 6 7) ({n} {n} 1) simpleGrading (1 1 1)); edges (); boundary (walls {{type wall; faces ((0 4 7 3)(1 2 6 5)(0 1 5 4)(3 7 6 2));}} fb {{type empty; faces ((0 3 2 1)(4 5 6 7));}}); mergePatchPairs ();\n")
+    bc = lambda w: "boundaryField { walls {%s} fb {type empty;} }\n" % w; a = start(n).ravel(); W("0/alpha.water", "volScalarField", f"dimensions [0 0 0 0 0 0 0]; internalField nonuniform List<scalar> {len(a)} ("+" ".join("%.8g" % q for q in a)+");\n"+bc("type zeroGradient;")); W("0/U", "volVectorField", "dimensions [0 1 -1 0 0 0 0]; internalField uniform (0 0 0);\n"+bc("type slip;")); W("0/p_rgh", "volScalarField", "dimensions [1 -1 -2 0 0 0 0]; internalField uniform 0;\n"+bc("type fixedFluxPressure; value uniform 0;"))
+    W("constant/transportProperties", "dictionary", "phases (water air);\n"+"".join(f"{k} {{ transportModel Newtonian; nu {m/r:.10g}; rho {r}; }}\n" for k, r, m in (("water", r1, m1), ("air", r2, m2)))+f"sigma {P['sigma']};\n"); W("constant/g", "uniformDimensionedVectorField", "dimensions [0 1 -2 0 0 0 0]; value (0 0 0);\n"); s = open(d+"/system/controlDict").read()
+    s = re.sub(r'#sinclude   "sampling"', "", s)
+    for k, v in (("endTime", T), ("deltaT", dt), ("writeControl", "timeStep"), ("writeInterval", N//200), ("adjustTimeStep", "no"), ("writePrecision", 8), ("timePrecision", 10), ("purgeWrite", 0)): s, c = re.subn(rf"\n{k}\s+[^;]*;", f"\n{k} {v if isinstance(v, (str, int)) else format(v, '.12g')};", s); assert c, k
+    open(d+"/system/controlDict", "w").write(s); f = open(d+"/system/fvSchemes").read(); f, c = re.subn(r"default\s+Euler;", "default CrankNicolson 0.9;", f); assert c; open(d+"/system/fvSchemes", "w").write(f); f = open(d+"/system/fvSolution").read(); f = f.replace("p_rgh\n", "p_rgh\n"); f, c = re.subn(r"pRefCell[^;]*;", "", f); f, c = re.subn(r"(PIMPLE\s*\{)", r"\1 pRefCell 0; pRefValue 0;", f); assert c; open(d+"/system/fvSolution", "w").write(f)
+def read(name, n):
+    out = []
+    for t in sorted((q for q in os.listdir(name) if re.fullmatch(r"[\d.e-]+", q)), key=float): s = open(f"{name}/{t}/alpha.water").read(); a = np.array(re.search(r"internalField\s+nonuniform List<scalar>\s*\d+\s*\(([^)]*)\)", s)[1].split(), float).reshape(n, n); out.append((float(t), (a.sum(0)[n//2-1:n//2+1].mean()*L/n-L/2)/A))
+    return np.array(out).T
+if sys.argv[1] == "make": make(sys.argv[2], int(sys.argv[3]))
+else: n = int(sys.argv[2]); judge({k: read(k, n) for k in PAIRS}, dict(cells=n*n), sum(float(re.findall(r"ExecutionTime = ([\d.]+)", open(k+"/run.log").read())[-1]) for k in PAIRS))

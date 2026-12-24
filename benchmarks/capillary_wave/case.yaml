@@ -1,0 +1,27 @@
+title: A tiny wave that swings by surface tension
+area: Free surfaces
+fields: [flow]
+topics: [surface tension, free surface]
+about: On a wave of 2 mm, weight hardly matters. Surface tension pulls it flat, it overshoots, and swings until friction stops it. How fast it swings and how fast it fades is known exactly. For programs that follow a surface through a fixed grid this is a hard test, because they must find its curvature from the filling of the cells.
+compared_with: published calculation
+references: [lippert2022]
+runs:
+  fenicsx: {steps: [python wave_fx.py 48], results: [wave.json], cost: "14k unknowns, 800 steps in time, 1 min"}
+  openfoam: {steps: ["cp -r $CONDA_PREFIX/tutorials/multiphase/interFoam/laminar/damBreak/damBreak base", {fenicsx: "for p in water_air novec_water; do python wave_of.py make $p 64; done"}, {together: ["cd water_air && blockMesh > mesh.log && interFoam > run.log", "cd novec_water && blockMesh > mesh.log && interFoam > run.log"]}, {fenicsx: python wave_of.py read 64}], results: [wave.json], cost: "4k cells, 5 min"}
+checks:
+  - {quantity: "Water and air: swings per second", tool: fenicsx, value: "r('wave')['water_air']['frequency']", reference: "r('wave')['water_air']['frequency_paper']", source: "Lippert and others 2022, table 3"}
+  - {quantity: "Water and air: fading per second", tool: fenicsx, value: "r('wave')['water_air']['damping']", reference: "r('wave')['water_air']['damping_paper']", source: "Lippert and others 2022, table 3"}
+  - {quantity: "Oil and water: swings per second", tool: fenicsx, value: "r('wave')['novec_water']['frequency']", reference: "r('wave')['novec_water']['frequency_paper']", source: "Lippert and others 2022, table 3"}
+  - {quantity: "Oil and water: fading per second", tool: fenicsx, value: "r('wave')['novec_water']['damping']", reference: "r('wave')['novec_water']['damping_paper']", source: "Lippert and others 2022, table 3"}
+  - {quantity: "Water and air: swings per second", tool: openfoam, value: "r('wave')['water_air']['frequency']", reference: "r('wave')['water_air']['frequency_paper']", source: "Lippert and others 2022, table 3"}
+  - {quantity: "Water and air: fading per second", tool: openfoam, value: "r('wave')['water_air']['damping']", reference: "r('wave')['water_air']['damping_paper']", source: "Lippert and others 2022, table 3"}
+  - {quantity: "Oil and water: swings per second", tool: openfoam, value: "r('wave')['novec_water']['frequency']", reference: "r('wave')['novec_water']['frequency_paper']", source: "Lippert and others 2022, table 3"}
+  - {quantity: "Oil and water: fading per second", tool: openfoam, value: "r('wave')['novec_water']['damping']", reference: "r('wave')['novec_water']['damping_paper']", source: "Lippert and others 2022, table 3"}
+  - {quantity: "Water and air: swings per second, with the walls of the box", tool: fenicsx, value: "r('wave')['water_air']['frequency']", reference: "r('wave')['water_air']['frequency_exact']", source: "Exact for small waves (wave.py)", compared_with: exact}
+  - {quantity: "Oil and water: swings per second, with the walls of the box", tool: fenicsx, value: "r('wave')['novec_water']['frequency']", reference: "r('wave')['novec_water']['frequency_exact']", source: "Exact for small waves (wave.py)", compared_with: exact}
+failures:
+  - {tool: aphros, what: "We did not get this wave to swing in Aphros. The first quarter fits exactly, but when the surface gets flat, the program loses its shape: the wave stops or grows. This happened with both ways to find the curvature (particles and heights), with both pairs of liquids, with grids of 32 and 64 cells and with shorter steps. We may be using it wrongly. The rising bubble of Hysing works well in Aphros."}
+notes:
+  - "Our own exact solution, from the conditions at the surface, gives the numbers of the paper to four digits: 161.13 swings and 11.46 of fading for water and air, 79.53 and 18.90 for oil (Novec 7500) and water. The walls of the box lower the swings by 0.2 %."
+  - "FEniCSx has it easier: its mesh has a line on the surface, and the wave is so small that the mesh may stay flat. OpenFOAM follows the surface through square cells, and would also work for a breaking wave."
+  - "The start is the exact filling of every cell. The steps in time are half as long as the fastest ripples on the grid allow."

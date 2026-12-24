@@ -1,0 +1,62 @@
+{
+ "fenicsx": {
+  "grid": "half the cells",
+  "checks": {
+   "Strongest bending in the wave / first bending": {
+    "stored": 1.4272814461841592,
+    "other": 1.425426151177488,
+    "moves": 0.0012998802805370938
+   },
+   "Place of the strongest bending / root of time": {
+    "stored": 3.542047876373629,
+    "other": 3.5387820465825643,
+    "moves": 0.0009220174049166659
+   },
+   "Bending along the wave, share of the first bending": {
+    "stored": 0.00576036768506674,
+    "other": 0.0512319451652706,
+    "moves": 0.045471577480203855
+   }
+  }
+ },
+ "getfem": {
+  "grid": "half the cells",
+  "checks": {
+   "Strongest bending in the wave / first bending": {
+    "stored": 1.4274347929440943,
+    "other": 1.426026884116995,
+    "moves": 0.000986320940233963
+   },
+   "Place of the strongest bending / root of time": {
+    "stored": 3.544326023938069,
+    "other": 3.5456735664134085,
+    "moves": 0.0003801970998824934
+   },
+   "Bending along the wave, share of the first bending": {
+    "stored": 0.002090069888782572,
+    "other": 0.008241798359273692,
+    "moves": 0.00615172847049112
+   }
+  }
+ },
+ "code_aster": {
+  "grid": "half the cells",
+  "checks": {
+   "Strongest bending in the wave / first bending": {
+    "stored": 1.4251666527512767,
+    "other": 1.417914016853501,
+    "moves": 0.005088973899139887
+   },
+   "Place of the strongest bending / root of time": {
+    "stored": 3.5435020726401545,
+    "other": 3.5414270802417276,
+    "moves": 0.0005855767418476172
+   },
+   "Bending along the wave, share of the first bending": {
+    "stored": 0.008666412522864202,
+    "other": 0.026936535741549646,
+    "moves": 0.018270123218685444
+   }
+  }
+ }
+}

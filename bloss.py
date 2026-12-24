@@ -175,6 +175,22 @@ def moved(c, k, level):
     f = f"{B}/{c['id']}/grid.json"; J = json.load(open(f)).get(k["tool"], {}) if os.path.exists(f) else {}; J = J.get("finer", {}) if level == "finer" else J; q = J.get("checks", {}).get(check_name(k)); return dict(q, grid=J["grid"]) if q else None
 
 
+
+def tradeoff(case):
+    """Error against time: {tool: [{level, wall, size, error}, ...]} for each mesh with a measured time. error is the largest deviation from the reference over the numbers that are known on all of these meshes. Comparisons with experiments are left out, because there the mesh is seldom the main source of error."""
+    c, out = load(case), {}
+    for t in c["runs"]:
+        w = cost(case, t) or {}; L = [l for l in ("coarser", "finer") if l in w]; K = []
+        if not L or "wall" not in w: continue
+        for k in c["checks"]:
+            if k["tool"] != t or k.get("compared_with", c["compared_with"]) == "experiment": continue
+            m, e = {l: moved(c, k, l) for l in L}, evaluate(c, k)
+            if e["value"] is None or not all(m.values()): continue
+            d = lambda v: abs(v) if "error" in k else abs(v/e["reference"]-1) if e["reference"] else abs(v); K.append({"stored": abs(e["diff"]), **{l: d(q["other"]) for l, q in m.items()}})
+        if K: out[t] = sorted((dict(level=l, wall=q["wall"], size=q.get("size") if l != "stored" else size(case, t), error=max(k[l] for k in K)) for l, q in [("stored", w)]+[(l, w[l]) for l in L]), key=lambda q: q["wall"])
+    return out
+
+
 def run(case, only=None, keep=False, grid=None, to="work", cost=None):
     """cost: a dictionary that gets the time, processor time and memory of all steps"""
     c, T, ok = load(case), tools(), True
