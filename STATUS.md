@@ -23,7 +23,6 @@ OpenFOAM 2412 from conda-forge (build h946d6a9_1) gets one part of the friction 
 - `crack_holes`: in the second test the real crack curls into the middle hole at the very end. Ours passes it at 0.05 to 0.09 inches and runs on.
 - `plate_eddy_team7`: the published table seems to have its currents for the top and the bottom of the plate swapped, and their times do not fit. With both changed, three of four lists fit within 2 %. The bottom at 50 Hz is 24 % off.
 - `glass_wavy_crack`: where the snaking begins fits the paper within 3 %. The grown wave is 18 % longer than in its drawing, and in the weaker glass it swings 8 % less.
-- `soft_contact_friction`: when everything slides, CalculiX needs 4.6 % more sideways force than GetFEM. Finer cells and other contact springs do not change it.
 - `flag_heat`: the pumping effort with the flapping flag is 9 % below the paper. The flag of the paper swings 10 % further than in the original benchmark and in our runs, which explains about half of it.
 - `drying_banana`: dries too fast at first and too slowly later, and the calculated slice cools down far too much at the start. The law of the paper for evaporation causes the cooling. Shrinkage, which we suspected, is not the reason: with it the slice dries far too fast (tested on 24 December). Most likely water moves more slowly in drier fruit.
 
