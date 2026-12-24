@@ -8,7 +8,7 @@ references: [hertz1882, mindlin1949]
 runs:
   getfem: {steps: [python hertz_mesh.py .00125 h2, python hertz.py h2], results: [hertz_h2.json], cost: "139k unknowns, 3 min"}
   code_aster: {steps: [{getfem: python hertz_mesh.py .00125 h2}, MESH=h2 run_aster hertz.py], results: [hertz_h2.json], cost: "139k unknowns, 14 min"}
-  calculix: {steps: [python hertz_mesh.py .00125 h2, python hertz.py h2], results: [hertz_h2.json], cost: "139k unknowns, TIME"}
+  calculix: {steps: [python hertz_mesh.py .00125 h2, python hertz.py h2], results: [hertz_h2.json], cost: "139k unknowns, 13 min"}
 checks:
   - {quantity: "Highest pressure", topics: [contact, elasticity], tool: getfem, value: "r('hertz_h2')['hertz_peak']", reference: "r('hertz_h2')['hertz_peak_exact']", source: Hertz}
   - {quantity: "Half width of the contact", topics: [contact, elasticity], tool: getfem, value: "r('hertz_h2')['hertz_width']", reference: "r('hertz_h2')['hertz_width_exact']", source: Hertz}

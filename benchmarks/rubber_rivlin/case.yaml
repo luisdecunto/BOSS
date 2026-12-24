@@ -30,4 +30,5 @@ failures:
   - {tool: calculix, what: "With full integration (C3D20) the sphere stops before the full load, as in code_aster; with reduced integration (C3D20R) it works."}
 notes:
   - Rubber hardly changes its volume. Elements with a pressure of their own (FEniCSx, GetFEM) or with fewer integration points (code_aster, CalculiX) handle this. This choice matters far more than the choice of the tool.
+  - code_aster and CalculiX give the same numbers to three digits. They use the same element with reduced integration, so again the element decides and not the tool.
   - The rubber in the calculation is 5000 times stiffer in volume than in shear. The exact one keeps its volume completely. That is most of the 0.1 % left for the sphere; with a rubber 100 times stiffer still the difference falls to a quarter.

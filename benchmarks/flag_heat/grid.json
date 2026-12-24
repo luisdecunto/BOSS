@@ -1,0 +1,47 @@
+{
+ "fenicsx": {
+  "grid": "0.7 times the cells in each direction",
+  "checks": {
+   "Heat transfer with the flapping flag (mean Nusselt number)": {
+    "stored": 18.102554810230714,
+    "other": 18.01841814770365,
+    "moves": 0.004647778361069516
+   },
+   "Heat transfer with a bare cylinder (mean Nusselt number)": {
+    "stored": 13.671875570404119,
+    "other": 13.612507765792307,
+    "moves": 0.004342330670440484
+   },
+   "Heat transfer with a stiff plate (mean Nusselt number)": {
+    "stored": 12.365567999445856,
+    "other": 12.315845841628157,
+    "moves": 0.004021016893031328
+   },
+   "Heat transfer in the empty channel, from one diameter behind the inlet (mean Nusselt number) / exact": {
+    "stored": 10.469346865142072,
+    "other": 10.463716248885863,
+    "moves": 0.0005378192478229963
+   },
+   "Pumping effort with the flapping flag": {
+    "stored": 3.726482432658908,
+    "other": 3.727938461304689,
+    "moves": 0.00039072467725068046
+   },
+   "Pumping effort with a bare cylinder": {
+    "stored": 3.134236429996074,
+    "other": 3.132981955187852,
+    "moves": 0.00040024893981068004
+   },
+   "Pumping effort with a stiff plate": {
+    "stored": 2.7736897081215366,
+    "other": 2.768992501424263,
+    "moves": 0.0016934867240268362
+   },
+   "Pumping effort in the empty channel / exact": {
+    "stored": 1.198813399528214,
+    "other": 1.1997091737789252,
+    "moves": 0.0007472174160413261
+   }
+  }
+ }
+}

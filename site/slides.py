@@ -42,7 +42,7 @@ def few(n, m): return np.unique(np.linspace(0, n-1, m).round().astype(int))
 def foam(d):
     N = lambda s_: np.array(re.search(r"internalField\s+nonuniform List<scalar>\s*\d+\s*\(([^)]*)\)", s_)[1].split(), float)
     return [(t, N(open(f"{d}/{a}/alpha.water").read())) for t, a in sorted((float(a), a) for a in os.listdir(d) if re.fullmatch(r"[\d.e+-]+", a) and os.path.exists(f"{d}/{a}/alpha.water"))]
-GE, CA, OF, FX = "GetFEM", "code_aster", "OpenFOAM", "FEniCSx"
+GE, CA, OF, FX, CX = "GetFEM", "code_aster", "OpenFOAM", "FEniCSx", "CalculiX"
 def make(g, h, p, views, t=None, sm=None, **k): return dict(g=g, h=h, p=p, t=t, views=views, sm=sm, **k)
 def view(n, pic, ch=(), nums=(), t=None, say=None): return dict(n=n, pic=pic, ch=list(ch), nums=list(nums), t=t, say=say)
 
@@ -193,7 +193,7 @@ def plate_vibration_buckling():
     d = J(W+"plate_vibration_buckling/code_aster/fields_modes_48.json"); f = J(W+"plate_vibration_buckling/code_aster/shells_48.json"); X = np.array(d["xyz"]).reshape(-1, 3); X = X-X.mean(0); X = X/np.ptp(X[:, 0]); n = np.array(d["node"]); n = n-n.min(); o = np.lexsort((X[:, 0].round(5), X[:, 1].round(5))); k = int(len(X)**.5); g = o.reshape(k, k)[::2, ::2]; m = len(g); vs = []; fx = None
     for i, z in enumerate(d["modes"]):
         Z = np.zeros(len(X)); Z[n] = z; Z = Z/np.abs(Z).max(); U = np.zeros((g.size, 3)); U[:, 1] = .16*Z[g.ravel()]; P = X[g.ravel()]; P = np.c_[P[:, 0], 0*P[:, 0], -P[:, 1]]; vs.append(view(f"{f['freq'][i]:.0f} Hz"+(" b" if i in (2, 5) else ""), solid([mesh(P, quads(m, m), U, None, "both", amp=2, vy=[0, 3.1])], 1.5, .95, yaw=.6, pitch=.5), [chart("Frequency, Hz", "Vibration", [.6, 6.4], [0, 280], [1, 2, 3, 4, 5, 6], [0, 100, 200], [s("Exact", "ring", range(1, 7), f["freq_exact"], "acc"), s(CA, "dots", range(1, 7), f["freq"], "main")], mx=[i+1])], [num("computed", f"{f['freq'][i]:.2f} Hz"), num("exact", f"{f['freq_exact'][i]:.2f} Hz", 1)]))
-    return make("mist", "Every plate has its own notes", "A thin steel plate held at its edges can only vibrate in certain shapes, each with its own frequency. Pick one. The largest error of the six is 0.06 % in code_aster and 0.006 % in FEniCSx.", vs, T(np.linspace(0, 2*np.pi, 60), "", 0, 2.6, cyc=1, quiet=1), sm="Movement drawn much larger and slower than it is. Two of the pairs have the same frequency because the plate is square. Drag to turn.")
+    return make("mist", "Every plate has its own notes", "A thin steel plate held at its edges can only vibrate in certain shapes, each with its own frequency. Pick one. The largest error of the six is 0.15 % in CalculiX, 0.06 % in code_aster and 0.006 % in FEniCSx.", vs, T(np.linspace(0, 2*np.pi, 60), "", 0, 2.6, cyc=1, quiet=1), sm="Movement drawn much larger and slower than it is. Two of the pairs have the same frequency because the plate is square. Drag to turn.")
 
 
 def strip_elastica():
@@ -212,7 +212,7 @@ def tube_plastic_thermal():
 
 def creep_tube():
     m = ex("creep_tube", "creep_exact"); d, c = J(W+"creep_tube/fenicsx/creep_20.json"), J(W+"creep_tube/code_aster/creep_20.json"); r, t, H = np.array(d["r"]), np.array(d["t"]), np.array(d["hoop"]); k = few(len(r), 16); Q_ = np.r_[0, np.geomspace(2e-3, 1, 49)]*t[-1]; h = np.array([[np.interp(q_, t, H[:, i]) for i in k] for q_ in Q_]); g = np.linspace(1, 2, 60); V = np.repeat(((h-60)/110)[:, None], 2, 1); R_ = np.array([r[k]]*2); z = np.array([[-.7]*len(k), [.7]*len(k)]); ct = np.array(c["t"]); near = [int(np.argmin(np.abs(np.log((ct+1e-9)/(q_+1e-9))))) for q_ in Q_]; rc = np.array(c["r"])
-    return make("ink", "Hot steel flows, very slowly", "A hot tube under pressure keeps growing by itself. While it creeps, the highest stress wanders from the inside of the wall to the outside. The exact end state is known, and both tools reach it within 0.05 %.", [view("", solid([cut(R_, z, V)], 4.6, 2.6, yaw=.5, pitch=.5), [chart("Stress around the tube, MPa", "Radius", [1, 2], [55, 180], [1, 1.25, 1.5, 1.75, 2], [60, 100, 140, 180], [s("Exact, at the start", "band", g, m.lame_t(g), "mid"), s("Exact, after a long time", "band", g, m.st(g), "acc"), dict(s(FX, "line", r[k], 0*r[k], "main"), fr=[rnd(a) for a in h]), dict(s(CA, "ring", rc[::4], 0*rc[::4], "ink", small=1), fr=[rnd(np.array(c["hoop"][i])[::4]) for i in near])], m=0)])], T(Q_, "h", 1, 8), sm="Tube cut open; colour is the stress around it. Drag to turn.")
+    return make("ink", "Hot steel flows, very slowly", "A hot tube under pressure keeps growing by itself. While it creeps, the highest stress wanders from the inside of the wall to the outside. The exact end state is known, and all three tools reach it within 0.1 %.", [view("", solid([cut(R_, z, V)], 4.6, 2.6, yaw=.5, pitch=.5), [chart("Stress around the tube, MPa", "Radius", [1, 2], [55, 180], [1, 1.25, 1.5, 1.75, 2], [60, 100, 140, 180], [s("Exact, at the start", "band", g, m.lame_t(g), "mid"), s("Exact, after a long time", "band", g, m.st(g), "acc"), dict(s(FX, "line", r[k], 0*r[k], "main"), fr=[rnd(a) for a in h]), dict(s(CA, "ring", rc[::4], 0*rc[::4], "ink", small=1), fr=[rnd(np.array(c["hoop"][i])[::4]) for i in near])], m=0)])], T(Q_, "h", 1, 8), sm="Tube cut open; colour is the stress around it. Drag to turn.")
 
 
 def crack_centre():
@@ -233,7 +233,7 @@ def fatigue_virkler1979():
 
 
 def rubber_rivlin():
-    m = ex("rubber_rivlin", "rubber"); w = W+"rubber_rivlin/"; a = J(w+"fenicsx/rivlin_n4.json"); g = J(w+"getfem/rivlin_n4.json"); c = {k: J(f"{w}code_aster/rivlin_n4_{k}_3D_SI.json") for k in ("shell", "cyl")}; bad = J(w+"fenicsx/rivlin_n2.json"); vs = []; E12 = [(0, 1), (0, 2), (0, 4), (1, 3), (1, 5), (2, 3), (2, 6), (3, 7), (4, 5), (4, 6), (5, 7), (6, 7)]; F6 = [(0, 1, 2, 3), (0, 1, 4, 5), (0, 2, 4, 6), (1, 3, 5, 7), (2, 3, 6, 7), (4, 5, 6, 7)]; ed = {e: 8+i for i, e in enumerate(E12)}
+    m = ex("rubber_rivlin", "rubber"); w = W+"rubber_rivlin/"; a = J(w+"fenicsx/rivlin_n4.json"); g = J(w+"getfem/rivlin_n4.json"); c = {k: J(f"{w}code_aster/rivlin_n4_{k}_3D_SI.json") for k in ("shell", "cyl")}; cx = {k: J(f"{w}calculix/rivlin_n4_{k}_C3D20R.json") for k in ("shell", "cyl")}; bad = J(w+"fenicsx/rivlin_n2.json"); vs = []; E12 = [(0, 1), (0, 2), (0, 4), (1, 3), (1, 5), (2, 3), (2, 6), (3, 7), (4, 5), (4, 6), (5, 7), (6, 7)]; F6 = [(0, 1, 2, 3), (0, 1, 4, 5), (0, 2, 4, 6), (1, 3, 5, 7), (2, 3, 6, 7), (4, 5, 6, 7)]; ed = {e: 8+i for i, e in enumerate(E12)}
     for k, nm in (("shell", "Hollow sphere"), ("cyl", "Cylinder")):
         d = np.load(f"{w}fenicsx/fields_n4_{k}.npz"); X, C = d["X"], d["cells"]; e = max(np.linalg.norm(X[C[:, ed[p]]]-(X[C[:, p[0]]]+X[C[:, p[1]]])/2, axis=1).max() for p in E12); assert e < .2, e; K = np.sort(np.vstack([C[:, f] for f in F6]), 1); _, i, n = np.unique(K, axis=0, return_index=True, return_counts=True); keep = i[n == 1]; N = len(C); I = []
         for j in keep:
@@ -243,21 +243,21 @@ def rubber_rivlin():
         I = np.array(I); u, inv = np.unique(I, return_inverse=True); I = inv.reshape(-1, 3); X0 = X[u]; U = np.concatenate([0*d["u"][:1], d["u"]])[:, u]; st = np.r_[1. if k == "shell" else 0., d["steps"]]
         if k == "shell": P = up(X0+U); r0 = np.linalg.norm(X0, axis=1); v = (np.linalg.norm(X0+U, axis=2)/r0-1)/2; pic = solid([mesh(P, I, None, v, frames=1, copies=[[x, y, z] for x in (1, -1) for y in (1, -1) for z in (1, -1) if (x, y, z) != (1, 1, -1)])], 7.6, 7.2, yaw=.8, pitch=.35)
         else: P = up(X0+U)-[0, .5, 0]; th = np.arctan2(X0[:, 1], X0[:, 0]); v = np.where(np.sin(4*th) > 0, .62, .12)*(np.hypot(X0[:, 0], X0[:, 1]) > .05); pic = solid([mesh(P, I, None, v, frames=1)], 2.9, 2., yaw=.8, pitch=.5)
-        G = np.linspace(1.001, 3, 60) if k == "shell" else np.linspace(0, 2, 40); q1 = "pressure" if k == "shell" else "torque"; ser = [s("Exact", "band", G, [m.shell_pressure(z) for z in G] if k == "shell" else m.torque(G), "acc"), s(FX, "line", np.r_[st[0], a[k+"_Q2Q1"]["steps"]], np.r_[0, a[k+"_Q2Q1"][q1]], "main"), s(GE, "cross", g[k+"_Q2P1"]["steps"], g[k+"_Q2P1"][q1], "ink"), s(CA, "ring", c[k]["steps"], c[k][q1], "ink", small=1), s("Simplest cells: wrong", "dash", np.r_[st[0], bad[k+"_Q1"]["steps"]], np.r_[0, bad[k+"_Q1"][q1]], "deep")]
+        G = np.linspace(1.001, 3, 60) if k == "shell" else np.linspace(0, 2, 40); q1 = "pressure" if k == "shell" else "torque"; ser = [s("Exact", "band", G, [m.shell_pressure(z) for z in G] if k == "shell" else m.torque(G), "acc"), s(FX, "line", np.r_[st[0], a[k+"_Q2Q1"]["steps"]], np.r_[0, a[k+"_Q2Q1"][q1]], "main"), s(GE, "cross", g[k+"_Q2P1"]["steps"], g[k+"_Q2P1"][q1], "ink"), s(CA, "ring", c[k]["steps"], c[k][q1], "ink", small=1), s(CX, "cross", cx[k]["steps"], [q_[0] if isinstance(q_, list) else q_ for q_ in cx[k][q1]], "deep"), s("Simplest cells: wrong", "dash", np.r_[st[0], bad[k+"_Q1"]["steps"]], np.r_[0, bad[k+"_Q1"][q1]], "deep")]
         vs.append(view(nm, pic, [chart("Pressure inside", "Inner radius / radius at rest", [1, 3], [0, 1.3], [1, 1.5, 2, 2.5, 3], [0, .5, 1], ser, m=1) if k == "shell" else chart("Torque", "Twist, radians", [0, 2], [0, 4], [0, .5, 1, 1.5, 2], [0, 1, 2, 3, 4], ser, m=1)], t=T(st, "x its radius" if k == "shell" else "radians", 1, 5, n="Blown up" if k == "shell" else "Twist")))
-    return make("petrol", "Rubber, three times its size", "Two extreme deformations with exact answers. Three tools get them within 0.14 %. The dashed line is a warning: with the simplest cells the rubber locks, and the result is far off.", vs, sm="Sphere: one eighth is taken out. Drag to turn.")
+    return make("petrol", "Rubber, three times its size", "Two extreme deformations with exact answers. Four tools get them within 0.14 %. The dashed line is a warning: with the simplest cells the rubber locks, and the result is far off.", vs, sm="Sphere: one eighth is taken out. Drag to turn.")
 
 
 def contact_hertz():
-    m = ex("contact_hertz", "hertz_exact"); f = lambda t: J(f"{W}contact_hertz/{t}.json"); A, C = f("getfem/hertz_h2"), f("code_aster/hertz_h2" if os.path.exists(W+"contact_hertz/code_aster/hertz_h2.json") else "code_aster/hertz_h1"); g = np.linspace(-1.2, 1.2, 241); vs = []
+    m = ex("contact_hertz", "hertz_exact"); f = lambda t: J(f"{W}contact_hertz/{t}.json"); A, C = f("getfem/hertz_h2"), f("code_aster/hertz_h2"); X_ = f("calculix/hertz_h2"); g = np.linspace(-1.2, 1.2, 241); vs = []
     for k, n in (("hertz", "Pressed"), ("mindlin", "Then pushed sideways")):
         P = A[k+"_load"]; Q_ = A[k+"_force_ratio"]*m.MU*P; a = m.half_width(P); p0 = 2*P/np.pi/a; se = [s("Exact pressure", "band", g, m.pressure(g*a, P)/p0, "acc")]
         if k == "mindlin": se.append(s("Exact friction / 0.3", "band", g, m.shear(g*a, P, Q_)/p0/m.MU, "violet"))
-        for N, d, kk, c in ((GE, A, "dots", "main"), (CA, C, "ring", "ink")):
-            p = d[k+"_load"]; b = m.half_width(p); pp = 2*p/np.pi/b; x = np.array(d[k+"_x"])/b; i = np.abs(x) < 1.2; se.append(s(N, kk, x[i], np.array(d[k+"_p"])[i]/pp, c, small=1))
+        for N, d, kk, c in ((GE, A, "dots", "main"), (CA, C, "ring", "ink"), (CX, X_, "cross", "deep")):
+            p = d[k+"_load"]; b = m.half_width(p); pp = 2*p/np.pi/b; x = np.array(d[k+"_x"])/b; i = np.where(np.abs(x) < 1.2)[0][::2]; se.append(s(N, kk, x[i], np.array(d[k+"_p"])[i]/pp, c, small=1))
             if k == "mindlin": se.append(s("", kk, x[i], np.abs(np.array(d[k+"_q"]))[i]/pp/m.MU, c, small=1))
         vs.append(view(n, dict(k="chart"), [chart("Stress / highest pressure", "Position / half width of the contact", [-1.2, 1.2], [0, 1.1], [-1, -.5, 0, .5, 1], [0, .5, 1], se)], [num("highest pressure, GetFEM", f"{A['hertz_peak']:.5f}"), num("exact", f"{A['hertz_peak_exact']:.5f}", 1)] if k == "hertz" else [num("half width of the sticking middle", "0.0341"), num("exact", "0.0341", 1)]))
-    return make("peach", "The middle sticks while the edges already slip", "A half cylinder is pressed on a block, then pushed sideways. Friction holds the middle, but the edges slide. Pressure and widths fit within 1 %. The friction itself is 2 to 3 % off, at the border between sticking and slipping.", vs, sm="Hertz (1882) and Mindlin (1949) gave the exact curves.")
+    return make("peach", "The middle sticks while the edges already slip", "A half cylinder is pressed on a block, then pushed sideways. Friction holds the middle, but the edges slide. Three tools get the pressure and the widths within 0.6 %. The friction itself is 1.5 to 1.9 % off, mostly at the border between sticking and slipping.", vs, sm="Hertz (1882) and Mindlin (1949) gave the exact curves.")
 
 
 def raster(P, t, z, x0, x1, nx, y0, y1, ny):                # triangles that may overlap or be cut apart, drawn one by one

@@ -73,5 +73,30 @@
     "moves": 0.008040069079238162
    }
   }
+ },
+ "calculix": {
+  "grid": "cells at the contact twice as large",
+  "checks": {
+   "Highest pressure": {
+    "stored": 0.013058716666666666,
+    "other": 0.013052216666666666,
+    "moves": 0.0004977518209420448
+   },
+   "Half width of the contact": {
+    "stored": 0.047186036833608544,
+    "other": 0.047144245658284525,
+    "moves": 0.000885668263927021
+   },
+   "Half width of the sticking middle": {
+    "stored": 0.03397779852448219,
+    "other": 0.033913668833137026,
+    "moves": 0.0018873998354824854
+   },
+   "Friction, mean error over the contact": {
+    "stored": 0.01918242319948738,
+    "other": 0.02682427772026375,
+    "moves": 0.00764185452077637
+   }
+  }
  }
 }

@@ -137,6 +137,26 @@
     "other": 0.018187276129381535,
     "moves": 0.01779564470358208
    }
+  },
+  "finer": {
+   "grid": "1.5 times the cells in each direction",
+   "checks": {
+    "Pressure in the sphere, blown up 3 times": {
+     "stored": 1.1121446284511527,
+     "other": 1.1122229419609118,
+     "moves": 7.041665962828007e-05
+    },
+    "Torque at 2 radians": {
+     "stored": 0.0005566140892541149,
+     "other": -3.485965681304659e-05,
+     "moves": 0.0005914737460671615
+    },
+    "Force on the ends at 2 radians": {
+     "stored": 0.00039163142579945465,
+     "other": -0.00021278599641594287,
+     "moves": 0.0006044174222153975
+    }
+   }
   }
  }
 }
