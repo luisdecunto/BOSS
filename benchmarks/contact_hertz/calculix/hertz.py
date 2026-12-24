@@ -1,8 +1,9 @@
-"""CalculiX: Hertz and Cattaneo-Mindlin line contact, small strain. python hertz.py MESH [TYPE]      TYPE: MORTAR (multipliers) or SURFACE TO SURFACE (springs)"""
+"""CalculiX: Hertz and Cattaneo-Mindlin line contact, small strain. python hertz.py MESH
+Contact with stiff springs (surface to surface). STIFF and HOLD (surroundings): their stiffness against overlap and against slip. TYPE=MORTAR would use multipliers, but it does not accept flat cells."""
 import os, sys; sys.path.insert(0, os.environ["BLOSS_LIB"])
 from ccx_common import *
 from hertz_exact import *
-msh, how = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "MORTAR"; X, G = read_gmsh(msh+".msh"); A, B = G["CYL"][1][:, ORDER[9]], G["SLAB"][1][:, ORDER[9]]; ids = lambda g: sorted(set(G[g][1].ravel())); stiff = float(os.environ.get("STIFF", 1e3)); hold = float(os.environ.get("HOLD", stiff/10))
+msh, how = sys.argv[1], os.environ.get("TYPE", "SURFACE TO SURFACE"); X, G = read_gmsh(msh+".msh"); A, B = G["CYL"][1][:, ORDER[9]], G["SLAB"][1][:, ORDER[9]]; ids = lambda g: sorted(set(G[g][1].ravel())); stiff = float(os.environ.get("STIFF", 3e3)); hold = float(os.environ.get("HOLD", stiff))
 arc = [e for e in G["ARC"][1] if np.abs(X[e-1, 0]).max() < .3 and X[e-1, 1].max() < .1]; low = [e for e in G["SURF"][1] if np.abs(X[e-1, 0]).max() < .4]          # only this part can touch
 up, down = side_of(A, arc), side_of(B, low); spring = how != "MORTAR"
 t = nodes(X)+elements("CPE6", "CYL", A)+elements("CPE6", "SLAB", B, len(A)+1)+nset("TOP", ids("TOP"))+nset("BOT", ids("BOT"))+"*SURFACE, NAME=ARC\n"+"".join(f"{e+1}, S{s}\n" for e, s in up)+"*SURFACE, NAME=LOW\n"+"".join(f"{e+1+len(A)}, S{s}\n" for e, s in down)

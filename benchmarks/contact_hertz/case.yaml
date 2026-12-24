@@ -8,6 +8,7 @@ references: [hertz1882, mindlin1949]
 runs:
   getfem: {steps: [python hertz_mesh.py .00125 h2, python hertz.py h2], results: [hertz_h2.json], cost: "139k unknowns, 3 min"}
   code_aster: {steps: [{getfem: python hertz_mesh.py .00125 h2}, MESH=h2 run_aster hertz.py], results: [hertz_h2.json], cost: "139k unknowns, 14 min"}
+  calculix: {steps: [python hertz_mesh.py .00125 h2, python hertz.py h2], results: [hertz_h2.json], cost: "139k unknowns, TIME"}
 checks:
   - {quantity: "Highest pressure", topics: [contact, elasticity], tool: getfem, value: "r('hertz_h2')['hertz_peak']", reference: "r('hertz_h2')['hertz_peak_exact']", source: Hertz}
   - {quantity: "Half width of the contact", topics: [contact, elasticity], tool: getfem, value: "r('hertz_h2')['hertz_width']", reference: "r('hertz_h2')['hertz_width_exact']", source: Hertz}
@@ -17,8 +18,13 @@ checks:
   - {quantity: "Half width of the contact", topics: [contact, elasticity], tool: code_aster, value: "r('hertz_h2')['hertz_width']", reference: "r('hertz_h2')['hertz_width_exact']", source: Hertz}
   - {quantity: "Half width of the sticking middle", topics: [contact, friction], tool: code_aster, value: "r('hertz_h2')['stick']", reference: "r('hertz_h2')['stick_exact']", source: "Cattaneo, Mindlin"}
   - {quantity: "Friction, mean error over the contact", topics: [contact, friction], tool: code_aster, value: "r('hertz_h2')['friction_error']", error: true, source: "Cattaneo, Mindlin"}
+  - {quantity: "Highest pressure", topics: [contact, elasticity], tool: calculix, value: "r('hertz_h2')['hertz_peak']", reference: "r('hertz_h2')['hertz_peak_exact']", source: Hertz}
+  - {quantity: "Half width of the contact", topics: [contact, elasticity], tool: calculix, value: "r('hertz_h2')['hertz_width']", reference: "r('hertz_h2')['hertz_width_exact']", source: Hertz}
+  - {quantity: "Half width of the sticking middle", topics: [contact, friction], tool: calculix, value: "r('hertz_h2')['stick']", reference: "r('hertz_h2')['stick_exact']", source: "Cattaneo, Mindlin"}
+  - {quantity: "Friction, mean error over the contact", topics: [contact, friction], tool: calculix, value: "r('hertz_h2')['friction_error']", error: true, source: "Cattaneo, Mindlin"}
 failures:
   - {tool: code_aster, what: "With the friction setting COEF_FROT = 100 the finer mesh jumps between states and stops halfway. With 1000 it converges."}
+  - {tool: calculix, what: "The more exact contact method of CalculiX (mortar) does not accept flat 2D cells, so its contact works with stiff springs. With springs that are too soft against slip the friction is 6.6 % off instead of 4.9 % on a coarse mesh; springs ten times too stiff make it 13 %."}
 notes:
   - "The exact friction has corners where sticking turns into slipping and falls steeply to zero at the edge. That is where most of the mean error of 1.5 to 1.8 % comes from. It shrinks with the cells: GetFEM 4.3, 3.1 and 1.8 %, code_aster 11.6, 2.3 and 1.5 %, each time with cells half as large, and 1.3 % in GetFEM with cells 1.4 times smaller still. A mesh with cells of .000625 found no solution."
   - In code_aster the pressure in the nodes of quadratic cells jumps up and down (7 % above, 15 % below the exact value). Its average over each cell, used here, follows Hertz within 0.2 %.
