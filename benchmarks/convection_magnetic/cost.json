@@ -1,0 +1,12 @@
+{
+ "openfoam": {
+  "wall": 9000,
+  "cores": 4,
+  "about": true
+ },
+ "fenicsx": {
+  "wall": 2700,
+  "cores": 3,
+  "about": true
+ }
+}

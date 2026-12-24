@@ -7,6 +7,7 @@ compared_with: exact
 references: []
 runs:
   precice:
+    size: 3114 unknowns
     steps:
       - together: [{coupling_fenicsx: python left_fenicsx.py 8 different}, {coupling_getfem: python right_getfem.py 11 different}]
       - together: [{coupling_fenicsx: python left_fenicsx.py 16 fine}, {coupling_getfem: python right_getfem.py 22 fine}]

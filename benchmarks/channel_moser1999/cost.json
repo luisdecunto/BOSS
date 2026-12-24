@@ -1,0 +1,7 @@
+{
+ "openfoam": {
+  "wall": 15120,
+  "cores": 2,
+  "about": true
+ }
+}

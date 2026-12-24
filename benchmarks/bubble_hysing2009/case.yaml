@@ -7,7 +7,7 @@ compared_with: published calculation
 references: [hysing2009]
 runs:
   fenicsx: {steps: [python bubble.py 32 0.01 0.006 fine], results: [bubble_fine.json], cost: "71k unknowns, 10 min, 0.4 GB"}
-  aphros: {steps: [python bubble.py 40, python bubble.py 80], results: ["aphros_*.json"], cost: "13k cells, 4 min"}
+  aphros: {size: 12800 cells, steps: [python bubble.py 40, python bubble.py 80], results: ["aphros_*.json"], cost: "13k cells, 4 min"}
 checks:
   - {quantity: Highest rise speed, tool: fenicsx, value: "r('bubble_fine')['vmax']", reference: 0.2417, source: "Hysing, Table V"}
   - {quantity: Height at time 3, tool: fenicsx, value: "r('bubble_fine')['y_end']", reference: 1.0813, source: "Hysing, Table V"}

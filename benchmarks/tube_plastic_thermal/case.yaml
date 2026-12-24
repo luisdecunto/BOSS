@@ -6,7 +6,7 @@ about: Inner pressure at which a thick steel tube yields completely, and the str
 compared_with: exact
 references: []
 runs:
-  code_aster: {steps: [python mesh.py, N=20 run_aster tube.py], results: [tube_20.json], cost: "2 s, 0.4 GB"}
+  code_aster: {size: 330 unknowns, steps: [python mesh.py, N=20 run_aster tube.py], results: [tube_20.json], cost: "2 s, 0.4 GB"}
   fenicsx: {steps: [python tube_fx.py 20], results: [tube_20.json], cost: "410 unknowns, 2 s"}
   calculix: {steps: [python tube.py 20], results: [tube_20.json], cost: "330 unknowns, 2 s"}
 checks:

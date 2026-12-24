@@ -7,6 +7,7 @@ python bloss.py run CASE [TOOL] [--keep]   run a benchmark in work/CASE/TOOL (--
 python bloss.py check [CASE] [--work]      compare the stored results (or the last run in work/) with the reference values
 python bloss.py same [CASE]                compare the last run in work/ with the stored results: does this machine give the same numbers?
 python bloss.py refine [CASE ...]          run on the coarser grid of benchmarks/grids.yaml and store how far the numbers move (--finer: the finer one of grids_finer.yaml; --show: only print what is stored; --again: only read the last runs)
+python bloss.py time [CASE ...]             run one benchmark after the other and store how long it takes and how much memory (--show: only print; --under=N: skip those that took more than N seconds last time)
 python bloss.py merge FILE ...             add the results that refine wrote to work/new_grids.json on other machines
 python bloss.py media [CASE]               draw the pictures and videos of the last run in work/
 python bloss.py report                     write the tables and figures of the PDF, then build it
@@ -101,6 +102,49 @@ def refine(names, show=False, again=False, finer=False):
     print("\n"+", ".join(f"{v} {k}" for k, v in N.items())+"   (settled: moves by less than its limit)"); return N
 
 
+def size(case, tool):
+    """Mesh size of a run: the one under size in case.yaml if there is one, else the largest number of unknowns (or cells, for tools that count cells) in its stored results, else the one written in case.yaml under cost. (number, unit) or None"""
+    import glob
+    q = load(case)["runs"][tool]; best = {}
+    if "size" in q: n, u = q["size"].split(); return int(n), u
+    def look(x):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                u = {"unknowns": "unknowns", "dofs": "unknowns", "cells": "cells"}.get(k)
+                if u and isinstance(v, (int, float)): best[u] = max(best.get(u, 0), int(v))
+                else: look(v)
+        elif isinstance(x, list): [look(v) for v in x[:400]]
+    for f in glob.glob(f"{B}/{case}/{tool}/results/*.json"): look(json.load(open(f)))
+    said = [(float(m[1])*(1000 if m[2] else 1), m[3]) for m in re.finditer(r"([\d.]+)(k?) (unknowns|cells|grains|nodes)", load(case)["runs"][tool]["cost"])]
+    if tool in ("openfoam", "aphros") and "cells" in best: return best["cells"], "cells"
+    return (best["unknowns"], "unknowns") if "unknowns" in best else tuple(max(said)) if said else (best["cells"], "cells") if "cells" in best else None
+
+
+def cost(case, tool):
+    f = f"{B}/{case}/cost.json"; return json.load(open(f)).get(tool) if os.path.exists(f) else None
+
+
+def timing(names, show=False, under=None):
+    """One run at a time, on one machine that does nothing else. Runs of less than a minute are done twice and the faster one counts, because the first one may have to compile or load the programs. The numbers must be the stored ones, else the time is not used."""
+    for case, tool in pairs(names):
+        if not show:
+            e, old = {}, cost(case, tool); c = load(case)
+            if under and old and old["wall"] > under: continue
+            if os.getloadavg()[0] > 1.5: print("  this machine is busy, waiting", flush=True)
+            while os.getloadavg()[0] > 1.5: time.sleep(5)
+            for n in (1, 2):
+                q = {}
+                if (n == 1 or e and e["wall"] < 60) and run(case, tool, to="work/time", cost=q) and (not e or q["wall"] < e["wall"]): e = q
+            K = [k for k in c["checks"] if k["tool"] == tool]; D = [(evaluate(c, k), evaluate(c, k, "work/time")) for k in K]; bad = [k["quantity"] for k, (a, b) in zip(K, D) if b["value"] is None or abs(b["diff"]-a["diff"]) > .1*b["limit"]]; shutil.rmtree(f"{ROOT}/work/time/{case}/{tool}", ignore_errors=True)
+            if not e or bad: print(f"  NOT USED {case}/{tool}: {'it stopped' if not e else 'other numbers: '+', '.join(bad)}", flush=True); continue
+            f = f"{B}/{case}/cost.json"; J = json.load(open(f)) if os.path.exists(f) else {}; J[tool] = dict(wall=float(f"{e['wall']:.3g}"), cpu=float(f"{e['cpu']:.3g}"), memory=float(f"{e['memory']:.3g}"), machine=machine(), date=time.strftime("%Y-%m-%d")); json.dump(J, open(f, "w"), indent=1)
+        q, s = cost(case, tool), size(case, tool); print(f"  {case+'/'+tool:<36} {f'{s[0]:,.0f} {s[1]}' if s else '?':<20} "+(f"{q['wall']:8.1f} s   "+("noted by hand, not measured alone" if q.get("about") else f"processor {q['cpu']:8.1f} s   {q['memory']:.2f} GB") if q else "not measured"), flush=True)
+
+
+def machine():
+    m = re.search(r"model name\s*:\s*(.*)", open("/proc/cpuinfo").read()) if os.path.exists("/proc/cpuinfo") else None; return f"{m[1] if m else 'unknown processor'}, {os.cpu_count()} cores"
+
+
 def check_name(k): return k["quantity"]+(" / "+k["compared_with"] if "compared_with" in k else "")          # the same number can be compared with two things
 
 
@@ -116,7 +160,8 @@ def moved(c, k, level):
     f = f"{B}/{c['id']}/grid.json"; J = json.load(open(f)).get(k["tool"], {}) if os.path.exists(f) else {}; J = J.get("finer", {}) if level == "finer" else J; q = J.get("checks", {}).get(check_name(k)); return dict(q, grid=J["grid"]) if q else None
 
 
-def run(case, only=None, keep=False, grid=None, to="work"):
+def run(case, only=None, keep=False, grid=None, to="work", cost=None):
+    """cost: a dictionary that gets the time, processor time and memory of all steps"""
     c, T, ok = load(case), tools(), True
     for tool, q in c["runs"].items():
         if only and tool != only: continue
@@ -125,22 +170,28 @@ def run(case, only=None, keep=False, grid=None, to="work"):
         for f in os.listdir(f"{B}/{case}"):
             if f.endswith(".py"): shutil.copy(f"{B}/{case}/{f}", w)
         env = dict(os.environ, BLOSS_LIB=f"{ROOT}/lib", BLOSS_DATA=f"{B}/{case}/data", BLOSS_OUT=w, HERE=w, OMP_NUM_THREADS="1", MPLBACKEND="Agg"); env.setdefault("UCX_TLS", "self,sm,tcp"); start = time.time()          # plain network only: on some cloud machines MPI picks a special network card and stops at the start
-        log = open(w+"/run.log", "w")
+        log = open(w+"/run.log", "w"); use = dict(cpu=0., memory=0.)
         def go(step):
             t, cmd = next(iter(step.items())) if isinstance(step, dict) else (tool, step); print(f"[{case}/{tool}] {t}: {cmd}", flush=True)
             return subprocess.Popen(T[t].split()+["bash", "-c", cmd], cwd=w, env=env, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
         def wait(ps):                                        # if one of several stops with an error, the others may wait for it forever: end them too
+            def poll(p):                                     # like p.poll(), but also adds up what the step has used
+                if p.returncode is None:
+                    pid, code, u = os.wait4(p.pid, os.WNOHANG)
+                    if pid: p.returncode = os.waitstatus_to_exitcode(code); use["cpu"] += u.ru_utime+u.ru_stime; use["memory"] = max(use["memory"], u.ru_maxrss/2**20)
+                return p.returncode
             try:
-                while any(p.poll() is None for p in ps):
-                    if any(p.poll() for p in ps): time.sleep(5); [os.killpg(p.pid, signal.SIGTERM) for p in ps if p.poll() is None]; break
-                    time.sleep(.2)
+                while any([poll(p) is None for p in ps]):
+                    if any(p.returncode for p in ps): time.sleep(5); [os.killpg(p.pid, signal.SIGTERM) for p in ps if poll(p) is None]; break
+                    time.sleep(.05)
             except BaseException: [os.killpg(p.pid, signal.SIGTERM) for p in ps if p.poll() is None]; raise
             return [p.wait() for p in ps]
         for step in q["steps"]:
             ps = [go(s) for s in step["together"]] if isinstance(step, dict) and "together" in step else [go(step)]; codes = wait(ps)
             if any(codes) and not q.get("may_fail"): print(f"  stopped with code {codes}, see {w}/run.log"); ok = False; break
         else:
-            print(f"  done in {time.time()-start:.0f} s")
+            use["wall"] = time.time()-start; print(f"  done in {use['wall']:.0f} s")
+            if cost is not None: cost.update(use)
             if keep:
                 import glob
                 os.makedirs(f"{B}/{case}/{tool}/results", exist_ok=True)
@@ -186,6 +237,7 @@ if __name__ == "__main__":
     elif cmd == "check": n = check(a[1:] or cases(), "--work" in o); sys.exit(0)
     elif cmd == "same": n = same(a[1:] or cases()); sys.exit(1 if n["CHANGED"] else 0)
     elif cmd == "refine": n = refine(a[1:], "--show" in o, "--again" in o, "--finer" in o); sys.exit(1 if n["failed"] else 0)
+    elif cmd == "time": timing(a[1:], "--show" in o, next((float(x[8:]) for x in o if x.startswith("--under=")), None))
     elif cmd == "merge": [merge(q) for f in a[1:] for q in json.load(open(f))]
     elif cmd == "media": q = subprocess.call(tools()["fenicsx"].split()+["python", f"{ROOT}/media/draw.py"]+a[1:]); subprocess.call([sys.executable, f"{ROOT}/media/gallery.py"]); sys.exit(q)
     elif cmd == "report": sys.exit(subprocess.call([sys.executable, f"{ROOT}/report/build.py"]))

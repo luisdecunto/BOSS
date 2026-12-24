@@ -10,7 +10,7 @@ runs:
     steps: ["cp -r $CONDA_PREFIX/tutorials/multiphase/interFoam/laminar/damBreak/damBreak base", {fenicsx: python foam_cases.py dam 1 24 dam1_24}, {fenicsx: python foam_cases.py dam 2 24 dam2_24}, "for d in dam1_24 dam2_24; do (cd $d && blockMesh > mesh.log && interFoam > run.log); done", {fenicsx: python foam_read.py dam1_24 dam2_24}]
     results: [dam1_24.json, dam2_24.json]
     cost: "10k to 17k cells, 1 to 3 min, 0.1 GB"
-  fenicsx: {steps: [python dam.py 1 20 .035 .008], results: [fxdam1_20.json], cost: "5 min until it fails"}
+  fenicsx: {size: 72651 unknowns, steps: [python dam.py 1 20 .035 .008], results: [fxdam1_20.json], cost: "5 min until it fails"}
 checks:
   - {quantity: "Mean error in arrival time, height 1", tool: openfoam, value: "r('dam1_24')['mean_time_error']", error: true, source: "Martin and Moyce, tables"}
   - {quantity: "Mean error in arrival time, height 2", tool: openfoam, value: "r('dam2_24')['mean_time_error']", error: true, source: "Martin and Moyce, tables"}

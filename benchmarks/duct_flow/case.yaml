@@ -7,7 +7,7 @@ compared_with: exact
 references: [shah1978]
 runs:
   fenicsx: {steps: [python duct_fx.py 5], results: [duct_fenicsx.json], cost: "8k unknowns, 5 s"}
-  openfoam: {steps: [{fenicsx: "python make.py 20 simpleFoam delivered; python make.py 20 simpleFoam repaired; python make.py 20 icoFoam ico; for n in 10 40; do for v in delivered repaired; do python make.py $n simpleFoam ${v}_$n; done; done"}, bash run.sh, {fenicsx: "python read.py 20 delivered repaired ico; for n in 10 40; do python read.py $n delivered_$n repaired_$n; done"}], results: ["duct_*.json"], cost: "2k, 16k and 128k cells, 3 min"}
+  openfoam: {size: 128000 cells, steps: [{fenicsx: "python make.py 20 simpleFoam delivered; python make.py 20 simpleFoam repaired; python make.py 20 icoFoam ico; for n in 10 40; do for v in delivered repaired; do python make.py $n simpleFoam ${v}_$n; done; done"}, bash run.sh, {fenicsx: "python read.py 20 delivered repaired ico; for n in 10 40; do python read.py $n delivered_$n repaired_$n; done"}], results: ["duct_*.json"], cost: "2k, 16k and 128k cells, 3 min"}
 checks:
   - {quantity: Pressure drop, tool: fenicsx, value: "r('duct_fenicsx')['drop']", reference: "r('duct_fenicsx')['drop_exact']", source: Exact solution (series)}
   - {quantity: "Speed in the cross-section, mean difference", tool: fenicsx, value: "r('duct_fenicsx')['speed_error']", error: true, source: Exact solution (series)}

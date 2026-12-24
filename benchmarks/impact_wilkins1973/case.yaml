@@ -7,8 +7,8 @@ compared_with: experiment
 references: [wilkins1973]
 input_from: [muraca1972, ledbetter1973, ledbetter1974, qi2021]
 runs:
-  code_aster: {steps: [python impact_mesh.py, bash all.sh, python compare.py], results: [summary.json], may_fail: true, cost: "about 10 s per shot, 0.4 GB"}
-  fenicsx: {steps: [bash all.sh, python compare.py], results: [summary.json], may_fail: true, cost: "3 s to several minutes per shot"}
+  code_aster: {size: 1892 unknowns, steps: [python impact_mesh.py, bash all.sh, python compare.py], results: [summary.json], may_fail: true, cost: "about 10 s per shot, 0.4 GB"}
+  fenicsx: {size: 476 unknowns, steps: [bash all.sh, python compare.py], results: [summary.json], may_fail: true, cost: "3 s to several minutes per shot"}
 checks:
   - {quantity: "Mean error in length, steel", tool: code_aster, value: "r('summary')['metals']['steel1090']['mean_error']", error: true, source: "Wilkins and Guinan, tables of shots"}
   - {quantity: "Mean error in length, tantalum", tool: code_aster, value: "r('summary')['metals']['tantalum']['mean_error']", error: true, source: "Wilkins and Guinan, tables of shots"}

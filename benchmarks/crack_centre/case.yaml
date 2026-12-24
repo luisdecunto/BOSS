@@ -6,7 +6,7 @@ about: A plate with a crack in the middle is pulled. The stress intensity at the
 compared_with: published calculation
 references: [tada2000]
 runs:
-  code_aster: {steps: [python mesh.py, N=20 run_aster crack.py], results: [crack_20.json], cost: "1 s, 0.4 GB"}
+  code_aster: {size: 10166 unknowns, steps: [python mesh.py, N=20 run_aster crack.py], results: [crack_20.json], cost: "1 s, 0.4 GB"}
   getfem: {steps: [python crack_gf.py 10, python crack_gf.py 20], results: ["crack_*.json"], cost: "13k unknowns, 2 s"}
   calculix: {steps: [python crack.py 10, python crack.py 20], results: ["crack_*.json"], cost: "10k unknowns, 1 s"}
 checks:

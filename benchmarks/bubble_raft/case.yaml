@@ -6,8 +6,8 @@ about: Fifty bubbles of 2 mm rise in soapy water, reach the surface and stay the
 compared_with: exact
 references: [karnakov2022]
 runs:
-  aphros: {steps: [python raft_conf.py 8 ap_8, "cd ap_8 && $APHROS a.conf > run.log 2>&1", python read_raft.py aphros ap_8 8], results: ["raft_*.json"], cost: "15k cells, 20 min"}
-  openfoam: {steps: ["cp -r $CONDA_PREFIX/tutorials/multiphase/interFoam/laminar/damBreak/damBreak base", {fenicsx: python raft_case.py 8 of_8}, "cd of_8 && blockMesh > mesh.log && interFoam > run.log", {fenicsx: python read_raft.py openfoam of_8 8}], results: ["raft_*.json"], cost: "15k cells, 4 min"}
+  aphros: {size: 15000 cells, steps: [python raft_conf.py 8 ap_8, "cd ap_8 && $APHROS a.conf > run.log 2>&1", python read_raft.py aphros ap_8 8], results: ["raft_*.json"], cost: "15k cells, 20 min"}
+  openfoam: {size: 15000 cells, steps: ["cp -r $CONDA_PREFIX/tutorials/multiphase/interFoam/laminar/damBreak/damBreak base", {fenicsx: python raft_case.py 8 of_8}, "cd of_8 && blockMesh > mesh.log && interFoam > run.log", {fenicsx: python read_raft.py openfoam of_8 8}], results: ["raft_*.json"], cost: "15k cells, 4 min"}
 checks:
   - {quantity: "Separate bubbles at the end, of 50", tool: aphros, value: "r('raft_8')['bubbles_end']", reference: 50, source: "Soap prevents merging"}
   - {quantity: "Largest change in area of a bubble", tool: aphros, value: "r('raft_8')['largest_area_change']", error: true, source: "Gas is conserved"}

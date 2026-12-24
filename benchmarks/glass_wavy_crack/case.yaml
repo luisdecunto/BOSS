@@ -8,7 +8,7 @@ references: [corson2009, yuse1993, ronsin1995]
 runs:
   fenicsx: {steps: [{together: [python glass_fx.py start, FIELDS=1 python glass_fx.py 8.44, FIELDS=1 python glass_fx.py 9.52]}], results: [start.json, 8.44.json, 9.52.json], cost: "900 meshes of 15k unknowns, 5 min"}
   getfem: {steps: [{together: [python glass_gf.py start, python glass_gf.py 8.44, python glass_gf.py 9.52]}], results: [start.json, 8.44.json, 9.52.json], cost: "900 meshes of 15k unknowns, 6 min"}
-  calculix: {steps: [python glass_cx.py start], results: [start.json], cost: "13 meshes, 10 min"}
+  calculix: {size: 44712 unknowns, steps: [python glass_cx.py start], results: [start.json], cost: "13 meshes, 10 min"}
 checks:
   - {quantity: "Largest stress intensity of a straight crack, speed number 5", tool: fenicsx, value: "r('start')['largest']", reference: 0.2606, source: "Corson and others 2009, figure 7 (read by us)"}
   - {quantity: "Toughness below which the crack begins to snake, speed number 5", tool: fenicsx, value: "r('start')['threshold']", reference: 0.103, source: "Corson and others 2009, figure 8 (read by us)"}

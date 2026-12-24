@@ -1,0 +1,9 @@
+{
+ "getfem": {
+  "wall": 1.41,
+  "cpu": 1.4,
+  "memory": 0.0913,
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+  "date": "2026-12-24"
+ }
+}

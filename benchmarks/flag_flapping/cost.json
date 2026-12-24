@@ -1,0 +1,7 @@
+{
+ "getfem": {
+  "wall": 5760,
+  "cores": 1,
+  "about": true
+ }
+}

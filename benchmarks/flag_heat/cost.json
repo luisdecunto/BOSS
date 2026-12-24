@@ -1,0 +1,12 @@
+{
+ "fenicsx": {
+  "wall": 2400,
+  "cores": 4,
+  "about": true
+ },
+ "getfem": {
+  "wall": 7920,
+  "cores": 4,
+  "about": true
+ }
+}
