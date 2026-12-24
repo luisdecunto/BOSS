@@ -13,15 +13,15 @@ OpenFOAM 2412 from conda-forge (build h946d6a9_1) gets one part of the friction 
 - **Affected:** `bubble_bhaga1981` and `channel_moser1999`. All six bubbles have been repeated with the repair. They change by at most 2.6 % of the measured speed, and the slow one stays slow. The direct simulation of the channel changes a lot: its friction was 4.3 % too low for no known reason and is now 0.1 % off (uncertainty 0.9 %). The LES hardly changes. The run with the short time step has been repeated too: friction 1.2 % too low (3.7 % before), peak energy 7 % too low (20 % before).
 
 ## Known differences without an explanation
-- `reaction_front`: with the flow, the measured fronts are about half as fast relative to the liquid as calculated.
+- `reaction_front`: with the flow, the measured fronts are about half as fast relative to the liquid as calculated. The lighter product explains about a fifth of it (tested on 24 December), the rest is open.
 - `crack_injected`: the volume that we get from the published thickness profile is smaller than the injected volume. We may have misread the data; the authors have not been asked yet.
-- `bubble_bhaga1981`: the bubble in the thinnest liquid is 16 % too slow, 14 % with a finer mesh. The defect in OpenFOAM is not the reason.
+- `bubble_bhaga1981`: the bubble in the thinnest liquid is 16 % too slow. Found on 24 December: it tears off its rim as a ring, which the real bubble does not do. The main part alone is 9 % too slow. The rim is thinner than a cell; a grid 1.5 times finer did not cure it.
 - `thread_anna2001`: the polymer threads break too early. The grid is a part of it: with finer cells polymer 1 breaks later and later (19.7, 21.8, 25.1, measured 29 to 37.5), and this has not settled.
 - `convection_magnetic`: with the magnetic field along the swirl, our OpenFOAM solver keeps wobbling by a few percent on grids of 32 and 48 cells in each direction. The paper finds a steady flow, FEniCSx too.
 - `rubber_balloon`: the sheet behaves as if it were about 10 % wider than stated in the paper.
 - `fatigue_virkler1979`: the crack grows 9 to 16 % too early. The growth law comes from other sheets of the same alloy.
 - `flag_flapping`: swings 1.5 to 4 % more than published. A finer mesh and shorter time steps removed only a small part of it.
-- `drying_banana`: dries too fast at first and too slowly later, and the calculated slice cools down far too much at the start. The simple law of the paper for evaporation and the missing shrinkage are the likely reasons.
+- `drying_banana`: dries too fast at first and too slowly later, and the calculated slice cools down far too much at the start. The law of the paper for evaporation causes the cooling. Shrinkage, which we suspected, is not the reason: with it the slice dries far too fast (tested on 24 December). Most likely water moves more slowly in drier fruit.
 
 ## Do the numbers depend on the grid?
 Nearly all numbers were calculated on a second, coarser or finer grid. More than nine out of ten move by less than their limit. These do not:

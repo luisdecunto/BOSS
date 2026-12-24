@@ -7,7 +7,7 @@ sed -i 's/Ubar .*/Ubar (0.13764 0 0);/' constant/fvOptions; [ $m = none ] && sed
 sed -i "s/^endTime .*/endTime ${2:-2000};/; s/^writeControl .*/writeControl runTime;/; s/^writeInterval .*/writeInterval 200;/; s/        type            fieldAverage;/        type            fieldAverage; timeStart 400;/; s/^functions/functions { centres { type writeCellCentres; libs (fieldFunctionObjects); writeControl writeTime; } }\nfunctions/" system/controlDict
 f=${3:-1}; if [ $f != 1 ]; then          # the starting speeds come with the grid of the tutorial, so map them to the new grid
   cp -r . ../start_$m; (cd ../start_$m; blockMesh > mesh.log 2>&1); rm 0/*
-  sed -i "s/(40 25 30)/($(awk "BEGIN {printf \"%d %d %d\", 40*$f+.5, 25*$f+.5, 30*$f+.5}"))/" system/blockMeshDict; sed -i "s/^deltaT .*/deltaT $(awk "BEGIN {printf \"%.8g\", .2/$f}");/" system/controlDict
+  sed -i "s/(40 25 30)/($(awk "BEGIN {printf \"%d %d %d\", 40*$f+.5, 25*$f+.5, 30*$f+.5}"))/" system/blockMeshDict; sed -i "s/^deltaT .*/deltaT $(awk "BEGIN {printf \"%.16g\", .2/$f}");/" system/controlDict
 fi
 blockMesh > mesh.log 2>&1; if [ $f != 1 ]; then mapFields ../start_$m -consistent -sourceTime 0 > map.log 2>&1; fi
 LD_PRELOAD=$REPAIR pimpleFoam > run.log 2>&1

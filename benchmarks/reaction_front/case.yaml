@@ -4,9 +4,9 @@ fields: [flow]
 topics: [chemistry, laminar flow]
 about: A chemical reaction that feeds itself (iodate and arsenous acid) runs through a tube as a thin front, like a very slow flame. A flow in the tube bends the front and changes its speed. Liquid flowing against the front stretches it into a long cone.
 compared_with: experiment
-references: [leconte2003, aris1956]
+references: [leconte2003, aris1956, carey1996]
 runs:
-  fenicsx: {steps: [python front_fx.py], results: [front.json], cost: "up to 55k unknowns, 110 flows, 3 min"}
+  fenicsx: {steps: [python front_fx.py, {together: [python buoyancy.py 1 6, python buoyancy.py -1 10]}], results: [front.json, "buoyancy_*.json"], cost: "up to 57k unknowns, 110 flows, 7 min"}
   mfem: {steps: [python front_mf.py], results: [front.json], cost: "up to 53k unknowns, 3 flows of 3000 steps, 4 min"}
 checks:
   - {quantity: "Speed of the front in still liquid", tool: fenicsx, value: "r('front')['still']", reference: 1, source: "Exact", compared_with: exact}
@@ -24,4 +24,4 @@ notes:
   - FEniCSx looks for the steady front directly, with the speed as an unknown. MFEM follows the front in time until its speed settles. These are two independent ways.
   - The tube size is given in widths of the front. The paper only says "about 0.1 mm" for this width, so the tube sizes 3, 5.8 and 8.8 are uncertain too.
   - With the flow, the measured fronts are much slower than calculated. In the two smaller tubes most are even slower than the mean flow, which this model cannot give for any size. The authors point this out and mention that such small flow rates are hard to keep constant. Those nine points are not used as a check.
-  - Differences in density between the liquids are left out. The authors worked with fronts that are stable in this respect.
+  - "Differences in density are left out in the checks. The product is a little lighter, and the authors let the fronts run downwards, where this keeps the front flat. We tested it (fenicsx/buoyancy.py, density difference of about 8e-5, measured by others for this reaction, quoted in Carey et al. 1996). In the widest tube the fronts that run with the flow get slower, 3.20 instead of 3.54 relative to the flow, measured 1.80. That is a fifth of the difference. Fronts against the flow hardly change (3.53 instead of 3.61, measured 3.72). So the density is not the main reason. In flat cells the authors themselves suspected a disturbed flow above the front when it runs with the flow."

@@ -6,7 +6,7 @@ about: Slices of banana, 4 mm thick, dry in air of 60 degrees for 500 minutes. W
 compared_with: experiment
 references: [kumar2015]
 runs:
-  fenicsx: {steps: [python banana_fx.py 16], results: [banana.json], cost: "4k unknowns, 600 steps, 20 s per air speed"}
+  fenicsx: {steps: [python banana_fx.py 16, python shrinkage.py], results: [banana.json, shrinkage.json], cost: "4k unknowns, 600 steps, 20 s per air speed"}
   getfem: {steps: [python banana_gf.py 16], results: [banana.json], cost: "4k unknowns, 600 steps, 2 min per air speed"}
 checks:
   - {quantity: "Water in the slices over 500 min, mean difference", tool: fenicsx, value: "r('banana')['water_error']", error: true, source: "Kumar et al., points in Fig. 3 (read by us)"}
@@ -17,7 +17,8 @@ checks:
   - {quantity: "Mean temperature after 1 h", tool: getfem, compared_with: other tool, value: "r('banana')['temp_60']", reference: "r('banana', 'fenicsx')['temp_60']", source: FEniCSx}
 notes:
   - Nothing is fitted. All values are those of the paper, with one constant diffusion for water (2.41e-10 m2/s, their Table 1). The calculation of the paper itself, made in COMSOL with a diffusion that depends on temperature, is 13 % away from its own measurements by the same measure. We could not repeat it, because two of its numbers are not printed.
-  - Dries too fast in the first hour and too slowly after two hours. The slow end fits to what the model leaves out. Real slices shrink, so the way for the water gets shorter.
+  - "Dries too fast in the first hour and too slowly after two hours. We first blamed the missing shrinkage, but a test says no (fenicsx/shrinkage.py). A slice that shrinks by the volume of the lost water dries far too fast with the same diffusion, 30 % off instead of 15 %. Such a diffusion is normally derived from drying curves of slices that do shrink, so the shrinkage is probably in it already. The model lacks something else, most likely that water moves more slowly in drier fruit."
+  - "The measured drying and the measured temperature only fit together if the slice takes up about 24 W/m2/K during the first hour. The formula of the paper gives 15 to 18. Heat radiated by the warm walls, which the model leaves out, would add up to 8."
   - In the first minutes the calculated slice cools down to 11 degrees, which cannot be right. The law of the paper for evaporation does not know how much water vapour the air can take up. In the paper the calculated temperature also falls at the start, to about 31 degrees; the measured one rises from the beginning.
   - The paper prints ten times the viscosity of air (1.78e-4 instead of 1.78e-5 Pa s). We take that for a misprint and use the real value.
   - A mesh with twice as many cells per side changes no digit shown here.
