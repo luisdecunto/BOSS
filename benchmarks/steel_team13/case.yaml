@@ -7,7 +7,7 @@ compared_with: experiment
 references: [nakata1992]
 runs:
   fenicsx: {steps: [FIELDS=1 python team13_fx.py], results: [team13.json], cost: "154k unknowns, 3 min"}
-  getfem: {steps: [FINE=.8 python team13_gf.py], results: [team13.json], cost: "GFCOST"}
+  getfem: {steps: [FINE=.8 python team13_gf.py], results: [team13.json], cost: "315k unknowns, 12 min"}
 checks:
   - {quantity: "Sheet in the coil, 7 places: mean distance from the measured flux", tool: fenicsx, value: "r('team13')['middle']", error: true, source: "Nakata and Fujiwara 1992, measured values"}
   - {quantity: "Sheet above the coil, 11 places: mean distance from the measured flux", tool: fenicsx, value: "r('team13')['top']", error: true, source: "Nakata and Fujiwara 1992, measured values"}

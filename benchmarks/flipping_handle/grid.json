@@ -1,0 +1,42 @@
+{
+ "chrono": {
+  "grid": "steps twice as long",
+  "checks": {
+   "Time from flip to flip, s": {
+    "stored": 3.842581034692066,
+    "other": 3.84258103034964,
+    "moves": 1.1300805201380487e-09
+   },
+   "Turn about the fixed axis from flip to flip, degrees": {
+    "stored": 1488.9518119689544,
+    "other": 1488.9516715459567,
+    "moves": 9.430996795561697e-08
+   },
+   "Time of the tenth flip, s": {
+    "stored": 36.504519829100865,
+    "other": 36.50451979284138,
+    "moves": 9.93287577814407e-10
+   }
+  }
+ },
+ "lammps": {
+  "grid": "steps twice as long",
+  "checks": {
+   "Time from flip to flip, s": {
+    "stored": 3.8425848506796365,
+    "other": 3.8425963078059886,
+    "moves": 2.9816196121372667e-06
+   },
+   "Turn about the fixed axis from flip to flip, degrees": {
+    "stored": 1488.9532465183274,
+    "other": 1488.9574097684088,
+    "moves": 2.7960918793484106e-06
+   },
+   "Time of the tenth flip, s": {
+    "stored": 36.5045560815436,
+    "other": 36.504664924279254,
+    "moves": 2.9816205794486303e-06
+   }
+  }
+ }
+}

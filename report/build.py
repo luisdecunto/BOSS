@@ -8,8 +8,8 @@ def tex(s):
     for a, b in (("&", r"\&"), ("%", r"\%"), ("_", r"\_"), ("#", r"\#"), ("^", r"\^{}"), ("$", r"\$"), ("{}{", "{")): s = s.replace(a, b) if a != "{}{" else s
     s = re.sub(r"(\d) \\%", r"\1\,\\%", s); s = re.sub(r"\b1e(\d)\b", r"$10^\1$", s); s = re.sub(r"(?<![\w.])-(?=\d)", r"$-$", s); return s.replace("cm3", r"cm\textsuperscript{3}").replace("m\\^{}0.5", r"$\sqrt{\mathrm{m}}$").replace(" x ", r" $\times$ ")
 def spent(c, t, text):                                       # mesh size, time and memory as measured by "bloss.py time"; where that has not been done, the text of case.yaml
-    w, z = bloss.cost(c, t), bloss.size(c, t); s = w and w["wall"]
-    return text if not w or w.get("about") or not z else f"{z[0]:,.0f} {z[1]}, "+("under 1 s" if s < 1 else f"{s:.0f} s" if s < 90 else f"{s/60:.0f} min" if s < 5400 else f"{s/3600:.1f} h")+f", {max(w['memory'], .1):.1f} GB"
+    w, z = bloss.cost(c, t) or {}, bloss.size(c, t); s = w.get("wall")
+    return text if not s or w.get("about") or not z else f"{z[0]:,.0f} {z[1]}, "+("under 1 s" if s < 1 else f"{s:.0f} s" if s < 90 else f"{s/60:.0f} min" if s < 5400 else f"{s/3600:.1f} h")+f", {max(w['memory'], .1):.1f} GB"
 def num(v):
     if v is None: return "--"
     if isinstance(v, list): return f"{num(v[0])} to {num(v[1])}"
@@ -44,6 +44,8 @@ for c in C:
     for f in M: vid = f[:-4]+".mp4"; s.append(rf"\begin{{center}}\includegraphics[width=.86\linewidth,height=52mm,keepaspectratio]{{../benchmarks/{c['id']}/media/{f}}}"+(rf"\\{{\footnotesize\color{{muted}}Video: {tex('benchmarks/'+c['id']+'/media/'+vid)}}}" if os.path.exists(f"{R}/benchmarks/{c['id']}/media/{vid}") else "")+r"\end{center}")
     if c.get("input_from"): s.append(rf"\textbf{{Input data also from:}} \citet{{{','.join(c['input_from'])}}}.\par")
     s.append(r"\textbf{Cost:} "+"; ".join(f"{NAME[t]}: {tex(spent(c['id'], t, q['cost']))}" for t, q in c["runs"].items())+r".\par")
+    E = bloss.tradeoff(c["id"]); few = lambda v: (f"{v:.2g}" if v < 9.5 else f"{v:.0f}")+" s"; off = lambda v: r"under $10^{-4}$" if v < 1e-6 else (r"$%s\cdot10^{%d}$" % (f"{100*v:.1e}".split("e")[0], int(f"{100*v:.1e}".split("e")[1])) if v < 1e-5 else f"{100*v:.2g}")
+    if E: s.append(r"\textbf{Largest error against time, on each mesh:} "+"; ".join(f"{NAME[t]}: "+", ".join(rf"{off(q['error'])}\,\% in {few(q['wall'])}" for q in v) for t, v in E.items())+r".\par")
     if c.get("failures"): s.append(r"\textbf{What failed}\begin{itemize}"+"".join(rf"\item {NAME[f['tool']]}: {tex(f['what'])}" for f in c["failures"])+r"\end{itemize}")
     if c.get("notes"): s.append(r"\textbf{Keep in mind}\begin{itemize}"+"".join(rf"\item {tex(n)}" for n in c["notes"])+r"\end{itemize}")
     out.append((c["area"], "\n".join(s)))

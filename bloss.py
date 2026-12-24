@@ -131,7 +131,7 @@ def timing(names, show=False, under=None, level=None):
     G = yaml.safe_load(open(B+("/grids_finer.yaml" if level == "finer" else "/grids.yaml"), encoding="utf-8")) if level else {}
     for case, tool in pairs(names):
         c, old = load(case), cost(case, tool); g = G.get(f"{case}/{tool}")
-        if level and (not g or g.get("stored")) or under and old and old["wall"] > under: continue
+        if level and (not g or g.get("stored")) or under and old and old.get("wall", 0) > under: continue
         if not show:
             e, sw, W = {}, {str(k): str(v) for k, v in g["swap"].items()} if g else None, f"{ROOT}/work/time/{case}/{tool}"
             most = float(os.environ.get("MAX_LOAD", 1.5))
@@ -153,7 +153,7 @@ def timing(names, show=False, under=None, level=None):
             if level: J.setdefault(tool, {})[level] = dict(e, **({"size": z} if z else {}))
             else: J[tool] = dict({k: v for k, v in J.get(tool, {}).items() if k in ("coarser", "finer")}, **e)
             json.dump(J, open(f, "w"), indent=1)
-        q = cost(case, tool); q = (q or {}).get(level) if level else q; s = (q or {}).get("size") if level else size(case, tool); print(f"  {case+'/'+tool:<36} {level or '':<8} {f'{s[0]:,.0f} {s[1]}' if s else '?':<20} "+(f"{q['wall']:8.1f} s   "+("noted by hand, not measured alone" if q.get("about") else f"processor {q['cpu']:8.1f} s   {q['memory']:.2f} GB") if q else "not measured"), flush=True)
+        q = cost(case, tool); q = (q or {}).get(level) if level else q; s = (q or {}).get("size") if level else size(case, tool); print(f"  {case+'/'+tool:<36} {level or '':<8} {f'{s[0]:,.0f} {s[1]}' if s else '?':<20} "+(f"{q['wall']:8.1f} s   "+("noted by hand, not measured alone" if q.get("about") else f"processor {q['cpu']:8.1f} s   {q['memory']:.2f} GB") if q and "wall" in q else "not measured"), flush=True)
 
 
 def machine():
@@ -186,7 +186,7 @@ def tradeoff(case):
             if k["tool"] != t or k.get("compared_with", c["compared_with"]) == "experiment": continue
             m, e = {l: moved(c, k, l) for l in L}, evaluate(c, k)
             if e["value"] is None or not all(m.values()): continue
-            d = lambda v: abs(v) if "error" in k else abs(v/e["reference"]-1) if e["reference"] else abs(v); K.append({"stored": abs(e["diff"]), **{l: d(q["other"]) for l, q in m.items()}})
+            ref = e["reference"]; d = lambda v: abs(v) if "error" in k else max(1-v/ref[0], v/ref[1]-1, 0) if isinstance(ref, list) else abs(v/ref-1) if ref else abs(v); K.append({"stored": abs(e["diff"]), **{l: d(q["other"]) for l, q in m.items()}})
         if K: out[t] = sorted((dict(level=l, wall=q["wall"], size=q.get("size") if l != "stored" else size(case, t), error=max(k[l] for k in K)) for l, q in [("stored", w)]+[(l, w[l]) for l in L]), key=lambda q: q["wall"])
     return out
 

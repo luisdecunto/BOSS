@@ -4,7 +4,14 @@
   "cpu": 2.38,
   "memory": 0.373,
   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
-  "date": "2026-12-24"
+  "date": "2026-12-24",
+  "coarser": {
+   "wall": 3.06,
+   "cpu": 1.94,
+   "memory": 0.369,
+   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+   "date": "2026-12-24"
+  }
  },
  "getfem": {
   "wall": 0.906,

@@ -38,34 +38,34 @@
   "grid": "half the cells",
   "checks": {
    "Round blob: edge / (volume^3 x time)^1/8": {
-    "stored": 0.8947980585017012,
+    "stored": 0.8935127884690249,
     "other": 0.8969494751896282,
-    "moves": 0.002404360031278347
+    "moves": 0.0038462647260950806
    },
    "Round blob: power of time with which it grows": {
-    "stored": 0.12512183978646754,
+    "stored": 0.12503551484327868,
     "other": 0.12480170958626705,
-    "moves": 0.0025585477383231405
+    "moves": 0.001869910779386902
    },
    "Round blob: shape at the end, share of the height": {
-    "stored": 0.002475951870034642,
+    "stored": 0.002945848046602861,
     "other": 0.0056399504291928665,
-    "moves": 0.0031639985591582244
+    "moves": 0.0026941023825900056
    },
    "Long strip: edge / (volume^3 x time)^1/5": {
-    "stored": 1.4134785094120115,
+    "stored": 1.4163392006627507,
     "other": 1.4239075858095955,
-    "moves": 0.0073783055972477555
+    "moves": 0.0053436247074877185
    },
    "Long strip: power of time with which it grows": {
-    "stored": 0.1991611115997445,
+    "stored": 0.19856707117879724,
     "other": 0.19743208219843564,
-    "moves": 0.00868156131194784
+    "moves": 0.005715897271504873
    },
    "Long strip: shape at the end, share of the height": {
-    "stored": 0.0032337095335672078,
+    "stored": 0.005864315585160305,
     "other": 0.011719861795572667,
-    "moves": 0.00848615226200546
+    "moves": 0.005855546210412362
    }
   }
  }
