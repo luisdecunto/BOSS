@@ -24,14 +24,15 @@ OpenFOAM 2412 from conda-forge (build h946d6a9_1) gets one part of the friction 
 - `drying_banana`: dries too fast at first and too slowly later, and the calculated slice cools down far too much at the start. The law of the paper for evaporation causes the cooling. Shrinkage, which we suspected, is not the reason: with it the slice dries far too fast (tested on 24 December). Most likely water moves more slowly in drier fruit.
 
 ## Do the numbers depend on the grid?
-Nearly all numbers were calculated on a second, coarser or finer grid. More than nine out of ten move by less than their limit. These do not:
+Every benchmark, and nearly every number, was calculated on a second, coarser or finer grid. More than nine out of ten move by less than their limit. These do not:
 - `blast_sedov`: highest density behind the shock in OpenFOAM (2.8 %, limit 1 %). In Laghos it has settled (0.2 %).
 - `grain_column`: how far the grains run (7 to 12 % between 4000 and 8000 grains, another 4 to 13 % with 16000, limit 5 %). It is measured to the last grain, so it depends on chance and keeps growing with the number of grains.
+- `channel_moser1999`: the peak energy of the fluctuations in our direct simulation (12 %, limit 5 %, only a coarser grid tried; it also varies by chance from run to run). The LES moves by just under the limit with every grid, always towards the published values.
 - `thread_anna2001`: breaking of the polymer threads (polymer 1: 15 %, limit 10 %; the finer the grid, the later it breaks, so closer to the measurement). A grid finer still gives no answer: the calculation breaks down soon after the plates stop.
 
 A run on another grid that changes a number by more than half counts as broken and is not used (`bloss.py refine` says REJECTED). This caught two runs that had become unstable or had stopped early.
 
 ## Next
-- **Refinement:** `python bloss.py refine` repeats a benchmark on a coarser grid (`benchmarks/grids.yaml`), `refine --finer` on a finer one (`grids_finer.yaml`), and stores how far every number moves (`grid.json`). The slow ones run on GitHub (`.github/workflows/grids.yml`, list in `.github/grids.txt`, results on the branch `grid-results`, taken over with `bloss.py merge`). Mostly only the cells change, not the time steps. No other grid for `channel_moser1999` and the FEniCSx version of `dambreak_martin1952`.
+- **Refinement:** `python bloss.py refine` repeats a benchmark on a coarser grid (`benchmarks/grids.yaml`), `refine --finer` on a finer one (`grids_finer.yaml`), and stores how far every number moves (`grid.json`). The slow ones run on GitHub (`.github/workflows/grids.yml`, list in `.github/grids.txt`, results on the branch `grid-results`, taken over with `bloss.py merge`). Mostly only the cells change, not the time steps. No other grid for the FEniCSx version of `dambreak_martin1952`.
 - More comparisons with experiments: microwave heating of real food.
 - The logo has not been checked against existing trademarks.
