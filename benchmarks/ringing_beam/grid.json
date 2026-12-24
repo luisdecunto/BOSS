@@ -1,0 +1,52 @@
+{
+ "fenicsx": {
+  "grid": "4 instead of 6 cells through the thickness",
+  "checks": {
+   "Loss factor 1/Q, beam 5 micrometres thick": {
+    "stored": 2.5009242826390134e-05,
+    "other": 2.504610879539282e-05,
+    "moves": 0.0014740937683961144
+   },
+   "Loss factor 1/Q, beam 42 micrometres thick": {
+    "stored": 9.856101703701696e-05,
+    "other": 9.873579532618663e-05,
+    "moves": 0.0017733003820773307
+   },
+   "Loss factor 1/Q, beam 540 micrometres thick": {
+    "stored": 1.6438961392451445e-05,
+    "other": 1.6489459439961652e-05,
+    "moves": 0.0030718514573186443
+   },
+   "Frequency, beam 42 micrometres thick, Hz": {
+    "stored": 81007.2549012893,
+    "other": 81016.50486974487,
+    "moves": 0.00011418691408365148
+   }
+  }
+ },
+ "getfem": {
+  "grid": "4 instead of 6 cells through the thickness",
+  "checks": {
+   "Loss factor 1/Q, beam 5 micrometres thick": {
+    "stored": 2.5009242868975355e-05,
+    "other": 2.5046108808904754e-05,
+    "moves": 0.0014740926033843388
+   },
+   "Loss factor 1/Q, beam 42 micrometres thick": {
+    "stored": 9.856101660939244e-05,
+    "other": 9.873579551363966e-05,
+    "moves": 0.0017733066303473846
+   },
+   "Loss factor 1/Q, beam 540 micrometres thick": {
+    "stored": 1.643896154147944e-05,
+    "other": 1.648945948290677e-05,
+    "moves": 0.0030718449763332814
+   },
+   "Frequency, beam 42 micrometres thick, Hz": {
+    "stored": 81007.25508727007,
+    "other": 81016.50479060394,
+    "moves": 0.0001141836410073193
+   }
+  }
+ }
+}

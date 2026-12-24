@@ -109,3 +109,7 @@ microwave_food/fenicsx: {grid: 'cells 1.7 times larger', swap: {'mesh.py 10': 'm
 microwave_food/getfem: {grid: 'cells 1.7 times larger', swap: {'mesh.py 10': 'mesh.py 6'}}
 drop_electric_field/fenicsx: {grid: 'cells at the drop 1.7 times larger', swap: {'mesh.py .06': 'mesh.py .1'}}
 drop_electric_field/getfem: {grid: 'cells at the drop 1.7 times larger', swap: {'mesh.py .06': 'mesh.py .1'}}
+benard_marangoni/fenicsx: {grid: 'half the cells in each direction', swap: {'cells_fx.py 12': 'cells_fx.py 6'}}
+benard_marangoni/getfem: {grid: 'half the cells in each direction', swap: {'cells_gf.py 12': 'cells_gf.py 6'}}
+ringing_beam/fenicsx: {grid: '4 instead of 6 cells through the thickness', swap: {'ring_fx.py 6': 'ring_fx.py 4'}}
+ringing_beam/getfem: {grid: '4 instead of 6 cells through the thickness', swap: {'ring_gf.py 6': 'ring_gf.py 4'}}

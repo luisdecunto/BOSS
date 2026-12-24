@@ -1,0 +1,92 @@
+{
+ "fenicsx": {
+  "grid": "half the cells in each direction",
+  "checks": {
+   "Heating at which cells start, surface tension only": {
+    "stored": 79.60744015195395,
+    "other": 79.62613318625237,
+    "moves": 0.0002348151663053293
+   },
+   "Wave number of the cells, surface tension only": {
+    "stored": 1.9922488854554126,
+    "other": 1.9922471526297036,
+    "moves": 8.697837512033953e-07
+   },
+   "Heating at which cells start, both": {
+    "stored": 41.42003906175351,
+    "other": 41.463157207118186,
+    "moves": 0.0010409972163567427
+   },
+   "Wave number of the cells, both": {
+    "stored": 2.010422134633253,
+    "other": 2.010761190420415,
+    "moves": 0.00016864905201798315
+   },
+   "Heating at which cells start, buoyancy only": {
+    "stored": 669.0464231993717,
+    "other": 669.7499263079527,
+    "moves": 0.001051501187640852
+   },
+   "Wave number of the cells, buoyancy only": {
+    "stored": 2.085366062234993,
+    "other": 2.0858294865904123,
+    "moves": 0.00022222686165826114
+   },
+   "Heating at which cells start, against the experiment / experiment": {
+    "stored": 79.60744015195395,
+    "other": 79.62613318625237,
+    "moves": 0.0002348151663053293
+   },
+   "Wave number of the cells, against the experiment / experiment": {
+    "stored": 1.9922488854554126,
+    "other": 1.9922471526297036,
+    "moves": 8.697837512033953e-07
+   }
+  }
+ },
+ "getfem": {
+  "grid": "half the cells in each direction",
+  "checks": {
+   "Heating at which cells start, surface tension only": {
+    "stored": 79.6074401519486,
+    "other": 79.62613318625284,
+    "moves": 0.00023481516637853487
+   },
+   "Wave number of the cells, surface tension only": {
+    "stored": 1.9922488854556646,
+    "other": 1.9922471526275656,
+    "moves": 8.6978495089683e-07
+   },
+   "Heating at which cells start, both": {
+    "stored": 41.42003906175354,
+    "other": 41.463157207118016,
+    "moves": 0.0010409972163519386
+   },
+   "Wave number of the cells, both": {
+    "stored": 2.0104221346257747,
+    "other": 2.0107611904215092,
+    "moves": 0.0001686490562827389
+   },
+   "Heating at which cells start, buoyancy only": {
+    "stored": 669.0464231994032,
+    "other": 669.7499263079521,
+    "moves": 0.0010515011875928838
+   },
+   "Wave number of the cells, buoyancy only": {
+    "stored": 2.0853660622402033,
+    "other": 2.0858294865894824,
+    "moves": 0.00022222685871338958
+   },
+   "Heating at which cells start, against the experiment / experiment": {
+    "stored": 79.6074401519486,
+    "other": 79.62613318625284,
+    "moves": 0.00023481516637853487
+   },
+   "Wave number of the cells, against the experiment / experiment": {
+    "stored": 1.9922488854556646,
+    "other": 1.9922471526275656,
+    "moves": 8.6978495089683e-07
+   }
+  }
+ }
+}

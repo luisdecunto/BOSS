@@ -1,7 +1,7 @@
 title: Food in the microwave
 area: Electromagnetics
 fields: [electromagnetics, heat]
-topics: [waves, microwave heating]
+topics: [electromagnetic waves, conduction]
 about: A long piece of moist food is hit by a microwave (2.45 GHz), as in a kitchen oven. The waves bend into the food, run through each other and leave hot spots. A roll 40 mm thick gets twice the average heating in its middle, one of 90 mm only a third of it. First the waves are calculated, then the temperature.
 compared_with: exact
 references: [ayappa1992]

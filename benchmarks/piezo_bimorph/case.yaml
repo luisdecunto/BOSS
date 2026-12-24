@@ -1,7 +1,7 @@
 title: Strip that bends with voltage
 area: Electromagnetics
 fields: [solids, electromagnetics]
-topics: [piezoelectric]
+topics: [piezo, elasticity]
 about: Two strips of a piezoelectric plastic (PVDF) are glued together. A voltage makes one longer and the other shorter, so the strip bends. It also works the other way round, bending makes a voltage. That is how some sensors, buzzers and tiny grippers work.
 compared_with: exact
 references: [tzou1990, smits1991, hwang1993]

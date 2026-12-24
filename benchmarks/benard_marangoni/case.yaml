@@ -1,0 +1,31 @@
+title: Honeycomb cells in a heated oil layer
+area: Flow and heat
+fields: [flow, heat]
+topics: [convection, surface tension]
+about: A thin layer of oil is heated from below. Below a certain temperature difference nothing moves. Above it, the liquid suddenly forms cells like a honeycomb. Two things drive them, surface tension that is weaker where the surface is warm, and warm oil that rises. The question is when the cells start and how wide they are.
+compared_with: exact
+references: [pearson1958, nield1964, schatz1995]
+runs:
+  fenicsx: {steps: [python cells_fx.py 12], results: [cells.json], cost: "3k unknowns, 9 eigenvalues, 3 s"}
+  getfem: {steps: [python cells_gf.py 12], results: [cells.json], cost: "3k unknowns, 9 eigenvalues, 1 s"}
+checks:
+  - {quantity: "Heating at which cells start, surface tension only", tool: fenicsx, value: "r('cells')['0']['critical']", reference: "r('cells')['0']['critical_exact']", source: "Pearson (1958)"}
+  - {quantity: "Wave number of the cells, surface tension only", tool: fenicsx, value: "r('cells')['0']['wave']", reference: "r('cells')['0']['wave_exact']", source: "Pearson (1958)"}
+  - {quantity: "Heating at which cells start, both", tool: fenicsx, value: "r('cells')['334.5']['critical']", reference: "r('cells')['334.5']['critical_exact']", source: "Equations over the depth, Chebyshev polynomials (as Nield 1964)"}
+  - {quantity: "Wave number of the cells, both", tool: fenicsx, value: "r('cells')['334.5']['wave']", reference: "r('cells')['334.5']['wave_exact']", source: "Equations over the depth, Chebyshev polynomials (as Nield 1964)"}
+  - {quantity: "Heating at which cells start, buoyancy only", tool: fenicsx, value: "r('cells')['669']['critical']", reference: "r('cells')['669']['critical_exact']", source: "Equations over the depth, Chebyshev polynomials (as Nield 1964)"}
+  - {quantity: "Wave number of the cells, buoyancy only", tool: fenicsx, value: "r('cells')['669']['wave']", reference: "r('cells')['669']['wave_exact']", source: "Equations over the depth, Chebyshev polynomials (as Nield 1964)"}
+  - {quantity: "Heating at which cells start, against the experiment", tool: fenicsx, value: "r('cells')['0']['critical']", reference: 83.6, compared_with: experiment, source: "Schatz et al. (1995), 83.6 +- 11"}
+  - {quantity: "Wave number of the cells, against the experiment", tool: fenicsx, value: "r('cells')['0']['wave']", reference: 1.9, compared_with: experiment, source: "Schatz et al. (1995), 1.90 +- 0.02"}
+  - {quantity: "Heating at which cells start, surface tension only", tool: getfem, value: "r('cells')['0']['critical']", reference: "r('cells')['0']['critical_exact']", source: "Pearson (1958)"}
+  - {quantity: "Wave number of the cells, surface tension only", tool: getfem, value: "r('cells')['0']['wave']", reference: "r('cells')['0']['wave_exact']", source: "Pearson (1958)"}
+  - {quantity: "Heating at which cells start, both", tool: getfem, value: "r('cells')['334.5']['critical']", reference: "r('cells')['334.5']['critical_exact']", source: "Equations over the depth, Chebyshev polynomials (as Nield 1964)"}
+  - {quantity: "Wave number of the cells, both", tool: getfem, value: "r('cells')['334.5']['wave']", reference: "r('cells')['334.5']['wave_exact']", source: "Equations over the depth, Chebyshev polynomials (as Nield 1964)"}
+  - {quantity: "Heating at which cells start, buoyancy only", tool: getfem, value: "r('cells')['669']['critical']", reference: "r('cells')['669']['critical_exact']", source: "Equations over the depth, Chebyshev polynomials (as Nield 1964)"}
+  - {quantity: "Wave number of the cells, buoyancy only", tool: getfem, value: "r('cells')['669']['wave']", reference: "r('cells')['669']['wave_exact']", source: "Equations over the depth, Chebyshev polynomials (as Nield 1964)"}
+  - {quantity: "Heating at which cells start, against the experiment", tool: getfem, value: "r('cells')['0']['critical']", reference: 83.6, compared_with: experiment, source: "Schatz et al. (1995), 83.6 +- 11"}
+  - {quantity: "Wave number of the cells, against the experiment", tool: getfem, value: "r('cells')['0']['wave']", reference: 1.9, compared_with: experiment, source: "Schatz et al. (1995), 1.90 +- 0.02"}
+notes:
+  - "Heating is given as the Marangoni number (surface tension) or the Rayleigh number (buoyancy). The case with both has half the buoyancy that would be enough alone."
+  - "The start of the motion is calculated as an eigenvalue in a box half a cell wide. The hexagons themselves are three-dimensional and are not calculated."
+  - "In the experiment buoyancy was 40 times weaker than surface tension. The oil lost some heat to the air above, which our calculation leaves out."

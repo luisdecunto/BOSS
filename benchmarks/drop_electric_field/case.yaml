@@ -1,7 +1,7 @@
 title: Drop in an electric field
 area: Electromagnetics
 fields: [flow, electromagnetics]
-topics: [drops, electric forces]
+topics: [bubbles, electric forces]
 about: A drop hangs in another liquid between two charged plates. Charges gather on its surface, the field pulls at them, and both liquids start to turn. Depending on how well the drop conducts, it becomes long or flat. Oil refineries use such fields to separate water from oil.
 compared_with: exact
 references: [taylor1966]

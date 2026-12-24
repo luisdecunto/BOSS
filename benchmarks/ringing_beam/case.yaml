@@ -1,0 +1,24 @@
+title: Tiny beam that rings and gets warm
+area: Structures
+fields: [solids, heat]
+topics: [vibration, thermal stress]
+about: A silicon beam thinner than a hair rings. The side that is squeezed warms up a little, the stretched side cools down. Heat flows from one to the other, and this takes energy out of the motion, even in a vacuum. The loss is largest when the heat needs about one swing to cross the beam. This limits how well tiny oscillators work, which serve as clocks and sensors.
+compared_with: exact
+references: [lifshitz2000]
+runs:
+  fenicsx: {steps: [python ring_fx.py 6], results: [ring.json], cost: "8k unknowns, 5 beams, 3 s"}
+  getfem: {steps: [python ring_gf.py 6], results: [ring.json], cost: "8k unknowns, 5 beams, 1 s"}
+checks:
+  - {quantity: "Loss factor 1/Q, beam 5 micrometres thick", tool: fenicsx, value: "r('ring')[0]['loss']", reference: "r('ring')[0]['loss_exact']", source: "Lifshitz and Roukes (2000)"}
+  - {quantity: "Loss factor 1/Q, beam 42 micrometres thick", tool: fenicsx, value: "r('ring')[2]['loss']", reference: "r('ring')[2]['loss_exact']", source: "Lifshitz and Roukes (2000)"}
+  - {quantity: "Loss factor 1/Q, beam 540 micrometres thick", tool: fenicsx, value: "r('ring')[4]['loss']", reference: "r('ring')[4]['loss_exact']", source: "Lifshitz and Roukes (2000)"}
+  - {quantity: "Frequency, beam 42 micrometres thick, Hz", tool: fenicsx, value: "r('ring')[2]['frequency']", reference: "r('ring')[2]['frequency_exact']", source: "Beam theory"}
+  - {quantity: "Loss factor 1/Q, beam 5 micrometres thick", tool: getfem, value: "r('ring')[0]['loss']", reference: "r('ring')[0]['loss_exact']", source: "Lifshitz and Roukes (2000)"}
+  - {quantity: "Loss factor 1/Q, beam 42 micrometres thick", tool: getfem, value: "r('ring')[2]['loss']", reference: "r('ring')[2]['loss_exact']", source: "Lifshitz and Roukes (2000)"}
+  - {quantity: "Loss factor 1/Q, beam 540 micrometres thick", tool: getfem, value: "r('ring')[4]['loss']", reference: "r('ring')[4]['loss_exact']", source: "Lifshitz and Roukes (2000)"}
+  - {quantity: "Frequency, beam 42 micrometres thick, Hz", tool: getfem, value: "r('ring')[2]['frequency']", reference: "r('ring')[2]['frequency_exact']", source: "Beam theory"}
+notes:
+  - "The beams are 50 times longer than thick and clamped at both ends."
+  - "The loss factor 1/Q is the energy lost in one swing, divided by the energy stored and by 2 pi. It is 1/10000 at most, so a tool has to be very exact to see it at all."
+  - "The difference grows from 0.07 to 0.5 % with the thickness of the beam. The theory lets heat flow only across the beam, not along it and not at the clamps."
+  - "The complex frequency is found step by step. For each guess the temperature is calculated first, then the motion."

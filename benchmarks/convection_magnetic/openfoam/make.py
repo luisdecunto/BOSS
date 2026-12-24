@@ -1,0 +1,13 @@
+"""python make.py DIRECTION_OF_THE_FIELD CELLS TIME_STEP END      cube with thin cells at all walls"""
+import os, sys
+from cube import *
+f, n, dt, end = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]), float(sys.argv[4]); d = f"field_{f}"; [os.makedirs(f"{d}/{s}", exist_ok=True) for s in ("0", "constant", "system")]; R = float(os.environ.get("GRADE", 14))
+def w(p, k, t): open(f"{d}/{p}", "w").write("FoamFile { version 2.0; format ascii; class %s; object %s; }\n" % (k, p.split("/")[1])+t+"\n")
+g = f"((.5 .5 {R:g}) (.5 .5 {1/R:g}))"; w("system/blockMeshDict", "dictionary", f"scale 1; vertices ((0 0 0) (1 0 0) (1 1 0) (0 1 0) (0 0 1) (1 0 1) (1 1 1) (0 1 1)); blocks (hex (0 1 2 3 4 5 6 7) ({n} {n} {n}) simpleGrading ({g} {g} {g})); boundary (hot {{type wall; faces ((0 4 7 3));}} cold {{type wall; faces ((1 2 6 5));}} sides {{type wall; faces ((0 1 5 4) (3 7 6 2) (0 3 2 1) (4 5 6 7));}});")
+w("system/controlDict", "dictionary", f"application magConvection; startFrom latestTime; startTime 0; stopAt endTime; endTime {end:g}; deltaT {dt:g}; writeControl runTime; writeInterval {end/4:g}; purgeWrite 2; writeFormat ascii; writePrecision 10; runTimeModifiable false;")
+w("system/fvSchemes", "dictionary", "ddtSchemes {default backward;} gradSchemes {default Gauss linear;} divSchemes {default none; div(phi,U) Gauss linear; div(phi,T) Gauss linear;} laplacianSchemes {default Gauss linear corrected;} interpolationSchemes {default linear;} snGradSchemes {default corrected;} fluxRequired {default no; V; p;}")
+G = "{solver GAMG; smoother DICGaussSeidel; tolerance %s; relTol %s;}"; w("system/fvSolution", "dictionary", f"solvers {{p {G % ('1e-7', '.02')} pFinal {G % ('1e-7', '.001')} V {G % ('1e-8', '.001')} \"(U|T)\" {{solver PBiCGStab; preconditioner DILU; tolerance 1e-9; relTol .0001;}}}} PISO {{nCorrectors 2; pRefCell 0; pRefValue 0;}}")
+w("system/decomposeParDict", "dictionary", "numberOfSubdomains 4; method simple; simpleCoeffs {n (2 1 2); delta .001;}")
+w("constant/transportProperties", "dictionary", f"nu {NU:.12g}; kappa {KAPPA:.12g}; Ha {HA:g}; b ({' '.join(map(str, FIELDS[f]))});")
+z = "type zeroGradient;"; b = lambda h, c, s: f"boundaryField {{hot {{{h}}} cold {{{c}}} sides {{{s}}}}}"; v = lambda x: f"type fixedValue; value uniform {x};"
+w("0/U", "volVectorField", "dimensions [0 1 -1 0 0 0 0]; internalField uniform (0 0 0); "+b(*["type noSlip;"]*3)); w("0/T", "volScalarField", "dimensions [0 0 0 0 0 0 0]; internalField uniform .5; "+b(v(1), v(0), z)); w("0/V", "volScalarField", "dimensions [0 2 -1 0 0 0 0]; internalField uniform 0; "+b(z, z, z)); w("0/p", "volScalarField", "dimensions [0 2 -2 0 0 0 0]; internalField uniform 0; "+b(*["type fixedFluxPressure; value uniform 0;"]*3))

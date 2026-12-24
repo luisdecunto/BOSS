@@ -757,7 +757,7 @@ def microwave_food():
     D = np.load(W+"microwave_food/fenicsx/fields.npz"); sys.path.insert(0, R+"/benchmarks/microwave_food"); import micro as ex; film = Film("microwave_food", "microwave"); fig, ax = plt.subplots(2, 3, figsize=(11, 7.4), gridspec_kw=dict(left=.03, right=.98, top=.84, bottom=.03, hspace=.12, wspace=.08)); I = []; fig.text(.03, .94, "A microwave runs into a roll of moist food", fontsize=15); fig.text(.03, .895, "Top: the wave. Bottom: heating, each compared with its hottest spot", fontsize=11, color=MUTED)
     for (k, a), (p, q) in zip(ex.RADII.items(), ax.T):
         x, t, E = D[k+"_x"], D[k+"_t"], D[k+"_E"]/ex.E0; h = .085; g = np.linspace(-h, h, 260); X, Y = np.meshgrid(g, g); re, im = tri_grid(*x.T, t, X, Y, E.real, E.imag); I.append((p.imshow(re, extent=(-h, h, -h, h), origin="lower", cmap=WAVE, vmin=-1.6, vmax=1.6, interpolation="bilinear"), re, im)); c = np.linspace(0, 2*np.pi, 200); p.plot(a*np.cos(c), a*np.sin(c), color=INK, lw=1.3); p.set_title(f"{2000*a:.0f} mm thick", fontsize=12)
-        G = np.linspace(-a, a, 300); X, Y = np.meshgrid(G, G); re, im = tri_grid(*x.T, t, X, Y, E.real, E.imag); w = np.where(np.hypot(X, Y) <= a*.995, re**2+im**2, np.nan); q.pcolormesh(G, G, w/np.nanmax(w), cmap=HEAT, vmin=0, vmax=1, shading="gouraud"); q.plot(a*np.cos(c), a*np.sin(c), color=INK, lw=1.3); [(z.set_aspect("equal"), z.axis("off")) for z in (p, q)]
+        G = np.linspace(-a, a, 300); X, Y = np.meshgrid(G, G); re, im = tri_grid(*x.T, t, X, Y, E.real, E.imag); w = np.where(np.hypot(X, Y) <= a*.995, re**2+im**2, np.nan); q.imshow(w/np.nanmax(w), extent=(-a, a, -a, a), origin="lower", cmap=HEAT, vmin=0, vmax=1); q.set_xlim(-a*1.02, a*1.02); q.set_ylim(-a*1.02, a*1.02); q.plot(a*np.cos(c), a*np.sin(c), color=INK, lw=1.3); [(z.set_aspect("equal"), z.axis("off")) for z in (p, q)]
     for i in range(120):
         w = np.exp(2j*np.pi*i/40)
         for o, re, im in I: o.set_data(re*w.real-im*w.imag)
@@ -780,7 +780,42 @@ def drop_electric_field():
     film.close(fig)
 
 
-ALL = {f.__name__: f for f in (mhd_duct, piezo_bimorph, microwave_food, drop_electric_field, grain_column, duct_flow, cylinder_3d, fatigue_virkler1979, rubber_balloon, drying_banana, crack_wet_gel, reaction_front, radiation_fin, magnet_wire, drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
+def ringing_beam():
+    D = np.load(W+"ringing_beam/fenicsx/fields.npz"); sys.path.insert(0, R+"/benchmarks/ringing_beam"); import ring as ex; f, g = (J(f"{W}ringing_beam/{t}/ring.json") for t in ("fenicsx", "getfem")); x, u, T = D["x"], D["u"], D["T"]; xs, ys = np.unique(np.round(x[:, 0], 6)), np.unique(np.round(x[:, 1], 6)); o = np.lexsort((np.round(x[:, 0], 6), np.round(x[:, 1], 6))); X, Y = (x[o, i].reshape(len(ys), len(xs)) for i in (0, 1)); r = np.exp(-1j*np.angle(u[np.argmax(abs(u[:, 1])), 1])); U, T = u[o, 1].reshape(X.shape)*r, T[o].reshape(X.shape)*r; U, m = U/abs(U).max(), abs(T).max(); film = Film("ringing_beam", "ring")
+    fig = plt.figure(figsize=(11, 6.4)); a, b = fig.add_axes([.04, .5, .93, .33]), fig.add_axes([.1, .1, .84, .27]); fig.text(.04, .92, "A tiny beam rings, warm where it is squeezed, cool where it is stretched", fontsize=15); xx = np.geomspace(.4, 16, 200); th = np.array([ex.thickness(q) for q in xx]); b.semilogx(th*1e6, [ex.loss(t, ex.omega(t))*1e5 for t in th], color=ACC, lw=8, alpha=.35, label="Theory"); b.plot([q["thickness"]*1e6 for q in f], [q["loss"]*1e5 for q in f], "o", mfc="none", mec=INK, ms=11, mew=1.6, label="FEniCSx"); b.plot([q["thickness"]*1e6 for q in g], [q["loss"]*1e5 for q in g], "x", color=MAIN, ms=8, mew=2, label="GetFEM"); b.set_xlabel("Thickness of the beam, micrometres"); b.set_title("Loss factor 1/Q, in 1/100000", fontsize=12); b.legend(frameon=False); b.set_ylim(0, 11); b.set_xticks([1, 10, 100, 1000]); b.set_xticklabels(["1", "10", "100", "1000"])
+    for i in range(100):
+        w = np.exp(2j*np.pi*i/50); a.cla(); a.pcolormesh(X, Y*1.6+4*(U*w).real, (T*w).real/m, cmap=WAVE, vmin=-1, vmax=1, shading="gouraud"); a.set_xlim(-1.2, 51.2); a.set_ylim(-4.6, 6.2); a.axis("off"); [a.fill_between(q, -1.2, 2.8, color="#8A9BA1", lw=0) for q in ((-1.2, 0), (50, 51.2))]; film.add(fig)
+        if i == 2: fig.savefig(film.f+".png", dpi=150)
+    film.close()
+
+
+def benard_marangoni():
+    from scipy.interpolate import LinearNDInterpolator as I
+    D = np.load(W+"benard_marangoni/fenicsx/fields.npz"); x, (u, w, T) = D["x_0"], D["f_0"]; L = x[:, 0].max(); T = T*np.sign(T[np.argmax(abs(T)*(x[:, 0] < 1e-6))]); s = np.sign(w[np.argmax(abs(w)*(x[:, 0] < 1e-6))]); u, w = u*s, w*s; v = I(x, np.c_[u, w]/np.hypot(u, w).max()); t = I(x, T/abs(T).max()); fold = lambda X: (lambda q: (np.where(q > L, 2*L-q, q), np.where(q > L, -1, 1)))(np.mod(X, 2*L))
+    film = Film("benard_marangoni", "cells"); fig = plt.figure(figsize=(11, 5.6)); a, b = fig.add_axes([.03, .1, .5, .68]), fig.add_axes([.58, .06, .39, .76]); fig.text(.03, .91, "Cells in a thin heated oil layer", fontsize=15); g = np.linspace(0, 2*L, 300); Y = np.linspace(0, 1, 90); X, Z = np.meshgrid(g, Y); a.imshow(1-Z+.28*np.nan_to_num(t(fold(X)[0], Z)), extent=(0, 2*L, 0, 1), origin="lower", cmap=HEAT, vmin=-.1, vmax=1.15, aspect="equal"); a.set_xticks([]); a.set_yticks([]); a.set_title("From the side: warm oil rises, the surface pulls it aside", fontsize=12); k = np.pi/L; h = np.linspace(-6.2, 6.2, 420); X, Y = np.meshgrid(h, h); H = sum(np.cos(k*(X*np.cos(q)+Y*np.sin(q))) for q in (0, 2*np.pi/3, 4*np.pi/3))
+    b.imshow(H, cmap=HEAT, vmin=-1.5, vmax=3); b.axis("off"); b.set_title("From above: three such waves make a honeycomb", fontsize=12); rng = np.random.default_rng(3); z = np.c_[rng.uniform(0, 2*L, 420), rng.uniform(.02, .98, 420)]; q = a.scatter(*z.T, s=13, c=INK, lw=0); a.set_xlim(0, 2*L); a.set_ylim(0, 1)
+    for i in range(160):
+        for _ in range(2): f, sg = fold(z[:, 0]); d = np.nan_to_num(v(f, z[:, 1])); z = np.clip(z+d*np.c_[sg, np.ones(len(sg))]*.012, [0, .002], [2*L, .998])
+        q.set_offsets(z); film.add(fig)
+    film.close(fig)
+
+
+def convection_magnetic():
+    from scipy.interpolate import RegularGridInterpolator as RI
+    w = W+"convection_magnetic/openfoam/"; film = Film("convection_magnetic", "magnet"); fig, ax = plt.subplots(1, 3, figsize=(11, 5), gridspec_kw=dict(left=.03, right=.98, top=.72, bottom=.04, wspace=.08)); fig.text(.03, .92, "Liquid metal turns between a hot and a cold wall, in a magnetic field", fontsize=15); rng = np.random.default_rng(5); Q = []; o = J(w+"cube.json")
+    def field(f, k): t = open(f).read(); i = t.index("internalField"); a = t.index("(", i); v = np.array(re.findall(r"[-+]?[\d.]+(?:e[-+]?\d+)?", t[a:t.index(";", a)]), float); n = round((len(v)/k)**(1/3)); return v.reshape(n, n, n, k)
+    for a, f, t in zip(ax, "xzy", ("Field from hot to cold", "Field upwards", "Field along the swirl")):
+        d = f"{w}field_{f}/"; T = max((g for g in os.listdir(d) if re.fullmatch(r"[\d.]+", g) and g != "0"), key=float); U, C = field(f"{d}{T}/U", 3), field(f"{d}{T}/T", 1)[..., 0]; n = len(U); r = 14**(1/(n//2-1)); h = r**np.arange(n//2); h = np.r_[h, h[::-1]]/h.sum()/2; c = np.r_[0, np.cumsum(h)-h/2, 1]; pad = lambda z, l, q: np.pad(z, 1, mode="edge") if l is None else np.pad(z, 1); m = n//2; u, v = (pad(U[:, m-1:m+1, :, i].mean(1), 0, 0) for i in (0, 2)); K = pad(C[:, m-1:m+1].mean(1), None, 0); K[:, 0], K[:, -1] = 1, 0; V = RI((c, c), np.stack([u, v], -1)); g = np.linspace(0, 1, 260); X, Y = np.meshgrid(g, g); a.imshow(RI((c, c), K)((Y, X)), extent=(0, 1, 0, 1), origin="lower", cmap=WAVE, vmin=0, vmax=1, interpolation="bilinear"); a.set_title(f"{t}\nheat flow {o[f]['nusselt']:.2f} times conduction", fontsize=12); a.set_xticks([]); a.set_yticks([]); z = rng.uniform(.01, .99, (450, 2)); Q.append([a.scatter(*z.T, s=9, c=INK, lw=0), z, V]); a.set_xlim(0, 1); a.set_ylim(0, 1)
+    ax[0].annotate("", (.75, .5), (.25, .5), arrowprops=dict(arrowstyle="-|>", color=INK, lw=2.5)); ax[1].annotate("", (.5, .75), (.5, .25), arrowprops=dict(arrowstyle="-|>", color=INK, lw=2.5)); ax[2].plot(.5, .5, "o", mfc="none", mec=INK, ms=17, mew=2.5); ax[2].plot(.5, .5, "o", c=INK, ms=6)
+    for i in range(180):
+        for q in Q:
+            for _ in range(2): q[1] = np.clip(q[1]+.018*q[2](q[1][:, ::-1]), .001, .999)
+            q[0].set_offsets(q[1])
+        film.add(fig)
+    film.close(fig)
+
+
+ALL = {f.__name__: f for f in (convection_magnetic, ringing_beam, benard_marangoni, mhd_duct, piezo_bimorph, microwave_food, drop_electric_field, grain_column, duct_flow, cylinder_3d, fatigue_virkler1979, rubber_balloon, drying_banana, crack_wet_gel, reaction_front, radiation_fin, magnet_wire, drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
 ALL.update(crack_kalthoff2000=lambda f=crack_kalthoff2000: (f(), crack_two_tools()))
 ALL.update(melting_wax=lambda f=melting_wax: (f(), melting_two_tools()))
 ALL.update(viscoelastic_cylinder=lambda f=viscoelastic_cylinder: (f(), viscoelastic_drag()))
