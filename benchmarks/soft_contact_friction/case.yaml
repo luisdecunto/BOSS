@@ -8,7 +8,7 @@ references: []
 runs:
   getfem: {steps: [python mesh.py .06 coarse, "FRICTION_WHILE_PRESSING=1 python contact.py coarse .3 .3 .3 1.0 nu30_coarse", "FRAMES=1 FRICTION_WHILE_PRESSING=1 python contact.py coarse .49 .3 .3 1.0 nu49_coarse"], results: ["getfem_*.json"], cost: "4k unknowns, 19 s"}
   code_aster: {steps: [{getfem: python mesh.py .06 coarse}, MSH=coarse NU=.3 END=1.05 TAG=cmp30 run_aster contact.py, MSH=coarse NU=.49 END=1.125 TAG=cmp49 run_aster contact.py], results: ["aster_*.json"], cost: "7 to 11 s, first part only"}
-  calculix: {steps: [python mesh.py .06 coarse, {together: [python contact.py coarse .3 nu30, python contact.py coarse .49 nu49]}], results: ["calculix_*.json"], cost: "4k unknowns, COST"}
+  calculix: {steps: [python mesh.py .06 coarse, {together: [python contact.py coarse .3 nu30, python contact.py coarse .49 nu49]}], results: ["calculix_*.json"], cost: "4k unknowns, 6 min"}
 checks:
   - {quantity: "Force after pressing, Poisson ratio 0.3", tool: code_aster, value: "[q[3] for q in r('aster_cmp30')['rows'] if q[0] == 'press'][-1]", reference: "[q[3] for q in r('getfem_nu30_coarse', 'getfem')['rows'] if q[0] == 'press'][-1]", source: GetFEM}
   - {quantity: "Force after pressing, Poisson ratio 0.49", tool: code_aster, value: "[q[3] for q in r('aster_cmp49')['rows'] if q[0] == 'press'][-1]", reference: "[q[3] for q in r('getfem_nu49_coarse', 'getfem')['rows'] if q[0] == 'press'][-1]", source: GetFEM}
