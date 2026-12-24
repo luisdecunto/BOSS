@@ -30,6 +30,7 @@ checks:
   - {quantity: "Polymer 2, breaking time / relaxation time", tool: fenicsx, value: "r('compare_sm2')['t_end_over_lambda']", reference: 16.0, source: "Table III"}
 failures:
   - {tool: getfem, what: "With a mesh that moves with the thread, GetFEM made some nodes double and the cells came apart, without a warning. It works on a fixed mesh with the shape of the thread in the equations."}
+  - {tool: fenicsx, what: "On grids finer than the finest one used for the comparison (1.8 times the cells for polymer 1, 1.4 times for polymer 2) the steps get smaller and smaller, and the calculation stops 0.04 s and 1.2 s after the plates have stopped. So we cannot say yet at which value the breaking time of the polymers settles."}
 notes:
   - The oil thread was written twice, independently, in FEniCSx and GetFEM. Both break at the same time within 0.3 % and thin at the measured rate. So the late breaking (6.0 instead of 4.9) comes from the model or from the way the test was described, not from the tools. In both, the thread is 10 % thicker than the real one when the plates stop.
   - The breaking time of the oil needs short time steps. With steps four times longer it is 5 % later in both tools.

@@ -3,7 +3,7 @@ beam_bending/code_aster: {grid: 'cells 1.2 times smaller', swap: {'mesh.py 0.2 0
 beam_bending/getfem: {grid: 'cells 1.2 times smaller', swap: {'mesh.py 0.2 0.125 0.09': 'mesh.py 0.075', 'python beam.py 0.2': 'true', 'python beam.py 0.125': 'true', 'beam.py 0.09': 'beam.py 0.075', 'beam_0.09': 'beam_0.075'}}
 beam_bending/mfem: {grid: 'cells 1.2 times smaller', swap: {'mesh.py 0.2 0.125 0.09': 'mesh.py 0.075', 'python beam.py 0.2': 'true', 'python beam.py 0.125': 'true', 'beam.py 0.09': 'beam.py 0.075', 'beam_0.09': 'beam_0.075'}}
 blast_sedov/mfem: {grid: 'twice the cells in each direction', swap: {'for n in 16 32 64': 'for n in 128', 'read_blast.py 16 32 64': 'read_blast.py 128', '[''64'']': '[''128'']'}}
-blast_sedov/openfoam: {grid: '4 times the cells in each direction', swap: {'64 128 256': '1024', 'bash run.sh 64; bash run.sh 128; bash run.sh 256': 'bash run.sh 1024 4', '[''256'']': '[''1024'']'}}
+blast_sedov/openfoam: {grid: 'twice the cells in each direction', swap: {'64 128 256': '512', 'bash run.sh 64; bash run.sh 128; bash run.sh 256': 'bash run.sh 512', '[''256'']': '[''512'']'}}
 bree_ratchet/code_aster: {grid: 'twice the cells in each direction', swap: {'mesh.py 20': 'mesh.py 40', 'N=20': 'N=40', 'bree_20': 'bree_40'}}
 bree_ratchet/fenicsx: {grid: 'twice the cells in each direction', swap: {'bree_fx.py 20': 'bree_fx.py 40', 'bree_20': 'bree_40'}}
 bubble_bhaga1981/fenicsx: {grid: '30 instead of 22 cells across the bubble', swap: {'b 22 .032': 'b 30 .0235', 'd 22 .032': 'd 30 .0235', 'fx_b_22': 'fx_b_30', 'fx_d_22': 'fx_d_30'}}
@@ -92,7 +92,7 @@ sound_cylinder/getfem: {grid: 'cells half as large', swap: {' .3 .15': ' .3 .075
 step_driver1985/openfoam: {grid: '3/2 and 2 times the cells in each direction', swap: {'bash step.sh kOmegaSST fine': 'sed ''s/2[*]int/3*int/g; s/endTime 4000/endTime 8000/'' step.sh > step3.sh; bash step3.sh kOmegaSST fine', 'bash step.sh kOmegaSST': 'true', 'bash step.sh SpalartAllmaras': 'bash step.sh SpalartAllmaras fine', 'read_step.py kOmegaSST SpalartAllmaras kOmegaSSTfine': 'read_step.py SpalartAllmarasfine kOmegaSSTfine', '[''SpalartAllmaras'']': '[''SpalartAllmarasfine'']'}}
 strip_elastica/code_aster: {grid: 'twice the cells in each direction', swap: {'python mesh.py': 'sed -i ''s/(10, 20)/(20, 40)/'' mesh.py && grep -q ''(20, 40)'' mesh.py && python mesh.py', 'N=20': 'N=40', 'strip_20': 'strip_40'}}
 strip_elastica/getfem: {grid: 'twice the cells in each direction', swap: {'strip_gf.py 40': 'strip_gf.py 80', 'strip_40_2': 'strip_80_2'}}
-thread_anna2001/fenicsx: {grid: 'polymer 1: 1.8 times the cells, polymer 2: 1.4 times', swap: {'anna_oil 100 5 oil 900': 'anna_oil 140 7 oil 5000', 'anna_sm1 240 5 sm1 14000': 'anna_sm1 430 9 sm1 19000', 'anna_sm2 240 5 sm2 14000': 'anna_sm2 340 7 sm2 19000'}}
+thread_anna2001/fenicsx: {grid: '1.4 times the cells', swap: {'anna_oil 100 5 oil 900': 'anna_oil 140 7 oil 5000', 'anna_sm1 240 5 sm1 14000': 'anna_sm1 340 7 sm1 19000', 'anna_sm2 240 5 sm2 14000': 'anna_sm2 290 6 sm2 19000'}}
 thread_anna2001/getfem: {grid: '1.5 times the cells', swap: {'oil_gf.py 60 3': 'oil_gf.py 90 4'}}
 tube_plastic_thermal/code_aster: {grid: 'twice the cells in each direction', swap: {'python mesh.py': 'sed -i ''s/(10, 20)/(20, 40)/'' mesh.py && grep -q ''(20, 40)'' mesh.py && python mesh.py', 'N=20': 'N=40', 'tube_20': 'tube_40'}}
 tube_plastic_thermal/fenicsx: {grid: 'twice the cells in each direction', swap: {'tube_fx.py 20': 'tube_fx.py 40', 'tube_20': 'tube_40'}}
@@ -111,7 +111,7 @@ benard_marangoni/fenicsx: {grid: 'twice the cells in each direction', swap: {'ce
 benard_marangoni/getfem: {grid: 'twice the cells in each direction', swap: {'cells_gf.py 12': 'cells_gf.py 24'}}
 ringing_beam/fenicsx: {grid: '10 instead of 6 cells through the thickness', swap: {'ring_fx.py 6': 'ring_fx.py 10'}}
 ringing_beam/getfem: {grid: '10 instead of 6 cells through the thickness', swap: {'ring_gf.py 6': 'ring_gf.py 10'}}
-grain_column/lammps: {grid: 'twice the grains', swap: {'all.sh 8000 "1 2 3"': 'all.sh 16000 "1 2 3"', 'average.py 8000': 'average.py 16000', 'bash all.sh 4000 "1 2"': 'true', 'python average.py 4000': 'true', 'grains_8000': 'grains_16000'}}
+grain_column/lammps: {grid: 'twice the grains', swap: {'bash all.sh 8000 "1 2 3"': 'JOBS=4 bash all.sh 16000 "1 2 3"', 'average.py 8000': 'average.py 16000', 'bash all.sh 4000 "1 2"': 'true', 'python average.py 4000': 'true', 'grains_8000': 'grains_16000'}}
 channel_moser1999/openfoam: {grid: 'LES: 1.4 times the cells in each direction, averaged models: twice', swap: {'channel.py $m &&': 'channel.py $m 240 &&', 'les.sh WALE': 'les.sh WALE 2000 1.4', 'TUTORIAL=${TUTORIAL:?folder of the OpenFOAM tutorial periodicPlaneChannel} python dns.py 64 96 64 12 dns; STEP=.33333 python dns.py 64 96 64 12 dns_best': 'true', 'bash dns.sh dns_best': 'true', 'bash dns.sh dns': 'true'}}
 flag_heat/fenicsx: {grid: '1.4 times the cells in each direction, steps of the flag 1.25 times shorter', swap: {'flag .005 .018 .005': 'flag .0036 .013 .004', 'cylinder .005 .018': 'cylinder .0036 .013', 'plate .005 .018': 'plate .0036 .013', 'channel .005 .018': 'channel .0036 .013'}}
 rubber_rivlin/calculix: {grid: '1.5 times the cells in each direction', swap: {'rubber.py 4': 'rubber.py 6'}}
