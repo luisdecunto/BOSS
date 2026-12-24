@@ -104,11 +104,13 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.35em 1.1em}dt{colo
 .lammps{--bg:#3c9a9b;--fg:#0c2730;--hi:#fff}.chrono{--bg:#ffb347;--fg:#0c2730;--hi:#c93f12}.lammps .plate .mark{--hi:#3c9a9b}.chrono .plate .mark{--hi:#c93f12}.marks .lammps,.marks .chrono{--fg:#0c2730}.marks .chrono{--hi:#c93f12}.mark .roll{animation:roll 3s ease-in-out infinite alternate;transform-origin:94px 65px}@keyframes roll{from{transform:none}to{transform:translateX(8px) rotate(60deg)}}
 @media(min-aspect-ratio:1/1){#mosaic{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-aspect-ratio:1/1){#mosaic{gap:8px;grid-template-rows:repeat(5,minmax(0,1fr))}#mosaic .tile b{font-size:19px}#mosaic .tile span{font-size:12.5px;line-height:1.2}}
-.plate img[src*=openfoam]{padding:0 6%}.plate img[src*=lammps]{padding:0 4%}
-/* logos on white plates: a wall of nine in the project, small labels on the pictures */
-.badge{background:#fff;color:#0c2730;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:.4em;font-style:normal}.badge em{font:400 1.05em/1 Outfit,sans-serif}.badge .mark,.marks .badge .mark,.known .badge .mark{background:none;padding:0;width:34px;flex:none;--fg:#0c2730;--hi:#c93f12}
-#marks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#marks .badge{height:clamp(46px,5.4vw,84px);padding:clamp(7px,.8vw,14px) clamp(8px,1vw,16px);box-shadow:0 0 0 1px var(--line)}#marks .badge img{width:100%;height:100%;object-fit:contain}
-.known{gap:4px}.known .badge{height:25px;padding:4px 6px;border-radius:7px;box-shadow:0 1px 3px rgba(12,39,48,.25)}.known .badge img{height:100%;width:auto;display:block}
-@media(max-aspect-ratio:1/1) and (max-height:660px){#marks .badge{height:34px;padding:5px 8px}#three3>div{padding:8px 0}.known .badge{height:21px;padding:3px 5px}}
-@media(max-height:560px) and (min-aspect-ratio:1/1){#marks .badge{height:34px;padding:5px 8px}.known .badge{height:20px;padding:3px 5px}}
+/* square icons on white plates: a block of nine in the project, small ones on the pictures */
+.badge{background:#fff;color:#0c2730;border-radius:9px;display:grid;place-items:center;aspect-ratio:1;font-style:normal}.badge img,.badge .mark{display:block;width:100%;height:100%;min-width:0;min-height:0}.badge img{object-fit:contain}.badge .mark,.marks .badge .mark,.known .badge .mark{background:none;padding:0;--fg:#0c2730;--hi:#c93f12}.badge .mark svg,.plate .mark svg{height:100%;overflow:visible}
+#marks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,.8vw,12px);width:min(100%,42vh)}#marks .badge{padding:13%;border-radius:14px;box-shadow:0 0 0 1px var(--line)}
+.known{gap:4px}.known .badge{height:27px;padding:4px;border-radius:7px;box-shadow:0 1px 3px rgba(12,39,48,.25)}
+@media(max-aspect-ratio:1/1){#three3>div.toolrow{grid-template-columns:minmax(0,1fr) auto}#three3>div.toolrow .num{align-self:end}#three3>div.toolrow p{align-self:start}#three3>div.toolrow .marks{grid-column:2;grid-row:1/3;width:min(48vw,25vh)}}
+@media(max-aspect-ratio:1/1){#mosaic{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;align-content:start;gap:8px}#mosaic .tile{border-radius:15px;padding:6px 6px 8px;justify-content:flex-start}#mosaic .plate{flex:none;width:100%;aspect-ratio:1;max-height:13.5vh}#mosaic .tile b{font-size:clamp(14.5px,4.3vw,24px)}#mosaic .tile span{font-size:clamp(11.5px,3.1vw,17px);line-height:1.15}#mosaic .tile>b,#mosaic .tile>span{padding:0 3px}#mosaic .soon{grid-column:1/-1;padding:10px 14px}}
+.who .plate{flex:0 0 96px;height:96px}
+@media(max-aspect-ratio:1/1) and (max-height:660px){#three3>div{padding:8px 0}.known .badge{height:22px;padding:3px}#mosaic .plate{max-height:9.2vh}#mosaic .tile{padding-bottom:6px}}
+@media(max-height:560px) and (min-aspect-ratio:1/1){#marks{width:min(100%,46vh);gap:6px}.known .badge{height:21px;padding:3px}#three3{align-content:start}.dotsn{gap:2px}.dotsn i{width:5px;height:5px}}
 @media(max-aspect-ratio:1/1) and (max-height:660px){#three3 .num{font-size:42px}#three3 .film i{width:78px}#three3>div{padding:6px 0}.dotsn{gap:2px}.dotsn i{width:5.6px;height:5.6px}}
