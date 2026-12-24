@@ -1,0 +1,29 @@
+[grain_column/lammps] lammps: JOBS=4 bash all.sh 16000 "1 2 3"
+[grain_column/lammps] lammps: python average.py 16000
+[grain_column/lammps] lammps: true
+[grain_column/lammps] lammps: true
+  done in 12809 s
+  moves    grain_column/lammps                  Distance the heap runs / half width, column 1 : 1     moves 8.9 % (limit 5 %), twice the grains
+  moves    grain_column/lammps                  Distance the heap runs / half width, column 3 : 1     moves 9.7 % (limit 5 %), twice the grains
+  moves    grain_column/lammps                  Distance the heap runs / half width, column 6 : 1     moves 9.2 % (limit 5 %), twice the grains
+  settled  grain_column/lammps                  Height of the heap / half width, column 1 : 1         moves 2.5 % (limit 5 %), twice the grains
+  settled  grain_column/lammps                  Height of the heap / half width, column 3 : 1         moves 1.9 % (limit 5 %), twice the grains
+  settled  grain_column/lammps                  Height of the heap / half width, column 6 : 1         moves 1.3 % (limit 5 %), twice the grains
+
+3 settled, 3 moves, 0 failed, 0 rejected   (settled: moves by less than its limit)
+
+[flag_heat/fenicsx] fenicsx: python flag_heat.py flag .0036 .013 .004 15
+[flag_heat/fenicsx] fenicsx: python flag_heat.py cylinder .0036 .013 .01 15
+[flag_heat/fenicsx] fenicsx: python flag_heat.py plate .0036 .013 .01 15
+[flag_heat/fenicsx] fenicsx: python flag_heat.py channel .0036 .013 .02 12 1
+  done in 2596 s
+  settled  flag_heat/fenicsx                    Heat transfer with the flapping flag (mean Nusselt n  moves 0.39 % (limit 5 %), 1.4 times the cells in each direction, steps of the flag 1.25 times shorter
+  settled  flag_heat/fenicsx                    Heat transfer with a bare cylinder (mean Nusselt num  moves 0.33 % (limit 5 %), 1.4 times the cells in each direction, steps of the flag 1.25 times shorter
+  settled  flag_heat/fenicsx                    Heat transfer with a stiff plate (mean Nusselt numbe  moves 0.35 % (limit 5 %), 1.4 times the cells in each direction, steps of the flag 1.25 times shorter
+  settled  flag_heat/fenicsx                    Heat transfer in the empty channel, from one diamete  moves 0.0088 % (limit 1 %), 1.4 times the cells in each direction, steps of the flag 1.25 times shorter
+  settled  flag_heat/fenicsx                    Pumping effort with the flapping flag                 moves 0.056 % (limit 5 %), 1.4 times the cells in each direction, steps of the flag 1.25 times shorter
+  settled  flag_heat/fenicsx                    Pumping effort with a bare cylinder                   moves 0.062 % (limit 5 %), 1.4 times the cells in each direction, steps of the flag 1.25 times shorter
+  settled  flag_heat/fenicsx                    Pumping effort with a stiff plate                     moves 0.00024 % (limit 5 %), 1.4 times the cells in each direction, steps of the flag 1.25 times shorter
+  settled  flag_heat/fenicsx                    Pumping effort in the empty channel                   moves 0.064 % (limit 1 %), 1.4 times the cells in each direction, steps of the flag 1.25 times shorter
+
+8 settled, 0 moves, 0 failed, 0 rejected   (settled: moves by less than its limit)
