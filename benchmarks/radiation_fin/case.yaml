@@ -8,6 +8,7 @@ references: [bartas1960]
 runs:
   fenicsx: {steps: [python radiation_fx.py], results: [radiation.json], cost: "2k unknowns, 2 s"}
   code_aster: {steps: [{fenicsx: python mesh.py}, run_aster radiation_ca.py], results: [radiation.json], cost: "1k unknowns, 25 s"}
+  calculix: {steps: [python radiation_cx.py], results: [radiation.json], cost: "1k unknowns, 3000 time steps, 45 s"}
 checks:
   - {quantity: "Heat given off by the fin, W per m of width", tool: fenicsx, value: "r('radiation')['heat']", reference: "r('radiation')['heat_exact']", source: "Thin fin, integrated once"}
   - {quantity: "Temperature at the end of the fin, K", tool: fenicsx, value: "r('radiation')['tip']", reference: "r('radiation')['tip_exact']", source: "Thin fin, integrated once"}
@@ -17,7 +18,12 @@ checks:
   - {quantity: "Temperature at the end of the fin, K", tool: code_aster, value: "r('radiation')['tip']", reference: "r('radiation')['tip_exact']", source: "Thin fin, integrated once"}
   - {quantity: "Temperature of the ball after 10 min, K", tool: code_aster, value: "r('radiation')['ball_600']", reference: "r('radiation')['ball_600_exact']", source: "Ball with one temperature"}
   - {quantity: "Largest error of the temperature of the ball", tool: code_aster, value: "r('radiation')['ball_error']", error: true, source: "Ball with one temperature"}
+  - {quantity: "Heat given off by the fin, W per m of width", tool: calculix, value: "r('radiation')['heat']", reference: "r('radiation')['heat_exact']", source: "Thin fin, integrated once"}
+  - {quantity: "Temperature at the end of the fin, K", tool: calculix, value: "r('radiation')['tip']", reference: "r('radiation')['tip_exact']", source: "Thin fin, integrated once"}
+  - {quantity: "Temperature of the ball after 10 min, K", tool: calculix, value: "r('radiation')['ball_600']", reference: "r('radiation')['ball_600_exact']", source: "Ball with one temperature"}
+  - {quantity: "Largest error of the temperature of the ball", tool: calculix, value: "r('radiation')['ball_error']", error: true, source: "Ball with one temperature"}
 notes:
+  - "CalculiX goes through time with a scheme of first order. With steps of 1 s the ball is 0.1 % too hot at most."
   - The exact solutions are for a thin fin and for a ball with the same temperature everywhere. The tools solve the real shapes. In the ball the middle is up to 1.1 K hotter than the surface, which explains the difference of up to 0.06 %.
   - The formulas were derived here; the paper treats the same fin, but its numbers were not compared.
   - Only radiation into empty space. Surfaces that heat each other, and hot gas that radiates, are not covered.

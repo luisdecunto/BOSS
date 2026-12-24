@@ -2,7 +2,7 @@
 import json, os, subprocess, sys, time
 import numpy as np
 # order of the middle nodes: gmsh to CalculiX
-ORDER = {5: range(8), 17: [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 13, 9, 16, 18, 19, 17, 10, 12, 14, 15], 9: range(6), 16: range(8), 2: range(3), 3: range(4)}
+ORDER = {5: range(8), 11: [0, 1, 2, 3, 4, 5, 6, 7, 9, 8], 17: [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 13, 9, 16, 18, 19, 17, 10, 12, 14, 15], 9: range(6), 16: range(8), 2: range(3), 3: range(4)}
 FACES = {6: ((0, 1), (1, 2), (2, 0)), 8: ((0, 1), (1, 2), (2, 3), (3, 0))}          # sides of flat elements, by corners
 
 
@@ -13,7 +13,7 @@ def read_gmsh(name):
         for l in L[i+1:i+1+int(L[i])]: d, n, s = l.split(maxsplit=2); g[int(d), int(n)] = s.strip('"')
     i = L.index("$Nodes")+1; X = np.array([l.split()[1:] for l in L[i+1:i+1+int(L[i])]], float); i = L.index("$Elements")+1; E = {}
     for l in L[i+1:i+1+int(L[i])]:
-        q = list(map(int, l.split())); t, tag, n = q[1], q[3], q[3+q[2]:]; dim = {1: 1, 8: 1, 5: 3, 17: 3, 12: 3}.get(t, 2); E.setdefault(g.get((dim, tag), tag), (t, []))[1].append(n)
+        q = list(map(int, l.split())); t, tag, n = q[1], q[3], q[3+q[2]:]; dim = {1: 1, 8: 1, 4: 3, 5: 3, 11: 3, 17: 3, 12: 3}.get(t, 2); E.setdefault(g.get((dim, tag), tag), (t, []))[1].append(n)
     return X, {k: (t, np.array(v)) for k, (t, v) in E.items()}
 
 

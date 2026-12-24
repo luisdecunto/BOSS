@@ -98,5 +98,30 @@
     }
    }
   }
+ },
+ "calculix": {
+  "grid": "half the cells",
+  "checks": {
+   "Heat given off by the fin, W per m of width": {
+    "stored": 363.090658910822,
+    "other": 363.09069915071433,
+    "moves": 1.108260191407423e-07
+   },
+   "Temperature at the end of the fin, K": {
+    "stored": 293.218,
+    "other": 293.218,
+    "moves": 0.0
+   },
+   "Temperature of the ball after 10 min, K": {
+    "stored": 498.291,
+    "other": 498.289,
+    "moves": 4.013718891189184e-06
+   },
+   "Largest error of the temperature of the ball": {
+    "stored": 0.0009948086060813655,
+    "other": 0.0009919586811488745,
+    "moves": 2.8499249324909215e-06
+   }
+  }
  }
 }

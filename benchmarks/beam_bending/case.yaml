@@ -2,7 +2,7 @@ title: Speed and memory, 3D beam
 area: Performance
 fields: [solids]
 topics: [elasticity]
-about: The same elastic beam, the same mesh (154k unknowns) and one processor core in four tools. Shows cost, and that all four give the same answer.
+about: The same elastic beam, the same mesh (154k unknowns) and one processor core in five tools. Shows cost, and that all five give the same answer.
 compared_with: other tool
 references: []
 runs:
@@ -22,10 +22,15 @@ runs:
     steps: [{getfem: python mesh.py 0.2 0.125 0.09}, python beam.py 0.2 2, python beam.py 0.125 2, python beam.py 0.09 2]
     results: ["beam_*.json"]
     cost: "iterative solver"
+  calculix:
+    steps: [{getfem: python mesh.py 0.2 0.125 0.09}, python beam.py 0.2, python beam.py 0.125, python beam.py 0.09]
+    results: ["beam_*.json"]
+    cost: "built-in direct solver"
 checks:
   - {quantity: Deflection of the tip, tool: getfem, value: "r('beam_0.09')['tip']", reference: "r('beam_0.09', 'fenicsx')['tip']", source: FEniCSx}
   - {quantity: Deflection of the tip, tool: code_aster, value: "r('beam_0.09')['tip']", reference: "r('beam_0.09', 'fenicsx')['tip']", source: FEniCSx}
   - {quantity: Deflection of the tip, tool: mfem, value: "r('beam_0.09')['tip']", reference: "r('beam_0.09', 'fenicsx')['tip']", source: FEniCSx}
+  - {quantity: Deflection of the tip, tool: calculix, value: "r('beam_0.09')['tip']", reference: "r('beam_0.09', 'fenicsx')['tip']", source: FEniCSx}
 notes:
   - Memory was measured once, on 22 December 2026, with the same mesh.
-  - FEniCSx, GetFEM and code_aster use the same direct solver (MUMPS). The ready-made Python version of MFEM has only a simple iterative solver, so its time says little about MFEM itself. Its multigrid, matrix-free and GPU parts were not tested.
+  - FEniCSx, GetFEM and code_aster use the same direct solver (MUMPS). The ready-made Python version of MFEM has only a simple iterative solver, so its time says little about MFEM itself. Its multigrid, matrix-free and GPU parts were not tested. CalculiX was run with its built-in solver SPOOLES on one core. Its time includes reading the mesh and writing the result; versions with a faster solver exist.

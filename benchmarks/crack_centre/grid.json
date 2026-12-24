@@ -38,5 +38,15 @@
     }
    }
   }
+ },
+ "calculix": {
+  "grid": "half the cells",
+  "checks": {
+   "Stress intensity, Pa m^0.5": {
+    "stored": 148689977.27218157,
+    "other": 148636441.98520947,
+    "moves": 0.0003600463726893139
+   }
+  }
  }
 }

@@ -126,3 +126,6 @@ strip_elastica/calculix: {grid: half the cells, swap: {strip.py 40: strip.py 20,
 roof_scordelis/calculix: {grid: half the cells in each direction, stored: true, swap: {roof_24: roof_12}}
 tube_plastic_thermal/calculix: {grid: half the cells, swap: {tube.py 20: tube.py 10, tube_20: tube_10}}
 bree_ratchet/calculix: {grid: half the cells, swap: {bree_cx.py 20: bree_cx.py 10, bree_20: bree_10}}
+beam_bending/calculix: {grid: cells 1.4 times larger, stored: true, swap: {beam_0.09: beam_0.125}}
+crack_centre/calculix: {grid: half the cells, stored: true, swap: {crack_20: crack_10}}
+radiation_fin/calculix: {grid: half the cells, swap: {python radiation_cx.py: "sed -i 's/nx, ny = 150, 2/nx, ny = 75, 1/; s/^n = 8/n = 4/' radiation_cx.py && grep -q '75, 1' radiation_cx.py && python radiation_cx.py"}}
