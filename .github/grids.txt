@@ -1,4 +1,4 @@
 # Pushing a change of this file runs these grid checks on GitHub, one machine per line, at most 10 at once, 5.4 hours each (see workflows/grids.yml).
-coarser channel_moser1999
-finer channel_moser1999
-# the channel again: the time steps of the LES were not exact, so its folders had odd names
+finer grain_column/lammps
+finer flag_heat/fenicsx
+# 24 December: three runs with 16000 grains; the heated flag
