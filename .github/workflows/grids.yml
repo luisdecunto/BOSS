@@ -42,7 +42,7 @@ jobs:
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc      # room for the tools
           mkdir -p "$HOME/bin"; curl -fsSL -o "$HOME/bin/micromamba" https://github.com/mamba-org/micromamba-releases/releases/latest/download/micromamba-linux-64; chmod +x "$HOME/bin/micromamba"
-          echo "$HOME/bin" >> "$GITHUB_PATH"; echo "MAMBA_ROOT_PREFIX=$HOME/micromamba" >> "$GITHUB_ENV"
+          echo "$HOME/bin" >> "$GITHUB_PATH"; echo "MAMBA_ROOT_PREFIX=$HOME/micromamba" >> "$GITHUB_ENV"; echo "TUTORIAL=$HOME/micromamba/envs/boss-openfoam/tutorials/incompressible/pimpleFoam/LES/periodicPlaneChannel" >> "$GITHUB_ENV"
           python3 -m venv "$HOME/boss"; "$HOME/boss/bin/pip" install -q pyyaml numpy
       - name: Install the tools
         run: |
