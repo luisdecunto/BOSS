@@ -14,8 +14,8 @@ bubble_raft/aphros: {grid: '12 instead of 8 cells across a bubble', swap: {'raft
 bubble_raft/openfoam: {grid: '12 instead of 8 cells across a bubble', swap: {'raft_case.py 8 of_8': 'raft_case.py 12 of_12', 'of_8 8': 'of_12 12', 'of_8': 'of_12', 'raft_8': 'raft_12'}}
 cavity_resonance/fenicsx: {grid: 'cells 1.5 times smaller', swap: {'cavity.py 12 2': 'cavity.py 18 2', 'cavity_12_2': 'cavity_18_2'}}
 cavity_resonance/mfem: {grid: 'cells 1.25 times smaller', swap: {'cavity.py 12 2': 'cavity.py 15 2', 'cavity_tet_12_2': 'cavity_tet_15_2', 'cavity.py 4 4': 'cavity.py 5 4', 'cavity_hex_4_4': 'cavity_hex_5_4', 'cavity.py 4 6': 'cavity.py 5 6', 'cavity_hex_4_6': 'cavity_hex_5_6'}}
-contact_hertz/code_aster: {grid: 'cells at the contact half as large', swap: {'hertz_mesh.py .0025': 'hertz_mesh.py .00125'}}
-contact_hertz/getfem: {grid: 'cells at the contact 4 times smaller', swap: {'hertz_mesh.py .0025': 'hertz_mesh.py .000625'}}
+contact_hertz/code_aster: {grid: 'cells at the contact 1.4 times smaller', swap: {'hertz_mesh.py .00125': 'hertz_mesh.py .0009'}}
+contact_hertz/getfem: {grid: 'cells at the contact 1.4 times smaller', swap: {'hertz_mesh.py .00125': 'hertz_mesh.py .0009'}}
 convection_cavity/fenicsx: {grid: '1.5 times the cells in each direction', swap: {'python cavity.py': 'sed -i ''s/PR, N = 0.71, 48/PR, N = 0.71, 72/'' cavity.py && grep -q ''PR, N = 0.71, 72'' cavity.py && python cavity.py'}}
 convection_cavity/openfoam: {grid: '1.5 times the cells in each direction', swap: {'$a 120': '$a 180', 'read.py 120': 'read.py 180'}}
 copper_bar_impact/code_aster: {grid: '14 instead of 9 cells across', swap: {'python mesh.py': 'sed -i ''s/(6, 9)/(9, 14)/'' mesh.py && grep -q ''(9, 14)'' mesh.py && python mesh.py', 'N=9': 'N=14', 'bar_9': 'bar_14'}}
@@ -111,6 +111,6 @@ benard_marangoni/fenicsx: {grid: 'twice the cells in each direction', swap: {'ce
 benard_marangoni/getfem: {grid: 'twice the cells in each direction', swap: {'cells_gf.py 12': 'cells_gf.py 24'}}
 ringing_beam/fenicsx: {grid: '10 instead of 6 cells through the thickness', swap: {'ring_fx.py 6': 'ring_fx.py 10'}}
 ringing_beam/getfem: {grid: '10 instead of 6 cells through the thickness', swap: {'ring_gf.py 6': 'ring_gf.py 10'}}
-grain_column/lammps: {grid: 'twice the grains', swap: {'all.sh 8000 1': 'all.sh 16000 1', 'average.py 8000': 'average.py 16000', 'bash all.sh 4000 "1 2"': 'true', 'python average.py 4000': 'true', 'grains_8000': 'grains_16000'}}
+grain_column/lammps: {grid: 'twice the grains', swap: {'all.sh 8000 "1 2 3"': 'all.sh 16000 "1 2 3"', 'average.py 8000': 'average.py 16000', 'bash all.sh 4000 "1 2"': 'true', 'python average.py 4000': 'true', 'grains_8000': 'grains_16000'}}
 channel_moser1999/openfoam: {grid: 'LES: 1.4 times the cells in each direction, averaged models: twice', swap: {'channel.py $m &&': 'channel.py $m 240 &&', 'les.sh WALE': 'les.sh WALE 2000 1.4', 'TUTORIAL=${TUTORIAL:?folder of the OpenFOAM tutorial periodicPlaneChannel} python dns.py 64 96 64 12 dns; STEP=.33333 python dns.py 64 96 64 12 dns_best': 'true', 'bash dns.sh dns_best': 'true', 'bash dns.sh dns': 'true'}}
 flag_heat/fenicsx: {grid: '1.4 times the cells in each direction, steps of the flag 1.25 times shorter', swap: {'flag .005 .018 .005': 'flag .0036 .013 .004', 'cylinder .005 .018': 'cylinder .0036 .013', 'plate .005 .018': 'plate .0036 .013', 'channel .005 .018': 'channel .0036 .013'}}

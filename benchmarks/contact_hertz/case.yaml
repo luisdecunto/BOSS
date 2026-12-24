@@ -6,8 +6,8 @@ about: A half cylinder is pressed on a block of the same material (Hertz) and th
 compared_with: exact
 references: [hertz1882, mindlin1949]
 runs:
-  getfem: {steps: [python hertz_mesh.py .0025 h2, python hertz.py h2], results: [hertz_h2.json], cost: "52k unknowns, 100 s"}
-  code_aster: {steps: [{getfem: python hertz_mesh.py .0025 h2}, MESH=h2 run_aster hertz.py], results: [hertz_h2.json], cost: "52k unknowns, 4 min"}
+  getfem: {steps: [python hertz_mesh.py .00125 h2, python hertz.py h2], results: [hertz_h2.json], cost: "52k unknowns, 100 s"}
+  code_aster: {steps: [{getfem: python hertz_mesh.py .00125 h2}, MESH=h2 run_aster hertz.py], results: [hertz_h2.json], cost: "52k unknowns, 4 min"}
 checks:
   - {quantity: "Highest pressure", topics: [contact, elasticity], tool: getfem, value: "r('hertz_h2')['hertz_peak']", reference: "r('hertz_h2')['hertz_peak_exact']", source: Hertz}
   - {quantity: "Half width of the contact", topics: [contact, elasticity], tool: getfem, value: "r('hertz_h2')['hertz_width']", reference: "r('hertz_h2')['hertz_width_exact']", source: Hertz}

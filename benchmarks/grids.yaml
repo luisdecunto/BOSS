@@ -7,8 +7,8 @@ beam_bending/mfem: {grid: cells 1.4 times larger, stored: true, swap: {beam_0.09
 bree_ratchet/fenicsx: {grid: half the cells, swap: {bree_fx.py 20: bree_fx.py 10, bree_20: bree_10}}
 bree_ratchet/code_aster: {grid: half the cells, swap: {mesh.py 20: mesh.py 10, N=20: N=10, bree_20: bree_10}}
 cavity_resonance/fenicsx: {grid: cells twice as large, swap: {cavity.py 12 2: cavity.py 6 2, cavity_12_2: cavity_6_2}}
-contact_hertz/getfem: {grid: cells at the contact twice as large, swap: {hertz_mesh.py .0025: hertz_mesh.py .005}}
-contact_hertz/code_aster: {grid: cells at the contact twice as large, swap: {hertz_mesh.py .0025: hertz_mesh.py .005}}
+contact_hertz/getfem: {grid: cells at the contact twice as large, swap: {hertz_mesh.py .00125: hertz_mesh.py .0025}}
+contact_hertz/code_aster: {grid: cells at the contact twice as large, swap: {hertz_mesh.py .00125: hertz_mesh.py .0025}}
 copper_bar_impact/fenicsx: {grid: 4 instead of 6 cells across, swap: {bar_fx.py 6: bar_fx.py 4, bar_6: bar_4}}
 crack_centre/getfem: {grid: half the cells, stored: true, swap: {crack_20: crack_10}}
 crack_injected/getfem: {grid: half the cells, swap: {solid_gf.py 8: solid_gf.py 4}}
