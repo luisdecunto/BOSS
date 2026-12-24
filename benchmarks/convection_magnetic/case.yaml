@@ -6,8 +6,8 @@ about: A cube of liquid metal stands between a hot and a cold wall, so the metal
 compared_with: published calculation
 references: [gelfgat2018]
 runs:
-  openfoam: {steps: [{together: [bash run.sh x 32 .01 60 1, bash run.sh z 32 .01 60 1]}, GRADE=40 bash run.sh y 48 .006 60 4, {fenicsx: python read.py}], results: [cube.json], cost: "33k cells (y: 111k), 50 min on 4 processors"}
-  fenicsx: {steps: [{together: [python cube_fx.py x 10 .02 40, python cube_fx.py z 10 .02 60, python cube_fx.py y 10 .02 40]}], results: ["cube_*.json"], cost: "48k unknowns, 2000 to 3000 steps, 25 min on 3 processors"}
+  openfoam: {steps: [{together: [bash run.sh x 48 .006 60 1, bash run.sh z 48 .006 60 1]}, GRADE=40 bash run.sh y 64 .0045 60 4, {fenicsx: python read.py}], results: [cube.json], cost: "111k cells (y: 262k), 2.5 h on 4 processors"}
+  fenicsx: {steps: [{together: [python cube_fx.py x 14 .014 40, python cube_fx.py z 14 .014 60, python cube_fx.py y 14 .014 40]}], results: ["cube_*.json"], cost: "125k unknowns, 3000 to 4300 steps, 45 min on 3 processors"}
 checks:
   - {quantity: "Heat flow, field from hot to cold", tool: openfoam, value: "r('cube')['x']['nusselt']", reference: 4.52, source: "Gelfgat and Zikanov (2018), Table 4"}
   - {quantity: "Energy of the flow, field from hot to cold", tool: openfoam, value: "r('cube')['x']['energy']", reference: 0.0065, source: "Gelfgat and Zikanov (2018), Table 4"}

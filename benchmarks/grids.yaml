@@ -113,4 +113,5 @@ benard_marangoni/fenicsx: {grid: 'half the cells in each direction', swap: {'cel
 benard_marangoni/getfem: {grid: 'half the cells in each direction', swap: {'cells_gf.py 12': 'cells_gf.py 6'}}
 ringing_beam/fenicsx: {grid: '4 instead of 6 cells through the thickness', swap: {'ring_fx.py 6': 'ring_fx.py 4'}}
 ringing_beam/getfem: {grid: '4 instead of 6 cells through the thickness', swap: {'ring_gf.py 6': 'ring_gf.py 4'}}
-convection_magnetic/openfoam: {grid: '24 instead of 32 cells in each direction, y: 32 instead of 48', swap: {'x 32 .01': 'x 24 .015', 'z 32 .01': 'z 24 .015', 'y 48 .006': 'y 32 .01'}}
+convection_magnetic/openfoam: {grid: '32 instead of 48 cells in each direction, y: 48 instead of 64', swap: {'x 48 .006': 'x 32 .01', 'z 48 .006': 'z 32 .01', 'y 64 .0045': 'y 48 .006'}}
+convection_magnetic/fenicsx: {grid: '10 instead of 14 cells in each direction', swap: {'x 14 .014': 'x 10 .02', 'z 14 .014': 'z 10 .02', 'y 14 .014': 'y 10 .02'}}
