@@ -21,6 +21,8 @@ checks:
   - {quantity: "Energy of the flow, field along the swirl", tool: fenicsx, value: "r('cube_y')['energy']", reference: 0.025, source: "Gelfgat and Zikanov (2018), Table 4"}
   - {quantity: "Heat flow, field upwards", tool: fenicsx, value: "r('cube_z')['nusselt']", reference: 5.4, source: "Gelfgat and Zikanov (2018), Table 4"}
   - {quantity: "Energy of the flow, field upwards", tool: fenicsx, value: "r('cube_z')['energy']", reference: 0.011, source: "Gelfgat and Zikanov (2018), Table 4"}
+failures:
+  - {tool: fenicsx, what: "A coarser grid with 7 cells in each direction. With the field along the swirl the flow never became steady: it wobbled for 35 time units and then blew up. A smaller time step did not help. With 10 cells the wobble dies out, and 14 cells give nearly the same numbers (at most 4.3 % apart)."}
 notes:
   - "OpenFOAM has no solver for this. We wrote a small one (openfoam/magConvection.C, 50 lines)."
   - "Heat flow is given as a multiple of pure conduction (Nusselt number). Without a magnetic field the paper gives 6.59, so a field along the swirl lets even a little more heat through (6.75). Our two tools give 6.46 and 6.49 and do not show this."
