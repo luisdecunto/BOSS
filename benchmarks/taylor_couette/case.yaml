@@ -23,3 +23,5 @@ notes:
   - "The inner radius is half of the outer one. Re is the speed of the inner wall times the gap over the viscosity."
   - "FEniCSx and GetFEM solve for the critical speed directly. OpenFOAM cannot do that. It lets weak rings grow at Re = 71 and fade at Re = 66, and the critical speed is where the growth would be zero."
   - "Our exact solution gives 68.186 and the wave number 3.1625, the values that are usually quoted for this gap."
+  - "The wedge of OpenFOAM has a false outward flow even without rings: 1.4 % of the speed of the wall with 20 cells across the gap, 0.5 % with 40. It is not counted as rings."
+  - "OpenFOAM from conda-forge has a defect in one part of the friction term (see duct_flow). icoFoam, the solver used here, does not contain that part."

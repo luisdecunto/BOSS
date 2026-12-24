@@ -1,0 +1,27 @@
+{
+ "fenicsx": {
+  "grid": "twice the cells in height",
+  "checks": {
+   "Sheet in the coil, 7 places: mean distance from the measured flux": {
+    "stored": 0.009364133157813306,
+    "other": 0.0076914042172677565,
+    "moves": 0.0016727289405455495
+   },
+   "Sheet above the coil, 11 places: mean distance from the measured flux": {
+    "stored": 0.010931120193782467,
+    "other": 0.00892642325761986,
+    "moves": 0.002004696936162606
+   },
+   "Sheet outside, 7 places: mean distance from the measured flux": {
+    "stored": 0.010249842466039962,
+    "other": 0.003698013134586207,
+    "moves": 0.006551829331453755
+   },
+   "Mean flux density in the middle of the coil, T": {
+    "stored": 1.3133308322228736,
+    "other": 1.3263309159343573,
+    "moves": 0.00989855974787434
+   }
+  }
+ }
+}

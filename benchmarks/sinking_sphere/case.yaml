@@ -1,0 +1,27 @@
+title: A ball that sinks in oil
+area: Against experiments
+fields: [flow, solids]
+topics: [laminar flow, rigid bodies]
+about: A plastic ball of 15 mm sinks in a box of silicone oil. It speeds up, reaches its final speed, and slows down again before it touches the floor. The oil pushes the ball and the ball moves the oil, so both must be solved together. Four oils from thick to thin were measured in 2002, and many programs have been tested on them since.
+compared_with: experiment
+references: [tencate2002, happel1983]
+runs:
+  fenicsx: {steps: [python sphere.py, python sphere_fx.py], results: [sphere.json], cost: "15k unknowns, 4 oils, 160 steps in time each, 6 min"}
+  getfem: {steps: [{fenicsx: python sphere.py}, python sphere_gf.py], results: [sphere.json], cost: "15k unknowns, 4 oils, 160 steps in time each, 5 min"}
+checks:
+  - {quantity: "Fastest speed at Re = 1.5, mm/s", tool: fenicsx, value: "r('sphere')['E1']['top']", reference: "r('sphere')['E1']['measured']", source: "ten Cate et al. 2002, measured with a camera and a laser sheet"}
+  - {quantity: "Fastest speed at Re = 4.1, mm/s", tool: fenicsx, value: "r('sphere')['E2']['top']", reference: "r('sphere')['E2']['measured']", source: "ten Cate et al. 2002, measured with a camera and a laser sheet"}
+  - {quantity: "Fastest speed at Re = 11.6, mm/s", tool: fenicsx, value: "r('sphere')['E3']['top']", reference: "r('sphere')['E3']['measured']", source: "ten Cate et al. 2002, measured with a camera and a laser sheet"}
+  - {quantity: "Fastest speed at Re = 31.9, mm/s", tool: fenicsx, value: "r('sphere')['E4']['top']", reference: "r('sphere')['E4']['measured']", source: "ten Cate et al. 2002, measured with a camera and a laser sheet"}
+  - {quantity: "Fastest speed at Re = 1.5, mm/s", tool: getfem, value: "r('sphere')['E1']['top']", reference: "r('sphere')['E1']['measured']", source: "ten Cate et al. 2002, measured with a camera and a laser sheet"}
+  - {quantity: "Fastest speed at Re = 4.1, mm/s", tool: getfem, value: "r('sphere')['E2']['top']", reference: "r('sphere')['E2']['measured']", source: "ten Cate et al. 2002, measured with a camera and a laser sheet"}
+  - {quantity: "Fastest speed at Re = 11.6, mm/s", tool: getfem, value: "r('sphere')['E3']['top']", reference: "r('sphere')['E3']['measured']", source: "ten Cate et al. 2002, measured with a camera and a laser sheet"}
+  - {quantity: "Fastest speed at Re = 31.9, mm/s", tool: getfem, value: "r('sphere')['E4']['top']", reference: "r('sphere')['E4']['measured']", source: "ten Cate et al. 2002, measured with a camera and a laser sheet"}
+  - {quantity: "Fastest speed at Re = 1.5, mm/s", tool: getfem, value: "r('sphere')['E1']['top']", reference: "r('sphere', 'fenicsx')['E1']['top']", compared_with: other tool, source: "FEniCSx"}
+  - {quantity: "Fastest speed at Re = 31.9, mm/s", tool: getfem, value: "r('sphere')['E4']['top']", reference: "r('sphere', 'fenicsx')['E4']['top']", compared_with: other tool, source: "FEniCSx"}
+notes:
+  - "The real box was square, 100 mm wide. We calculate a round one of 110.5 mm, which slows a small ball by the same amount (Happel and Brenner). That saves the third dimension, but the corners of the box are not in the calculation."
+  - "In FEniCSx the mesh moves with the ball. In GetFEM the mesh stays where it is, and the equations are stretched instead. The two agree to better than a millionth."
+  - "The calculation stops 5 mm above the floor. The table of the experiment gives only the fastest speed, so the slowing down is not compared."
+  - "We read the measured values from the table of ten Cate et al. as printed in arXiv:2111.00269."
+  - "In the thickest oil the ball is 3.4 % slower than measured. Another published calculation (Koblitz et al. 2017, arXiv:1702.01021) found 4.6 % in the same case, so the measurement or the stated viscosity may be a little off there."

@@ -1,0 +1,15 @@
+{
+ "openfoam": {
+  "coarser": {
+   "wall": 30.4,
+   "cpu": 30.2,
+   "memory": 0.0848,
+   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+   "date": "2026-12-24",
+   "size": [
+    8619,
+    "cells"
+   ]
+  }
+ }
+}

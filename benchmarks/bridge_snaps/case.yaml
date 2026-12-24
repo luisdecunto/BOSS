@@ -1,0 +1,34 @@
+title: A tiny bridge that snaps down
+area: Against experiments
+fields: [solids, electromagnetics]
+topics: [electric forces, buckling, large deformation]
+about: A bridge of silicon, thinner than a hair, hangs two thousandths of a millimetre over an electrode. Voltage pulls it down. The closer it gets, the stronger the pull. A little over half way there is no balance any more, and the bridge snaps down. Such bridges are the switches and sensors in phones.
+compared_with: experiment
+references: [gomez2018, bensassi2018]
+runs:
+  fenicsx: {steps: [python bridge_fx.py], results: [bridge.json], cost: "4.7k unknowns, 3 bridges, 38 steps each, 1 min"}
+  getfem: {steps: [python bridge_gf.py], results: [bridge.json], cost: "4.7k unknowns, 3 bridges, 38 steps each, 1 min"}
+checks:
+  - {quantity: "Silicon, 610 micrometres: voltage at which it snaps, V", tool: fenicsx, value: "r('bridge')['610']['volt']", reference: 8.76, source: "Gupta et al. 1996, measured, as given by Gomez et al. 2018"}
+  - {quantity: "Silicon, 610 micrometres: voltage at which it snaps, V, against beam theory", tool: fenicsx, value: "r('bridge')['610']['volt']", reference: "r('bridge')['610']['volt_theory']", compared_with: exact, source: "Own solution of the beam equation with stretching"}
+  - {quantity: "Silicon, 610 micrometres: share of the gap it has sunk just before", tool: fenicsx, value: "r('bridge')['610']['sink']", reference: "r('bridge')['610']['sink_theory']", compared_with: exact, source: "Own solution of the beam equation with stretching"}
+  - {quantity: "Silicon, 710 micrometres: voltage at which it snaps, V", tool: fenicsx, value: "r('bridge')['710']['volt']", reference: 5.54, source: "Gupta et al. 1996, measured, as given by Gomez et al. 2018"}
+  - {quantity: "Silicon, 710 micrometres: voltage at which it snaps, V, against beam theory", tool: fenicsx, value: "r('bridge')['710']['volt']", reference: "r('bridge')['710']['volt_theory']", compared_with: exact, source: "Own solution of the beam equation with stretching"}
+  - {quantity: "Silicon, 710 micrometres: share of the gap it has sunk just before", tool: fenicsx, value: "r('bridge')['710']['sink']", reference: "r('bridge')['710']['sink_theory']", compared_with: exact, source: "Own solution of the beam equation with stretching"}
+  - {quantity: "Gold, 225 micrometres: voltage at which it snaps, V", tool: fenicsx, value: "r('bridge')['gold']['volt']", reference: 64.5, source: "Ben Sassi et al. 2018, measured"}
+  - {quantity: "Gold, 225 micrometres: voltage at which it snaps, V, against beam theory", tool: fenicsx, value: "r('bridge')['gold']['volt']", reference: "r('bridge')['gold']['volt_theory']", compared_with: exact, source: "Own solution of the beam equation with stretching"}
+  - {quantity: "Gold, 225 micrometres: share of the gap it has sunk just before", tool: fenicsx, value: "r('bridge')['gold']['sink']", reference: "r('bridge')['gold']['sink_theory']", compared_with: exact, source: "Own solution of the beam equation with stretching"}
+  - {quantity: "Silicon, 610 micrometres: voltage at which it snaps, V", tool: getfem, value: "r('bridge')['610']['volt']", reference: 8.76, source: "Gupta et al. 1996, measured, as given by Gomez et al. 2018"}
+  - {quantity: "Silicon, 610 micrometres: voltage at which it snaps, V, against beam theory", tool: getfem, value: "r('bridge')['610']['volt']", reference: "r('bridge')['610']['volt_theory']", compared_with: exact, source: "Own solution of the beam equation with stretching"}
+  - {quantity: "Silicon, 610 micrometres: share of the gap it has sunk just before", tool: getfem, value: "r('bridge')['610']['sink']", reference: "r('bridge')['610']['sink_theory']", compared_with: exact, source: "Own solution of the beam equation with stretching"}
+  - {quantity: "Silicon, 710 micrometres: voltage at which it snaps, V", tool: getfem, value: "r('bridge')['710']['volt']", reference: 5.54, source: "Gupta et al. 1996, measured, as given by Gomez et al. 2018"}
+  - {quantity: "Silicon, 710 micrometres: voltage at which it snaps, V, against beam theory", tool: getfem, value: "r('bridge')['710']['volt']", reference: "r('bridge')['710']['volt_theory']", compared_with: exact, source: "Own solution of the beam equation with stretching"}
+  - {quantity: "Silicon, 710 micrometres: share of the gap it has sunk just before", tool: getfem, value: "r('bridge')['710']['sink']", reference: "r('bridge')['710']['sink_theory']", compared_with: exact, source: "Own solution of the beam equation with stretching"}
+  - {quantity: "Gold, 225 micrometres: voltage at which it snaps, V", tool: getfem, value: "r('bridge')['gold']['volt']", reference: 64.5, source: "Ben Sassi et al. 2018, measured"}
+  - {quantity: "Gold, 225 micrometres: voltage at which it snaps, V, against beam theory", tool: getfem, value: "r('bridge')['gold']['volt']", reference: "r('bridge')['gold']['volt_theory']", compared_with: exact, source: "Own solution of the beam equation with stretching"}
+  - {quantity: "Gold, 225 micrometres: share of the gap it has sunk just before", tool: getfem, value: "r('bridge')['gold']['sink']", reference: "r('bridge')['gold']['sink_theory']", compared_with: exact, source: "Own solution of the beam equation with stretching"}
+notes:
+  - "The electric field is solved in a gap that changes its shape with the bridge. The programs derive all forces and the stiffness from the two energies, elastic and electric. We push the middle down and read off the voltage, which works past the snap too."
+  - "A cut along the bridge is calculated. The field that leaks out at the two long sides is left out. For the silicon bridges it would add a few percent of force and so lower the voltage a little, towards the measured one."
+  - "The stiffness and the stress at the start of the silicon bridges were most likely fitted to such measurements. So the comparison with theory is the sharper test here."
+  - "Ground lines next to the electrode of the gold bridge are left out."

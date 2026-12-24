@@ -169,3 +169,9 @@ flipping_handle/chrono: {grid: steps twice as long, swap: {python handle_ch.py: 
 flipping_handle/lammps: {grid: steps twice as long, swap: {python handle_lmp.py: STEP=1e-3 python handle_lmp.py}}
 taylor_couette/fenicsx: {grid: half the cells in each direction, swap: {python couette_fx.py: N=8 python couette_fx.py}}
 taylor_couette/getfem: {grid: half the cells in each direction, swap: {python couette_gf.py: N=8 python couette_gf.py}}
+sinking_sphere/fenicsx: {grid: half the cells and steps in time, swap: {python sphere: CELL=1 STEPS=100 python sphere}}
+sinking_sphere/getfem: {grid: half the cells and steps in time, swap: {python sphere: CELL=1 STEPS=100 python sphere}}
+ketchup_bostwick/fenicsx: {grid: half the cells, swap: {python ketchup_fx.py: N=400 python ketchup_fx.py}}
+ketchup_bostwick/getfem: {grid: half the cells, swap: {python ketchup_gf.py: N=400 python ketchup_gf.py}}
+bridge_snaps/fenicsx: {grid: half the cells in each direction, swap: {python bridge_fx.py: CELLS='30 2' python bridge_fx.py}}
+bridge_snaps/getfem: {grid: half the cells in each direction, swap: {python bridge_gf.py: CELLS='30 2' python bridge_gf.py}}

@@ -1,6 +1,6 @@
 # Status
 
-Draft, 24 December 2026: 70 benchmarks, all but the two turbulence cases in two or more tools.
+Draft, 24 December 2026: 78 benchmarks, all but the two turbulence cases in two or more tools.
 
 ## Repeated elsewhere
 - **Clean copy, same machine:** all environments created from `envs/`, every benchmark of 22 December run again, all numbers the same. Tested on Linux only (x86-64).
@@ -11,6 +11,11 @@ Draft, 24 December 2026: 70 benchmarks, all but the two turbulence cases in two 
 OpenFOAM 2412 from conda-forge (build h946d6a9_1) gets one part of the friction term wrong in 3D and on wedge-shaped grids. In a plain square duct the pressure drop is 23 % too high (`duct_flow`). The cause is the compiler options `-O2 -ftree-vectorize` with GCC 13.3. The same source file, compiled without vectorization, is right (`lib/openfoam_repair`). A test on the grids of all our cases gives:
 - **Not affected:** all flat 2D cases and `paste_pipe`.
 - **Affected:** `bubble_bhaga1981` and `channel_moser1999`. All six bubbles have been repeated with the repair. They change by at most 2.6 % of the measured speed, and the slow one stays slow. The direct simulation of the channel changes a lot: its friction was 4.3 % too low for no known reason and is now 0.1 % off (uncertainty 0.9 %). The LES hardly changes. The run with the short time step has been repeated too: friction 1.2 % too low (3.7 % before), peak energy 7 % too low (20 % before).
+
+## Published numbers that look wrong
+- `chladni_plate`: in Leissa's table for a free square plate, two of 19 tones (65.3680 and 173.6954) do not exist in any of our three tools, and one (281.11) is missing.
+- `organ_pipe`: many books give 0.6133 radii for the extra length of an open pipe. The exact solution and both tools give 0.6127, as Aarts and others found in 2026.
+- `plate_eddy_team7`: the lists of currents, see below.
 
 ## Known differences without an explanation
 - `reaction_front`: with the flow, the measured fronts are about half as fast relative to the liquid as calculated. The lighter product explains about a fifth of it (tested on 24 December), the rest is open.
@@ -25,6 +30,11 @@ OpenFOAM 2412 from conda-forge (build h946d6a9_1) gets one part of the friction 
 - `glass_wavy_crack`: where the snaking begins fits the paper within 3 %. The grown wave is 18 % longer than in its drawing, and in the weaker glass it swings 8 % less.
 - `flag_heat`: the pumping effort with the flapping flag is 9 % below the paper. The flag of the paper swings 10 % further than in the original benchmark and in our runs, which explains about half of it.
 - `drying_banana`: dries too fast at first and too slowly later, and the calculated slice cools down far too much at the start. The law of the paper for evaporation causes the cooling. Shrinkage, which we suspected, is not the reason: with it the slice dries far too fast (tested on 24 December). Most likely water moves more slowly in drier fruit.
+- `capillary_wave`: with oil and water the wave of OpenFOAM fades 14 % too slowly on 64 cells, and 27 % on 32. It is the grid. Aphros does not get this wave to swing at all; we may be using it wrongly.
+- `steel_team13`: the scalar potential (GetFEM) gives 4 to 10 % too much magnetism on 315,000 unknowns and comes down only slowly with finer cells. The vector potential (FEniCSx) is within 1 % with half as many.
+
+## Mesh and time
+`python bloss.py time` measures time and memory of every run on one machine, one after the other, and `time --coarser` and `--finer` do the same on the other grids. The results are in `benchmarks/CASE/cost.json`. Each page and each report section shows them next to the accuracy, and draws error against time where a tool was timed on two grids. Times are good to about 20 %. Nine runs of many hours have a time noted by hand.
 
 ## Do the numbers depend on the grid?
 Every benchmark, and nearly every number, was calculated on a second, coarser or finer grid. More than nine out of ten move by less than their limit. These do not:

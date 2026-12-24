@@ -1,0 +1,34 @@
+title: Ketchup in a Bostwick channel
+area: Complex liquids
+fields: [flow]
+topics: [free surface, shear-thinning]
+about: Food makers test ketchup with a simple tool. A gate opens, and the sauce runs along a channel. How far it gets in 30 seconds is its Bostwick number. Ketchup gets thinner the faster it is sheared, so it starts quickly and then almost stops. Its edge follows time to the power 1/14, syrup time to the power 1/5.
+compared_with: exact
+references: [gratton1999, mccarthy1994]
+runs:
+  fenicsx: {steps: [python ketchup_fx.py], results: [ketchup.json], cost: "800 unknowns, 3 liquids, 700 to 2000 steps in time each, 2 min"}
+  getfem: {steps: [python ketchup_gf.py], results: [ketchup.json], cost: "800 unknowns, 3 liquids, 700 to 2000 steps in time each, 4 min"}
+checks:
+  - {quantity: "Syrup (n = 1): edge / time^(n/(2n+3))", tool: fenicsx, value: "r('ketchup')['syrup']['c']", reference: "r('ketchup')['syrup']['c_exact']", source: "Exact solution (Gratton et al. 1999)"}
+  - {quantity: "Syrup (n = 1): power of time with which it runs", tool: fenicsx, value: "r('ketchup')['syrup']['power']", reference: "r('ketchup')['syrup']['power_exact']", source: "Exact solution (Gratton et al. 1999)"}
+  - {quantity: "Syrup (n = 1): shape at the end, share of the height", tool: fenicsx, value: "r('ketchup')['syrup']['shape']", error: true, source: "Exact solution (Gratton et al. 1999)"}
+  - {quantity: "Yoghurt (n = 0.5): edge / time^(n/(2n+3))", tool: fenicsx, value: "r('ketchup')['yoghurt']['c']", reference: "r('ketchup')['yoghurt']['c_exact']", source: "Exact solution (Gratton et al. 1999)"}
+  - {quantity: "Yoghurt (n = 0.5): power of time with which it runs", tool: fenicsx, value: "r('ketchup')['yoghurt']['power']", reference: "r('ketchup')['yoghurt']['power_exact']", source: "Exact solution (Gratton et al. 1999)"}
+  - {quantity: "Yoghurt (n = 0.5): shape at the end, share of the height", tool: fenicsx, value: "r('ketchup')['yoghurt']['shape']", error: true, source: "Exact solution (Gratton et al. 1999)"}
+  - {quantity: "Ketchup (n = 0.25): edge / time^(n/(2n+3))", tool: fenicsx, value: "r('ketchup')['ketchup']['c']", reference: "r('ketchup')['ketchup']['c_exact']", source: "Exact solution (Gratton et al. 1999)"}
+  - {quantity: "Ketchup (n = 0.25): power of time with which it runs", tool: fenicsx, value: "r('ketchup')['ketchup']['power']", reference: "r('ketchup')['ketchup']['power_exact']", source: "Exact solution (Gratton et al. 1999)"}
+  - {quantity: "Ketchup (n = 0.25): shape at the end, share of the height", tool: fenicsx, value: "r('ketchup')['ketchup']['shape']", error: true, source: "Exact solution (Gratton et al. 1999)"}
+  - {quantity: "Syrup (n = 1): edge / time^(n/(2n+3))", tool: getfem, value: "r('ketchup')['syrup']['c']", reference: "r('ketchup')['syrup']['c_exact']", source: "Exact solution (Gratton et al. 1999)"}
+  - {quantity: "Syrup (n = 1): power of time with which it runs", tool: getfem, value: "r('ketchup')['syrup']['power']", reference: "r('ketchup')['syrup']['power_exact']", source: "Exact solution (Gratton et al. 1999)"}
+  - {quantity: "Syrup (n = 1): shape at the end, share of the height", tool: getfem, value: "r('ketchup')['syrup']['shape']", error: true, source: "Exact solution (Gratton et al. 1999)"}
+  - {quantity: "Yoghurt (n = 0.5): edge / time^(n/(2n+3))", tool: getfem, value: "r('ketchup')['yoghurt']['c']", reference: "r('ketchup')['yoghurt']['c_exact']", source: "Exact solution (Gratton et al. 1999)"}
+  - {quantity: "Yoghurt (n = 0.5): power of time with which it runs", tool: getfem, value: "r('ketchup')['yoghurt']['power']", reference: "r('ketchup')['yoghurt']['power_exact']", source: "Exact solution (Gratton et al. 1999)"}
+  - {quantity: "Yoghurt (n = 0.5): shape at the end, share of the height", tool: getfem, value: "r('ketchup')['yoghurt']['shape']", error: true, source: "Exact solution (Gratton et al. 1999)"}
+  - {quantity: "Ketchup (n = 0.25): edge / time^(n/(2n+3))", tool: getfem, value: "r('ketchup')['ketchup']['c']", reference: "r('ketchup')['ketchup']['c_exact']", source: "Exact solution (Gratton et al. 1999)"}
+  - {quantity: "Ketchup (n = 0.25): power of time with which it runs", tool: getfem, value: "r('ketchup')['ketchup']['power']", reference: "r('ketchup')['ketchup']['power_exact']", source: "Exact solution (Gratton et al. 1999)"}
+  - {quantity: "Ketchup (n = 0.25): shape at the end, share of the height", tool: getfem, value: "r('ketchup')['ketchup']['shape']", error: true, source: "Exact solution (Gratton et al. 1999)"}
+notes:
+  - "The liquids differ only in the power n of their law of flow: stress = K x (shear rate)^n. The names are examples. Real ketchup also has a yield stress, which stops it for good. That is left out here, because then there is no exact solution."
+  - "McCarthy and Seymour (1994) used the same thin-layer law to read the properties of foods from Bostwick tests."
+  - "The channel is wet with a film of 0.0001 of the first height. A dry one would need a rule for the edge."
+  - "The two tools share the steps in time (ketchup.py). The matrices are their own."

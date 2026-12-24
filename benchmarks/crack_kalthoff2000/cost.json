@@ -1,0 +1,11 @@
+{
+ "getfem": {
+  "coarser": {
+   "wall": 591.0,
+   "cpu": 1690.0,
+   "memory": 0.233,
+   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+   "date": "2026-12-24"
+  }
+ }
+}
