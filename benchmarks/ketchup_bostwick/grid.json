@@ -1,0 +1,102 @@
+{
+ "fenicsx": {
+  "grid": "half the cells",
+  "checks": {
+   "Syrup (n = 1): edge / time^(n/(2n+3))": {
+    "stored": 1.4133909799336053,
+    "other": 1.4163978261984247,
+    "moves": 0.0021273987930506277
+   },
+   "Syrup (n = 1): power of time with which it runs": {
+    "stored": 0.1984513852036641,
+    "other": 0.1977151921113137,
+    "moves": 0.003709689864824428
+   },
+   "Syrup (n = 1): shape at the end, share of the height": {
+    "stored": 0.0009611456998674703,
+    "other": 0.0009446326006165463,
+    "moves": 1.6513099250924004e-05
+   },
+   "Yoghurt (n = 0.5): edge / time^(n/(2n+3))": {
+    "stored": 1.336962709065694,
+    "other": 1.3401473921899325,
+    "moves": 0.002382028386165033
+   },
+   "Yoghurt (n = 0.5): power of time with which it runs": {
+    "stored": 0.1243220598169484,
+    "other": 0.1238262749180836,
+    "moves": 0.003987907693894342
+   },
+   "Yoghurt (n = 0.5): shape at the end, share of the height": {
+    "stored": 0.0005404747019978095,
+    "other": 0.0007243997525769807,
+    "moves": 0.0001839250505791712
+   },
+   "Ketchup (n = 0.25): edge / time^(n/(2n+3))": {
+    "stored": 1.2504545238981997,
+    "other": 1.2515248013850615,
+    "moves": 0.0008559107639719083
+   },
+   "Ketchup (n = 0.25): power of time with which it runs": {
+    "stored": 0.07123948439273971,
+    "other": 0.0705991948973709,
+    "moves": 0.008987845726660792
+   },
+   "Ketchup (n = 0.25): shape at the end, share of the height": {
+    "stored": 0.0004299838644134921,
+    "other": 0.0006421475164356742,
+    "moves": 0.0002121636520221821
+   }
+  }
+ },
+ "getfem": {
+  "grid": "half the cells",
+  "checks": {
+   "Syrup (n = 1): edge / time^(n/(2n+3))": {
+    "stored": 1.4133909799336055,
+    "other": 1.416397826198425,
+    "moves": 0.0021273987930506277
+   },
+   "Syrup (n = 1): power of time with which it runs": {
+    "stored": 0.1984513852036641,
+    "other": 0.1977151921113137,
+    "moves": 0.003709689864824428
+   },
+   "Syrup (n = 1): shape at the end, share of the height": {
+    "stored": 0.000961145699867974,
+    "other": 0.0009446326006177513,
+    "moves": 1.6513099250222633e-05
+   },
+   "Yoghurt (n = 0.5): edge / time^(n/(2n+3))": {
+    "stored": 1.3369627090656933,
+    "other": 1.3401473921899258,
+    "moves": 0.0023820283861605497
+   },
+   "Yoghurt (n = 0.5): power of time with which it runs": {
+    "stored": 0.12432205981694838,
+    "other": 0.1238262749180828,
+    "moves": 0.003987907693900594
+   },
+   "Yoghurt (n = 0.5): shape at the end, share of the height": {
+    "stored": 0.0005404747019968001,
+    "other": 0.0007243997525772408,
+    "moves": 0.0001839250505804407
+   },
+   "Ketchup (n = 0.25): edge / time^(n/(2n+3))": {
+    "stored": 1.250452746096445,
+    "other": 1.2515248013850608,
+    "moves": 0.0008573337073012307
+   },
+   "Ketchup (n = 0.25): power of time with which it runs": {
+    "stored": 0.07123993435814989,
+    "other": 0.07059919489737089,
+    "moves": 0.008994105153968304
+   },
+   "Ketchup (n = 0.25): shape at the end, share of the height": {
+    "stored": 0.00042997516382715483,
+    "other": 0.0006421475164350626,
+    "moves": 0.00021217235260790777
+   }
+  }
+ }
+}

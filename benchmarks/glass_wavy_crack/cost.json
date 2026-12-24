@@ -12,5 +12,14 @@
   "memory": 0.363,
   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
   "date": "2026-12-24"
+ },
+ "calculix": {
+  "coarser": {
+   "wall": 592.0,
+   "cpu": 590.0,
+   "memory": 0.591,
+   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+   "date": "2026-12-24"
+  }
  }
 }

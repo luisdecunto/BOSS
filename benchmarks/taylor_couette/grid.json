@@ -1,0 +1,42 @@
+{
+ "fenicsx": {
+  "grid": "half the cells in each direction",
+  "checks": {
+   "Critical Reynolds number": {
+    "stored": 68.18735915559844,
+    "other": 68.20504215652262,
+    "moves": 0.0002593296051226805
+   },
+   "Wave number of the first rings": {
+    "stored": 3.162095209454642,
+    "other": 3.161992765089466,
+    "moves": 3.239762195316113e-05
+   }
+  }
+ },
+ "getfem": {
+  "grid": "half the cells in each direction",
+  "checks": {
+   "Critical Reynolds number": {
+    "stored": 68.18735915559938,
+    "other": 68.20504215650858,
+    "moves": 0.0002593296049030139
+   },
+   "Wave number of the first rings": {
+    "stored": 3.1620952094546797,
+    "other": 3.1619927650897774,
+    "moves": 3.2397621866648814e-05
+   },
+   "Re = 100: torque with rings / without / other tool": {
+    "stored": 1.304825039135279,
+    "other": 1.3043562945455742,
+    "moves": 0.0003592394195740885
+   },
+   "Re = 100: fastest outward flow / speed of the wall / other tool": {
+    "stored": 0.1597011170129928,
+    "other": 0.1594657228887971,
+    "moves": 0.0014739666734864365
+   }
+  }
+ }
+}

@@ -29,6 +29,12 @@
 {\footnotesize\color{muted}Each mark is the largest difference of one tool in one benchmark; marks in the grey area are outside the limit. Differences below 0.001\,\% are drawn at the left edge. Attempts that did not finish are not shown.\par}
 
 \newpage
+\section*{Error against time}
+How long does each tool take, and for which error? A time alone says little, because a coarse mesh is always fast. So many benchmarks were timed on two meshes. Each panel shows one benchmark, each dot one mesh of one tool. Further left is faster, further down is closer to the reference. The error is the largest one of all numbers of that tool.
+\begin{center}\includegraphics{figures/error_time.pdf}\end{center}
+{\footnotesize\color{muted}All runs on the same machine, one after the other, on one processor unless the benchmark says otherwise. The time covers the whole run, with starting the program and making the mesh, and is good to about 20\,\%. Shown are benchmarks in which two or more tools were timed on two meshes and the mesh changes the error. Comparisons with experiments are left out, because there the mesh is seldom the main cause of the difference.\par}
+
+\newpage
 \section*{All benchmarks}
 {\small\begin{longtable}{@{}p{62mm}>{\raggedright\arraybackslash}p{38mm}lrr@{}}\toprule Benchmark & Tools & Checked against & Largest diff. & Agree \\ \midrule\endhead \summaryrows \bottomrule\end{longtable}}
 {\footnotesize\color{muted}* Something was also tried here that failed; see the benchmark.\par}

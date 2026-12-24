@@ -1,0 +1,62 @@
+{
+ "fenicsx": {
+  "grid": "half the cells and steps in time",
+  "checks": {
+   "Fastest speed at Re = 1.5, mm/s": {
+    "stored": 34.746857511752886,
+    "other": 34.75154926972602,
+    "moves": 0.00013502682858578804
+   },
+   "Fastest speed at Re = 4.1, mm/s": {
+    "stored": 57.467200736869636,
+    "other": 57.4743021576632,
+    "moves": 0.00012357345933871914
+   },
+   "Fastest speed at Re = 11.6, mm/s": {
+    "stored": 87.1244671743134,
+    "other": 87.1350540425286,
+    "moves": 0.00012151429510630699
+   },
+   "Fastest speed at Re = 31.9, mm/s": {
+    "stored": 121.53604704141435,
+    "other": 121.5513052798453,
+    "moves": 0.00012554496219336524
+   }
+  }
+ },
+ "getfem": {
+  "grid": "half the cells and steps in time",
+  "checks": {
+   "Fastest speed at Re = 1.5, mm/s": {
+    "stored": 34.74685750173318,
+    "other": 34.75154920476539,
+    "moves": 0.00013502524744788102
+   },
+   "Fastest speed at Re = 4.1, mm/s": {
+    "stored": 57.467200725400446,
+    "other": 57.47430211946202,
+    "moves": 0.00012357299419375736
+   },
+   "Fastest speed at Re = 11.6, mm/s": {
+    "stored": 87.12446717666046,
+    "other": 87.13505419282882,
+    "moves": 0.00012151599328454154
+   },
+   "Fastest speed at Re = 31.9, mm/s": {
+    "stored": 121.53604708949031,
+    "other": 121.55130584517904,
+    "moves": 0.00012554921814676587
+   },
+   "Fastest speed at Re = 1.5, mm/s / other tool": {
+    "stored": 34.74685750173318,
+    "other": 34.75154920476539,
+    "moves": 0.00013502524744788102
+   },
+   "Fastest speed at Re = 31.9, mm/s / other tool": {
+    "stored": 121.53604708949031,
+    "other": 121.55130584517904,
+    "moves": 0.00012554921814676587
+   }
+  }
+ }
+}

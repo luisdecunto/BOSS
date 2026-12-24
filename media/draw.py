@@ -850,7 +850,7 @@ def sinking_sphere():
             a.add_patch(plt.Circle((0, 127.5-s), 7.5, color=INK, zorder=5)); a.set_xticks([]); a.set_yticks([]); a.set_title(names[k], fontsize=11); a.text(0, -9, f"{min(t, T_[-1]):.2f} s", ha="center", fontsize=11)
         b.clear()
         for k in ("E4", "E3", "E2", "E1"): q = r[k]; T_, V_ = np.array(q["t"]), np.array(q["speed"]); o = T_ <= t; b.plot(T_[o], V_[o], color=cols[k], lw=2.6); b.axhline(q["measured"], color=cols[k], lw=1.3, ls="--"); b.text(4.45, q["measured"]+2, f"measured {q['measured']:.1f}, FEniCSx {q['top']:.1f}, GetFEM {g[k]['top']:.1f}", color=cols[k], ha="right", fontsize=9.5)
-        b.set_xlim(0, 4.5); b.set_ylim(0, 138); b.set_xlabel("Seconds"); b.set_title("Speed of the ball in four oils, mm/s. Dashed: fastest speed measured", fontsize=10); [b.spines[z].set_visible(False) for z in ("top", "right")]; film.add(fig)
+        b.set_xlim(0, 4.5); b.set_ylim(0, 138); b.set_xlabel("Seconds"); b.set_title("Speed of the ball, mm/s. Dashed: fastest measured", fontsize=10); [b.spines[z].set_visible(False) for z in ("top", "right")]; film.add(fig)
     film.close(fig)
 
 def taylor_couette():

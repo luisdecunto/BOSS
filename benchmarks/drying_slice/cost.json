@@ -16,5 +16,18 @@
     "unknowns"
    ]
   }
+ },
+ "code_aster": {
+  "coarser": {
+   "wall": 126.0,
+   "cpu": 124.0,
+   "memory": 0.474,
+   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+   "date": "2026-12-24",
+   "size": [
+    4202,
+    "unknowns"
+   ]
+  }
  }
 }
