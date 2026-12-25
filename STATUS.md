@@ -4,7 +4,7 @@ Draft, 25 December 2026: 83 benchmarks, all but the two turbulence cases in two 
 
 ## Repeated elsewhere
 - **Clean copy, same machine:** all environments created from `envs/`, every benchmark of 22 December run again, all numbers the same. Tested on Linux only (x86-64).
-- **Fresh GitHub machines** (`.github/workflows/rerun.yml`): all benchmarks give the stored numbers, apart from tiny differences in a few flow cases (below a tenth of the limit) and one in `glass_wavy_crack` (GetFEM: the swing of the wave, 0.8 %, limit 5 %). Not repeated there yet: `dented_ball`, `swirl_decay` (calculated there, once) and the FEniCSx version of `yoshimura_core`. Not run there, because they take hours: `channel_moser1999`, and the GetFEM versions of `crack_kalthoff2000` and `flag_flapping`.
+- **Fresh GitHub machines** (`.github/workflows/rerun.yml`): all benchmarks give the stored numbers, apart from tiny differences in a few flow cases (below a tenth of the limit) and one in `glass_wavy_crack` (GetFEM: the swing of the wave, 0.8 %, limit 5 %). `swirl_decay` and `silo_mankoc2007` were calculated there, once. Not run there, because they take hours: `channel_moser1999`, and the GetFEM versions of `crack_kalthoff2000` and `flag_flapping`.
 - **By another person:** not yet.
 
 ## A defect in our OpenFOAM installation, found on 23 December

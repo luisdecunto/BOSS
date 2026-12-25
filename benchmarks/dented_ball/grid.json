@@ -1,0 +1,112 @@
+{
+ "fenicsx": {
+  "grid": "cells 1.4 times larger",
+  "checks": {
+   "Stiffness of the ball for a tiny dent": {
+    "stored": 2.4011840294249667,
+    "other": 2.4073761823707907,
+    "moves": 0.002578791492006913
+   },
+   "Force at a depth of 10 thicknesses": {
+    "stored": 4.833890427407663,
+    "other": 4.852749690454771,
+    "moves": 0.0039014668061521465
+   },
+   "Depth at which the dent gets corners, in thicknesses / published calculation": {
+    "stored": 15.487221751179325,
+    "other": 15.602760766912496,
+    "moves": 0.007460280325899846
+   },
+   "Number of corners at first / experiment": {
+    "stored": 3.0,
+    "other": 3.0,
+    "moves": 0.0
+   }
+  },
+  "finer": {
+   "grid": "cells 1.4 times smaller",
+   "checks": {
+    "Stiffness of the ball for a tiny dent": {
+     "stored": 2.4011840294249667,
+     "other": 2.4078302830043112,
+     "moves": 0.002767906790108129
+    },
+    "Force at a depth of 10 thicknesses": {
+     "stored": 4.833890427407663,
+     "other": 4.831291373598952,
+     "moves": 0.0005376732980902739
+    },
+    "Depth at which the dent gets corners, in thicknesses / published calculation": {
+     "stored": 15.487221751179325,
+     "other": 15.37014083468612,
+     "moves": 0.007559839871492058
+    },
+    "Number of corners at first / experiment": {
+     "stored": 3.0,
+     "other": 3.0,
+     "moves": 0.0
+    }
+   }
+  }
+ },
+ "getfem": {
+  "grid": "cells 1.4 times larger",
+  "checks": {
+   "Stiffness of the ball for a tiny dent": {
+    "stored": 2.4227050961543584,
+    "other": 2.4398451150521265,
+    "moves": 0.007074744229074807
+   },
+   "Force at a depth of 10 thicknesses": {
+    "stored": 4.839472165880667,
+    "other": 4.860606791906979,
+    "moves": 0.004367134534901426
+   },
+   "Depth at which the dent gets corners, in thicknesses / published calculation": {
+    "stored": 15.400843730820602,
+    "other": 15.575302584719914,
+    "moves": 0.011327876377979197
+   },
+   "Number of corners at first / experiment": {
+    "stored": 3.0,
+    "other": 3.0,
+    "moves": 0.0
+   },
+   "Force at a depth of 20 thicknesses / other tool": {
+    "stored": 7.180532395873927,
+    "other": 7.251102063495456,
+    "moves": 0.00982791577711984
+   }
+  },
+  "finer": {
+   "grid": "cells 1.4 times smaller",
+   "checks": {
+    "Stiffness of the ball for a tiny dent": {
+     "stored": 2.4227050961543584,
+     "other": 2.414507151391878,
+     "moves": 0.0033837980427304723
+    },
+    "Force at a depth of 10 thicknesses": {
+     "stored": 4.839472165880667,
+     "other": 4.832952312045576,
+     "moves": 0.0013472241623906527
+    },
+    "Depth at which the dent gets corners, in thicknesses / published calculation": {
+     "stored": 15.400843730820602,
+     "other": 15.364242190478517,
+     "moves": 0.0023765931907247994
+    },
+    "Number of corners at first / experiment": {
+     "stored": 3.0,
+     "other": 3.0,
+     "moves": 0.0
+    },
+    "Force at a depth of 20 thicknesses / other tool": {
+     "stored": 7.180532395873927,
+     "other": 7.161541259340235,
+     "moves": 0.0026448089760871133
+    }
+   }
+  }
+ }
+}

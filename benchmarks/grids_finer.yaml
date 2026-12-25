@@ -153,3 +153,5 @@ dented_ball/fenicsx: {grid: cells 1.4 times smaller, swap: {python ball: CELL=.3
 dented_ball/getfem: {grid: cells 1.4 times smaller, swap: {python ball: CELL=.39 python ball}}
 soap_film/fenicsx: {grid: half as large cells, swap: {film_fx.py 24: film_fx.py 48}}
 soap_film/getfem: {grid: half as large cells, swap: {film_gf.py 24: film_gf.py 48}}
+silo_mankoc2007/lammps: {grid: four times stiffer beads and half the time step, swap: {export OMP_NUM_THREADS=1;: export OMP_NUM_THREADS=1 K=2e5;}}
+silo_mankoc2007/chrono: {grid: half the time step, swap: {export OMP_NUM_THREADS=1;: export OMP_NUM_THREADS=1 DT=2.5e-3;}}

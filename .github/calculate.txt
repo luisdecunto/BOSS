@@ -1,3 +1,4 @@
 # Pushing a change of this file calculates these benchmarks on GitHub and keeps the results, one machine per line, 5.5 hours each (see workflows/calculate.yml).
-yoshimura_core/fenicsx
-# 25 December: the slow half of the can with a core, repeated
+silo_mankoc2007/lammps
+silo_mankoc2007/chrono
+# 25 December: a silo that runs empty
