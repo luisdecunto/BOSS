@@ -6,8 +6,8 @@ about: A cylinder with a wall 200 times thinner than its radius is pushed togeth
 compared_with: published calculation
 references: [lu2025, seffen2014]
 runs:
-  fenicsx: {steps: [python shell_fx.py], results: [critical.json, push.json], cost: "28k and 50k unknowns, 2 critical loads and one push of 300 steps, 35 min"}
-  getfem: {steps: [python shell_gf.py], results: [critical.json, push.json], cost: "14k and 26k unknowns, 2 critical loads and one push of 300 steps, 40 min"}
+  fenicsx: {steps: [python shell_fx.py, PARTS=free FINE=1 python shell_fx.py], results: [critical.json, push.json, free.json], cost: "63k and 112k unknowns, 2 critical loads and two pushes, 1.7 h"}
+  getfem: {steps: [python shell_gf.py], results: [critical.json, push.json], cost: "21k and 40k unknowns, 2 critical loads and one push, 35 min"}
 checks:
   - {quantity: "Radius / thickness = 200: critical load k", tool: fenicsx, value: "r('critical')['200']['k']", reference: 12.3927, source: "Lu et al. 2025, table 1, finite elements (Abaqus)"}
   - {quantity: "Radius / thickness = 200: waves around at the critical load", tool: fenicsx, value: "r('critical')['200']['waves']", reference: 12, source: "Lu et al. 2025, table 1, finite elements (Abaqus)"}
@@ -22,9 +22,10 @@ checks:
   - {quantity: "With the core: force at 0.4 % shortening / critical force", tool: getfem, value: "r('push')['force4']", reference: "r('push', 'fenicsx')['force4']", compared_with: other tool, source: "FEniCSx"}
   - {quantity: "With the core: diamonds around, after the snap", tool: getfem, value: "r('push')['waves']", reference: "r('push', 'fenicsx')['waves']", compared_with: other tool, source: "FEniCSx"}
 notes:
+  - "Without the core (calculated in FEniCSx only) the waves around drop from 12 to 11 to 10 while the shell is pushed together, and two rows remain. Lu et al. see the same in their experiment and their calculation. With the core the shell keeps its 11 waves and grows a third row instead."
   - "Suggested by the author of this library, who studied this problem in a master's thesis."
   - "The shell law is that of Donnell, for shells whose dents are small compared with the radius. The critical loads come from an eigenvalue problem, as in the paper: clamped ends, length = radius."
   - "Nothing prescribes the pattern. The whole circumference is calculated, and the shell has random dents of 2 % of its thickness, the same in both tools. The snap is calculated with a little drag, as in thick air."
   - "The bending needs smooth slopes. GetFEM has a square element with continuous slopes. In FEniCSx the slopes jump between cells and a penalty holds the jumps small, which needs a finer mesh for the same accuracy."
-  - "Close to the critical load many patterns are almost equally likely. For the thinner shell, 17 and 18 waves differ by 0.02 % in load, so the number of waves is a weak test there."
+  - "Finer meshes bring the two tools together. With 1.5 and 1.25 times larger cells their highest forces differ by 2 %, here by about 1 %. Close to the critical load many patterns are almost equally likely. For the thinner shell, 17 and 18 waves differ by 0.02 % in load, so the number of waves is a weak test there."
   - "For the pattern over a core we found experiments only as pictures (Seffen and Stott 2014 and others), not as numbers that could be compared. So the two tools check each other there."

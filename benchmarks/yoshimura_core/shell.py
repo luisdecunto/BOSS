@@ -35,20 +35,22 @@ def push(s, end, de, look=None, drag=1e-3, limit=3600., small=2e-5):
             continue
         last = (z-q)*de/d; q = z; e += d; out.append((e, s.stress(q)/classic(s.h), it)); look and look(e, q, out[-1]); st = min(de, st*(1.6 if it < 6 else 1. if it < 9 else .7))
     return np.array(out), q
-GAP, END, STEP = 4., float(os.environ.get("END", .0085)), float(os.environ.get("STEP", .04))          # between shell and core, in thicknesses; largest shortening, share of the length; largest step, share of the critical shortening
+GAP, END, STEP = float(os.environ.get("GAP", 4)), float(os.environ.get("END", .0085)), float(os.environ.get("STEP", .04))          # between shell and core, in thicknesses; largest shortening, share of the length; largest step, share of the critical shortening
 def run(make, meshes, grid):
     """make(h, L, nx, ny): shell; meshes: {R/h: (nx, ny)}, the first one is pushed together too; grid(s, q): heights on a regular grid (x, y, w)"""
     t0 = time.time(); d = {}
     if "critical" in PARTS:
         for i, m in meshes.items(): s = make(1/i, 1., *m); c = critical(s); d[str(i)] = dict(k=k_of(c[0][0], 1/i, 1.), waves=c[0][1], share=c[0][0]/classic(1/i), paper=PAPER[i], unknowns=s.n, next=c[1:]); print("critical", i, {a: b for a, b in d[str(i)].items() if a != "next"}, "%.0f s" % (time.time()-t0), flush=True)
         json.dump(d, open("critical.json", "w"))
-    if "push" in PARTS:
-        i, L = 200, float(os.environ.get("LONG", 1)); h = 1/i; s = make(h, L, *meshes[i]); s.dent(lambda x, y: dents(x, y, h, L)); s.core(GAP*h, 50*h); pic = []; t0 = time.time()
+    for part in ("push", "free"):                              # over the core, and without a core
+        if part not in PARTS: continue
+        gap, fields = (GAP, "fields.npz") if part == "push" else (1e3, "fields_free.npz")
+        i, L = 200, float(os.environ.get("LONG", 1)); h = 1/i; s = make(h, L, *meshes[i]); s.dent(lambda x, y: dents(x, y, h, L)); s.core(gap*h, 50*h); pic = []; t0 = time.time()
         def look(e, q, o):
             x, y, w = grid(s, q); pic.append((e, o[1], w.astype("f4"))); n = int(np.argmax(np.abs(np.fft.rfft(w[:, :-1] if np.isclose(y[0, -1], 2*np.pi) else w, axis=1)).sum(0)[1:])+1); print(f"{100*e:.4f} % shorter, force {o[1]:.4f}, {n} waves, deepest {-w.min()/h:.2f} h, {time.time()-t0:.0f} s", flush=True); pic[-1] += (n, float(-w.min()/h))
-            if len(pic) % 20 == 0: np.savez_compressed("fields.npz", x=x[:, 0], y=y[0], e=[p[0] for p in pic], s=[p[1] for p in pic], w=np.array([p[2] for p in pic]))
-        push(s, END, STEP*classic(h), look, limit=1e9); x, y, _ = grid(s, np.zeros(s.n)); np.savez_compressed("fields.npz", x=x[:, 0], y=y[0], e=[p[0] for p in pic], s=[p[1] for p in pic], w=np.array([p[2] for p in pic])); e, f, n, deep = (np.array([p[j] for p in pic]) for j in (0, 1, 3, 4)); j = int(f.argmax()); after = np.arange(len(e)) > j; at = lambda q: float(np.interp(q, e[after], f[after])); r = dict(peak=float(f[j]), at=float(e[j]), lowest=float(f[after].min()), waves=int(n[after][np.abs(e[after]-.0035).argmin()]), waves_end=int(n[-1]), force4=at(.004), force6=at(.006), rows=rows(pic[-1][2]), unknowns=s.n, wall=time.time()-t0, e=e.tolist(), force=f.tolist(), waves_all=n.tolist(), deep=deep.tolist()); json.dump(r, open("push.json", "w")); print("RESULT", {a: b for a, b in r.items() if not isinstance(b, list)}, flush=True)
+            if len(pic) % 20 == 0: np.savez_compressed(fields, x=x[:, 0], y=y[0], e=[p[0] for p in pic], s=[p[1] for p in pic], w=np.array([p[2] for p in pic]))
+        push(s, END, STEP*classic(h), look, limit=1e9); x, y, _ = grid(s, np.zeros(s.n)); np.savez_compressed(fields, x=x[:, 0], y=y[0], e=[p[0] for p in pic], s=[p[1] for p in pic], w=np.array([p[2] for p in pic])); e, f, n, deep = (np.array([p[j] for p in pic]) for j in (0, 1, 3, 4)); j = int(f.argmax()); after = np.arange(len(e)) > j; at = lambda q: float(np.interp(q, e[after], f[after])); r = dict(peak=float(f[j]), at=float(e[j]), lowest=float(f[after].min()), waves=int(n[after][np.abs(e[after]-.0035).argmin()]), waves_end=int(n[-1]), force4=at(.004), force6=at(.006), rows=rows(pic[-1][2]), unknowns=s.n, wall=time.time()-t0, e=e.tolist(), force=f.tolist(), waves_all=n.tolist(), deep=deep.tolist()); json.dump(r, open(part+".json", "w")); print("RESULT", part, {a: b for a, b in r.items() if not isinstance(b, list)}, flush=True)
 def rows(w):
     """rows of dents along the axis: local minima on the lines that run through the middle of the dents, both staggered sets together"""
     f = np.fft.rfft(w, axis=1); n = int(np.argmax(np.abs(f).sum(0)[1:])+1); a = np.abs(f[:, n]); return int(((a[1:-1] > a[:-2]) & (a[1:-1] >= a[2:]) & (a[1:-1] > .3*a.max())).sum())
-PARTS = os.environ.get("PARTS", "critical push")
+PARTS = os.environ.get("PARTS", "critical push")          # of critical, push, free

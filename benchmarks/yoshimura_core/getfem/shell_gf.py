@@ -31,4 +31,4 @@ class Shell:
     def field(s, q, x, y): return np.asarray(gf.compute_interpolate_on(s.mw, (s.P@q)[s.I["w"]:s.I["w"]+len(s.xw)], np.array([x, y]))).ravel()
     def waves(s, q): y = np.linspace(0, 2*np.pi, 256, endpoint=False); return int(np.argmax(sum(np.abs(np.fft.rfft(s.field(q, np.full(256, a*s.L), y))) for a in (.31, .5, .77))[1:])+1)
 def grid(s, q): X, Y = np.meshgrid(np.linspace(0, s.L, 49), np.linspace(0, 2*np.pi, 193), indexing="ij"); return X, Y, s.field(q, X.ravel(), Y.ravel()).reshape(X.shape)
-if __name__ == "__main__": n = float(os.environ.get("FINE", "1")); a = int(round(16*n)); run(Shell, {200: (a, 4*a), 400: (4*a//3+1, 16*a//3+3)}, grid)
+if __name__ == "__main__": n = float(os.environ.get("FINE", "1.25")); a = int(round(16*n)); run(Shell, {200: (a, 4*a), 400: (4*a//3+1, 16*a//3+3)}, grid)

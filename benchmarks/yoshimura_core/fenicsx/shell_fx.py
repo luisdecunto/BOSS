@@ -24,4 +24,4 @@ class Shell:
         """w on the nodes, ordered: (x, y, w)"""
         o = np.lexsort((s.y.round(9), s.X[:, 2].round(9))); nx = len(np.unique(s.X[:, 2].round(9))); return s.X[o, 2].reshape(nx, -1), s.y[o].reshape(nx, -1), q[s.mw][o].reshape(nx, -1)
     def waves(s, q): return int(np.argmax(np.abs(np.fft.rfft(s.grid(q)[2], axis=1)).sum(0)[1:])+1)
-if __name__ == "__main__": n = os.environ.get("FINE", "1"); a = int(round(24*float(n))); run(Shell, {200: (a, 4*a), 400: (4*a//3, 16*a//3)}, lambda s, q: s.grid(q))
+if __name__ == "__main__": n = os.environ.get("FINE", "1.5"); a = int(round(24*float(n))); run(Shell, {200: (a, 4*a), 400: (4*a//3, 16*a//3)}, lambda s, q: s.grid(q))

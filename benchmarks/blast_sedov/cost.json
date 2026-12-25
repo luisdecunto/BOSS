@@ -1,0 +1,15 @@
+{
+ "mfem": {
+  "finer": {
+   "wall": 5550.0,
+   "cpu": 5540.0,
+   "memory": 0.224,
+   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+   "date": "2026-12-25",
+   "size": [
+    16384,
+    "cells"
+   ]
+  }
+ }
+}
