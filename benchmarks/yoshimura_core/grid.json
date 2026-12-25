@@ -1,0 +1,72 @@
+{
+ "getfem": {
+  "grid": "1.25 times larger cells",
+  "checks": {
+   "Radius / thickness = 200: critical load k": {
+    "stored": 12.370492314068532,
+    "other": 12.39945673726317,
+    "moves": 0.0023414123269531015
+   },
+   "Radius / thickness = 200: waves around at the critical load": {
+    "stored": 12.0,
+    "other": 12.0,
+    "moves": 0.0
+   },
+   "Radius / thickness = 400: critical load k": {
+    "stored": 24.63453296046123,
+    "other": 24.712312235628353,
+    "moves": 0.0031573269642238017
+   },
+   "Radius / thickness = 400: waves around at the critical load": {
+    "stored": 18.0,
+    "other": 17.0,
+    "moves": 0.05555555555555555
+   },
+   "With the core: highest force / classical critical force / other tool": {
+    "stored": 0.8966834788360982,
+    "other": 0.8994392781916639,
+    "moves": 0.0030733245572258554
+   },
+   "With the core: lowest force after the snap / critical force / other tool": {
+    "stored": 0.4420273543268631,
+    "other": 0.4571244939943031,
+    "moves": 0.03415431085804759
+   },
+   "With the core: force at 0.4 % shortening / critical force / other tool": {
+    "stored": 0.5288764218198659,
+    "other": 0.5400846977513558,
+    "moves": 0.021192617914260862
+   },
+   "With the core: diamonds around, after the snap / other tool": {
+    "stored": 11.0,
+    "other": 11.0,
+    "moves": 0.0
+   }
+  }
+ },
+ "fenicsx": {
+  "grid": "1.5 times larger cells",
+  "checks": {
+   "Radius / thickness = 200: critical load k": {
+    "stored": 12.414785705962453,
+    "other": 12.498396194032534,
+    "moves": 0.006734750808459376
+   },
+   "Radius / thickness = 200: waves around at the critical load": {
+    "stored": 12.0,
+    "other": 12.0,
+    "moves": 0.0
+   },
+   "Radius / thickness = 400: critical load k": {
+    "stored": 24.711657198930368,
+    "other": 24.910046727417278,
+    "moves": 0.008028175807468596
+   },
+   "Radius / thickness = 400: waves around at the critical load": {
+    "stored": 18.0,
+    "other": 18.0,
+    "moves": 0.0
+   }
+  }
+ }
+}

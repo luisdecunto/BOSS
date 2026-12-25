@@ -32,6 +32,7 @@ OpenFOAM 2412 from conda-forge (build h946d6a9_1) gets one part of the friction 
 - `drying_banana`: dries too fast at first and too slowly later, and the calculated slice cools down far too much at the start. The law of the paper for evaporation causes the cooling. Shrinkage, which we suspected, is not the reason: with it the slice dries far too fast (tested on 24 December). Most likely water moves more slowly in drier fruit.
 - `capillary_wave`: with oil and water the wave of OpenFOAM fades 14 % too slowly on 64 cells, and 27 % on 32. It is the grid. Aphros does not get this wave to swing at all; we may be using it wrongly.
 - `steel_team13`: the scalar potential (GetFEM) gives 4 to 10 % too much magnetism on 315,000 unknowns and comes down only slowly with finer cells. The vector potential (FEniCSx) is within 1 % with half as many.
+- `yoshimura_core`: we found no numbers from an experiment with a core, only pictures. Seffen and Stott (2014) treat exactly this problem, but we could not read their paper.
 
 ## Mesh and time
 `python bloss.py time` measures time and memory of every run on one machine, one after the other, and `time --coarser` and `--finer` do the same on the other grids. The results are in `benchmarks/CASE/cost.json`. Each page and each report section shows them next to the accuracy, and draws error against time where a tool was timed on two grids. Times are good to about 20 %. Nine runs of many hours have a time noted by hand.

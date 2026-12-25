@@ -22,7 +22,7 @@ checks:
   - {quantity: "With the core: force at 0.4 % shortening / critical force", tool: getfem, value: "r('push')['force4']", reference: "r('push', 'fenicsx')['force4']", compared_with: other tool, source: "FEniCSx"}
   - {quantity: "With the core: diamonds around, after the snap", tool: getfem, value: "r('push')['waves']", reference: "r('push', 'fenicsx')['waves']", compared_with: other tool, source: "FEniCSx"}
 notes:
-  - "Without the core (calculated in FEniCSx only) the waves around drop from 12 to 11 to 10 while the shell is pushed together, and two rows remain. Lu et al. see the same in their experiment and their calculation. With the core the shell keeps its 11 waves and grows a third row instead."
+  - "Without the core (calculated in FEniCSx only) the waves around drop from 12 to 11, 10 and 9 while the shell is pushed together, and two rows remain. Lu et al. see the same in their experiment and their calculation. With the core the shell keeps its 11 waves and grows a third row instead."
   - "Suggested by the author of this library, who studied this problem in a master's thesis."
   - "The shell law is that of Donnell, for shells whose dents are small compared with the radius. The critical loads come from an eigenvalue problem, as in the paper: clamped ends, length = radius."
   - "Nothing prescribes the pattern. The whole circumference is calculated, and the shell has random dents of 2 % of its thickness, the same in both tools. The snap is calculated with a little drag, as in thick air."
