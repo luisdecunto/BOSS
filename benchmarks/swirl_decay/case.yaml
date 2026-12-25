@@ -1,0 +1,23 @@
+title: Swirls that break up into turbulence
+area: Turbulence
+fields: [flow]
+topics: [turbulence, 3D flow]
+about: A box is filled with a smooth, regular pattern of swirls. They stretch each other, break up into smaller and smaller ones, and die out by friction. At one moment the energy is lost fastest. The Taylor-Green vortex is a favourite test, because the start is simple, the end is turbulence, and any friction that the program adds by itself shows up at once.
+compared_with: published calculation
+references: [taylor1937, brachet1983]
+runs:
+  fenicsx: {steps: ["mpirun -n ${CORES:-4} python swirl_fx.py 28"], results: [swirl.json], cost: "600k unknowns, 1100 steps in time, 4 processors, 3 h"}
+  openfoam: {steps: [{fenicsx: python swirl_of.py make 96}, "cd box && blockMesh > mesh.log && decomposePar > dec.log && mpirun -np 4 -genv LD_PRELOAD $CONDA_PREFIX/lib/mpich-3.3/libPstream.so icoFoam -parallel > run.log", {fenicsx: python swirl_of.py read}], results: [swirl.json], cost: "885k cells, 1100 steps in time, 4 processors, 2 h"}
+checks:
+  - {quantity: "Fastest loss of energy", tool: fenicsx, value: "r('swirl')['peak']", reference: "r('swirl')['peak_ref']", source: "Own spectral calculation with 128 points in each direction"}
+  - {quantity: "Time of the fastest loss", tool: fenicsx, value: "r('swirl')['time']", reference: "r('swirl')['time_ref']", source: "Own spectral calculation with 128 points in each direction"}
+  - {quantity: "Energy left at t = 12", tool: fenicsx, value: "r('swirl')['energy_end']", reference: "r('swirl')['energy_end_ref']", source: "Own spectral calculation with 128 points in each direction"}
+  - {quantity: "Strength of the smallest swirls (friction at its peak)", tool: fenicsx, value: "r('swirl')['swirl']", reference: "r('swirl')['swirl_ref']", source: "Own spectral calculation with 128 points in each direction"}
+  - {quantity: "Fastest loss of energy", tool: openfoam, value: "r('swirl')['peak']", reference: "r('swirl')['peak_ref']", source: "Own spectral calculation with 128 points in each direction"}
+  - {quantity: "Time of the fastest loss", tool: openfoam, value: "r('swirl')['time']", reference: "r('swirl')['time_ref']", source: "Own spectral calculation with 128 points in each direction"}
+  - {quantity: "Energy left at t = 12", tool: openfoam, value: "r('swirl')['energy_end']", reference: "r('swirl')['energy_end_ref']", source: "Own spectral calculation with 128 points in each direction"}
+  - {quantity: "Strength of the smallest swirls (friction at its peak)", tool: openfoam, value: "r('swirl')['swirl']", reference: "r('swirl')['swirl_ref']", source: "Own spectral calculation with 128 points in each direction"}
+notes:
+  - "Re = 400. The published papers show curves but no tables, so the reference is our own calculation with Fourier series (spectral.py), which has hardly any error of its own."
+  - "The pattern keeps its mirror planes for ever. So an eighth of the box is enough for both tools."
+  - "The loss of energy is taken from the energy itself. The friction is taken from the swirls. If the two differ, the program loses energy that no physics takes away."

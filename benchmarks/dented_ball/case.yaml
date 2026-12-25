@@ -1,0 +1,24 @@
+title: The dent in a ping-pong ball
+area: Structures
+fields: [solids]
+topics: [shells, buckling, large deformation]
+about: Push a finger into a ping-pong ball. At first the dent is round. Push deeper, and it suddenly gets three corners, then more. Along its rim the shell is squeezed, and it saves energy by folding. It is the same effect that turns a crushed can into diamonds.
+compared_with: exact
+references: [taffetani2022, nasto2013]
+runs:
+  fenicsx: {steps: [python ball.py, python ball_fx.py], results: [ball.json], cost: "FXCOST"}
+  getfem: {steps: [{fenicsx: python ball.py}, python ball_gf.py], results: [ball.json], cost: "GFCOST"}
+checks:
+  - {quantity: "Stiffness of the ball for a tiny dent", tool: fenicsx, value: "r('ball')['stiffness']", reference: "r('ball')['stiffness_exact']", source: "Exact solution (Reissner's shell equations)"}
+  - {quantity: "Force at a depth of 10 thicknesses", tool: fenicsx, value: "r('ball')['force10']", reference: "r('ball')['force10_exact']", source: "Exact solution (Reissner's shell equations)"}
+  - {quantity: "Depth at which the dent gets corners, in thicknesses", tool: fenicsx, value: "r('ball')['first']", reference: "r('ball')['first_exact']", compared_with: published calculation, source: "Own solution of the stability problem, checked for its own mesh"}
+  - {quantity: "Number of corners at first", tool: fenicsx, value: "r('ball')['corners20']", reference: 3, compared_with: experiment, source: "Nasto et al. 2013 and Vella et al. 2011, as given by Taffetani and Walker 2022"}
+  - {quantity: "Stiffness of the ball for a tiny dent", tool: getfem, value: "r('ball')['stiffness']", reference: "r('ball')['stiffness_exact']", source: "Exact solution (Reissner's shell equations)"}
+  - {quantity: "Force at a depth of 10 thicknesses", tool: getfem, value: "r('ball')['force10']", reference: "r('ball')['force10_exact']", source: "Exact solution (Reissner's shell equations)"}
+  - {quantity: "Depth at which the dent gets corners, in thicknesses", tool: getfem, value: "r('ball')['first']", reference: "r('ball')['first_exact']", compared_with: published calculation, source: "Own solution of the stability problem, checked for its own mesh"}
+  - {quantity: "Number of corners at first", tool: getfem, value: "r('ball')['corners20']", reference: 3, compared_with: experiment, source: "Nasto et al. 2013 and Vella et al. 2011, as given by Taffetani and Walker 2022"}
+  - {quantity: "Force at a depth of 20 thicknesses", tool: getfem, value: "r('ball')['force20']", reference: "r('ball', 'fenicsx')['force20']", compared_with: other tool, source: "FEniCSx"}
+notes:
+  - "In units of its thickness, every thin ball behaves the same. So one calculation holds for all of them."
+  - "Calculated is a round cap with a held edge, 20 natural lengths wide. The size matters: the softest waves reach far out. Our own solution gives the first three corners at a depth of 15.1 thicknesses for an endless shell and at 15.4 for this cap. Four become possible at 17.7, five at 21.0. Taffetani and Walker also find three corners for the sphere."
+  - "The finger is a single point, and the shell cannot tear or stay dented, as a real ball of celluloid would."

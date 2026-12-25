@@ -1,0 +1,75 @@
+# Calculates new benchmarks on GitHub and keeps the results: they go to the branch "case-results" (folder RUN/CASE/TOOL), from where they are looked at and taken over by hand.
+#   by a push: change .github/calculate.txt, one line per machine with names of benchmarks (CASE or CASE/TOOL)
+#   by hand:   Actions > Calculate > Run workflow, with such names
+name: Calculate
+run-name: "Calculate: ${{ inputs.what || 'list in .github/calculate.txt' }}"
+on:
+  push:
+    branches: [main]
+    paths: [".github/calculate.txt"]
+  workflow_dispatch:
+    inputs:
+      what: {description: "names of benchmarks", required: true}
+permissions: {contents: read}
+concurrency: {group: calculate, cancel-in-progress: false}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {lines: "${{ steps.plan.outputs.lines }}"}
+    steps:
+      - uses: actions/checkout@v7
+      - id: plan
+        env: {WHAT: "${{ inputs.what }}"}
+        shell: python
+        run: |
+          import json, os, re
+          lines = [os.environ["WHAT"].strip()] if os.environ["WHAT"].strip() else [l.strip() for l in open(".github/calculate.txt") if l.strip() and l[0] != "#"]
+          assert lines and all(re.fullmatch(r"[\w/]+( [\w/]+)*", l) for l in lines), "only names of benchmarks, please"
+          open(os.environ["GITHUB_OUTPUT"], "a").write("lines="+json.dumps(lines)+"\n")
+
+  run:
+    needs: plan
+    strategy: {fail-fast: false, max-parallel: 8, matrix: {line: "${{ fromJSON(needs.plan.outputs.lines) }}"}}
+    name: ${{ matrix.line }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env: {LINE: "${{ matrix.line }}"}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Get micromamba
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc      # room for the tools
+          mkdir -p "$HOME/bin"; curl -fsSL -o "$HOME/bin/micromamba" https://github.com/mamba-org/micromamba-releases/releases/latest/download/micromamba-linux-64; chmod +x "$HOME/bin/micromamba"
+          echo "$HOME/bin" >> "$GITHUB_PATH"; echo "MAMBA_ROOT_PREFIX=$HOME/micromamba" >> "$GITHUB_ENV"
+          python3 -m venv "$HOME/bloss"; "$HOME/bloss/bin/pip" install -q pyyaml numpy
+      - name: Install the tools
+        run: |
+          set +e; "$HOME/bloss/bin/python" bloss.py install $LINE 2>&1 | tee install.txt; code=${PIPESTATUS[0]}; micromamba clean -y -a > /dev/null; exit $code
+      - name: Run
+        timeout-minutes: 330
+        run: |
+          set +e; "$HOME/bloss/bin/python" -u bloss.py run $LINE --keep | tee run.txt; exit ${PIPESTATUS[0]}
+      - name: Collect
+        if: always()
+        run: |
+          mkdir -p out; for c in $LINE; do case=${c%%/*}; for d in work/$case/*/; do [ -d "$d" ] || continue; t=$(basename "$d"); mkdir -p "out/$case/$t"; cp benchmarks/$case/$t/results/*.json "out/$case/$t/" 2>/dev/null; find "$d" -maxdepth 1 -name "fields*.npz" -size -45M -exec cp {} "out/$case/$t/" \;; tail -c 6000 "$d/run.log" > "out/$case/$t/run_end.txt"; done; done; cp run.txt "out/run_${{ strategy.job-index }}.txt" 2>/dev/null; lscpu | grep "Model name" > "out/machine_${{ strategy.job-index }}.txt"; true
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: {name: "case-${{ strategy.job-index }}", path: out, retention-days: 30}
+
+  collect:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: {path: parts, pattern: "case-*", merge-multiple: true}
+      - name: Put everything on the branch case-results
+        run: |
+          mkdir /tmp/new; cp -r parts/. /tmp/new/
+          if git fetch origin case-results; then git switch -c case-results FETCH_HEAD; else git switch --orphan case-results; fi          # every run adds its own folder
+          mkdir -p "${{ github.run_id }}"; cp -r /tmp/new/. "${{ github.run_id }}/"; git add "${{ github.run_id }}"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Results of run ${{ github.run_id }}"; git push origin case-results

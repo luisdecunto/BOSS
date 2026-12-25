@@ -180,3 +180,5 @@ falling_slinky/chrono: {grid: half the beads, swap: {python slinky_ch.py: BEADS=
 yoshimura_core/fenicsx: {grid: 1.5 times larger cells, swap: {python shell_fx.py: FINE=1 python shell_fx.py}}
 yoshimura_core/getfem: {grid: 1.25 times larger cells, swap: {python shell_gf.py: FINE=1 python shell_gf.py}}
 taylor_couette/openfoam: {grid: half the cells in each direction, swap: {python couette_of.py: N=20 python couette_of.py}}
+dented_ball/fenicsx: {grid: cells 1.4 times larger, swap: {python ball: CELL=.8 python ball}}
+dented_ball/getfem: {grid: cells 1.4 times larger, swap: {python ball: CELL=.8 python ball}}

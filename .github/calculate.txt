@@ -1,0 +1,4 @@
+# Pushing a change of this file calculates these benchmarks on GitHub and keeps the results, one machine per line, 5.5 hours each (see workflows/calculate.yml).
+swirl_decay/openfoam
+swirl_decay/fenicsx
+# 25 December: swirls that break up into turbulence
