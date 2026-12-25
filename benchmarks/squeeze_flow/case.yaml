@@ -1,0 +1,37 @@
+title: Fluid squeezed between two plates
+area: Complex liquids
+fields: [flow]
+topics: [laminar flow, shear-thinning]
+about: Put a drop between two plates and press. It spreads fast at first and then ever more slowly, because the gap gets thin. The tongue does the same with food against the palate. Here a constant force presses on glycerol and on a shear-thinning polymer solution, and a camera measures the radius.
+compared_with: experiment
+references: [rinkens2023]
+runs:
+  fenicsx: {steps: [python squeeze_fx.py 10], results: [squeeze.json], cost: "4k unknowns, 7 experiments of 26 radii each"}
+  getfem: {steps: [python squeeze_gf.py 10], results: [squeeze.json], cost: "4k unknowns, 7 experiments of 26 radii each"}
+checks:
+  - {quantity: "Force on a very thin layer, constant viscosity", tool: fenicsx, value: "r('squeeze')['thin']['newton']['force']", reference: "r('squeeze')['thin']['newton']['exact']", source: "Exact for a thin layer (Stefan 1874)", compared_with: exact}
+  - {quantity: "Force on a very thin layer, shear-thinning (power 0.5)", tool: fenicsx, value: "r('squeeze')['thin']['thinning']['force']", reference: "r('squeeze')['thin']['thinning']['exact']", source: "Exact for a thin layer of a power-law fluid", compared_with: exact}
+  - {quantity: "Glycerol, 2.9 N: radius after 1 s", tool: fenicsx, value: "r('squeeze')['cases']['I']['r1']", reference: "r('squeeze')['cases']['I']['r1_thin']", source: "Exact for a thin layer (Rinkens and others 2023, equation 15b)", compared_with: exact}
+  - {quantity: "glycerol, 2.9 N: radius at 21 or 22 times, largest difference", tool: fenicsx, value: "r('squeeze')['cases']['I']['worst']", error: true, source: "Rinkens and others 2023, case I, figures 13 and 16"}
+  - {quantity: "glycerol, 5.8 N: radius at 21 or 22 times, largest difference", tool: fenicsx, value: "r('squeeze')['cases']['II']['worst']", error: true, source: "Rinkens and others 2023, case II, figures 13 and 16"}
+  - {quantity: "glycerol, 8.6 N: radius at 21 or 22 times, largest difference", tool: fenicsx, value: "r('squeeze')['cases']['III']['worst']", error: true, source: "Rinkens and others 2023, case III, figures 13 and 16"}
+  - {quantity: "PVP, much, 2.9 N: radius at 21 or 22 times, largest difference", tool: fenicsx, value: "r('squeeze')['cases']['V']['worst']", error: true, source: "Rinkens and others 2023, case V, figures 13 and 16"}
+  - {quantity: "PVP, much, 8.6 N: radius at 21 or 22 times, largest difference", tool: fenicsx, value: "r('squeeze')['cases']['VI']['worst']", error: true, source: "Rinkens and others 2023, case VI, figures 13 and 16"}
+  - {quantity: "PVP, little, 2.9 N: radius at 21 or 22 times, largest difference", tool: fenicsx, value: "r('squeeze')['cases']['VII']['worst']", error: true, source: "Rinkens and others 2023, case VII, figures 13 and 16"}
+  - {quantity: "PVP, little, 8.6 N: radius at 21 or 22 times, largest difference", tool: fenicsx, value: "r('squeeze')['cases']['VIII']['worst']", error: true, source: "Rinkens and others 2023, case VIII, figures 13 and 16"}
+  - {quantity: "Force on a very thin layer, constant viscosity", tool: getfem, value: "r('squeeze')['thin']['newton']['force']", reference: "r('squeeze')['thin']['newton']['exact']", source: "Exact for a thin layer (Stefan 1874)", compared_with: exact}
+  - {quantity: "Force on a very thin layer, shear-thinning (power 0.5)", tool: getfem, value: "r('squeeze')['thin']['thinning']['force']", reference: "r('squeeze')['thin']['thinning']['exact']", source: "Exact for a thin layer of a power-law fluid", compared_with: exact}
+  - {quantity: "Glycerol, 2.9 N: radius after 1 s", tool: getfem, value: "r('squeeze')['cases']['I']['r1']", reference: "r('squeeze')['cases']['I']['r1_thin']", source: "Exact for a thin layer (Rinkens and others 2023, equation 15b)", compared_with: exact}
+  - {quantity: "glycerol, 2.9 N: radius at 21 or 22 times, largest difference", tool: getfem, value: "r('squeeze')['cases']['I']['worst']", error: true, source: "Rinkens and others 2023, case I, figures 13 and 16"}
+  - {quantity: "glycerol, 5.8 N: radius at 21 or 22 times, largest difference", tool: getfem, value: "r('squeeze')['cases']['II']['worst']", error: true, source: "Rinkens and others 2023, case II, figures 13 and 16"}
+  - {quantity: "glycerol, 8.6 N: radius at 21 or 22 times, largest difference", tool: getfem, value: "r('squeeze')['cases']['III']['worst']", error: true, source: "Rinkens and others 2023, case III, figures 13 and 16"}
+  - {quantity: "PVP, much, 2.9 N: radius at 21 or 22 times, largest difference", tool: getfem, value: "r('squeeze')['cases']['V']['worst']", error: true, source: "Rinkens and others 2023, case V, figures 13 and 16"}
+  - {quantity: "PVP, much, 8.6 N: radius at 21 or 22 times, largest difference", tool: getfem, value: "r('squeeze')['cases']['VI']['worst']", error: true, source: "Rinkens and others 2023, case VI, figures 13 and 16"}
+  - {quantity: "PVP, little, 2.9 N: radius at 21 or 22 times, largest difference", tool: getfem, value: "r('squeeze')['cases']['VII']['worst']", error: true, source: "Rinkens and others 2023, case VII, figures 13 and 16"}
+  - {quantity: "PVP, little, 8.6 N: radius at 21 or 22 times, largest difference", tool: getfem, value: "r('squeeze')['cases']['VIII']['worst']", error: true, source: "Rinkens and others 2023, case VIII, figures 13 and 16"}
+notes:
+  - "Nothing is fitted. Viscosity, force, volume and first radius are the values that the authors measured separately. For the polymer solution (23 % PVP in water) the viscosity is 32 Pa s below a shear rate of 0.712 per second and falls with the power 0.771 above it."
+  - "The tools solve the slow flow in the whole gap, not the simplified equations for thin layers that the paper uses. The edge of the drop is kept straight."
+  - "Surface tension is left out. The paper shows that it slows the drop down at the end, but nobody knows the shape of the edge well enough to say by how much. That is why glycerol ends 5 to 9 % too wide after six minutes."
+  - "Case IV of the paper is left out, because its first radius is misprinted there (8.21 cm)."
+  - "The force decides little: three times the force makes the radius only 15 % larger. So the agreement tests the law of spreading better than the viscosity."

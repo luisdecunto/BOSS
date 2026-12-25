@@ -467,6 +467,16 @@ def convection_magnetic():
 
 
 
+def squeeze_flow():
+    f, g = (J(W+f"squeeze_flow/{q_}/squeeze.json")["cases"] for q_ in ("fenicsx", "getfem")); vs = []; na = 64; an = np.linspace(0, 2*np.pi, na+1); tt = np.geomspace(.07, 230, 30)
+    def disc(r, z0, z1): return np.r_[[[0, z1, 0]], [[r*np.cos(a), z1, r*np.sin(a)] for a in an], [[r*np.cos(a), z0, r*np.sin(a)] for a in an]]
+    F_ = [t for j in range(na) for t in ((0, 1+j+1, 1+j), (1+j, 1+j+1, na+2+j), (1+j+1, na+3+j, na+2+j))]
+    for c, n, V_, col in (("I", "Glycerol", .204, .55), ("VI", "Polymer solution", .575, .9)):
+        q_, z = f[c], g[c]; r = 100*np.exp(np.interp(np.log(tt), np.log(q_["t"][1:]), np.log(q_["r"][1:]))); h = 4*V_/(np.pi*r**2); o = np.array(z["t"][1::9]); X = np.log10(np.array(q_["t"][1:])); k = X > np.log10(.05)
+        vs.append(view(n, solid([mesh(np.array([disc(a, 0, b) for a, b in zip(r, h)]), F_, None, np.array([np.full(2*na+3, col)]*len(tt)), frames=1), mesh(disc(4, -.12, -.01), F_, None, None), mesh(np.array([[[m_*np.cos(a), b+.03, m_*np.sin(a)] for m_ in (m-.035, m+.035) for a in an] for m, b in zip(100*np.exp(np.interp(np.log(tt), np.log(q_["tm"]), np.log(q_["rm"]))), h)]), [t for j in range(na) for t in ((j, j+1, na+1+j), (j+1, na+2+j, na+1+j))], None, np.array([np.zeros(2*na+2)]*len(tt)), map="both", frames=1)], 8.4, 4.4, yaw=.5, pitch=.75, sway=.15), [chart("Radius (cm)", "Seconds", [.05, 400], [1, 4], [.1, 1, 10, 100], [1, 2, 3, 4], [s(FX, "line", 10**X[k], 100*np.array(q_["r"][1:])[k], "main"), s(GE, "ring", o[o > .05], 100*np.array(z["r"][1::9])[o > .05], "ink"), s("Measured (Rinkens et al. 2023)", "dots", q_["tm"], 100*np.array(q_["rm"]), "acc")], lx=1)], [num("largest difference from the measurement, "+FX, f"{100*q_['worst']:.0f} %"), num(GE, f"{100*z['worst']:.0f} %", 1)]))
+    return make("peach", "How does food spread under the tongue?", "Press a drop between two plates. It spreads fast at first and then ever more slowly, because the gap gets thin. The tongue does the same against the palate. Nothing is fitted here: viscosity, force and volume were measured on their own.", vs, T(tt, "s", 2, 8), sm="Dark ring: measured radius. The thickness is drawn 4 times larger. Glycerol ends a little too wide: surface tension, which slows it down, is left out.")
+
+
 def lid_cavity():
     import csv; from scipy.interpolate import RectBivariateSpline as RBS
     w_ = W+"lid_cavity/"; d = np.load(w_+"fenicsx/fields.npz"); f, o = (J(f"{w_}{q_}/cavity.json") for q_ in ("fenicsx", "openfoam")); P = list(csv.reader(l for l in open(B+"lid_cavity/data/erturk2005.csv") if l[0] != "#")); X, Y = d["x"], d["y"]; m = 220; g = (np.arange(m)+.5)/m; k6 = (np.arange(64)+.5)/64; vs = []

@@ -1,0 +1,57 @@
+{
+ "fenicsx": {
+  "grid": "1.7 times larger cells",
+  "checks": {
+   "Force on a very thin layer, constant viscosity / exact": {
+    "stored": 0.05872694601097281,
+    "other": 0.05873296909119688,
+    "moves": 0.00010256076014826135
+   },
+   "Force on a very thin layer, shear-thinning (power 0.5) / exact": {
+    "stored": 0.0008973978155344767,
+    "other": 0.0008974758228691396,
+    "moves": 8.692614725878346e-05
+   },
+   "Glycerol, 2.9 N: radius after 1 s / exact": {
+    "stored": 0.018187094591933142,
+    "other": 0.01818685173046463,
+    "moves": 1.3353505546720032e-05
+   },
+   "glycerol, 2.9 N: radius at 21 or 22 times, largest difference": {
+    "stored": 0.09094613844307409,
+    "other": 0.09093937193695534,
+    "moves": 6.766506118749405e-06
+   },
+   "glycerol, 5.8 N: radius at 21 or 22 times, largest difference": {
+    "stored": 0.08454137845593257,
+    "other": 0.08453671294367404,
+    "moves": 4.665512258528182e-06
+   },
+   "glycerol, 8.6 N: radius at 21 or 22 times, largest difference": {
+    "stored": 0.07093056722920243,
+    "other": 0.0709149933338784,
+    "moves": 1.5573895324028086e-05
+   },
+   "PVP, much, 2.9 N: radius at 21 or 22 times, largest difference": {
+    "stored": 0.03666792998952628,
+    "other": 0.03664202305057729,
+    "moves": 2.5906938948994096e-05
+   },
+   "PVP, much, 8.6 N: radius at 21 or 22 times, largest difference": {
+    "stored": 0.05235450855105839,
+    "other": 0.05234061225808051,
+    "moves": 1.3896292977877422e-05
+   },
+   "PVP, little, 2.9 N: radius at 21 or 22 times, largest difference": {
+    "stored": 0.05190076727855675,
+    "other": 0.05188633734478909,
+    "moves": 1.4429933767656777e-05
+   },
+   "PVP, little, 8.6 N: radius at 21 or 22 times, largest difference": {
+    "stored": 0.05062697948576078,
+    "other": 0.050614440164567176,
+    "moves": 1.2539321193605346e-05
+   }
+  }
+ }
+}

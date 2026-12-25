@@ -188,3 +188,5 @@ soap_film/fenicsx: {grid: twice as large cells, swap: {film_fx.py 24: film_fx.py
 soap_film/getfem: {grid: twice as large cells, swap: {film_gf.py 24: film_gf.py 12}}
 lid_cavity/fenicsx: {grid: 1.6 times larger cells, swap: {cavity_fx.py 128: cavity_fx.py 80}}
 lid_cavity/openfoam: {grid: 1.6 times larger cells, swap: {make 200: make 128}}
+squeeze_flow/fenicsx: {grid: 1.7 times larger cells, swap: {squeeze_fx.py 10: squeeze_fx.py 6}}
+squeeze_flow/getfem: {grid: 1.7 times larger cells, swap: {squeeze_gf.py 10: squeeze_gf.py 6}}
