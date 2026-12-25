@@ -1,0 +1,14 @@
+# Ito and Sato 2010, figure 7, read from the version on arXiv (0711.3256); reading error about 0.005
+# state: 1 the film rests, 0 on its way to bursting
+distance,neck,state
+0.011,1.003,1
+0.105,1.013,1
+0.363,0.999,1
+0.706,0.947,1
+0.869,0.908,1
+1.024,0.857,1
+1.132,0.801,1
+1.199,0.766,1
+1.255,0.724,1
+1.288,0.654,1
+1.310,0.449,0

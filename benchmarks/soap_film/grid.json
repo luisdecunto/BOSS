@@ -1,0 +1,162 @@
+{
+ "fenicsx": {
+  "grid": "twice as large cells",
+  "checks": {
+   "Distance at which the film bursts": {
+    "stored": 1.325486865176965,
+    "other": 1.3254868720395176,
+    "moves": 5.1773826875091205e-09
+   },
+   "The same, against the last film that was seen at rest / experiment": {
+    "stored": 1.325486865176965,
+    "other": 1.3254868720395176,
+    "moves": 5.1773826875091205e-09
+   },
+   "Narrowest neck before it bursts": {
+    "stored": 0.5524224999999996,
+    "other": 0.5524224999999996,
+    "moves": 0.0
+   },
+   "Pull on the rings at a distance of one radius": {
+    "stored": 5.330267993239285,
+    "other": 5.3302679943537985,
+    "moves": 2.0909151584579538e-10
+   },
+   "Distance at which two flat films would have less area": {
+    "stored": 1.0553947228011002,
+    "other": 1.0553947227616542,
+    "moves": 3.737559149020009e-11
+   },
+   "Neck width at eight distances, largest difference / experiment": {
+    "stored": 0.03476663613374331,
+    "other": 0.034766633539659364,
+    "moves": 2.5940839476490396e-09
+   },
+   "Area of the film in the bent frame": {
+    "stored": 1.2792615785210937,
+    "other": 1.279261687548849,
+    "moves": 8.522710061728388e-08
+   }
+  },
+  "finer": {
+   "grid": "half as large cells",
+   "checks": {
+    "Distance at which the film bursts": {
+     "stored": 1.325486865176965,
+     "other": 1.325486864742706,
+     "moves": 3.276221458768239e-10
+    },
+    "The same, against the last film that was seen at rest / experiment": {
+     "stored": 1.325486865176965,
+     "other": 1.325486864742706,
+     "moves": 3.276221458768239e-10
+    },
+    "Narrowest neck before it bursts": {
+     "stored": 0.5524224999999996,
+     "other": 0.5524224999999996,
+     "moves": 0.0
+    },
+    "Pull on the rings at a distance of one radius": {
+     "stored": 5.330267993239285,
+     "other": 5.330267993168854,
+     "moves": 1.321336420883759e-11
+    },
+    "Distance at which two flat films would have less area": {
+     "stored": 1.0553947228011002,
+     "other": 1.0553947228035758,
+     "moves": 2.3456392635153635e-12
+    },
+    "Neck width at eight distances, largest difference / experiment": {
+     "stored": 0.03476663613374331,
+     "other": 0.03476663629795529,
+     "moves": 1.6421197734928228e-10
+    },
+    "Area of the film in the bent frame": {
+     "stored": 1.2792615785210937,
+     "other": 1.2792615716316387,
+     "moves": 5.385493570792219e-09
+    }
+   }
+  }
+ },
+ "getfem": {
+  "grid": "twice as large cells",
+  "checks": {
+   "Distance at which the film bursts": {
+    "stored": 1.325486865067033,
+    "other": 1.32548687036498,
+    "moves": 3.996981871072475e-09
+   },
+   "The same, against the last film that was seen at rest / experiment": {
+    "stored": 1.325486865067033,
+    "other": 1.32548687036498,
+    "moves": 3.996981871072475e-09
+   },
+   "Narrowest neck before it bursts": {
+    "stored": 0.5524224999999996,
+    "other": 0.5524224999999996,
+    "moves": 0.0
+   },
+   "Pull on the rings at a distance of one radius": {
+    "stored": 5.330267993192264,
+    "other": 5.330267994007872,
+    "moves": 1.5301445004329408e-10
+   },
+   "Distance at which two flat films would have less area": {
+    "stored": 1.0553947228017617,
+    "other": 1.055394722772981,
+    "moves": 2.7270134040620713e-11
+   },
+   "Neck width at eight distances, largest difference / experiment": {
+    "stored": 0.034766636179519694,
+    "other": 0.03476663423881665,
+    "moves": 1.94070304271321e-09
+   },
+   "Area of the film in the bent frame": {
+    "stored": 1.2792615777639305,
+    "other": 1.2792616782180048,
+    "moves": 7.85250461189205e-08
+   }
+  },
+  "finer": {
+   "grid": "half as large cells",
+   "checks": {
+    "Distance at which the film bursts": {
+     "stored": 1.325486865067033,
+     "other": 1.3254868647357756,
+     "moves": 2.499138049815834e-10
+    },
+    "The same, against the last film that was seen at rest / experiment": {
+     "stored": 1.325486865067033,
+     "other": 1.3254868647357756,
+     "moves": 2.499138049815834e-10
+    },
+    "Narrowest neck before it bursts": {
+     "stored": 0.5524224999999996,
+     "other": 0.5524224999999996,
+     "moves": 0.0
+    },
+    "Pull on the rings at a distance of one radius": {
+     "stored": 5.330267993192264,
+     "other": 5.3302679931415105,
+     "moves": 9.521693750060116e-12
+    },
+    "Distance at which two flat films would have less area": {
+     "stored": 1.0553947228017617,
+     "other": 1.055394722803554,
+     "moves": 1.6982689151568883e-12
+    },
+    "Neck width at eight distances, largest difference / experiment": {
+     "stored": 0.034766636179519694,
+     "other": 0.03476663630085319,
+     "moves": 1.213334988037218e-10
+    },
+    "Area of the film in the bent frame": {
+     "stored": 1.2792615777639305,
+     "other": 1.279261571580008,
+     "moves": 4.833978126663817e-09
+    }
+   }
+  }
+ }
+}

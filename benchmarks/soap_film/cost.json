@@ -1,0 +1,16 @@
+{
+ "fenicsx": {
+  "wall": 7.0,
+  "cores": 1,
+  "about": true,
+  "machine": "4 processors, busy with other runs",
+  "date": "2026-12-25"
+ },
+ "getfem": {
+  "wall": 11.0,
+  "cores": 1,
+  "about": true,
+  "machine": "4 processors, busy with other runs",
+  "date": "2026-12-25"
+ }
+}

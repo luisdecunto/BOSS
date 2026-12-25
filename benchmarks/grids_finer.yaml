@@ -151,3 +151,5 @@ perfect_egg/fenicsx: {grid: cells and steps in time half as large, swap: {FIELDS
 glass_wavy_crack/calculix: {grid: steps and cells 1.4 times smaller, swap: {python glass_cx.py start: STEP=.014 WAVE=.014 python glass_cx.py start}}
 dented_ball/fenicsx: {grid: cells 1.4 times smaller, swap: {python ball: CELL=.39 python ball}}
 dented_ball/getfem: {grid: cells 1.4 times smaller, swap: {python ball: CELL=.39 python ball}}
+soap_film/fenicsx: {grid: half as large cells, swap: {film_fx.py 24: film_fx.py 48}}
+soap_film/getfem: {grid: half as large cells, swap: {film_gf.py 24: film_gf.py 48}}

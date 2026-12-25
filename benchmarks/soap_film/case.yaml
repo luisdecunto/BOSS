@@ -1,0 +1,30 @@
+title: Soap film that is pulled until it bursts
+area: Free surfaces
+fields: [flow]
+topics: [surface tension]
+about: Dip two rings into soapy water and pull them apart. The film between them gets a waist. A soap film always has the smallest area that it can find nearby. At a distance of 1.33 radii there is no such shape any more, and the film bursts. The second film hangs in a bent wire frame.
+compared_with: exact
+references: [ito2010]
+runs:
+  fenicsx: {steps: [python film_fx.py 24], results: [film.json], cost: "14k unknowns, 47 distances"}
+  getfem: {steps: [python film_gf.py 24], results: [film.json], cost: "14k unknowns, 47 distances"}
+checks:
+  - {quantity: "Distance at which the film bursts", tool: fenicsx, value: "r('film')['burst']", reference: "r('film')['burst_exact']", source: "Exact: a catenoid exists only up to 1.3255 radii"}
+  - {quantity: "The same, against the last film that was seen at rest", tool: fenicsx, value: "r('film')['burst']", reference: "r('film')['measured_burst']", source: "Ito and Sato 2010, figure 7", compared_with: experiment}
+  - {quantity: "Narrowest neck before it bursts", tool: fenicsx, value: "r('film')['neck']", reference: "r('film')['neck_exact']", source: "Exact catenoid"}
+  - {quantity: "Pull on the rings at a distance of one radius", tool: fenicsx, value: "r('film')['force1']", reference: "r('film')['force1_exact']", source: "Exact: 2 pi x neck x tension"}
+  - {quantity: "Distance at which two flat films would have less area", tool: fenicsx, value: "r('film')['equal']", reference: "r('film')['equal_exact']", source: "Exact catenoid"}
+  - {quantity: "Neck width at eight distances, largest difference", tool: fenicsx, value: "r('film')['measured']", error: true, source: "Ito and Sato 2010, figure 7", compared_with: experiment}
+  - {quantity: "Area of the film in the bent frame", tool: fenicsx, value: "r('film')['frame']", reference: "r('film')['frame_exact']", source: "Exact: a piece of Schwarz's D surface"}
+  - {quantity: "Distance at which the film bursts", tool: getfem, value: "r('film')['burst']", reference: "r('film')['burst_exact']", source: "Exact: a catenoid exists only up to 1.3255 radii"}
+  - {quantity: "The same, against the last film that was seen at rest", tool: getfem, value: "r('film')['burst']", reference: "r('film')['measured_burst']", source: "Ito and Sato 2010, figure 7", compared_with: experiment}
+  - {quantity: "Narrowest neck before it bursts", tool: getfem, value: "r('film')['neck']", reference: "r('film')['neck_exact']", source: "Exact catenoid"}
+  - {quantity: "Pull on the rings at a distance of one radius", tool: getfem, value: "r('film')['force1']", reference: "r('film')['force1_exact']", source: "Exact: 2 pi x neck x tension"}
+  - {quantity: "Distance at which two flat films would have less area", tool: getfem, value: "r('film')['equal']", reference: "r('film')['equal_exact']", source: "Exact catenoid"}
+  - {quantity: "Neck width at eight distances, largest difference", tool: getfem, value: "r('film')['measured']", error: true, source: "Ito and Sato 2010, figure 7", compared_with: experiment}
+  - {quantity: "Area of the film in the bent frame", tool: getfem, value: "r('film')['frame']", reference: "r('film')['frame_exact']", source: "Exact: a piece of Schwarz's D surface"}
+notes:
+  - "We prescribe the width of the neck and calculate the distance of the rings. So we can walk past the point where a real film bursts, to shapes that balance but would not last."
+  - "From 1.06 radii on, two flat films would have less area. The real film does not know that and holds on until 1.33, as in the experiment."
+  - "The measured points are read from a figure, with an error of about 0.005 radii."
+  - "The frame has four edges of a regular tetrahedron. Its film is a piece of a surface that Schwarz found in the 19th century and that repeats for ever in space."
