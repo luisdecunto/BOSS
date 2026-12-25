@@ -1,4 +1,3 @@
 # Pushing a change of this file calculates these benchmarks on GitHub and keeps the results, one machine per line, 5.5 hours each (see workflows/calculate.yml).
-silo_mankoc2007/lammps
 silo_mankoc2007/chrono
-# 25 December: a silo that runs empty
+# 25 December: a silo that runs empty, second try with a shorter measurement at the smallest opening

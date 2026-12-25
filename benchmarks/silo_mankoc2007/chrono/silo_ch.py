@@ -15,7 +15,7 @@ t = 0.; OUT, T, Q, V, gone = [0], [0.], [], [], 0
 while True:
     go(5.); t += 5; q = state(); e = .5*(q[:, 2]**2+q[:, 3]**2).mean(); print(f"filling {t:.0f} energy {e:.2e} {time.time()-t0:.0f} s", flush=True)
     if t > 40 and e < 2e-4 or t > 300: break
-level = np.sort(q[:, 1])[int(.98*n)]; print(f"level {level:.1f}, {n*np.pi/4/(WIDTH*level):.3f} of the area", flush=True); S.Remove(plug); frames, end, ids = 0., goal(D)[1], np.arange(n)
+level = np.sort(q[:, 1])[int(.98*n)]; print(f"level {level:.1f}, {n*np.pi/4/(WIDTH*level):.3f} of the area", flush=True); S.Remove(plug); frames, end, ids = 0., goal(D, 1800)[1], np.arange(n)
 while OUT[-1] < end and T[-1] < 600:
     if T[-1] >= frames-1e-9: P = np.full((n, 3), np.nan); P[ids] = np.c_[q[:, 0], q[:, 1], np.hypot(q[:, 2], q[:, 3])]; Q.append(P.astype("f2")); V.append(T[-1]); frames += (1. if D > 8 else 2.5)
     go(.1); T.append(T[-1]+round(.1/dt)*dt); q = state(); OUT.append(gone+int((q[:, 1] <= -.5).sum()))
@@ -23,4 +23,4 @@ while OUT[-1] < end and T[-1] < 600:
         far = q[:, 1] < -10
         if far.any(): [S.Remove(b) for b, f in zip(B, far) if f]; B = [b for b, f in zip(B, far) if not f]; ids = ids[~far]; q = q[~far]; gone += int(far.sum())
     if len(T) % 100 == 0: print(f"t {T[-1]:.1f} out {OUT[-1]} {time.time()-t0:.0f} s", flush=True)
-result(D, T, OUT, time.time()-t0, beads=n, level=float(level), step=dt); np.savez_compressed(f"fields_{D:.2f}.npz", t=V, q=np.array(Q))
+result(D, T, OUT, time.time()-t0, 1800, beads=n, level=float(level), step=dt); np.savez_compressed(f"fields_{D:.2f}.npz", t=V, q=np.array(Q))

@@ -6,7 +6,7 @@ about: Water runs out of a tank more slowly the emptier it gets. A silo does not
 compared_with: experiment
 references: [mankoc2007]
 runs:
-  lammps: {steps: ["export OMP_NUM_THREADS=1; python -u silo_lmp.py 6.86 > run_6.86.log 2>&1 & python -u silo_lmp.py 9.83 > run_9.83.log 2>&1 & python -u silo_lmp.py 14.50 > run_14.50.log 2>&1 & python -u silo_lmp.py 19.35 > run_19.35.log 2>&1 & wait", python silo.py], results: [silo.json], cost: "10000 beads, 4 openings, LMPCOST"}
+  lammps: {steps: ["export OMP_NUM_THREADS=1; python -u silo_lmp.py 6.86 > run_6.86.log 2>&1 & python -u silo_lmp.py 9.83 > run_9.83.log 2>&1 & python -u silo_lmp.py 14.50 > run_14.50.log 2>&1 & python -u silo_lmp.py 19.35 > run_19.35.log 2>&1 & wait", python silo.py], results: [silo.json], cost: "10000 beads, 4 openings side by side, 20 min on GitHub"}
   chrono: {steps: ["export OMP_NUM_THREADS=1; python -u silo_ch.py 6.86 > run_6.86.log 2>&1 & python -u silo_ch.py 9.83 > run_9.83.log 2>&1 & python -u silo_ch.py 14.50 > run_14.50.log 2>&1 & python -u silo_ch.py 19.35 > run_19.35.log 2>&1 & wait", python silo.py], results: [silo.json], cost: "10000 beads, 4 openings, CHCOST"}
 checks:
   - {quantity: "Beads per second, opening 6.9 beads wide", tool: lammps, value: "r('silo')['6.86']['flow']", reference: "r('silo')['6.86']['measured']", source: "Mankoc and others 2007, figure 7, circles"}
