@@ -53,7 +53,7 @@ jobs:
       - name: Collect
         if: always()
         run: |
-          mkdir -p out; for c in $LINE; do case=${c%%/*}; for d in work/$case/*/; do [ -d "$d" ] || continue; t=$(basename "$d"); mkdir -p "out/$case/$t"; cp benchmarks/$case/$t/results/*.json "out/$case/$t/" 2>/dev/null; find "$d" -maxdepth 1 -name "fields*.npz" -size -45M -exec cp {} "out/$case/$t/" \;; mkdir -p "out/$case/$t/parts"; find "$d" -maxdepth 1 -name "*.json" -size -10M -exec cp {} "out/$case/$t/parts/" \;; for l in "$d"/*.log; do [ -f "$l" ] && tail -c 6000 "$l" > "out/$case/$t/parts/$(basename "$l").txt"; done; tail -c 6000 "$d/run.log" > "out/$case/$t/run_end.txt"; done; done; cp run.txt "out/run_${{ strategy.job-index }}.txt" 2>/dev/null; lscpu | grep "Model name" > "out/machine_${{ strategy.job-index }}.txt"; true
+          set +e; mkdir -p out; for c in $LINE; do case=${c%%/*}; for d in work/$case/*/; do [ -d "$d" ] || continue; t=$(basename "$d"); mkdir -p "out/$case/$t"; cp benchmarks/$case/$t/results/*.json "out/$case/$t/" 2>/dev/null; find "$d" -maxdepth 1 -name "fields*.npz" -size -45M -exec cp {} "out/$case/$t/" \;; mkdir -p "out/$case/$t/parts"; find "$d" -maxdepth 1 -name "*.json" -size -10M -exec cp {} "out/$case/$t/parts/" \;; for l in "$d"/*.log; do [ -f "$l" ] && tail -c 6000 "$l" > "out/$case/$t/parts/$(basename "$l").txt"; done; tail -c 6000 "$d/run.log" > "out/$case/$t/run_end.txt"; done; done; cp run.txt "out/run_${{ strategy.job-index }}.txt" 2>/dev/null; lscpu | grep "Model name" > "out/machine_${{ strategy.job-index }}.txt"; true
       - uses: actions/upload-artifact@v7
         if: always()
         with: {name: "case-${{ strategy.job-index }}", path: out, retention-days: 30}
