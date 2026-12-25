@@ -1,4 +1,10 @@
 # Pushing a change of this file runs these grid checks on GitHub, one machine per line, at most 10 at once, 5.4 hours each (see workflows/grids.yml).
-finer grain_column/lammps
-finer flag_heat/fenicsx
-# 24 December: three runs with 16000 grains; the heated flag
+finer bridge_snaps chladni_plate flipping_handle spaghetti taylor_couette capillary_wave
+finer falling_slinky paste_box organ_pipe crease_soft_block self_heating perfect_egg/fenicsx
+finer honey_spreading ketchup_bostwick
+finer sinking_sphere
+finer steel_team13/getfem
+finer glass_wavy_crack/calculix
+finer yoshimura_core/getfem
+coarser taylor_couette/openfoam wave_bar/calculix
+# 25 December: finer grids for the benchmarks of 24 December

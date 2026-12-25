@@ -179,3 +179,4 @@ falling_slinky/lammps: {grid: half the beads, swap: {python slinky_lmp.py: BEADS
 falling_slinky/chrono: {grid: half the beads, swap: {python slinky_ch.py: BEADS=200 python slinky_ch.py}}
 yoshimura_core/fenicsx: {grid: 1.5 times larger cells, swap: {python shell_fx.py: FINE=1 python shell_fx.py}}
 yoshimura_core/getfem: {grid: 1.25 times larger cells, swap: {python shell_gf.py: FINE=1 python shell_gf.py}}
+taylor_couette/openfoam: {grid: half the cells in each direction, swap: {python couette_of.py: N=20 python couette_of.py}}
