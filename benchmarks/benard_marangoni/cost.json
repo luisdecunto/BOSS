@@ -15,6 +15,17 @@
     811,
     "unknowns"
    ]
+  },
+  "finer": {
+   "wall": 13.2,
+   "cpu": 13.1,
+   "memory": 0.366,
+   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+   "date": "2026-12-24",
+   "size": [
+    11656,
+    "unknowns"
+   ]
   }
  },
  "getfem": {
@@ -31,6 +42,17 @@
    "date": "2026-12-24",
    "size": [
     811,
+    "unknowns"
+   ]
+  },
+  "finer": {
+   "wall": 6.38,
+   "cpu": 6.33,
+   "memory": 0.249,
+   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+   "date": "2026-12-24",
+   "size": [
+    11656,
     "unknowns"
    ]
   }

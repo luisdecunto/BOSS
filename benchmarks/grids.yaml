@@ -177,3 +177,5 @@ bridge_snaps/fenicsx: {grid: half the cells in each direction, swap: {python bri
 bridge_snaps/getfem: {grid: half the cells in each direction, swap: {python bridge_gf.py: CELLS='30 2' python bridge_gf.py}}
 falling_slinky/lammps: {grid: half the beads, swap: {python slinky_lmp.py: BEADS=200 python slinky_lmp.py}}
 falling_slinky/chrono: {grid: half the beads, swap: {python slinky_ch.py: BEADS=200 python slinky_ch.py}}
+yoshimura_core/fenicsx: {grid: 1.4 times larger cells, swap: {python shell_fx.py: FINE=.7 python shell_fx.py}}
+yoshimura_core/getfem: {grid: 1.3 times larger cells, swap: {python shell_gf.py: FINE=.76 python shell_gf.py}}

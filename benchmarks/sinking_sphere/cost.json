@@ -1,8 +1,8 @@
 {
  "fenicsx": {
   "coarser": {
-   "wall": 72.4,
-   "cpu": 72.2,
+   "wall": 64.6,
+   "cpu": 64.5,
    "memory": 0.212,
    "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
    "date": "2026-12-24",
@@ -19,9 +19,9 @@
  },
  "getfem": {
   "coarser": {
-   "wall": 111.0,
-   "cpu": 110.0,
-   "memory": 0.18,
+   "wall": 81.7,
+   "cpu": 81.6,
+   "memory": 0.168,
    "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
    "date": "2026-12-24",
    "size": [

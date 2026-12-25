@@ -11,7 +11,18 @@
   "cpu": 46.1,
   "memory": 2.9,
   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
-  "date": "2026-12-24"
+  "date": "2026-12-24",
+  "finer": {
+   "wall": 63.7,
+   "cpu": 63.5,
+   "memory": 5.55,
+   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+   "date": "2026-12-24",
+   "size": [
+    253098,
+    "unknowns"
+   ]
+  }
  },
  "code_aster": {
   "wall": 111.0,

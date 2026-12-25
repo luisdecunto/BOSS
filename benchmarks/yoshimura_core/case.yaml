@@ -1,0 +1,30 @@
+title: A thin cylinder that folds into diamonds
+area: Structures
+fields: [solids]
+topics: [buckling, shells, contact, large deformation]
+about: A cylinder with a wall 200 times thinner than its radius is pushed together along its axis. At the critical force it gives way in a flash and folds into staggered diamonds, the Yoshimura pattern. A rigid core inside, with a small gap, stops the dents. So when it is pushed on, the diamonds cannot get deeper, and a new row of them grows in.
+compared_with: published calculation
+references: [lu2025, seffen2014]
+runs:
+  fenicsx: {steps: [python shell_fx.py], results: [critical.json, push.json], cost: "28k and 50k unknowns, 2 critical loads and one push of 300 steps, 35 min"}
+  getfem: {steps: [python shell_gf.py], results: [critical.json, push.json], cost: "14k and 26k unknowns, 2 critical loads and one push of 300 steps, 40 min"}
+checks:
+  - {quantity: "Radius / thickness = 200: critical load k", tool: fenicsx, value: "r('critical')['200']['k']", reference: 12.3927, source: "Lu et al. 2025, table 1, finite elements (Abaqus)"}
+  - {quantity: "Radius / thickness = 200: waves around at the critical load", tool: fenicsx, value: "r('critical')['200']['waves']", reference: 12, source: "Lu et al. 2025, table 1, finite elements (Abaqus)"}
+  - {quantity: "Radius / thickness = 400: critical load k", tool: fenicsx, value: "r('critical')['400']['k']", reference: 24.7153, source: "Lu et al. 2025, table 1, finite elements (Abaqus)"}
+  - {quantity: "Radius / thickness = 400: waves around at the critical load", tool: fenicsx, value: "r('critical')['400']['waves']", reference: 18, source: "Lu et al. 2025, table 1, finite elements (Abaqus)"}
+  - {quantity: "Radius / thickness = 200: critical load k", tool: getfem, value: "r('critical')['200']['k']", reference: 12.3927, source: "Lu et al. 2025, table 1, finite elements (Abaqus)"}
+  - {quantity: "Radius / thickness = 200: waves around at the critical load", tool: getfem, value: "r('critical')['200']['waves']", reference: 12, source: "Lu et al. 2025, table 1, finite elements (Abaqus)"}
+  - {quantity: "Radius / thickness = 400: critical load k", tool: getfem, value: "r('critical')['400']['k']", reference: 24.7153, source: "Lu et al. 2025, table 1, finite elements (Abaqus)"}
+  - {quantity: "Radius / thickness = 400: waves around at the critical load", tool: getfem, value: "r('critical')['400']['waves']", reference: 18, source: "Lu et al. 2025, table 1, finite elements (Abaqus)"}
+  - {quantity: "With the core: highest force / classical critical force", tool: getfem, value: "r('push')['peak']", reference: "r('push', 'fenicsx')['peak']", compared_with: other tool, source: "FEniCSx"}
+  - {quantity: "With the core: lowest force after the snap / critical force", tool: getfem, value: "r('push')['lowest']", reference: "r('push', 'fenicsx')['lowest']", compared_with: other tool, source: "FEniCSx"}
+  - {quantity: "With the core: force at 0.4 % shortening / critical force", tool: getfem, value: "r('push')['force4']", reference: "r('push', 'fenicsx')['force4']", compared_with: other tool, source: "FEniCSx"}
+  - {quantity: "With the core: diamonds around, after the snap", tool: getfem, value: "r('push')['waves']", reference: "r('push', 'fenicsx')['waves']", compared_with: other tool, source: "FEniCSx"}
+notes:
+  - "Suggested by the author of this library, who studied this problem in a master's thesis."
+  - "The shell law is that of Donnell, for shells whose dents are small compared with the radius. The critical loads come from an eigenvalue problem, as in the paper: clamped ends, length = radius."
+  - "Nothing prescribes the pattern. The whole circumference is calculated, and the shell has random dents of 2 % of its thickness, the same in both tools. The snap is calculated with a little drag, as in thick air."
+  - "The bending needs smooth slopes. GetFEM has a square element with continuous slopes. In FEniCSx the slopes jump between cells and a penalty holds the jumps small, which needs a finer mesh for the same accuracy."
+  - "Close to the critical load many patterns are almost equally likely. For the thinner shell, 17 and 18 waves differ by 0.02 % in load, so the number of waves is a weak test there."
+  - "For the pattern over a core we found experiments only as pictures (Seffen and Stott 2014 and others), not as numbers that could be compared. So the two tools check each other there."

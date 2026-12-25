@@ -2,7 +2,7 @@
  "fenicsx": {
   "coarser": {
    "wall": 1.71,
-   "cpu": 1.69,
+   "cpu": 1.7,
    "memory": 0.135,
    "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
    "date": "2026-12-24",
@@ -19,8 +19,8 @@
  },
  "getfem": {
   "coarser": {
-   "wall": 1.81,
-   "cpu": 1.8,
+   "wall": 1.91,
+   "cpu": 1.89,
    "memory": 0.0822,
    "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
    "date": "2026-12-24",
@@ -37,8 +37,8 @@
  },
  "code_aster": {
   "coarser": {
-   "wall": 14.5,
-   "cpu": 13.3,
+   "wall": 15.1,
+   "cpu": 14.0,
    "memory": 0.386,
    "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
    "date": "2026-12-24",
