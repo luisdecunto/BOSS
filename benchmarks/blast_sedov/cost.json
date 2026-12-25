@@ -16,5 +16,12 @@
   "memory": 0.184,
   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
   "date": "2026-12-25"
+ },
+ "openfoam": {
+  "wall": 592.0,
+  "cpu": 592.0,
+  "memory": 0.202,
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+  "date": "2026-12-25"
  }
 }

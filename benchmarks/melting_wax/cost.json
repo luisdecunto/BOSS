@@ -10,7 +10,12 @@
     64964,
     "unknowns"
    ]
-  }
+  },
+  "wall": 456.0,
+  "cpu": 550.0,
+  "memory": 0.595,
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+  "date": "2026-12-25"
  },
  "openfoam": {
   "coarser": {

@@ -10,6 +10,18 @@
     8619,
     "cells"
    ]
-  }
+  },
+  "wall": 69.5,
+  "cpu": 69.4,
+  "memory": 0.0965,
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+  "date": "2026-12-25"
+ },
+ "fenicsx": {
+  "wall": 147.0,
+  "cpu": 147.0,
+  "memory": 0.267,
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+  "date": "2026-12-25"
  }
 }
