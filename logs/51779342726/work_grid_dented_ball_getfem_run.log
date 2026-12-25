@@ -1,0 +1,61 @@
+points 988 cells 1934
+[[ 2.00000000e-02  4.87969023e-02             nan]
+ [ 1.00000000e+00  1.48864979e+00             nan]
+ [ 2.50000000e+00  2.19152626e+00             nan]
+ [ 5.00000000e+00  3.10808400e+00             nan]
+ [ 7.50000000e+00  4.02742874e+00             nan]
+ [ 1.00000000e+01  4.86060679e+00             nan]
+ [ 1.20000000e+01  5.46127423e+00             nan]
+ [ 1.30000000e+01  5.74233352e+00             nan]
+ [ 1.40000000e+01  6.01177268e+00  2.90045139e-02]
+ [ 1.45000000e+01  6.14209833e+00  2.35452800e-02]
+ [ 1.50000000e+01  6.26951765e+00  1.09752705e-02]
+ [ 1.55000000e+01  6.39386736e+00  1.17112712e-03]
+ [ 1.60000000e+01  6.51616508e+00 -6.60501444e-03]
+ [ 1.65000000e+01  6.63577720e+00 -1.23818046e-02]
+ [ 1.70000000e+01  6.75318824e+00 -1.66215187e-02]
+ [ 1.80000000e+01  6.97918962e+00  1.78103598e-03]] 99 s
+RESULT {'stiffness': 2.4398451150521265, 'stiffness_exact': 2.408000730624194, 'reissner': np.float64(2.42091013067521), 'force10': 4.860606791906979, 'force10_exact': 4.829363908765562, 'first': 15.575302584719914, 'first_exact': 15.357488842463587, 'others': {2: None, 3: 15.357488842463587, 4: 17.65642354087646, 5: 20.95036401067912}, 'unknowns': 13703}
+depth 1.00, force 1.4905, corners 2 (size 0.000), 128 s
+depth 2.50, force 2.1960, corners 2 (size 0.000), 135 s
+depth 3.75, force 2.6454, corners 2 (size 0.001), 141 s
+depth 5.00, force 3.1149, corners 2 (size 0.001), 147 s
+depth 6.25, force 3.5825, corners 2 (size 0.002), 152 s
+depth 7.50, force 4.0322, corners 3 (size 0.003), 157 s
+depth 8.75, force 4.4595, corners 3 (size 0.004), 161 s
+depth 10.00, force 4.8637, corners 3 (size 0.005), 166 s
+depth 11.25, force 5.2461, corners 3 (size 0.007), 171 s
+depth 12.50, force 5.6084, corners 3 (size 0.012), 176 s
+depth 13.75, force 5.9528, corners 3 (size 0.023), 181 s
+depth 15.00, force 6.2785, corners 3 (size 0.082), 188 s
+depth 16.25, force 6.5433, corners 3 (size 0.622), 201 s
+depth 17.50, force 6.7785, corners 3 (size 1.042), 211 s
+depth 18.75, force 7.0150, corners 3 (size 1.366), 221 s
+depth 20.00, force 7.2511, corners 3 (size 1.647), 228 s
+depth 21.25, force 7.4886, corners 3 (size 1.903), 235 s
+depth 22.50, force 7.7328, corners 3 (size 2.136), 241 s
+depth 23.75, force 7.9833, corners 3 (size 2.353), 251 s
+depth 25.00, force 8.2351, corners 3 (size 2.554), 262 s
+depth 26.25, force 8.4909, corners 3 (size 2.739), 269 s
+depth 27.50, force 8.7556, corners 3 (size 2.901), 283 s
+depth 28.12, force 8.8870, corners 3 (size 2.967), 318 s
+depth 28.44, force 8.9519, corners 3 (size 2.985), 348 s
+depth 28.59, force 8.9810, corners 3 (size 2.978), 378 s
+depth 28.67, force 8.9926, corners 3 (size 2.959), 407 s
+depth 28.75, force 8.9937, corners 3 (size 2.881), 415 s
+depth 28.83, force 8.9374, corners 3 (size 2.328), 523 s
+depth 28.91, force 8.8513, corners 4 (size 1.907), 540 s
+depth 28.98, force 8.8051, corners 4 (size 2.184), 581 s
+depth 29.06, force 8.8010, corners 4 (size 2.271), 592 s
+depth 29.38, force 8.8588, corners 4 (size 2.339), 615 s
+depth 30.00, force 8.9658, corners 4 (size 2.422), 633 s
+depth 31.25, force 9.1904, corners 4 (size 2.584), 656 s
+depth 32.50, force 9.4396, corners 4 (size 2.743), 679 s
+depth 33.75, force 9.6560, corners 4 (size 2.901), 692 s
+depth 35.00, force 9.9360, corners 4 (size 3.052), 712 s
+depth 36.25, force 10.3134, corners 4 (size 3.199), 723 s
+depth 37.50, force 10.7408, corners 4 (size 3.336), 736 s
+depth 38.75, force 11.0303, corners 4 (size 3.469), 745 s
+depth 39.38, force 11.1693, corners 4 (size 3.528), 779 s
+depth 40.00, force 11.0897, corners 4 (size 3.570), 800 s
+RESULT {'stiffness': 2.4398451150521265, 'stiffness_exact': 2.408000730624194, 'reissner': np.float64(2.42091013067521), 'force10': 4.860606791906979, 'force10_exact': 4.829363908765562, 'first': 15.575302584719914, 'first_exact': 15.357488842463587, 'unknowns': 13703, 'corners20': 3, 'corners40': 4, 'force20': 7.251102063495456, 'force40': 11.089713776623036, 'wall': 799.9824047088623}

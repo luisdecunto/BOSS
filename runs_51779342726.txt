@@ -1,0 +1,38 @@
+[dented_ball/fenicsx] fenicsx: CELL=.8 python ball.py
+[dented_ball/fenicsx] fenicsx: CELL=.8 python ball_fx.py
+  done in 512 s
+  settled  dented_ball/fenicsx                  Stiffness of the ball for a tiny dent                 moves 0.26 % (limit 1 %), cells 1.4 times larger
+  settled  dented_ball/fenicsx                  Force at a depth of 10 thicknesses                    moves 0.39 % (limit 1 %), cells 1.4 times larger
+  settled  dented_ball/fenicsx                  Depth at which the dent gets corners, in thicknesses  moves 0.75 % (limit 5 %), cells 1.4 times larger
+  settled  dented_ball/fenicsx                  Number of corners at first                            moves 0 % (limit 10 %), cells 1.4 times larger
+[dented_ball/getfem] fenicsx: CELL=.8 python ball.py
+[dented_ball/getfem] getfem: CELL=.8 python ball_gf.py
+  done in 801 s
+  settled  dented_ball/getfem                   Stiffness of the ball for a tiny dent                 moves 0.71 % (limit 1 %), cells 1.4 times larger
+  settled  dented_ball/getfem                   Force at a depth of 10 thicknesses                    moves 0.44 % (limit 1 %), cells 1.4 times larger
+  settled  dented_ball/getfem                   Depth at which the dent gets corners, in thicknesses  moves 1.1 % (limit 5 %), cells 1.4 times larger
+  settled  dented_ball/getfem                   Number of corners at first                            moves 0 % (limit 10 %), cells 1.4 times larger
+  settled  dented_ball/getfem                   Force at a depth of 20 thicknesses                    moves 0.98 % (limit 1 %), cells 1.4 times larger
+
+9 settled, 0 moves, 0 failed, 0 rejected   (settled: moves by less than its limit)
+
+[dented_ball/getfem] fenicsx: CELL=.39 python ball.py
+[dented_ball/getfem] getfem: CELL=.39 python ball_gf.py
+  done in 2873 s
+  settled  dented_ball/getfem                   Stiffness of the ball for a tiny dent                 moves 0.34 % (limit 1 %), cells 1.4 times smaller
+  settled  dented_ball/getfem                   Force at a depth of 10 thicknesses                    moves 0.13 % (limit 1 %), cells 1.4 times smaller
+  settled  dented_ball/getfem                   Depth at which the dent gets corners, in thicknesses  moves 0.24 % (limit 5 %), cells 1.4 times smaller
+  settled  dented_ball/getfem                   Number of corners at first                            moves 0 % (limit 10 %), cells 1.4 times smaller
+  settled  dented_ball/getfem                   Force at a depth of 20 thicknesses                    moves 0.26 % (limit 1 %), cells 1.4 times smaller
+
+5 settled, 0 moves, 0 failed, 0 rejected   (settled: moves by less than its limit)
+
+[dented_ball/fenicsx] fenicsx: CELL=.39 python ball.py
+[dented_ball/fenicsx] fenicsx: CELL=.39 python ball_fx.py
+  done in 2552 s
+  settled  dented_ball/fenicsx                  Stiffness of the ball for a tiny dent                 moves 0.28 % (limit 1 %), cells 1.4 times smaller
+  settled  dented_ball/fenicsx                  Force at a depth of 10 thicknesses                    moves 0.054 % (limit 1 %), cells 1.4 times smaller
+  settled  dented_ball/fenicsx                  Depth at which the dent gets corners, in thicknesses  moves 0.76 % (limit 5 %), cells 1.4 times smaller
+  settled  dented_ball/fenicsx                  Number of corners at first                            moves 0 % (limit 10 %), cells 1.4 times smaller
+
+4 settled, 0 moves, 0 failed, 0 rejected   (settled: moves by less than its limit)
