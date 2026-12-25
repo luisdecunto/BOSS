@@ -131,7 +131,7 @@ def timing(names, show=False, under=None, level=None):
     G = yaml.safe_load(open(B+("/grids_finer.yaml" if level == "finer" else "/grids.yaml"), encoding="utf-8")) if level else {}
     for case, tool in pairs(names):
         c, old = load(case), cost(case, tool); g = G.get(f"{case}/{tool}")
-        if level and (not g or g.get("stored")) or under and old and old.get("wall", 0) > under: continue
+        if level and (not g or g.get("stored")) or under and (old or {}).get("wall", under+1 if level else 0) > under: continue
         if not show:
             e, sw, W = {}, {str(k): str(v) for k, v in g["swap"].items()} if g else None, f"{ROOT}/work/time/{case}/{tool}"
             most = float(os.environ.get("MAX_LOAD", 1.5))

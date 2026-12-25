@@ -33,6 +33,17 @@
     5330,
     "unknowns"
    ]
+  },
+  "finer": {
+   "wall": 14.0,
+   "cpu": 14.0,
+   "memory": 1.2,
+   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+   "date": "2026-12-25",
+   "size": [
+    111462,
+    "unknowns"
+   ]
   }
  }
 }

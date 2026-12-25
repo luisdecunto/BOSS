@@ -17,6 +17,11 @@
     10812,
     "cells"
    ]
-  }
+  },
+  "wall": 798.0,
+  "cpu": 1580.0,
+  "memory": 0.132,
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+  "date": "2026-12-25"
  }
 }

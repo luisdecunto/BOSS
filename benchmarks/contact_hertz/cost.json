@@ -28,7 +28,12 @@
     51906,
     "unknowns"
    ]
-  }
+  },
+  "wall": 745.0,
+  "cpu": 743.0,
+  "memory": 1.14,
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+  "date": "2026-12-25"
  },
  "calculix": {
   "coarser": {
@@ -41,6 +46,11 @@
     51906,
     "unknowns"
    ]
-  }
+  },
+  "wall": 621.0,
+  "cpu": 621.0,
+  "memory": 1.65,
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+  "date": "2026-12-25"
  }
 }
