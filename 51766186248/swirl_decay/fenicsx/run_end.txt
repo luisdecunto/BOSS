@@ -1,0 +1,14 @@
+unknowns 579968 steps 240
+t 1.00 energy 0.122982 swirl 0.40707 its 7 5 92 s
+t 2.00 energy 0.120678 swirl 0.53649 its 8 5 182 s
+t 3.00 energy 0.117399 swirl 0.79111 its 8 5 270 s
+t 4.00 energy 0.112452 swirl 1.19696 its 11 5 366 s
+t 5.00 energy 0.104659 swirl 1.82743 its 15 5 471 s
+t 6.00 energy 0.093798 swirl 2.23578 its 16 5 581 s
+t 7.00 energy 0.082757 swirl 2.13218 its 15 5 688 s
+t 8.00 energy 0.072042 swirl 2.06376 its 14 5 791 s
+t 9.00 energy 0.061398 swirl 2.06868 its 14 5 896 s
+t 10.00 energy 0.051366 swirl 1.80302 its 14 5 1003 s
+t 11.00 energy 0.043016 swirl 1.50296 its 11 5 1105 s
+t 12.00 energy 0.036088 swirl 1.21706 its 9 5 1199 s
+RESULT {'peak': 0.011468526672482158, 'peak_ref': 0.011221867218148976, 'time': 5.925, 'time_ref': 6.635, 'energy_end': 0.03608797524358677, 'energy_end_ref': 0.036047478, 'swirl': 0.011179113363445962, 'swirl_ref': 0.011221868303844775, 'curve': 0.02614836312920616, 'cells': 21952, 'wall': 1198.9829342365265, 'unknowns': 579968}

@@ -1,0 +1,4 @@
+[swirl_decay/openfoam] fenicsx: python swirl_of.py make 96
+[swirl_decay/openfoam] openfoam: cd box && blockMesh > mesh.log && decomposePar > dec.log && mpirun -np 4 -genv LD_PRELOAD $CONDA_PREFIX/lib/mpich-3.3/libPstream.so icoFoam -parallel > run.log
+[swirl_decay/openfoam] fenicsx: python swirl_of.py read
+  done in 644 s
