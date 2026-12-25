@@ -32,6 +32,13 @@
    "memory": 0.123,
    "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
    "date": "2026-12-24"
+  },
+  "finer": {
+   "wall": 11.9,
+   "cpu": 11.8,
+   "memory": 0.284,
+   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+   "date": "2026-12-25"
   }
  }
 }
