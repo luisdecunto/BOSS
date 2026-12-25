@@ -131,8 +131,6 @@ honey_spreading/fenicsx: {grid: twice the cells, swap: {python honey_fx.py: N=16
 honey_spreading/getfem: {grid: twice the cells, swap: {python honey_gf.py: N=1600 python honey_gf.py}}
 ketchup_bostwick/fenicsx: {grid: twice the cells, swap: {python ketchup_fx.py: N=1600 python ketchup_fx.py}}
 ketchup_bostwick/getfem: {grid: twice the cells, swap: {python ketchup_gf.py: N=1600 python ketchup_gf.py}}
-paste_box/fenicsx: {grid: 68 instead of 48 cells, swap: {FIELDS=1 python: N=68 python}}
-paste_box/getfem: {grid: 68 instead of 48 cells, swap: {python box_gf.py: N=68 python box_gf.py}}
 sinking_sphere/fenicsx: {grid: twice the cells and steps in time, swap: {python sphere: CELL=.5 STEPS=400 python sphere}}
 sinking_sphere/getfem: {grid: twice the cells and steps in time, swap: {python sphere: CELL=.5 STEPS=400 python sphere}}
 spaghetti/fenicsx: {grid: twice the cells, swap: {python rod_fx.py: N=1600 python rod_fx.py}}

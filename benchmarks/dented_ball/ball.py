@@ -51,9 +51,9 @@ def press(s, depths, eig=False, look=None):
         d = todo[0]; z = q+last*(d-d0); z[s.fixed] = 0; z[s.tip] = -d*T; ok = False; old = None
         for it in range(25):
             r, K = s.system(z); r = r+drag@(z-q)/max(d-d0, 1e-9)*.2 if not eig else r; A = (K+drag*.2/max(d-d0, 1e-9) if not eig else K)[keep][:, keep]; n = np.abs(r[keep]).max()
-            if it and n < 1e-11*T: ok = True; break
+            if it and (n < 1e-11*T or step < 1e-8*T): ok = True; break
             if it > 6 and n > 1e3*old: break
-            old = n if old is None else min(old, n); u = factor(A)(r[keep]); z[keep] -= u*min(1., 1.5*T/max(np.abs(u[s.isw(keep)]).max(), 1e-30))
+            old = n if old is None else min(old, n); u = factor(A)(r[keep]); step = np.abs(u[s.isw(keep)]).max(); z[keep] -= u*min(1., 1.5*T/max(step, 1e-30))
         if not ok:
             if d-d0 < 1e-3: print("stuck at", d0); break
             todo.insert(0, (d+d0)/2); continue
