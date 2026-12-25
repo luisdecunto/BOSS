@@ -1,0 +1,3 @@
+[silo_mankoc2007/lammps] lammps: export OMP_NUM_THREADS=1; python -u silo_lmp.py 6.86 > run_6.86.log 2>&1 & python -u silo_lmp.py 9.83 > run_9.83.log 2>&1 & python -u silo_lmp.py 14.50 > run_14.50.log 2>&1 & python -u silo_lmp.py 19.35 > run_19.35.log 2>&1 & wait
+[silo_mankoc2007/lammps] lammps: python silo.py
+  done in 1166 s
