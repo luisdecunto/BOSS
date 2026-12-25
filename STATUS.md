@@ -1,6 +1,6 @@
 # Status
 
-Draft, 25 December 2026: 83 benchmarks, all but the two turbulence cases in two or more tools.
+Draft, 25 December 2026: 84 benchmarks (and `silo_mankoc2007`, still being calculated), all but the two turbulence cases in two or more tools.
 
 ## Repeated elsewhere
 - **Clean copy, same machine:** all environments created from `envs/`, every benchmark of 22 December run again, all numbers the same. Tested on Linux only (x86-64).

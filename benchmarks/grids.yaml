@@ -186,3 +186,5 @@ swirl_decay/fenicsx: {grid: 1.3 times larger cells, swap: {swirl_fx.py 36: swirl
 swirl_decay/openfoam: {grid: 1.3 times larger cells, swap: {make 128: make 96}}
 soap_film/fenicsx: {grid: twice as large cells, swap: {film_fx.py 24: film_fx.py 12}}
 soap_film/getfem: {grid: twice as large cells, swap: {film_gf.py 24: film_gf.py 12}}
+lid_cavity/fenicsx: {grid: 1.6 times larger cells, swap: {cavity_fx.py 128: cavity_fx.py 80}}
+lid_cavity/openfoam: {grid: 1.6 times larger cells, swap: {make 200: make 128}}

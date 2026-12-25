@@ -1,0 +1,16 @@
+{
+ "fenicsx": {
+  "wall": 89.0,
+  "cores": 1,
+  "about": true,
+  "machine": "4 processors, busy with other runs",
+  "date": "2026-12-25"
+ },
+ "openfoam": {
+  "wall": 287.0,
+  "cores": 2,
+  "about": true,
+  "machine": "4 processors, busy with other runs",
+  "date": "2026-12-25"
+ }
+}

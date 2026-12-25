@@ -1,0 +1,102 @@
+{
+ "fenicsx": {
+  "grid": "1.6 times larger cells",
+  "checks": {
+   "Reynolds number 1000: strength of the big vortex / exact": {
+    "stored": -0.11893674929412917,
+    "other": -0.1189373275597459,
+    "moves": 4.8619591518689854e-06
+   },
+   "Reynolds number 1000: vortex in the lower right corner": {
+    "stored": 0.0017297114105285045,
+    "other": 0.0017297048517143595,
+    "moves": 3.7918545863119443e-06
+   },
+   "Reynolds number 1000: speeds at 46 places, largest difference, share of the lid's speed": {
+    "stored": 0.000925908607163517,
+    "other": 0.000955643886253077,
+    "moves": 2.9735279089559974e-05
+   },
+   "Reynolds number 5000: strength of the big vortex": {
+    "stored": -0.12222797336451045,
+    "other": -0.12223459241868645,
+    "moves": 5.415334962854154e-05
+   },
+   "Reynolds number 5000: vortex in the lower right corner": {
+    "stored": 0.0030736109122995567,
+    "other": 0.003073072516537694,
+    "moves": 0.00017516718193186172
+   },
+   "Reynolds number 5000: speeds at 46 places, largest difference, share of the lid's speed": {
+    "stored": 0.005764303722076036,
+    "other": 0.005960716977959302,
+    "moves": 0.00019641325588326541
+   },
+   "Reynolds number 10000: strength of the big vortex": {
+    "stored": -0.12240712370414197,
+    "other": -0.12244248007676382,
+    "moves": 0.0002888424427593501
+   },
+   "Reynolds number 10000: vortex in the lower right corner": {
+    "stored": 0.003191066768138913,
+    "other": 0.0031908330134528696,
+    "moves": 7.325283456217988e-05
+   },
+   "Reynolds number 10000: speeds at 46 places, largest difference, share of the lid's speed": {
+    "stored": 0.010187198556325883,
+    "other": 0.010689379495644857,
+    "moves": 0.0005021809393189747
+   },
+   "Reynolds number 20000: strength of the big vortex": {
+    "stored": -0.12223595112094637,
+    "other": -0.12251694352815083,
+    "moves": 0.0022987705714044016
+   },
+   "Reynolds number 20000: vortex in the lower right corner": {
+    "stored": 0.0028074692767923923,
+    "other": 0.002816592232569459,
+    "moves": 0.00324953004917295
+   },
+   "Reynolds number 20000: speeds at 46 places, largest difference, share of the lid's speed": {
+    "stored": 0.025057376831448097,
+    "other": 0.02811494120037894,
+    "moves": 0.003057564368930843
+   }
+  }
+ },
+ "openfoam": {
+  "grid": "1.6 times larger cells",
+  "checks": {
+   "Reynolds number 1000: strength of the big vortex / exact": {
+    "stored": -0.11886167328859018,
+    "other": -0.11874523358878704,
+    "moves": 0.0009796235959124704
+   },
+   "Reynolds number 1000: vortex in the lower right corner": {
+    "stored": 0.0017327515453464538,
+    "other": 0.001738351585989983,
+    "moves": 0.003231877448656128
+   },
+   "Reynolds number 1000: speeds at 46 places, largest difference, share of the lid's speed": {
+    "stored": 0.0005235910033483671,
+    "other": 0.00022781865653120903,
+    "moves": 0.00029577234681715803
+   },
+   "Reynolds number 5000: strength of the big vortex": {
+    "stored": -0.12196727200196403,
+    "other": -0.12161161393492984,
+    "moves": 0.0029160123137661497
+   },
+   "Reynolds number 5000: vortex in the lower right corner": {
+    "stored": 0.0031076510912648645,
+    "other": 0.003182316500323649,
+    "moves": 0.024026316618573303
+   },
+   "Reynolds number 5000: speeds at 46 places, largest difference, share of the lid's speed": {
+    "stored": 0.0037377803414698763,
+    "other": 0.0046961309930987905,
+    "moves": 0.0009583506516289142
+   }
+  }
+ }
+}

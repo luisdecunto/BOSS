@@ -1,0 +1,35 @@
+title: Box with a sliding lid
+area: Flow and heat
+fields: [flow]
+topics: [laminar flow]
+about: A square box is full of water, and its lid slides sideways without end. The water goes round in one big vortex, with smaller ones in the corners. This is a classic test for flow programs. The faster the lid, the thinner the layers at the walls and the harder the test.
+compared_with: published calculation
+references: [erturk2005]
+runs:
+  fenicsx: {steps: [python cavity_fx.py 128], results: [cavity.json], cost: "149k unknowns, 11 speeds, 80 s"}
+  openfoam: {steps: [{fenicsx: python cavity_of.py make 200}, "for d in re1000 re5000; do (cd $d; blockMesh > mesh.log; simpleFoam > run.log) & done; wait", {fenicsx: python cavity_of.py read}], results: [cavity.json], cost: "40k cells, 2 speeds, 5 min"}
+checks:
+  - {quantity: "Reynolds number 1000: strength of the big vortex", tool: fenicsx, value: "r('cavity')['1000']['psi']", reference: -.1189366, source: "Botella and Peyret, very fine spectral calculation, as given by Erturk and others 2005, table 1", compared_with: exact}
+  - {quantity: "Reynolds number 1000: vortex in the lower right corner", tool: fenicsx, value: "r('cavity')['1000']['corner']", reference: "r('cavity')['1000']['corner_ref']", source: "Erturk and others 2005, table 5"}
+  - {quantity: "Reynolds number 1000: speeds at 46 places, largest difference, share of the lid's speed", tool: fenicsx, value: "r('cavity')['1000']['profile']", error: true, source: "Erturk and others 2005, tables 6 and 7"}
+  - {quantity: "Reynolds number 5000: strength of the big vortex", tool: fenicsx, value: "r('cavity')['5000']['psi']", reference: "r('cavity')['5000']['psi_ref']", source: "Erturk and others 2005, table 2 (streamfunction), continued to an endlessly fine grid"}
+  - {quantity: "Reynolds number 5000: vortex in the lower right corner", tool: fenicsx, value: "r('cavity')['5000']['corner']", reference: "r('cavity')['5000']['corner_ref']", source: "Erturk and others 2005, table 5"}
+  - {quantity: "Reynolds number 5000: speeds at 46 places, largest difference, share of the lid's speed", tool: fenicsx, value: "r('cavity')['5000']['profile']", error: true, source: "Erturk and others 2005, tables 6 and 7"}
+  - {quantity: "Reynolds number 10000: strength of the big vortex", tool: fenicsx, value: "r('cavity')['10000']['psi']", reference: "r('cavity')['10000']['psi_ref']", source: "Erturk and others 2005, table 2 (streamfunction), continued to an endlessly fine grid"}
+  - {quantity: "Reynolds number 10000: vortex in the lower right corner", tool: fenicsx, value: "r('cavity')['10000']['corner']", reference: "r('cavity')['10000']['corner_ref']", source: "Erturk and others 2005, table 5"}
+  - {quantity: "Reynolds number 10000: speeds at 46 places, largest difference, share of the lid's speed", tool: fenicsx, value: "r('cavity')['10000']['profile']", error: true, source: "Erturk and others 2005, tables 6 and 7"}
+  - {quantity: "Reynolds number 20000: strength of the big vortex", tool: fenicsx, value: "r('cavity')['20000']['psi']", reference: "r('cavity')['20000']['psi_ref']", source: "Erturk and others 2005, table 2 (streamfunction), continued to an endlessly fine grid"}
+  - {quantity: "Reynolds number 20000: vortex in the lower right corner", tool: fenicsx, value: "r('cavity')['20000']['corner']", reference: "r('cavity')['20000']['corner_ref']", source: "Erturk and others 2005, table 5"}
+  - {quantity: "Reynolds number 20000: speeds at 46 places, largest difference, share of the lid's speed", tool: fenicsx, value: "r('cavity')['20000']['profile']", error: true, source: "Erturk and others 2005, tables 6 and 7"}
+  - {quantity: "Reynolds number 1000: strength of the big vortex", tool: openfoam, value: "r('cavity')['1000']['psi']", reference: -.1189366, source: "Botella and Peyret, very fine spectral calculation, as given by Erturk and others 2005, table 1", compared_with: exact}
+  - {quantity: "Reynolds number 1000: vortex in the lower right corner", tool: openfoam, value: "r('cavity')['1000']['corner']", reference: "r('cavity')['1000']['corner_ref']", source: "Erturk and others 2005, table 5"}
+  - {quantity: "Reynolds number 1000: speeds at 46 places, largest difference, share of the lid's speed", tool: openfoam, value: "r('cavity')['1000']['profile']", error: true, source: "Erturk and others 2005, tables 6 and 7"}
+  - {quantity: "Reynolds number 5000: strength of the big vortex", tool: openfoam, value: "r('cavity')['5000']['psi']", reference: "r('cavity')['5000']['psi_ref']", source: "Erturk and others 2005, table 2 (streamfunction), continued to an endlessly fine grid"}
+  - {quantity: "Reynolds number 5000: vortex in the lower right corner", tool: openfoam, value: "r('cavity')['5000']['corner']", reference: "r('cavity')['5000']['corner_ref']", source: "Erturk and others 2005, table 5"}
+  - {quantity: "Reynolds number 5000: speeds at 46 places, largest difference, share of the lid's speed", tool: openfoam, value: "r('cavity')['5000']['profile']", error: true, source: "Erturk and others 2005, tables 6 and 7"}
+failures:
+  - {tool: fenicsx, what: "First the two ends of the lid moved along with it. In the first cell the wall then moves too, and water leaks out there. The big vortex was 3 % too weak at a Reynolds number of 1000 and 6 % at 5000, on a grid that is good to 0.1 %. With the ends of the lid at rest, the error is gone."}
+  - {tool: openfoam, what: "With central differences (linear) the steady solver never settles at a Reynolds number of 5000. On 200 x 200 and on 128 x 128 cells it wanders for ever, also with smaller steps. On 64 x 64 cells it settles, with a big vortex 7 % too weak. With linearUpwind, also of second order, it settles in a few thousand steps and is 0.5 % off on 128 x 128 cells."}
+notes:
+  - "Above a Reynolds number of about 8000, a real 2D flow of this kind starts to swing. The steady one still exists, and FEniCSx finds it directly with Newton steps. OpenFOAM walks there step by step, so we use it only up to 5000."
+  - "The numbers for the corner vortex and the speeds in the paper are from a grid of 601 x 601 points, without continuation to a finer one. At 20000 the strength of the big vortex on that grid is still 3 % away from the continued value, and there we also differ most from its speeds (2.5 %)."

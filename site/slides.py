@@ -467,6 +467,28 @@ def convection_magnetic():
 
 
 
+def lid_cavity():
+    import csv; from scipy.interpolate import RectBivariateSpline as RBS
+    w_ = W+"lid_cavity/"; d = np.load(w_+"fenicsx/fields.npz"); f, o = (J(f"{w_}{q_}/cavity.json") for q_ in ("fenicsx", "openfoam")); P = list(csv.reader(l for l in open(B+"lid_cavity/data/erturk2005.csv") if l[0] != "#")); X, Y = d["x"], d["y"]; m = 220; g = (np.arange(m)+.5)/m; k6 = (np.arange(64)+.5)/64; vs = []
+    for Re in (1000, 5000, 20000):
+        U = d[f"u{Re}"].astype(float); S_ = [RBS(X, Y, U[..., i]) for i in (0, 1)]; sp = np.hypot(S_[0](g, g), S_[1](g, g)).T; j = P[0].index(f"Re{Re}"); u = np.array([[float(r[1]), float(r[j])] for r in P[1:] if r[0] == "u"]); c, z = f[str(Re)], o.get(str(Re)); q = slice(None, None, 4); zi = slice(None, None, 8)
+        psi = d[f"psi{Re}"].T.astype(float); lines = [path(contour(X, Y, psi, v, 90), c="acc", w=2) for v in (-.1, -.06, -.02, 1e-4, 1e-3)]
+        vs.append(view(f"Re {Re}", sheet([np.clip(sp/.8, 0, 1)], str(Re), 1, 1, "both", flow=dict(flowgrid(S_[0](k6, k6).T, S_[1](k6, k6).T), speed=.35), ov=[l for l in lines if len(l["p"])]+[path([(0, 1), (0, 0), (1, 0), (1, 1)], c="ink", w=4)]), [chart("Height", "Speed along the lid", [-.5, 1], [0, 1], [-.5, 0, .5, 1], [0, .5, 1], [s(FX, "line", c["u"][q], c["xu"][q], "main"), z and s(OF, "ring", z["u"][zi], z["xu"][zi], "ink"), s("Erturk and others 2005", "dots", u[:, 1], u[:, 0], "acc")], m=None)], [num("strength of the big vortex, "+FX, f"{-c['psi']:.4f}")]+([num(OF, f"{-z['psi']:.4f}")] if z else [])+[num("published", f"{-c['psi_ref']:.4f}", 1)]))
+    return make("mist", "A classic test for flow programs", "A square box full of water, and a lid that slides without end. One big vortex forms, with smaller ones in the corners. The faster the lid, the thinner the layers at the walls. Two programs meet the published numbers.", vs, sm="Above a Reynolds number (Re) of about 8000 the real flow would start to swing. FEniCSx still finds the steady one.")
+
+
+def silo_mankoc2007():                                       # as grain_column: every bead in the colour of its layer at the start
+    from scipy.spatial import cKDTree
+    w_ = W+"silo_mankoc2007/"; R_ = {q_: J(f"{w_}{q_}/silo.json") for q_ in ("lammps", "chrono")}; M = np.array([[float(v) for v in l.split(",")] for l in open(B+"silo_mankoc2007/data/mankoc2007.csv") if l[0] not in "#o"]); O = sorted(R_["lammps"], key=float); w, h, x0, z0, X, Y = 500, 545, -52., -11., 104., 113.4; gx, gz = np.meshgrid((np.arange(w)+.5)/w*X+x0, (np.arange(h)+.5)/h*Y+z0); P = np.c_[gx.ravel(), gz.ravel()]; vs = []; u = .0101
+    c = chart("Thousand beads per second", "Width of the opening / bead", [0, 21], [0, 8], [0, 5, 10, 15, 20], [0, 2, 4, 6, 8], [s("Measured", "dots", M[:, 0], M[:, 1]/1e3, "acc"), s("LAMMPS", "ring", [float(o) for o in O], [R_["lammps"][o]["flow"]/1e3 for o in O], "main"), s("Chrono", "cross", [float(o) for o in O], [R_["chrono"][o]["flow"]/1e3 for o in O], "ink")], m=None)
+    end = min(np.load(f"{w_}{q_}/fields_14.50.npz")["t"][-1] for q_ in R_); tt = np.linspace(0, end, 28)
+    for q_, n in (("lammps", "LAMMPS"), ("chrono", "Chrono")):
+        d = np.load(f"{w_}{q_}/fields_14.50.npz"); T_, Q = d["t"], d["q"].astype(float); val = np.array([.02, .28, .92, .7, .14])[((Q[0, :, 1]-Q[0, :, 1].min())//9).astype(int) % 5]; F = []
+        for z in tt: i = int(np.abs(T_-z).argmin()); o = np.isfinite(Q[i, :, 0]) & (Q[i, :, 1] > -13); r_, k = cKDTree(Q[i, o, :2]).query(P); F.append(np.where(r_ < .52, val[o][k], np.nan).reshape(h, w))
+        vs.append(view(n, sheet(F, q_, X, Y, "both", x0=x0, y0=z0, mask=True, cols=8, qual=80, hold=1, ov=[path([(sg*50.8, 100), (sg*50.8, -.6), (sg*7.25, -.6)], c="ink", w=4) for sg in (-1, 1)]), [c], [num("beads per second, "+n, f"{R_[q_]['14.50']['flow']:.0f}"), num("measured", f"{R_[q_]['14.50']['measured']:.0f}", 1)]))
+    return make("white", "Why does a silo not slow down?", "Water runs out of a tank more slowly the emptier it gets. Grains do not: near the opening they hold each other up, so the weight above hardly counts. 10000 steel beads of 1 mm fall out of a flat silo at a steady rate.", vs, T(tt*u, "s", 2, 9), sm="Friction of the beads is not given in the paper. We set it once, to 0.22, with LAMMPS at this opening. The other openings, and all of Chrono, are predictions.")
+
+
 def soap_film():
     import csv; w_ = W+"soap_film/"; d = np.load(w_+"fenicsx/fields.npz"); f, g = (J(f"{w_}{t}/film.json") for t in ("fenicsx", "getfem")); M = np.array([[float(v) for v in l] for l in csv.reader(q_ for q_ in open(B+"soap_film/data/ito2010.csv") if q_[0] not in "#d")]); H, A = np.array(d["h"]), np.array(d["a"]); top = H.argmax(); tt = np.linspace(.1, H[top], 26); na = 48; an = np.linspace(0, 2*np.pi, na+1); s_ = d["s"][::8]; s2 = np.r_[-s_[::-1], s_[1:]]; m = na+1; P, V = [], []
     ring = lambda z: np.array([[(1+.022*np.cos(b))*np.cos(a), z+.022*np.sin(b), (1+.022*np.cos(b))*np.sin(a)] for a in an for b in np.linspace(0, 2*np.pi, 9)]); RI = [t for i in range(na) for j in range(8) for a in [i*9+j] for t in ((a, a+1, a+9), (a+1, a+10, a+9))]
