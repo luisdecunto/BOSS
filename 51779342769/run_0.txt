@@ -1,0 +1,3 @@
+[yoshimura_core/fenicsx] fenicsx: python shell_fx.py
+[yoshimura_core/fenicsx] fenicsx: PARTS=free FINE=1 python shell_fx.py
+  done in 5123 s
