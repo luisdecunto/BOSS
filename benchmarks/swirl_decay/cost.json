@@ -1,0 +1,16 @@
+{
+ "fenicsx": {
+  "wall": 3580.0,
+  "cores": 4,
+  "about": true,
+  "machine": "GitHub, 4 processors",
+  "date": "2026-12-25"
+ },
+ "openfoam": {
+  "wall": 3120.0,
+  "cores": 4,
+  "about": true,
+  "machine": "GitHub, 4 processors",
+  "date": "2026-12-25"
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "fenicsx": {
+  "grid": "1.3 times larger cells",
+  "checks": {
+   "Fastest loss of energy": {
+    "stored": 0.010999297980109828,
+    "other": 0.011468526672482158,
+    "moves": 0.042659876404916225
+   },
+   "Loss of energy over the whole time: mean distance from the exact curve, share of its peak": {
+    "stored": 0.006717268786473592,
+    "other": 0.02396448682359989,
+    "moves": 0.017247218037126297
+   },
+   "Energy left at t = 12": {
+    "stored": 0.03653584411022736,
+    "other": 0.03608797524358677,
+    "moves": 0.012258341843406849
+   },
+   "Strength of the smallest swirls (friction at its peak)": {
+    "stored": 0.01093366264684071,
+    "other": 0.011179113363445962,
+    "moves": 0.02244908449559446
+   }
+  }
+ },
+ "openfoam": {
+  "grid": "1.3 times larger cells",
+  "checks": {
+   "Fastest loss of energy": {
+    "stored": 0.010935275478466223,
+    "other": 0.010932161690325723,
+    "moves": 0.0002847471146594792
+   },
+   "Loss of energy over the whole time: mean distance from the exact curve, share of its peak": {
+    "stored": 0.00664784699968738,
+    "other": 0.011357219097256484,
+    "moves": 0.004709372097569104
+   },
+   "Energy left at t = 12": {
+    "stored": 0.036821057074905,
+    "other": 0.03690245255378,
+    "moves": 0.002210568770728594
+   },
+   "Strength of the smallest swirls (friction at its peak)": {
+    "stored": 0.01074664008404501,
+    "other": 0.010534600840093089,
+    "moves": 0.019730747684266983
+   }
+  }
+ }
+}

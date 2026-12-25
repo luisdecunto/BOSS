@@ -1,10 +1,10 @@
 # Status
 
-Draft, 24 December 2026: 80 benchmarks, all but the two turbulence cases in two or more tools.
+Draft, 25 December 2026: 82 benchmarks, all but the two turbulence cases in two or more tools.
 
 ## Repeated elsewhere
 - **Clean copy, same machine:** all environments created from `envs/`, every benchmark of 22 December run again, all numbers the same. Tested on Linux only (x86-64).
-- **Fresh GitHub machines** (`.github/workflows/rerun.yml`): all benchmarks give the stored numbers, apart from tiny differences in a few flow cases (below a tenth of the limit). Not run there, because they take hours: `channel_moser1999`, and the GetFEM versions of `crack_kalthoff2000` and `flag_flapping`.
+- **Fresh GitHub machines** (`.github/workflows/rerun.yml`): all benchmarks give the stored numbers, apart from tiny differences in a few flow cases (below a tenth of the limit) and one in `glass_wavy_crack` (GetFEM: the swing of the wave, 0.8 %, limit 5 %). Not repeated there yet: `dented_ball`, `swirl_decay` (calculated there, once) and the FEniCSx version of `yoshimura_core`. Not run there, because they take hours: `channel_moser1999`, and the GetFEM versions of `crack_kalthoff2000` and `flag_flapping`.
 - **By another person:** not yet.
 
 ## A defect in our OpenFOAM installation, found on 23 December
@@ -32,6 +32,7 @@ OpenFOAM 2412 from conda-forge (build h946d6a9_1) gets one part of the friction 
 - `drying_banana`: dries too fast at first and too slowly later, and the calculated slice cools down far too much at the start. The law of the paper for evaporation causes the cooling. Shrinkage, which we suspected, is not the reason: with it the slice dries far too fast (tested on 24 December). Most likely water moves more slowly in drier fruit.
 - `capillary_wave`: with oil and water the wave of OpenFOAM fades 14 % too slowly on 64 cells, and 27 % on 32. It is the grid. Aphros does not get this wave to swing at all; we may be using it wrongly.
 - `steel_team13`: the scalar potential (GetFEM) gives 4 to 10 % too much magnetism on 315,000 unknowns and comes down only slowly with finer cells. The vector potential (FEniCSx) is within 1 % with half as many.
+- On finer grids these numbers still move by more than their limit: `capillary_wave` with OpenFOAM (fading, 7 to 8 %), `falling_slinky` with Chrono (plastic Slinky, 3 %), `yoshimura_core` with GetFEM (forces after the snap with the core, 2 %). `paste_box` does not converge on the finer grid at the thickest paste, in both tools.
 - `yoshimura_core`: we found no numbers from an experiment with a core, only pictures. Seffen and Stott (2014) treat exactly this problem, but we could not read their paper.
 
 ## Mesh and time

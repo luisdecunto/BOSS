@@ -6,8 +6,8 @@ about: A box is filled with a smooth, regular pattern of swirls. They stretch ea
 compared_with: published calculation
 references: [taylor1937, brachet1983]
 runs:
-  fenicsx: {steps: ["mpirun -n ${CORES:-4} python swirl_fx.py 36"], results: [swirl.json], cost: "1.2M unknowns, 1000 steps in time, 4 processors, 50 min"}
-  openfoam: {steps: [{fenicsx: python swirl_of.py make 128}, "cd box && blockMesh > mesh.log && decomposePar > dec.log && mpirun -np 4 -genv LD_PRELOAD $CONDA_PREFIX/lib/mpich-3.3/libPstream.so icoFoam -parallel > run.log && reconstructPar -fields '(U)' > rec.log", {fenicsx: python swirl_of.py read}], results: [swirl.json], cost: "2.1M cells, 1400 steps in time, 4 processors, 40 min"}
+  fenicsx: {steps: ["mpirun -n ${CORES:-4} python swirl_fx.py 36"], results: [swirl.json], cost: "1.2M unknowns, 1000 steps in time, 4 processors on GitHub, 1 h"}
+  openfoam: {steps: [{fenicsx: python swirl_of.py make 128}, "cd box && blockMesh > mesh.log && decomposePar > dec.log && mpirun -np 4 -genv LD_PRELOAD $CONDA_PREFIX/lib/mpich-3.3/libPstream.so icoFoam -parallel > run.log && reconstructPar -fields '(U)' > rec.log", {fenicsx: python swirl_of.py read}], results: [swirl.json], cost: "2.1M cells, 1400 steps in time, 4 processors on GitHub, 50 min"}
 checks:
   - {quantity: "Fastest loss of energy", tool: fenicsx, value: "r('swirl')['peak']", reference: "r('swirl')['peak_ref']", source: "Own spectral calculation with 128 points in each direction"}
   - {quantity: "Loss of energy over the whole time: mean distance from the exact curve, share of its peak", tool: fenicsx, value: "r('swirl')['curve']", error: true, source: "Own spectral calculation with 128 points in each direction"}
@@ -18,6 +18,6 @@ checks:
   - {quantity: "Energy left at t = 12", tool: openfoam, value: "r('swirl')['energy_end']", reference: "r('swirl')['energy_end_ref']", source: "Own spectral calculation with 128 points in each direction"}
   - {quantity: "Strength of the smallest swirls (friction at its peak)", tool: openfoam, value: "r('swirl')['swirl']", reference: "r('swirl')['swirl_ref']", source: "Own spectral calculation with 128 points in each direction"}
 notes:
-  - "Re = 400. The published papers show curves but no tables, so the reference is our own calculation with Fourier series (spectral.py), which has hardly any error of its own."
+  - "Re = 400. The published papers show curves but no tables, so the reference is our own calculation with Fourier series (spectral.py), checked with 96 instead of 128 points: the energy then differs by at most 0.0001, the smallest swirls by at most 0.8 %."
   - "The pattern keeps its mirror planes for ever. So an eighth of the box is enough for both tools."
   - "The loss of energy is taken from the energy itself. The friction is taken from the swirls. If the two differ, the program loses energy that no physics takes away."
