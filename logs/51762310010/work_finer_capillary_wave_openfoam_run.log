@@ -1,0 +1,5 @@
+error    libmamba Could not set lock (Resource temporarily unavailable)
+warning  libmamba Cannot lock '/home/runner/.cache/mamba/proc'
+    Waiting for other mamba process to finish
+RESULT water_air {'damping': 12.816, 'frequency': 159.96, 'damping_paper': 11.46, 'frequency_paper': 161.13, 'damping_exact': 11.462, 'frequency_exact': 160.828}
+RESULT novec_water {'damping': 17.507, 'frequency': 78.676, 'damping_paper': 18.9, 'frequency_paper': 79.53, 'damping_exact': 18.956, 'frequency_exact': 79.367}

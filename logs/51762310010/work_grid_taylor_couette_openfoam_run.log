@@ -1,0 +1,1 @@
+RESULT {'critical': 68.0133211167776, 'torque': 1.3235009641603328, 'laminar': 1.035697769292965, 'radial': 0.1604979183, 'change': 0.0, 'cells': 400, 'critical_exact': 68.18626834589412, 'wave_exact': 3.162485407402248, 'wall': 16.48}

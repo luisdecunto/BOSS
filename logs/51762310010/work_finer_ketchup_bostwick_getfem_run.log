@@ -1,0 +1,6 @@
+syrup 309 s
+yoghurt 544 s
+ketchup 695 s
+RESULT syrup {'c': 1.41228, 'c_exact': 1.41124, 'power': 0.19911, 'power_exact': 0.2, 'shape': 0.00127, 'volume': 1.00048} steps 3753 end 5.6e+02
+RESULT yoghurt {'c': 1.33659, 'c_exact': 1.33566, 'power': 0.12467, 'power_exact': 0.125, 'shape': 0.00073, 'volume': 1.00048} steps 2389 end 3.9e+04
+RESULT ketchup {'c': 1.24993, 'c_exact': 1.2492, 'power': 0.0714, 'power_exact': 0.07143, 'shape': 0.00056, 'volume': 1.00048} steps 1296 end 2.7e+08

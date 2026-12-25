@@ -1,0 +1,284 @@
+[bridge_snaps/fenicsx] fenicsx: CELLS='90 6' python bridge_fx.py
+  done in 109 s
+  settled  bridge_snaps/fenicsx                 Silicon, 610 micrometres: voltage at which it snaps,  moves 0.013 % (limit 10 %), 1.5 times the cells in each direction
+  settled  bridge_snaps/fenicsx                 Silicon, 610 micrometres: voltage at which it snaps,  moves 0.013 % (limit 1 %), 1.5 times the cells in each direction
+  settled  bridge_snaps/fenicsx                 Silicon, 610 micrometres: share of the gap it has su  moves 0.0029 % (limit 1 %), 1.5 times the cells in each direction
+  settled  bridge_snaps/fenicsx                 Silicon, 710 micrometres: voltage at which it snaps,  moves 0.018 % (limit 10 %), 1.5 times the cells in each direction
+  settled  bridge_snaps/fenicsx                 Silicon, 710 micrometres: voltage at which it snaps,  moves 0.018 % (limit 1 %), 1.5 times the cells in each direction
+  settled  bridge_snaps/fenicsx                 Silicon, 710 micrometres: share of the gap it has su  moves 0.0058 % (limit 1 %), 1.5 times the cells in each direction
+  settled  bridge_snaps/fenicsx                 Gold, 225 micrometres: voltage at which it snaps, V   moves 0.058 % (limit 10 %), 1.5 times the cells in each direction
+  settled  bridge_snaps/fenicsx                 Gold, 225 micrometres: voltage at which it snaps, V,  moves 0.058 % (limit 1 %), 1.5 times the cells in each direction
+  settled  bridge_snaps/fenicsx                 Gold, 225 micrometres: share of the gap it has sunk   moves 0.0045 % (limit 1 %), 1.5 times the cells in each direction
+[bridge_snaps/getfem] getfem: CELLS='90 6' python bridge_gf.py
+  done in 62 s
+  settled  bridge_snaps/getfem                  Silicon, 610 micrometres: voltage at which it snaps,  moves 0.013 % (limit 10 %), 1.5 times the cells in each direction
+  settled  bridge_snaps/getfem                  Silicon, 610 micrometres: voltage at which it snaps,  moves 0.013 % (limit 1 %), 1.5 times the cells in each direction
+  settled  bridge_snaps/getfem                  Silicon, 610 micrometres: share of the gap it has su  moves 0.0029 % (limit 1 %), 1.5 times the cells in each direction
+  settled  bridge_snaps/getfem                  Silicon, 710 micrometres: voltage at which it snaps,  moves 0.018 % (limit 10 %), 1.5 times the cells in each direction
+  settled  bridge_snaps/getfem                  Silicon, 710 micrometres: voltage at which it snaps,  moves 0.018 % (limit 1 %), 1.5 times the cells in each direction
+  settled  bridge_snaps/getfem                  Silicon, 710 micrometres: share of the gap it has su  moves 0.0058 % (limit 1 %), 1.5 times the cells in each direction
+  settled  bridge_snaps/getfem                  Gold, 225 micrometres: voltage at which it snaps, V   moves 0.058 % (limit 10 %), 1.5 times the cells in each direction
+  settled  bridge_snaps/getfem                  Gold, 225 micrometres: voltage at which it snaps, V,  moves 0.058 % (limit 1 %), 1.5 times the cells in each direction
+  settled  bridge_snaps/getfem                  Gold, 225 micrometres: share of the gap it has sunk   moves 0.0045 % (limit 1 %), 1.5 times the cells in each direction
+[chladni_plate/fenicsx] fenicsx: python chladni_fx.py 28 4
+  done in 11 s
+  settled  chladni_plate/fenicsx                Largest error of the first 28 to 32 tones, Poisson's  moves 0.00063 % (limit 1 %), 28 instead of 20 cells
+  settled  chladni_plate/fenicsx                Lowest tone, Poisson's ratio 0.225                    moves 1.5e-07 % (limit 1 %), 28 instead of 20 cells
+  settled  chladni_plate/fenicsx                Mean distance from 17 published tones, Poisson's rat  moves 5.9e-05 % (limit 5 %), 28 instead of 20 cells
+  settled  chladni_plate/fenicsx                Mean distance from the tones that Ritz calculated by  moves 0.00011 % (limit 5 %), 28 instead of 20 cells
+[chladni_plate/code_aster] code_aster: python mesh.py 60
+[chladni_plate/code_aster] code_aster: N=60 run_aster chladni_ca.py
+  done in 27 s
+  settled  chladni_plate/code_aster             Largest error of the first 28 to 32 tones, Poisson's  moves 0.081 % (limit 1 %), 60 instead of 40 cells
+  settled  chladni_plate/code_aster             Lowest tone, Poisson's ratio 0.225                    moves 0.0033 % (limit 1 %), 60 instead of 40 cells
+  settled  chladni_plate/code_aster             Mean distance from 17 published tones, Poisson's rat  moves 0.024 % (limit 5 %), 60 instead of 40 cells
+  settled  chladni_plate/code_aster             Mean distance from the tones that Ritz calculated by  moves 0.071 % (limit 5 %), 60 instead of 40 cells
+[chladni_plate/calculix] calculix: python chladni_cx.py 36
+  done in 20 s
+  settled  chladni_plate/calculix               Largest error of the first 28 to 32 tones, Poisson's  moves 0.033 % (limit 1 %), 36 instead of 24 cells
+  settled  chladni_plate/calculix               Lowest tone, Poisson's ratio 0.225                    moves 7.1e-05 % (limit 1 %), 36 instead of 24 cells
+  settled  chladni_plate/calculix               Mean distance from 17 published tones, Poisson's rat  moves 0.016 % (limit 5 %), 36 instead of 24 cells
+  settled  chladni_plate/calculix               Mean distance from the tones that Ritz calculated by  moves 0.025 % (limit 5 %), 36 instead of 24 cells
+[flipping_handle/chrono] chrono: STEP=2.5e-4 python handle_ch.py
+  done in 1 s
+  settled  flipping_handle/chrono               Time from flip to flip, s                             moves 1.6e-08 % (limit 1 %), steps half as long
+  settled  flipping_handle/chrono               Turn about the fixed axis from flip to flip, degrees  moves 2.4e-06 % (limit 1 %), steps half as long
+  settled  flipping_handle/chrono               Time of the tenth flip, s                             moves 1.3e-08 % (limit 1 %), steps half as long
+[flipping_handle/lammps] lammps: STEP=2.5e-4 python handle_lmp.py
+  done in 1 s
+  settled  flipping_handle/lammps               Time from flip to flip, s                             moves 7.5e-05 % (limit 1 %), steps half as long
+  settled  flipping_handle/lammps               Turn about the fixed axis from flip to flip, degrees  moves 7e-05 % (limit 1 %), steps half as long
+  settled  flipping_handle/lammps               Time of the tenth flip, s                             moves 7.5e-05 % (limit 1 %), steps half as long
+[spaghetti/fenicsx] fenicsx: N=1600 python rod_fx.py
+  done in 3 s
+  settled  spaghetti/fenicsx                    Strongest bending in the wave / first bending         moves 0.02 % (limit 1 %), twice the cells
+  settled  spaghetti/fenicsx                    Place of the strongest bending / root of time         moves 0.056 % (limit 1 %), twice the cells
+  settled  spaghetti/fenicsx                    Bending along the wave, share of the first bending    moves 0.4 % (limit 1 %), twice the cells
+[spaghetti/getfem] getfem: N=1600 python rod_gf.py
+  done in 4 s
+  settled  spaghetti/getfem                     Strongest bending in the wave / first bending         moves 0.029 % (limit 1 %), twice the cells
+  settled  spaghetti/getfem                     Place of the strongest bending / root of time         moves 0.0076 % (limit 1 %), twice the cells
+  settled  spaghetti/getfem                     Bending along the wave, share of the first bending    moves 0.13 % (limit 1 %), twice the cells
+[spaghetti/code_aster] code_aster: N=1600 python mesh.py
+[spaghetti/code_aster] code_aster: N=1600 run_aster rod_ca.py
+  done in 39 s
+  settled  spaghetti/code_aster                 Strongest bending in the wave / first bending         moves 0.14 % (limit 1 %), twice the cells
+  settled  spaghetti/code_aster                 Place of the strongest bending / root of time         moves 0.0046 % (limit 1 %), twice the cells
+  settled  spaghetti/code_aster                 Bending along the wave, share of the first bending    moves 0.46 % (limit 1 %), twice the cells
+[taylor_couette/fenicsx] fenicsx: N=32 python couette_fx.py
+  done in 12 s
+  settled  taylor_couette/fenicsx               Critical Reynolds number                              moves 0.0017 % (limit 1 %), twice the cells in each direction
+  settled  taylor_couette/fenicsx               Wave number of the first rings                        moves 0.00019 % (limit 1 %), twice the cells in each direction
+[taylor_couette/getfem] getfem: N=32 python couette_gf.py
+  done in 7 s
+  settled  taylor_couette/getfem                Critical Reynolds number                              moves 0.0017 % (limit 1 %), twice the cells in each direction
+  settled  taylor_couette/getfem                Wave number of the first rings                        moves 0.00019 % (limit 1 %), twice the cells in each direction
+  settled  taylor_couette/getfem                Re = 100: torque with rings / without                 moves 0.001 % (limit 1 %), twice the cells in each direction
+  settled  taylor_couette/getfem                Re = 100: fastest outward flow / speed of the wall    moves 0.14 % (limit 1 %), twice the cells in each direction
+[taylor_couette/openfoam] openfoam: mkdir -p base/0 base/system base/constant
+[taylor_couette/openfoam] fenicsx: N=80 python couette_of.py make
+[taylor_couette/openfoam] openfoam: for q in 66 71 100; do cd $q && blockMesh > mesh.log && icoFoam > run.log; cd ..; done
+[taylor_couette/openfoam] fenicsx: N=80 python couette_of.py read
+  done in 456 s
+  settled  taylor_couette/openfoam              Critical Reynolds number                              moves 0.066 % (limit 1 %), twice the cells in each direction
+  settled  taylor_couette/openfoam              Re = 100: torque with rings / without                 moves 0.26 % (limit 1 %), twice the cells in each direction
+  settled  taylor_couette/openfoam              Re = 100: fastest outward flow / speed of the wall    moves 0.079 % (limit 1 %), twice the cells in each direction
+[capillary_wave/fenicsx] fenicsx: python wave_fx.py 72
+  done in 10 s
+  settled  capillary_wave/fenicsx               Water and air: swings per second                      moves 4e-06 % (limit 5 %), 1.5 times the cells in each direction
+  settled  capillary_wave/fenicsx               Water and air: fading per second                      moves 0.0036 % (limit 5 %), 1.5 times the cells in each direction
+  settled  capillary_wave/fenicsx               Oil and water: swings per second                      moves 1.4e-05 % (limit 5 %), 1.5 times the cells in each direction
+  settled  capillary_wave/fenicsx               Oil and water: fading per second                      moves 0.00054 % (limit 5 %), 1.5 times the cells in each direction
+  settled  capillary_wave/fenicsx               Water and air: swings per second, with the walls of   moves 4e-06 % (limit 1 %), 1.5 times the cells in each direction
+  settled  capillary_wave/fenicsx               Oil and water: swings per second, with the walls of   moves 1.4e-05 % (limit 1 %), 1.5 times the cells in each direction
+[capillary_wave/openfoam] openfoam: cp -r $CONDA_PREFIX/tutorials/multiphase/interFoam/laminar/damBreak/damBreak base
+[capillary_wave/openfoam] fenicsx: for p in water_air novec_water; do python wave_of.py make $p 128; done
+[capillary_wave/openfoam] openfoam: cd water_air && blockMesh > mesh.log && interFoam > run.log
+[capillary_wave/openfoam] openfoam: cd novec_water && blockMesh > mesh.log && interFoam > run.log
+[capillary_wave/openfoam] fenicsx: python wave_of.py read 128
+  done in 1439 s
+  settled  capillary_wave/openfoam              Water and air: swings per second                      moves 0.11 % (limit 5 %), twice the cells in each direction
+  moves    capillary_wave/openfoam              Water and air: fading per second                      moves 6.9 % (limit 5 %), twice the cells in each direction
+  settled  capillary_wave/openfoam              Oil and water: swings per second                      moves 0.87 % (limit 5 %), twice the cells in each direction
+  moves    capillary_wave/openfoam              Oil and water: fading per second                      moves 8.1 % (limit 5 %), twice the cells in each direction
+
+62 settled, 2 moves, 0 failed, 0 rejected   (settled: moves by less than its limit)
+
+[falling_slinky/lammps] lammps: BEADS=800 python slinky_lmp.py
+  done in 374 s
+  settled  falling_slinky/lammps                Metal Slinky: time until the top reaches the lower e  moves 0.018 % (limit 1 %), twice the beads
+  settled  falling_slinky/lammps                Metal Slinky: fall of the top after half of that tim  moves 0.27 % (limit 1 %), twice the beads
+  settled  falling_slinky/lammps                Metal Slinky: how far the lower end has moved after   moves 6e-06 % (limit 1 %), twice the beads
+  settled  falling_slinky/lammps                Metal Slinky: time for one swing up and down, s       moves 0.063 % (limit 10 %), twice the beads
+  settled  falling_slinky/lammps                Plastic Slinky: time until the top reaches the lower  moves 0.0063 % (limit 1 %), twice the beads
+  settled  falling_slinky/lammps                Plastic Slinky: fall of the top after half of that t  moves 0.25 % (limit 1 %), twice the beads
+  settled  falling_slinky/lammps                Plastic Slinky: how far the lower end has moved afte  moves 0 % (limit 1 %), twice the beads
+  settled  falling_slinky/lammps                Plastic Slinky: time for one swing up and down, s     moves 0.063 % (limit 10 %), twice the beads
+[falling_slinky/chrono] chrono: BEADS=800 python slinky_ch.py
+  done in 138 s
+  settled  falling_slinky/chrono                Metal Slinky: time until the top reaches the lower e  moves 0.076 % (limit 1 %), twice the beads
+  settled  falling_slinky/chrono                Metal Slinky: fall of the top after half of that tim  moves 0.29 % (limit 1 %), twice the beads
+  settled  falling_slinky/chrono                Metal Slinky: how far the lower end has moved after   moves 0.00035 % (limit 1 %), twice the beads
+  settled  falling_slinky/chrono                Metal Slinky: time for one swing up and down, s       moves 0.063 % (limit 10 %), twice the beads
+  moves    falling_slinky/chrono                Plastic Slinky: time until the top reaches the lower  moves 3 % (limit 1 %), twice the beads
+  settled  falling_slinky/chrono                Plastic Slinky: fall of the top after half of that t  moves 0.23 % (limit 1 %), twice the beads
+  settled  falling_slinky/chrono                Plastic Slinky: how far the lower end has moved afte  moves 4.1e-13 % (limit 1 %), twice the beads
+  settled  falling_slinky/chrono                Plastic Slinky: time for one swing up and down, s     moves 0.063 % (limit 10 %), twice the beads
+[paste_box/fenicsx] fenicsx: N=68 python box_fx.py
+  stopped with code [1], see /home/runner/work/BOSS/BOSS/work/finer/paste_box/fenicsx/run.log
+  FAILED   paste_box/fenicsx on the other grid
+[paste_box/getfem] getfem: N=68 python box_gf.py
+  stopped with code [1], see /home/runner/work/BOSS/BOSS/work/finer/paste_box/getfem/run.log
+  FAILED   paste_box/getfem on the other grid
+[organ_pipe/fenicsx] fenicsx: CELL=.67 python pipe_fx.py
+  done in 21 s
+  settled  organ_pipe/fenicsx                   Reflected sound, ka = 0.01 to 3.5: largest error      moves 0.0005 % (limit 1 %), cells 1.5 times smaller
+  settled  organ_pipe/fenicsx                   Length correction, ka = 0.01 to 3.5: largest error    moves 0.0026 % (limit 1 %), cells 1.5 times smaller
+  settled  organ_pipe/fenicsx                   Length correction for deep tones (ka = 0.01), radii   moves 0.0014 % (limit 1 %), cells 1.5 times smaller
+[organ_pipe/getfem] getfem: CELL=.67 python pipe_gf.py
+  done in 27 s
+  settled  organ_pipe/getfem                    Reflected sound, ka = 0.01 to 3.5: largest error      moves 0.0005 % (limit 1 %), cells 1.5 times smaller
+  settled  organ_pipe/getfem                    Length correction, ka = 0.01 to 3.5: largest error    moves 0.0026 % (limit 1 %), cells 1.5 times smaller
+  settled  organ_pipe/getfem                    Length correction for deep tones (ka = 0.01), radii   moves 0.0014 % (limit 1 %), cells 1.5 times smaller
+[crease_soft_block/fenicsx] fenicsx: CELL=.035 python crease_fx.py
+  done in 8 s
+  settled  crease_soft_block/fenicsx            Compression at which a crease can form                moves 0.0031 % (limit 5 %), cells at the crease 1.4 times smaller
+  settled  crease_soft_block/fenicsx            The same, against bent rubber blocks                  moves 0.0031 % (limit 10 %), cells at the crease 1.4 times smaller
+[crease_soft_block/getfem] getfem: CELL=.035 python crease_gf.py
+  done in 34 s
+  settled  crease_soft_block/getfem             Compression at which a crease can form                moves 0.0031 % (limit 5 %), cells at the crease 1.4 times smaller
+  settled  crease_soft_block/getfem             The same, against bent rubber blocks                  moves 0.0031 % (limit 10 %), cells at the crease 1.4 times smaller
+[self_heating/fenicsx] fenicsx: CELL=.04 python heap_fx.py
+  done in 65 s
+  settled  self_heating/fenicsx                 Largest size number of a slab that does not ignite    moves 4.3e-06 % (limit 1 %), cells 1.5 times smaller
+  settled  self_heating/fenicsx                 Largest size number of a long roll that does not ign  moves 1.5e-05 % (limit 1 %), cells 1.5 times smaller
+  settled  self_heating/fenicsx                 Largest size number of a ball that does not ignite    moves 2.5e-05 % (limit 1 %), cells 1.5 times smaller
+  settled  self_heating/fenicsx                 Temperature in the middle of a roll at the limit      moves 0.00011 % (limit 1 %), cells 1.5 times smaller
+  settled  self_heating/fenicsx                 Time until a roll ignites, size number 2.2            moves 0.00014 % (limit 1 %), cells 1.5 times smaller
+[self_heating/getfem] getfem: CELL=.04 python heap_gf.py
+  done in 72 s
+  settled  self_heating/getfem                  Largest size number of a slab that does not ignite    moves 4.5e-06 % (limit 1 %), cells 1.5 times smaller
+  settled  self_heating/getfem                  Largest size number of a long roll that does not ign  moves 1.5e-05 % (limit 1 %), cells 1.5 times smaller
+  settled  self_heating/getfem                  Largest size number of a ball that does not ignite    moves 2.5e-05 % (limit 1 %), cells 1.5 times smaller
+  settled  self_heating/getfem                  Temperature in the middle of a roll at the limit      moves 0.00011 % (limit 1 %), cells 1.5 times smaller
+  settled  self_heating/getfem                  Time until a roll ignites, size number 2.2            moves 0.00014 % (limit 1 %), cells 1.5 times smaller
+  settled  self_heating/getfem                  Largest size number of a cube that does not ignite    moves 0.0002 % (limit 1 %), cells 1.5 times smaller
+[perfect_egg/fenicsx] fenicsx: DT=.6 CELL=.6 python egg_fx.py
+  done in 21 s
+  settled  perfect_egg/fenicsx                  Yolk after 32 min, changing between 100 and 30 C eve  moves 0.0019 % (limit 5 %), cells and steps in time half as large
+  settled  perfect_egg/fenicsx                  White at the end of that                              moves 0.0007 % (limit 5 %), cells and steps in time half as large
+  settled  perfect_egg/fenicsx                  Hottest white during that                             moves 0.1 % (limit 5 %), cells and steps in time half as large
+  settled  perfect_egg/fenicsx                  Yolk after 32 min in boiling water, C                 moves 4.5e-06 % (limit 5 %), cells and steps in time half as large
+  settled  perfect_egg/fenicsx                  Hottest yolk with the three baths, C                  moves 0.0026 % (limit 5 %), cells and steps in time half as large
+  settled  perfect_egg/fenicsx                  Hottest white with the three baths, C                 moves 0.15 % (limit 5 %), cells and steps in time half as large
+  settled  perfect_egg/fenicsx                  Time when the yolk is hottest with the three baths,   moves 0.048 % (limit 5 %), cells and steps in time half as large
+
+43 settled, 1 moves, 2 failed, 0 rejected   (settled: moves by less than its limit)
+
+[honey_spreading/fenicsx] fenicsx: N=1600 python honey_fx.py
+  done in 151 s
+  settled  honey_spreading/fenicsx              Round blob: edge / (volume^3 x time)^1/8              moves 0.14 % (limit 1 %), twice the cells
+  settled  honey_spreading/fenicsx              Round blob: power of time with which it grows         moves 0.069 % (limit 1 %), twice the cells
+  settled  honey_spreading/fenicsx              Round blob: shape at the end, share of the height     moves 0.047 % (limit 1 %), twice the cells
+  settled  honey_spreading/fenicsx              Long strip: edge / (volume^3 x time)^1/5              moves 0.2 % (limit 1 %), twice the cells
+  settled  honey_spreading/fenicsx              Long strip: power of time with which it grows         moves 0.3 % (limit 1 %), twice the cells
+  settled  honey_spreading/fenicsx              Long strip: shape at the end, share of the height     moves 0.26 % (limit 1 %), twice the cells
+[honey_spreading/getfem] getfem: N=1600 python honey_gf.py
+  done in 538 s
+  settled  honey_spreading/getfem               Round blob: edge / (volume^3 x time)^1/8              moves 0.14 % (limit 1 %), twice the cells
+  settled  honey_spreading/getfem               Round blob: power of time with which it grows         moves 0.069 % (limit 1 %), twice the cells
+  settled  honey_spreading/getfem               Round blob: shape at the end, share of the height     moves 0.047 % (limit 1 %), twice the cells
+  settled  honey_spreading/getfem               Long strip: edge / (volume^3 x time)^1/5              moves 0.2 % (limit 1 %), twice the cells
+  settled  honey_spreading/getfem               Long strip: power of time with which it grows         moves 0.3 % (limit 1 %), twice the cells
+  settled  honey_spreading/getfem               Long strip: shape at the end, share of the height     moves 0.26 % (limit 1 %), twice the cells
+[ketchup_bostwick/fenicsx] fenicsx: N=1600 python ketchup_fx.py
+  done in 182 s
+  settled  ketchup_bostwick/fenicsx             Syrup (n = 1): edge / time^(n/(2n+3))                 moves 0.079 % (limit 1 %), twice the cells
+  settled  ketchup_bostwick/fenicsx             Syrup (n = 1): power of time with which it runs       moves 0.33 % (limit 1 %), twice the cells
+  settled  ketchup_bostwick/fenicsx             Syrup (n = 1): shape at the end, share of the height  moves 0.03 % (limit 1 %), twice the cells
+  settled  ketchup_bostwick/fenicsx             Yoghurt (n = 0.5): edge / time^(n/(2n+3))             moves 0.028 % (limit 1 %), twice the cells
+  settled  ketchup_bostwick/fenicsx             Yoghurt (n = 0.5): power of time with which it runs   moves 0.28 % (limit 1 %), twice the cells
+  settled  ketchup_bostwick/fenicsx             Yoghurt (n = 0.5): shape at the end, share of the he  moves 0.019 % (limit 1 %), twice the cells
+  settled  ketchup_bostwick/fenicsx             Ketchup (n = 0.25): edge / time^(n/(2n+3))            moves 0.042 % (limit 1 %), twice the cells
+  settled  ketchup_bostwick/fenicsx             Ketchup (n = 0.25): power of time with which it runs  moves 0.23 % (limit 1 %), twice the cells
+  settled  ketchup_bostwick/fenicsx             Ketchup (n = 0.25): shape at the end, share of the h  moves 0.013 % (limit 1 %), twice the cells
+[ketchup_bostwick/getfem] getfem: N=1600 python ketchup_gf.py
+  done in 696 s
+  settled  ketchup_bostwick/getfem              Syrup (n = 1): edge / time^(n/(2n+3))                 moves 0.079 % (limit 1 %), twice the cells
+  settled  ketchup_bostwick/getfem              Syrup (n = 1): power of time with which it runs       moves 0.33 % (limit 1 %), twice the cells
+  settled  ketchup_bostwick/getfem              Syrup (n = 1): shape at the end, share of the height  moves 0.03 % (limit 1 %), twice the cells
+  settled  ketchup_bostwick/getfem              Yoghurt (n = 0.5): edge / time^(n/(2n+3))             moves 0.028 % (limit 1 %), twice the cells
+  settled  ketchup_bostwick/getfem              Yoghurt (n = 0.5): power of time with which it runs   moves 0.28 % (limit 1 %), twice the cells
+  settled  ketchup_bostwick/getfem              Yoghurt (n = 0.5): shape at the end, share of the he  moves 0.019 % (limit 1 %), twice the cells
+  settled  ketchup_bostwick/getfem              Ketchup (n = 0.25): edge / time^(n/(2n+3))            moves 0.042 % (limit 1 %), twice the cells
+  settled  ketchup_bostwick/getfem              Ketchup (n = 0.25): power of time with which it runs  moves 0.23 % (limit 1 %), twice the cells
+  settled  ketchup_bostwick/getfem              Ketchup (n = 0.25): shape at the end, share of the h  moves 0.013 % (limit 1 %), twice the cells
+
+30 settled, 0 moves, 0 failed, 0 rejected   (settled: moves by less than its limit)
+
+[sinking_sphere/fenicsx] fenicsx: CELL=.5 STEPS=400 python sphere.py
+[sinking_sphere/fenicsx] fenicsx: CELL=.5 STEPS=400 python sphere_fx.py
+  done in 1404 s
+  settled  sinking_sphere/fenicsx               Fastest speed at Re = 1.5, mm/s                       moves 0.0071 % (limit 10 %), twice the cells and steps in time
+  settled  sinking_sphere/fenicsx               Fastest speed at Re = 4.1, mm/s                       moves 0.0067 % (limit 10 %), twice the cells and steps in time
+  settled  sinking_sphere/fenicsx               Fastest speed at Re = 11.6, mm/s                      moves 0.0069 % (limit 10 %), twice the cells and steps in time
+  settled  sinking_sphere/fenicsx               Fastest speed at Re = 31.9, mm/s                      moves 0.0075 % (limit 10 %), twice the cells and steps in time
+[sinking_sphere/getfem] fenicsx: CELL=.5 STEPS=400 python sphere.py
+[sinking_sphere/getfem] getfem: CELL=.5 STEPS=400 python sphere_gf.py
+  done in 1669 s
+  settled  sinking_sphere/getfem                Fastest speed at Re = 1.5, mm/s                       moves 0.0071 % (limit 10 %), twice the cells and steps in time
+  settled  sinking_sphere/getfem                Fastest speed at Re = 4.1, mm/s                       moves 0.0067 % (limit 10 %), twice the cells and steps in time
+  settled  sinking_sphere/getfem                Fastest speed at Re = 11.6, mm/s                      moves 0.0069 % (limit 10 %), twice the cells and steps in time
+  settled  sinking_sphere/getfem                Fastest speed at Re = 31.9, mm/s                      moves 0.0075 % (limit 10 %), twice the cells and steps in time
+  settled  sinking_sphere/getfem                Fastest speed at Re = 1.5, mm/s                       moves 0.0071 % (limit 1 %), twice the cells and steps in time
+  settled  sinking_sphere/getfem                Fastest speed at Re = 31.9, mm/s                      moves 0.0075 % (limit 1 %), twice the cells and steps in time
+
+10 settled, 0 moves, 0 failed, 0 rejected   (settled: moves by less than its limit)
+
+[steel_team13/getfem] getfem: FINE=1,.8,1 python team13_gf.py
+  done in 825 s
+  settled  steel_team13/getfem                  Sheet in the coil, 7 places: mean distance from the   moves 0.078 % (limit 10 %), finer cells across and upwards
+  settled  steel_team13/getfem                  Sheet above the coil, 11 places: mean distance from   moves 0.069 % (limit 10 %), finer cells across and upwards
+  settled  steel_team13/getfem                  Sheet outside, 7 places: mean distance from the meas  moves 0.032 % (limit 10 %), finer cells across and upwards
+  settled  steel_team13/getfem                  Mean flux density in the middle of the coil, T        moves 0.065 % (limit 10 %), finer cells across and upwards
+
+4 settled, 0 moves, 0 failed, 0 rejected   (settled: moves by less than its limit)
+
+[glass_wavy_crack/calculix] calculix: STEP=.014 WAVE=.014 python glass_cx.py start
+  done in 374 s
+  settled  glass_wavy_crack/calculix            Largest stress intensity of a straight crack, speed   moves 0.25 % (limit 5 %), steps and cells 1.4 times smaller
+  settled  glass_wavy_crack/calculix            Toughness below which the crack begins to snake, spe  moves 0.12 % (limit 5 %), steps and cells 1.4 times smaller
+  settled  glass_wavy_crack/calculix            Wavelength where the snaking begins, half widths, sp  moves 0.66 % (limit 5 %), steps and cells 1.4 times smaller
+  settled  glass_wavy_crack/calculix            Toughness below which the crack begins to snake, spe  moves 0.075 % (limit 5 %), steps and cells 1.4 times smaller
+  settled  glass_wavy_crack/calculix            Wavelength where the snaking begins, half widths, sp  moves 0.15 % (limit 5 %), steps and cells 1.4 times smaller
+  settled  glass_wavy_crack/calculix            Wavelength where the snaking begins, speed number 5,  moves 0.66 % (limit 10 %), steps and cells 1.4 times smaller
+
+6 settled, 0 moves, 0 failed, 0 rejected   (settled: moves by less than its limit)
+
+[yoshimura_core/getfem] getfem: FINE=2 python shell_gf.py
+  done in 5135 s
+  settled  yoshimura_core/getfem                Radius / thickness = 200: critical load k             moves 0.15 % (limit 5 %), 1.6 times smaller cells
+  settled  yoshimura_core/getfem                Radius / thickness = 200: waves around at the critic  moves 0 % (limit 5 %), 1.6 times smaller cells
+  settled  yoshimura_core/getfem                Radius / thickness = 400: critical load k             moves 0.23 % (limit 5 %), 1.6 times smaller cells
+  settled  yoshimura_core/getfem                Radius / thickness = 400: waves around at the critic  moves 0 % (limit 5 %), 1.6 times smaller cells
+  settled  yoshimura_core/getfem                With the core: highest force / classical critical fo  moves 0.26 % (limit 1 %), 1.6 times smaller cells
+  moves    yoshimura_core/getfem                With the core: lowest force after the snap / critica  moves 2.1 % (limit 1 %), 1.6 times smaller cells
+  moves    yoshimura_core/getfem                With the core: force at 0.4 % shortening / critical   moves 2.2 % (limit 1 %), 1.6 times smaller cells
+  settled  yoshimura_core/getfem                With the core: diamonds around, after the snap        moves 0 % (limit 1 %), 1.6 times smaller cells
+
+6 settled, 2 moves, 0 failed, 0 rejected   (settled: moves by less than its limit)
+
+[taylor_couette/openfoam] openfoam: mkdir -p base/0 base/system base/constant
+[taylor_couette/openfoam] fenicsx: N=20 python couette_of.py make
+[taylor_couette/openfoam] openfoam: for q in 66 71 100; do cd $q && blockMesh > mesh.log && icoFoam > run.log; cd ..; done
+[taylor_couette/openfoam] fenicsx: N=20 python couette_of.py read
+  done in 17 s
+  settled  taylor_couette/openfoam              Critical Reynolds number                              moves 0.29 % (limit 1 %), half the cells in each direction
+  moves    taylor_couette/openfoam              Re = 100: torque with rings / without                 moves 1.1 % (limit 1 %), half the cells in each direction
+  settled  taylor_couette/openfoam              Re = 100: fastest outward flow / speed of the wall    moves 0.24 % (limit 1 %), half the cells in each direction
+[wave_bar/calculix] calculix: python wave_cx.py CAX8 40
+  done in 2 s
+  settled  wave_bar/calculix                    Speed of the wave, m/s                                moves 0.16 % (limit 1 %), half the cells and time steps
+  settled  wave_bar/calculix                    How far the free end moves, mm                        moves 0.16 % (limit 1 %), half the cells and time steps
+
+4 settled, 1 moves, 0 failed, 0 rejected   (settled: moves by less than its limit)

@@ -1,0 +1,2 @@
+RESULT water_air {'damping': 11.45, 'frequency': 160.746, 'damping_paper': 11.46, 'frequency_paper': 161.13, 'damping_exact': 11.462, 'frequency_exact': 160.828}
+RESULT novec_water {'damping': 18.978, 'frequency': 79.324, 'damping_paper': 18.9, 'frequency_paper': 79.53, 'damping_exact': 18.956, 'frequency_exact': 79.367}

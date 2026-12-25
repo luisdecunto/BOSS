@@ -1,0 +1,4 @@
+610 17 s
+710 34 s
+gold 49 s
+RESULT {'610': {'volt': 9.0025, 'sink': 0.507, 'volt_theory': 9.0016, 'sink_theory': 0.507, 'measured': 8.76}, '710': {'volt': 5.6307, 'sink': 0.5543, 'volt_theory': 5.6298, 'sink_theory': 0.5543, 'measured': 5.54}, 'gold': {'volt': 64.9198, 'sink': 0.3663, 'volt_theory': 64.9778, 'sink_theory': 0.3662, 'measured': 64.5}} 9231 unknowns 49 s

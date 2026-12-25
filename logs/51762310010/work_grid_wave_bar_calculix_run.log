@@ -1,0 +1,2 @@
+wave_CAX8 finished 1.5 s
+RESULT wave_CAX8 {'half': 288.8271462433758, 'half_exact': np.float64(289.08723349782946), 'speed': np.float64(5195.757028411873), 'speed_exact': np.float64(5188.745216627708), 'stop': 0.7721695384615384, 'stop_exact': np.float64(0.7708992893275453), 'error': 0.010420758518580023, 'unknowns': 406}

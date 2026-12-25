@@ -1,0 +1,3 @@
+metal 85 s
+plastic 137 s
+RESULT {'metal': {'hang': 1269.6602, 'hang_measured': 1260.0, 'end': 0.2705, 'end_exact': 0.2709, 'half': 661.5361, 'half_exact': 662.777, 'low': -0.0, 'period': 2.2316, 'period_measured': 2.18, 'swings': 2, 'centre': 1.0003}, 'plastic': {'hang': 1150.3489, 'hang_measured': 1140.0, 'end': 0.2626, 'end_exact': 0.2716, 'half': 591.9141, 'half_exact': 593.0557, 'low': -0.0, 'period': 1.8808, 'period_measured': 1.77, 'swings': 2, 'centre': 1.0003}} 137.4 s

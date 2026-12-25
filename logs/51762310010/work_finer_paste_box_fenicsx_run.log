@@ -1,0 +1,9 @@
+Bn 0.0 steps 2 2 s
+Bn 0.5 steps 18 7 s
+Bn 1.0 steps 20 12 s
+Bn 2.0 steps 22 18 s
+Bn 5.0 steps 37 27 s
+Bn 10.0 steps 33 35 s
+Bn 20.0 steps 50 48 s
+Bn 50.0 steps 59 63 s
+no convergence, last step 7.6e-04

@@ -1,0 +1,5 @@
+RESULT slab {'limit': 0.878458085548988, 'middle': 1.186763020511858, 'unknowns': 153, 'exact': 0.8784576797811823, 'middle_exact': 1.1868421687521253} 1 s
+RESULT roll {'limit': 2.0000008122952186, 'middle': 1.3862125869705235, 'unknowns': 2451, 'exact': 2.000000000002263, 'middle_exact': 1.3862943879347394} 2 s
+RESULT ignition of the roll at 2.2: 1.7606070872625343 1.7606999967025354 at 1.9 it stays at 0.98259335062405
+RESULT ball {'limit': 3.3219923680608496, 'middle': 1.6074807663934647, 'unknowns': 2451, 'exact': 3.3219921183458583, 'middle_exact': 1.6074567445967456} 28 s
+RESULT cube {'limit': 2.475036750746123, 'middle': 1.6210515137832036, 'unknowns': 9261} 64 s

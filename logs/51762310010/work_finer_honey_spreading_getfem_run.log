@@ -1,0 +1,2 @@
+RESULT line {'c': 1.41348, 'c_exact': 1.41124, 'power': 0.19916, 'power_exact': 0.2, 'shape': 0.00323, 'volume': 1.00216} steps 4098
+RESULT round {'c': 0.8948, 'c_exact': 0.89391, 'power': 0.12512, 'power_exact': 0.125, 'shape': 0.00248, 'volume': 1.00337} steps 3836
