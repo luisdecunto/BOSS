@@ -32,6 +32,41 @@
     "other": 0.011719861795573192,
     "moves": 0.005855546210412601
    }
+  },
+  "finer": {
+   "grid": "twice the cells",
+   "checks": {
+    "Round blob: edge / (volume^3 x time)^1/8": {
+     "stored": 0.8935127884690252,
+     "other": 0.8947980585017012,
+     "moves": 0.001438446152380554
+    },
+    "Round blob: power of time with which it grows": {
+     "stored": 0.12503551484327866,
+     "other": 0.1251218397864676,
+     "moves": 0.0006904033889662733
+    },
+    "Round blob: shape at the end, share of the height": {
+     "stored": 0.002945848046601578,
+     "other": 0.0024759518700345822,
+     "moves": 0.00046989617656699586
+    },
+    "Long strip: edge / (volume^3 x time)^1/5": {
+     "stored": 1.416339200662751,
+     "other": 1.4134785094120115,
+     "moves": 0.002019778347871055
+    },
+    "Long strip: power of time with which it grows": {
+     "stored": 0.1985670711787973,
+     "other": 0.19916111159974434,
+     "moves": 0.0029916361127779777
+    },
+    "Long strip: shape at the end, share of the height": {
+     "stored": 0.005864315585160591,
+     "other": 0.0032337095335670256,
+     "moves": 0.0026306060515935655
+    }
+   }
   }
  },
  "getfem": {
@@ -66,6 +101,41 @@
     "stored": 0.005864315585160305,
     "other": 0.011719861795572667,
     "moves": 0.005855546210412362
+   }
+  },
+  "finer": {
+   "grid": "twice the cells",
+   "checks": {
+    "Round blob: edge / (volume^3 x time)^1/8": {
+     "stored": 0.8935127884690249,
+     "other": 0.8947980585017012,
+     "moves": 0.001438446152380803
+    },
+    "Round blob: power of time with which it grows": {
+     "stored": 0.12503551484327868,
+     "other": 0.12512183978646754,
+     "moves": 0.0006904033889656071
+    },
+    "Round blob: shape at the end, share of the height": {
+     "stored": 0.002945848046602861,
+     "other": 0.002475951870034642,
+     "moves": 0.00046989617656821884
+    },
+    "Long strip: edge / (volume^3 x time)^1/5": {
+     "stored": 1.4163392006627507,
+     "other": 1.4134785094120115,
+     "moves": 0.002019778347870742
+    },
+    "Long strip: power of time with which it grows": {
+     "stored": 0.19856707117879724,
+     "other": 0.1991611115997445,
+     "moves": 0.0029916361127790966
+    },
+    "Long strip: shape at the end, share of the height": {
+     "stored": 0.005864315585160305,
+     "other": 0.0032337095335672078,
+     "moves": 0.002630606051593097
+    }
    }
   }
  }

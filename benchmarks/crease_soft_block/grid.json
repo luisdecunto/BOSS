@@ -12,6 +12,21 @@
     "other": 0.35521833652441137,
     "moves": 5.677057243121885e-05
    }
+  },
+  "finer": {
+   "grid": "cells at the crease 1.4 times smaller",
+   "checks": {
+    "Compression at which a crease can form": {
+     "stored": 0.35519817172087625,
+     "other": 0.35518733240088596,
+     "moves": 3.051626064904005e-05
+    },
+    "The same, against bent rubber blocks / experiment": {
+     "stored": 0.35519817172087625,
+     "other": 0.35518733240088596,
+     "moves": 3.051626064904005e-05
+    }
+   }
   }
  },
  "getfem": {
@@ -26,6 +41,21 @@
     "stored": 0.3551981717209385,
     "other": 0.35521833652435375,
     "moves": 5.6770572093795636e-05
+   }
+  },
+  "finer": {
+   "grid": "cells at the crease 1.4 times smaller",
+   "checks": {
+    "Compression at which a crease can form": {
+     "stored": 0.3551981717209385,
+     "other": 0.3551873324007412,
+     "moves": 3.0516261231811025e-05
+    },
+    "The same, against bent rubber blocks / experiment": {
+     "stored": 0.3551981717209385,
+     "other": 0.3551873324007412,
+     "moves": 3.0516261231811025e-05
+    }
    }
   }
  }

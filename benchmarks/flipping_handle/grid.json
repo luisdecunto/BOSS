@@ -17,6 +17,26 @@
     "other": 36.50451979284138,
     "moves": 9.93287577814407e-10
    }
+  },
+  "finer": {
+   "grid": "steps half as long",
+   "checks": {
+    "Time from flip to flip, s": {
+     "stored": 3.842581034692066,
+     "other": 3.842581035305857,
+     "moves": 1.59733988802163e-10
+    },
+    "Turn about the fixed axis from flip to flip, degrees": {
+     "stored": 1488.9518119689544,
+     "other": 1488.951847128042,
+     "moves": 2.361331454227445e-08
+    },
+    "Time of the tenth flip, s": {
+     "stored": 36.504519829100865,
+     "other": 36.50451983387398,
+     "moves": 1.3075404038673487e-10
+    }
+   }
   }
  },
  "lammps": {
@@ -36,6 +56,26 @@
     "stored": 36.5045560815436,
     "other": 36.504664924279254,
     "moves": 2.9816205794486303e-06
+   }
+  },
+  "finer": {
+   "grid": "steps half as long",
+   "checks": {
+    "Time from flip to flip, s": {
+     "stored": 3.8425848506796365,
+     "other": 3.8425819864787503,
+     "moves": 7.453839010833568e-07
+    },
+    "Turn about the fixed axis from flip to flip, degrees": {
+     "stored": 1488.9532465183274,
+     "other": 1488.9522057344839,
+     "moves": 6.990037101552302e-07
+    },
+    "Time of the tenth flip, s": {
+     "stored": 36.5045560815436,
+     "other": 36.50452887159483,
+     "moves": 7.453850064094027e-07
+    }
    }
   }
  }

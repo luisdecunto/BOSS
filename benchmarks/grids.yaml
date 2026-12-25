@@ -182,3 +182,5 @@ yoshimura_core/getfem: {grid: 1.25 times larger cells, swap: {python shell_gf.py
 taylor_couette/openfoam: {grid: half the cells in each direction, swap: {python couette_of.py: N=20 python couette_of.py}}
 dented_ball/fenicsx: {grid: cells 1.4 times larger, swap: {python ball: CELL=.8 python ball}}
 dented_ball/getfem: {grid: cells 1.4 times larger, swap: {python ball: CELL=.8 python ball}}
+swirl_decay/fenicsx: {grid: 1.3 times larger cells, swap: {swirl_fx.py 36: swirl_fx.py 28}}
+swirl_decay/openfoam: {grid: 1.3 times larger cells, swap: {make 128: make 96}}

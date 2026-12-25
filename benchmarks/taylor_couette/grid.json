@@ -12,6 +12,21 @@
     "other": 3.161992765089466,
     "moves": 3.239762195316113e-05
    }
+  },
+  "finer": {
+   "grid": "twice the cells in each direction",
+   "checks": {
+    "Critical Reynolds number": {
+     "stored": 68.18735915559844,
+     "other": 68.18620538884072,
+     "moves": 1.6920537354901434e-05
+    },
+    "Wave number of the first rings": {
+     "stored": 3.162095209454642,
+     "other": 3.1621011941669996,
+     "moves": 1.8926414169292008e-06
+    }
+   }
   }
  },
  "getfem": {
@@ -36,6 +51,71 @@
     "stored": 0.1597011170129928,
     "other": 0.1594657228887971,
     "moves": 0.0014739666734864365
+   }
+  },
+  "finer": {
+   "grid": "twice the cells in each direction",
+   "checks": {
+    "Critical Reynolds number": {
+     "stored": 68.18735915559938,
+     "other": 68.18620538884257,
+     "moves": 1.692053734156303e-05
+    },
+    "Wave number of the first rings": {
+     "stored": 3.1620952094546797,
+     "other": 3.1621011941666644,
+     "moves": 1.8926412989583674e-06
+    },
+    "Re = 100: torque with rings / without / other tool": {
+     "stored": 1.304825039135279,
+     "other": 1.3048383091742617,
+     "moves": 1.0169975732198792e-05
+    },
+    "Re = 100: fastest outward flow / speed of the wall / other tool": {
+     "stored": 0.1597011170129928,
+     "other": 0.15992018765305852,
+     "moves": 0.0013717539624214876
+    }
+   }
+  }
+ },
+ "openfoam": {
+  "finer": {
+   "grid": "twice the cells in each direction",
+   "checks": {
+    "Critical Reynolds number": {
+     "stored": 68.21361278267767,
+     "other": 68.25846514232647,
+     "moves": 0.0006575279891961697
+    },
+    "Re = 100: torque with rings / without / other tool": {
+     "stored": 1.3094168852690813,
+     "other": 1.3059769486959796,
+     "moves": 0.0026270751597913086
+    },
+    "Re = 100: fastest outward flow / speed of the wall / other tool": {
+     "stored": 0.1601060981,
+     "other": 0.159979139,
+     "moves": 0.0007929685471487865
+    }
+   }
+  },
+  "grid": "half the cells in each direction",
+  "checks": {
+   "Critical Reynolds number": {
+    "stored": 68.21361278267767,
+    "other": 68.0133211167776,
+    "moves": 0.002936241869173217
+   },
+   "Re = 100: torque with rings / without / other tool": {
+    "stored": 1.3094168852690813,
+    "other": 1.3235009641603328,
+    "moves": 0.01075599302994881
+   },
+   "Re = 100: fastest outward flow / speed of the wall / other tool": {
+    "stored": 0.1601060981,
+    "other": 0.1604979183,
+    "moves": 0.0024472534441208516
    }
   }
  }

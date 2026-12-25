@@ -22,6 +22,31 @@
     "other": 0.012064044383026688,
     "moves": 8.781134041216734e-06
    }
+  },
+  "finer": {
+   "grid": "28 instead of 20 cells",
+   "checks": {
+    "Largest error of the first 28 to 32 tones, Poisson's ratio 0.3 / exact": {
+     "stored": 7.255425076069244e-06,
+     "other": 9.867190542411919e-07,
+     "moves": 6.268706021828052e-06
+    },
+    "Lowest tone, Poisson's ratio 0.225 / exact": {
+     "stored": 14.116079199554694,
+     "other": 14.116079177789805,
+     "moves": 1.54185083906176e-09
+    },
+    "Mean distance from 17 published tones, Poisson's ratio 0.3": {
+     "stored": 0.0032388552105324783,
+     "other": 0.0032394421411598593,
+     "moves": 5.869306273810493e-07
+    },
+    "Mean distance from the tones that Ritz calculated by hand": {
+     "stored": 0.012072825517067905,
+     "other": 0.012073933240677345,
+     "moves": 1.10772360943992e-06
+    }
+   }
   }
  },
  "code_aster": {
@@ -47,6 +72,31 @@
     "other": 0.012459346333079177,
     "moves": 0.0007363548567223439
    }
+  },
+  "finer": {
+   "grid": "60 instead of 40 cells",
+   "checks": {
+    "Largest error of the first 28 to 32 tones, Poisson's ratio 0.3 / exact": {
+     "stored": 0.0014727535239127398,
+     "other": 0.0006649861792070721,
+     "moves": 0.0008077673447056677
+    },
+    "Lowest tone, Poisson's ratio 0.225 / exact": {
+     "stored": 14.116936612331674,
+     "other": 14.116465175447907,
+     "moves": 3.339512648627164e-05
+    },
+    "Mean distance from 17 published tones, Poisson's ratio 0.3": {
+     "stored": 0.003672374822759571,
+     "other": 0.003433515625438203,
+     "moves": 0.00023885919732136813
+    },
+    "Mean distance from the tones that Ritz calculated by hand": {
+     "stored": 0.011722991476356833,
+     "other": 0.012434536643740834,
+     "moves": 0.0007115451673840017
+    }
+   }
   }
  },
  "calculix": {
@@ -71,6 +121,31 @@
     "stored": 0.01207311156657648,
     "other": 0.010731923654515588,
     "moves": 0.001341187912060891
+   }
+  },
+  "finer": {
+   "grid": "36 instead of 24 cells",
+   "checks": {
+    "Largest error of the first 28 to 32 tones, Poisson's ratio 0.3 / exact": {
+     "stored": 0.0033937785794889708,
+     "other": 0.003720987083382532,
+     "moves": 0.00032720850389356126
+    },
+    "Lowest tone, Poisson's ratio 0.225 / exact": {
+     "stored": 14.09143,
+     "other": 14.09142,
+     "moves": 7.096511852521554e-07
+    },
+    "Mean distance from 17 published tones, Poisson's ratio 0.3": {
+     "stored": 0.004721578669635022,
+     "other": 0.00488286447873962,
+     "moves": 0.00016128580910459815
+    },
+    "Mean distance from the tones that Ritz calculated by hand": {
+     "stored": 0.01207311156657648,
+     "other": 0.01232195840463038,
+     "moves": 0.00024884683805390106
+    }
    }
   }
  }

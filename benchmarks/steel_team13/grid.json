@@ -23,5 +23,32 @@
     "moves": 0.00989855974787434
    }
   }
+ },
+ "getfem": {
+  "finer": {
+   "grid": "finer cells across and upwards",
+   "checks": {
+    "Sheet in the coil, 7 places: mean distance from the measured flux": {
+     "stored": 0.09497094163481974,
+     "other": 0.09419542243902643,
+     "moves": 0.0007755191957933144
+    },
+    "Sheet above the coil, 11 places: mean distance from the measured flux": {
+     "stored": 0.0802084530706241,
+     "other": 0.07951736435043144,
+     "moves": 0.0006910887201926619
+    },
+    "Sheet outside, 7 places: mean distance from the measured flux": {
+     "stored": 0.039988361878484126,
+     "other": 0.03967097085311184,
+     "moves": 0.0003173910253722878
+    },
+    "Mean flux density in the middle of the coil, T": {
+     "stored": 1.4248507463630182,
+     "other": 1.4239282136514753,
+     "moves": 0.0006474591910049277
+    }
+   }
+  }
  }
 }

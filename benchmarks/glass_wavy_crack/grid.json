@@ -98,5 +98,42 @@
     "moves": 0.010064686732044205
    }
   }
+ },
+ "calculix": {
+  "finer": {
+   "grid": "steps and cells 1.4 times smaller",
+   "checks": {
+    "Largest stress intensity of a straight crack, speed number 5": {
+     "stored": 0.2531192410351465,
+     "other": 0.25249251357915337,
+     "moves": 0.002476016652981756
+    },
+    "Toughness below which the crack begins to snake, speed number 5": {
+     "stored": 0.09990560361221419,
+     "other": 0.09978922635519302,
+     "moves": 0.0011648721674600954
+    },
+    "Wavelength where the snaking begins, half widths, speed number 5": {
+     "stored": 0.6453900726183661,
+     "other": 0.6496370243570115,
+     "moves": 0.006580441687637704
+    },
+    "Toughness below which the crack begins to snake, speed number 7.89": {
+     "stored": 0.12125233426454192,
+     "other": 0.12134334663087108,
+     "moves": 0.0007506030039025634
+    },
+    "Wavelength where the snaking begins, half widths, speed number 7.89": {
+     "stored": 0.5335445093781876,
+     "other": 0.5327593412398295,
+     "moves": 0.0014716075689228342
+    },
+    "Wavelength where the snaking begins, speed number 5, against measurements / experiment": {
+     "stored": 0.6453900726183661,
+     "other": 0.6496370243570115,
+     "moves": 0.006580441687637704
+    }
+   }
+  }
  }
 }

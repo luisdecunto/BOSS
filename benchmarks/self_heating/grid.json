@@ -27,6 +27,36 @@
     "other": 1.760613521423292,
     "moves": 5.099356753063796e-06
    }
+  },
+  "finer": {
+   "grid": "cells 1.5 times smaller",
+   "checks": {
+    "Largest size number of a slab that does not ignite": {
+     "stored": 0.8784581228973138,
+     "other": 0.878458085548988,
+     "moves": 4.251577269642407e-08
+    },
+    "Largest size number of a long roll that does not ignite": {
+     "stored": 2.000001120954783,
+     "other": 2.0000008122952186,
+     "moves": 1.543296957887162e-07
+    },
+    "Largest size number of a ball that does not ignite": {
+     "stored": 3.321993196890278,
+     "other": 3.3219923680608496,
+     "moves": 2.4949762960891354e-07
+    },
+    "Temperature in the middle of a roll at the limit": {
+     "stored": 1.3862141457952697,
+     "other": 1.3862125869705235,
+     "moves": 1.1245194336684277e-06
+    },
+    "Time until a roll ignites, size number 2.2": {
+     "stored": 1.7606045434726239,
+     "other": 1.7606070872625343,
+     "moves": 1.4448388878257039e-06
+    }
+   }
   }
  },
  "getfem": {
@@ -61,6 +91,41 @@
     "stored": 2.475041674259588,
     "other": 2.475047103135303,
     "moves": 2.1934482038071276e-06
+   }
+  },
+  "finer": {
+   "grid": "cells 1.5 times smaller",
+   "checks": {
+    "Largest size number of a slab that does not ignite": {
+     "stored": 0.8784581258065188,
+     "other": 0.8784580859071958,
+     "moves": 4.5419721094914746e-08
+    },
+    "Largest size number of a long roll that does not ignite": {
+     "stored": 2.0000011209541535,
+     "other": 2.0000008122938833,
+     "moves": 1.5433004861744426e-07
+    },
+    "Largest size number of a ball that does not ignite": {
+     "stored": 3.321993196890281,
+     "other": 3.3219923680608345,
+     "moves": 2.4949763508985696e-07
+    },
+    "Temperature in the middle of a roll at the limit": {
+     "stored": 1.386214145795441,
+     "other": 1.3862125869706001,
+     "moves": 1.1245195020654022e-06
+    },
+    "Time until a roll ignites, size number 2.2": {
+     "stored": 1.7606045434693895,
+     "other": 1.760607087255771,
+     "moves": 1.4448368834288358e-06
+    },
+    "Largest size number of a cube that does not ignite / other tool": {
+     "stored": 2.475041674259588,
+     "other": 2.4750367507462103,
+     "moves": 1.9892648390894846e-06
+    }
    }
   }
  }

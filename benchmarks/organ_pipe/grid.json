@@ -17,6 +17,26 @@
     "other": 0.6126686553317445,
     "moves": 3.120598483916766e-05
    }
+  },
+  "finer": {
+   "grid": "cells 1.5 times smaller",
+   "checks": {
+    "Reflected sound, ka = 0.01 to 3.5: largest error": {
+     "stored": 7.648974053475754e-06,
+     "other": 2.6698022554949574e-06,
+     "moves": 4.979171797980797e-06
+    },
+    "Length correction, ka = 0.01 to 3.5: largest error": {
+     "stored": 4.4225025090938175e-05,
+     "other": 1.8450114334433998e-05,
+     "moves": 2.5774910756504177e-05
+    },
+    "Length correction for deep tones (ka = 0.01), radii": {
+     "stored": 0.6126877748571579,
+     "other": 0.6126790608458799,
+     "moves": 1.4222596950022217e-05
+    }
+   }
   }
  },
  "getfem": {
@@ -36,6 +56,26 @@
     "stored": 0.6126877748573666,
     "other": 0.6126686553320019,
     "moves": 3.1205984759789084e-05
+   }
+  },
+  "finer": {
+   "grid": "cells 1.5 times smaller",
+   "checks": {
+    "Reflected sound, ka = 0.01 to 3.5: largest error": {
+     "stored": 7.648974141627463e-06,
+     "other": 2.6698023010141014e-06,
+     "moves": 4.979171840613361e-06
+    },
+    "Length correction, ka = 0.01 to 3.5: largest error": {
+     "stored": 4.422502507617221e-05,
+     "other": 1.845011446466316e-05,
+     "moves": 2.577491061150905e-05
+    },
+    "Length correction for deep tones (ka = 0.01), radii": {
+     "stored": 0.6126877748573666,
+     "other": 0.6126790608475255,
+     "moves": 1.4222594604676531e-05
+    }
    }
   }
  }

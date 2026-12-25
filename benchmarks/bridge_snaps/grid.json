@@ -47,6 +47,56 @@
     "other": 0.3661455105039484,
     "moves": 0.00027330856524863684
    }
+  },
+  "finer": {
+   "grid": "1.5 times the cells in each direction",
+   "checks": {
+    "Silicon, 610 micrometres: voltage at which it snaps, V": {
+     "stored": 9.003658457779537,
+     "other": 9.002477832300407,
+     "moves": 0.0001311273061573599
+    },
+    "Silicon, 610 micrometres: voltage at which it snaps, V, against beam theory / exact": {
+     "stored": 9.003658457779537,
+     "other": 9.002477832300407,
+     "moves": 0.0001311273061573599
+    },
+    "Silicon, 610 micrometres: share of the gap it has sunk just before / exact": {
+     "stored": 0.5070335863318979,
+     "other": 0.5070483156185994,
+     "moves": 2.9049923118704194e-05
+    },
+    "Silicon, 710 micrometres: voltage at which it snaps, V": {
+     "stored": 5.631673213263015,
+     "other": 5.630684619328161,
+     "moves": 0.00017554177904470858
+    },
+    "Silicon, 710 micrometres: voltage at which it snaps, V, against beam theory / exact": {
+     "stored": 5.631673213263015,
+     "other": 5.630684619328161,
+     "moves": 0.00017554177904470858
+    },
+    "Silicon, 710 micrometres: share of the gap it has sunk just before / exact": {
+     "stored": 0.5542766556428234,
+     "other": 0.5543086913592243,
+     "moves": 5.779734014564699e-05
+    },
+    "Gold, 225 micrometres: voltage at which it snaps, V": {
+     "stored": 64.88238001184246,
+     "other": 64.91975270246907,
+     "moves": 0.0005760067774916715
+    },
+    "Gold, 225 micrometres: voltage at which it snaps, V, against beam theory / exact": {
+     "stored": 64.88238001184246,
+     "other": 64.91975270246907,
+     "moves": 0.0005760067774916715
+    },
+    "Gold, 225 micrometres: share of the gap it has sunk just before / exact": {
+     "stored": 0.3662456085657541,
+     "other": 0.36626210319343167,
+     "moves": 4.503706608837942e-05
+    }
+   }
   }
  },
  "getfem": {
@@ -96,6 +146,56 @@
     "stored": 0.3662456053989048,
     "other": 0.3661455238032195,
     "moves": 0.0002732636083818735
+   }
+  },
+  "finer": {
+   "grid": "1.5 times the cells in each direction",
+   "checks": {
+    "Silicon, 610 micrometres: voltage at which it snaps, V": {
+     "stored": 9.003658456218595,
+     "other": 9.002477831341526,
+     "moves": 0.00013112723931164996
+    },
+    "Silicon, 610 micrometres: voltage at which it snaps, V, against beam theory / exact": {
+     "stored": 9.003658456218595,
+     "other": 9.002477831341526,
+     "moves": 0.00013112723931164996
+    },
+    "Silicon, 610 micrometres: share of the gap it has sunk just before / exact": {
+     "stored": 0.5070335862080437,
+     "other": 0.5070483155432531,
+     "moves": 2.9050018795723754e-05
+    },
+    "Silicon, 710 micrometres: voltage at which it snaps, V": {
+     "stored": 5.631673212217714,
+     "other": 5.630684618675965,
+     "moves": 0.00017554170927459173
+    },
+    "Silicon, 710 micrometres: voltage at which it snaps, V, against beam theory / exact": {
+     "stored": 5.631673212217714,
+     "other": 5.630684618675965,
+     "moves": 0.00017554170927459173
+    },
+    "Silicon, 710 micrometres: share of the gap it has sunk just before / exact": {
+     "stored": 0.5542766555519767,
+     "other": 0.5543086913036559,
+     "moves": 5.7797403802442075e-05
+    },
+    "Gold, 225 micrometres: voltage at which it snaps, V": {
+     "stored": 64.88237936134767,
+     "other": 64.91975252364048,
+     "moves": 0.0005760140528242304
+    },
+    "Gold, 225 micrometres: voltage at which it snaps, V, against beam theory / exact": {
+     "stored": 64.88237936134767,
+     "other": 64.91975252364048,
+     "moves": 0.0005760140528242304
+    },
+    "Gold, 225 micrometres: share of the gap it has sunk just before / exact": {
+     "stored": 0.3662456053989048,
+     "other": 0.3662621020760781,
+     "moves": 4.504266243775583e-05
+    }
    }
   }
  }

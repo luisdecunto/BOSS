@@ -42,6 +42,51 @@
     "other": 11.0,
     "moves": 0.0
    }
+  },
+  "finer": {
+   "grid": "1.6 times smaller cells",
+   "checks": {
+    "Radius / thickness = 200: critical load k": {
+     "stored": 12.370492314068532,
+     "other": 12.352270789217505,
+     "moves": 0.0014729829976374035
+    },
+    "Radius / thickness = 200: waves around at the critical load": {
+     "stored": 12.0,
+     "other": 12.0,
+     "moves": 0.0
+    },
+    "Radius / thickness = 400: critical load k": {
+     "stored": 24.63453296046123,
+     "other": 24.57781728178248,
+     "moves": 0.002302283496495701
+    },
+    "Radius / thickness = 400: waves around at the critical load": {
+     "stored": 18.0,
+     "other": 18.0,
+     "moves": 0.0
+    },
+    "With the core: highest force / classical critical force / other tool": {
+     "stored": 0.8966834788360982,
+     "other": 0.8943168241185396,
+     "moves": 0.002639342391621319
+    },
+    "With the core: lowest force after the snap / critical force / other tool": {
+     "stored": 0.4420273543268631,
+     "other": 0.4329415132205469,
+     "moves": 0.020554929502388925
+    },
+    "With the core: force at 0.4 % shortening / critical force / other tool": {
+     "stored": 0.5288764218198659,
+     "other": 0.5170104575222992,
+     "moves": 0.022436175650893772
+    },
+    "With the core: diamonds around, after the snap / other tool": {
+     "stored": 11.0,
+     "other": 11.0,
+     "moves": 0.0
+    }
+   }
   }
  },
  "fenicsx": {

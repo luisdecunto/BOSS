@@ -6,8 +6,8 @@ about: Push a finger into a ping-pong ball. At first the dent is round. Push dee
 compared_with: exact
 references: [taffetani2022, nasto2013]
 runs:
-  fenicsx: {steps: [python ball.py, python ball_fx.py], results: [ball.json], cost: "FXCOST"}
-  getfem: {steps: [{fenicsx: python ball.py}, python ball_gf.py], results: [ball.json], cost: "GFCOST"}
+  fenicsx: {steps: [python ball.py, python ball_fx.py], results: [ball.json], cost: "34k unknowns, 60 steps, 50 min"}
+  getfem: {steps: [{fenicsx: python ball.py}, python ball_gf.py], results: [ball.json], cost: "28k unknowns, 60 steps, 35 min"}
 checks:
   - {quantity: "Stiffness of the ball for a tiny dent", tool: fenicsx, value: "r('ball')['stiffness']", reference: "r('ball')['stiffness_exact']", source: "Exact solution (Reissner's shell equations)"}
   - {quantity: "Force at a depth of 10 thicknesses", tool: fenicsx, value: "r('ball')['force10']", reference: "r('ball')['force10_exact']", source: "Exact solution (Reissner's shell equations)"}

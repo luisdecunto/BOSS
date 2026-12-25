@@ -17,6 +17,26 @@
     "other": 0.0512319451652706,
     "moves": 0.045471577480203855
    }
+  },
+  "finer": {
+   "grid": "twice the cells",
+   "checks": {
+    "Strongest bending in the wave / first bending": {
+     "stored": 1.4272814461841592,
+     "other": 1.42757005078465,
+     "moves": 0.0002022058096967732
+    },
+    "Place of the strongest bending / root of time": {
+     "stored": 3.542047876373629,
+     "other": 3.5440262799356974,
+     "moves": 0.0005585479448950777
+    },
+    "Bending along the wave, share of the first bending": {
+     "stored": 0.00576036768506674,
+     "other": 0.001737919054022361,
+     "moves": 0.00402244863104438
+    }
+   }
   }
  },
  "getfem": {
@@ -37,6 +57,26 @@
     "other": 0.008241798359273692,
     "moves": 0.00615172847049112
    }
+  },
+  "finer": {
+   "grid": "twice the cells",
+   "checks": {
+    "Strongest bending in the wave / first bending": {
+     "stored": 1.4274347929440943,
+     "other": 1.4278454439553006,
+     "moves": 0.00028768460264256776
+    },
+    "Place of the strongest bending / root of time": {
+     "stored": 3.544326023938069,
+     "other": 3.544056156153488,
+     "moves": 7.614079031068687e-05
+    },
+    "Bending along the wave, share of the first bending": {
+     "stored": 0.002090069888782572,
+     "other": 0.0007681828927906489,
+     "moves": 0.001321886995991923
+    }
+   }
   }
  },
  "code_aster": {
@@ -56,6 +96,26 @@
     "stored": 0.008666412522864202,
     "other": 0.026936535741549646,
     "moves": 0.018270123218685444
+   }
+  },
+  "finer": {
+   "grid": "twice the cells",
+   "checks": {
+    "Strongest bending in the wave / first bending": {
+     "stored": 1.4251666527512767,
+     "other": 1.4270942628454957,
+     "moves": 0.0013525506581968454
+    },
+    "Place of the strongest bending / root of time": {
+     "stored": 3.5435020726401545,
+     "other": 3.543664258561831,
+     "moves": 4.576995253621414e-05
+    },
+    "Bending along the wave, share of the first bending": {
+     "stored": 0.008666412522864202,
+     "other": 0.004073678967835135,
+     "moves": 0.004592733555029067
+    }
    }
   }
  }

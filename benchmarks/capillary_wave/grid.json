@@ -32,6 +32,41 @@
     "other": 79.32366595981901,
     "moves": 7.459608750291797e-07
    }
+  },
+  "finer": {
+   "grid": "1.5 times the cells in each direction",
+   "checks": {
+    "Water and air: swings per second": {
+     "stored": 160.74575994437714,
+     "other": 160.74576635085137,
+     "moves": 3.98547011739364e-08
+    },
+    "Water and air: fading per second": {
+     "stored": 11.450383781540628,
+     "other": 11.449972648615914,
+     "moves": 3.590560216656692e-05
+    },
+    "Oil and water: swings per second": {
+     "stored": 79.32372513221442,
+     "other": 79.32373639345136,
+     "moves": 1.4196555842765066e-07
+    },
+    "Oil and water: fading per second": {
+     "stored": 18.97807741646154,
+     "other": 18.97797549003333,
+     "moves": 5.370745728066977e-06
+    },
+    "Water and air: swings per second, with the walls of the box / exact": {
+     "stored": 160.74575994437714,
+     "other": 160.74576635085137,
+     "moves": 3.98547011739364e-08
+    },
+    "Oil and water: swings per second, with the walls of the box / exact": {
+     "stored": 79.32372513221442,
+     "other": 79.32373639345136,
+     "moves": 1.4196555842765066e-07
+    }
+   }
   }
  },
  "openfoam": {
@@ -56,6 +91,31 @@
     "stored": 16.19946039284342,
     "other": 13.807085756229315,
     "moves": 0.147682365868866
+   }
+  },
+  "finer": {
+   "grid": "twice the cells in each direction",
+   "checks": {
+    "Water and air: swings per second": {
+     "stored": 159.78408816243402,
+     "other": 159.9603017230748,
+     "moves": 0.0011028229573250082
+    },
+    "Water and air: fading per second": {
+     "stored": 11.988781898682397,
+     "other": 12.81603258132233,
+     "moves": 0.06900206289772029
+    },
+    "Oil and water: swings per second": {
+     "stored": 77.99479834040012,
+     "other": 78.67567921796257,
+     "moves": 0.008729824194054724
+    },
+    "Oil and water: fading per second": {
+     "stored": 16.19946039284342,
+     "other": 17.506778542481058,
+     "moves": 0.08070133929986849
+    }
    }
   }
  }
