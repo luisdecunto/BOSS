@@ -46,9 +46,6 @@ Every benchmark, and nearly every number, was calculated on a second, coarser or
 
 A run on another grid that changes a number by more than half counts as broken and is not used (`bloss.py refine` says REJECTED). This caught two runs that had become unstable or had stopped early.
 
-## Defect in CalculiX
-Found on 24 December: in dynamic steps (`*DYNAMIC`) CalculiX 2.20 to 2.24 uses only half of the mass for the flat cells CAX8R, CAX4, CPS8R and CPE8R. Cause: one condition in `e_c3d.f`. Checked by compiling the program with and without the correction. The benchmark `wave_bar` shows it.
-
 ## Next
 - **Refinement:** `python bloss.py refine` repeats a benchmark on a coarser grid (`benchmarks/grids.yaml`), `refine --finer` on a finer one (`grids_finer.yaml`), and stores how far every number moves (`grid.json`). The slow ones run on GitHub (`.github/workflows/grids.yml`, list in `.github/grids.txt`, results on the branch `grid-results`, taken over with `bloss.py merge`). Mostly only the cells change, not the time steps. No other grid for the FEniCSx version of `dambreak_martin1952`.
 - More comparisons with experiments: microwave heating of real food.

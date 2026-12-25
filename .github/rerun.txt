@@ -1,6 +1,10 @@
 # Pushing a change of this file runs these benchmarks on GitHub, one machine per line (see workflows/rerun.yml).
-contact_hertz creep_tube plate_vibration_buckling rubber_rivlin
-convection_magnetic/fenicsx
-convection_magnetic/openfoam
-flag_heat/fenicsx
-flag_heat/getfem
+bridge_snaps capillary_wave chladni_plate flipping_handle organ_pipe self_heating spaghetti taylor_couette wave_bar
+crack_injected crack_porous sound_cylinder crack_holes crease_soft_block falling_slinky perfect_egg
+glass_wavy_crack
+honey_spreading ketchup_bostwick paste_box
+plate_eddy_team7 steel_team13
+sinking_sphere
+yoshimura_core/getfem
+bree_ratchet/calculix copper_bar_impact/calculix contact_hertz/calculix creep_tube/calculix plate_vibration_buckling/calculix rubber_rivlin/calculix strip_elastica/calculix tube_plastic_thermal/calculix
+# 25 December: the 21 benchmarks added since the last run, and CalculiX in the older ones

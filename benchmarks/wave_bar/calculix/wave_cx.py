@@ -1,4 +1,4 @@
-"""CalculiX, axisymmetric. python wave_cx.py CELL [CELLS_ALONG]      CELL: CAX8 (right) or CAX8R (half of the mass is missing in CalculiX 2.24 and before)"""
+"""CalculiX, axisymmetric. python wave_cx.py CELL [CELLS_ALONG]      CELL: type of cell, CAX8"""
 import os, sys; sys.path.insert(0, os.environ["BLOSS_LIB"])
 from ccx_common import *
 from wave import *
