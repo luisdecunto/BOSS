@@ -1,0 +1,2 @@
+[swirl_decay/fenicsx] fenicsx: mpirun -n ${CORES:-4} python swirl_fx.py 36
+  done in 3586 s
