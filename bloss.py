@@ -9,6 +9,7 @@ python bloss.py same [CASE]                compare the last run in work/ with th
 python bloss.py refine [CASE ...]          run on the coarser grid of benchmarks/grids.yaml and store how far the numbers move (--finer: the finer one of grids_finer.yaml; --show: only print what is stored; --again: only read the last runs)
 python bloss.py time [CASE ...]             run one benchmark after the other and store how long it takes and how much memory (--show: only print; --under=N: skip those that took more than N seconds last time; --coarser, --finer: on the other grids)
 python bloss.py merge FILE ...             add the results that refine wrote to work/new_grids.json on other machines
+python bloss.py merge-times FILE ...       add the times that GitHub measured (workflows/times.yml)
 python bloss.py media [CASE]               draw the pictures and videos of the last run in work/
 python bloss.py report                     write the tables and figures of the PDF, then build it
 
@@ -270,6 +271,9 @@ if __name__ == "__main__":
     elif cmd == "refine": n = refine(a[1:], "--show" in o, "--again" in o, "--finer" in o); sys.exit(1 if n["failed"] else 0)
     elif cmd == "time": timing(a[1:], "--show" in o, next((float(x[8:]) for x in o if x.startswith("--under=")), None), "finer" if "--finer" in o else "coarser" if "--coarser" in o else None)
     elif cmd == "merge": [merge(q) for f in a[1:] for q in json.load(open(f))]
+    elif cmd == "merge-times":                                  # times measured on GitHub (workflows/times.yml): {case/tool: entry}
+        for f in a[1:]:
+            for n, q in json.load(open(f)).items(): c_, t_ = n.split("/"); g = f"{B}/{c_}/cost.json"; J = json.load(open(g)) if os.path.exists(g) else {}; J[t_] = dict({k: v for k, v in J.get(t_, {}).items() if k in ("coarser", "finer")}, **dict(q, machine="GitHub: "+q["machine"])); json.dump(J, open(g, "w"), indent=1); print(n, q["wall"], "s")
     elif cmd == "media": q = subprocess.call(tools()["fenicsx"].split()+["python", f"{ROOT}/media/draw.py"]+a[1:]); subprocess.call([sys.executable, f"{ROOT}/media/gallery.py"]); sys.exit(q)
     elif cmd == "report": sys.exit(subprocess.call([sys.executable, f"{ROOT}/report/build.py"]))
     else: print(__doc__)

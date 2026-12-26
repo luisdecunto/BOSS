@@ -19,5 +19,5 @@ checks:
 notes:
   - "LAMMPS treats the beads as stiff springs, Chrono as rigid bodies that only push and rub. The two methods share no code, and their flow rates differ by 1 to 2 %. At the smallest opening Chrono counts 1200 beads instead of 2000, because it is slow."
   - "The paper also gives a formula through its points. For wide openings this formula lies up to 18 % above the measured points, because it follows the calculations of the authors as well. We compare with the points themselves."
-  - "The points are read from the vector graphic of the version on arXiv. There is an erratum (doi 10.1007/s10035-008-0114-2), which we could not read."
+  - "The points are read from the vector graphic of the version on arXiv. An erratum (doi 10.1007/s10035-008-0114-2) says that all rates are divided by the root of the bead diameter. The beads here are 1 mm, so with the diameter in mm nothing changes. The paper does not name the unit, but in metres the rates would be 32 times off."
   - "The paper does not give the friction of the beads, and it matters: at the opening of 14.5 beads LAMMPS gives 10 % more than measured with 0.1, 6 % less with 0.3 and 21 % less with 0.5. So we determined it once, there: 0.22, for beads and walls. That number is not counted as a check. All the others are predictions, also all those of Chrono."
