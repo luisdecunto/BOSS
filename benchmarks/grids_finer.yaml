@@ -157,3 +157,5 @@ silo_mankoc2007/lammps: {grid: four times stiffer beads and half the time step, 
 silo_mankoc2007/chrono: {grid: half the time step, swap: {export OMP_NUM_THREADS=1;: export OMP_NUM_THREADS=1 DT=2.5e-3;}}
 squeeze_flow/fenicsx: {grid: 1.6 times smaller cells, swap: {squeeze_fx.py 10: squeeze_fx.py 16}}
 squeeze_flow/getfem: {grid: 1.6 times smaller cells, swap: {squeeze_gf.py 10: squeeze_gf.py 16}}
+lid_cavity/fenicsx: {grid: 1.25 times smaller cells, swap: {cavity_fx.py 128: cavity_fx.py 160}}
+lid_cavity/openfoam: {grid: 1.3 times smaller cells, swap: {make 200: make 256}}

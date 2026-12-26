@@ -7,10 +7,10 @@
   "date": "2026-12-25"
  },
  "getfem": {
-  "wall": 2100.0,
-  "cores": 1,
-  "about": true,
-  "machine": "4 processors, busy with other runs",
+  "wall": 2060.0,
+  "cpu": 2040.0,
+  "memory": 0.325,
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
   "date": "2026-12-25"
  }
 }

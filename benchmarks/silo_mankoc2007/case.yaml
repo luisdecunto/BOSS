@@ -2,12 +2,12 @@ title: Silo that runs empty
 area: Grains
 fields: [flow]
 topics: [grains]
-about: Water runs out of a tank more slowly the emptier it gets. A silo does not. Its grains hold each other up near the opening, so the flow stays the same until almost the end. Here steel beads of 1 mm fall out of a flat silo, one layer between two glass panes.
+about: Water runs out of a tank more slowly the emptier it gets. A silo does not. Its grains hold each other up near the opening, so the flow hardly depends on how full it is. Here steel beads of 1 mm fall out of a flat silo, one layer between two glass panes.
 compared_with: experiment
 references: [mankoc2007]
 runs:
   lammps: {steps: ["export OMP_NUM_THREADS=1; python -u silo_lmp.py 6.86 > run_6.86.log 2>&1 & python -u silo_lmp.py 9.83 > run_9.83.log 2>&1 & python -u silo_lmp.py 14.50 > run_14.50.log 2>&1 & python -u silo_lmp.py 19.35 > run_19.35.log 2>&1 & wait", python silo.py], results: [silo.json], cost: "10000 beads, 4 openings side by side, 20 min on GitHub"}
-  chrono: {steps: ["export OMP_NUM_THREADS=1; python -u silo_ch.py 6.86 > run_6.86.log 2>&1 & python -u silo_ch.py 9.83 > run_9.83.log 2>&1 & python -u silo_ch.py 14.50 > run_14.50.log 2>&1 & python -u silo_ch.py 19.35 > run_19.35.log 2>&1 & wait", python silo.py], results: [silo.json], cost: "10000 beads, 4 openings, CHCOST"}
+  chrono: {steps: ["export OMP_NUM_THREADS=1; python -u silo_ch.py 6.86 > run_6.86.log 2>&1 & python -u silo_ch.py 9.83 > run_9.83.log 2>&1 & python -u silo_ch.py 14.50 > run_14.50.log 2>&1 & python -u silo_ch.py 19.35 > run_19.35.log 2>&1 & wait", python silo.py], results: [silo.json], cost: "10000 beads, 4 openings side by side, 4.8 h on GitHub"}
 checks:
   - {quantity: "Beads per second, opening 6.9 beads wide", tool: lammps, value: "r('silo')['6.86']['flow']", reference: "r('silo')['6.86']['measured']", source: "Mankoc and others 2007, figure 7, circles"}
   - {quantity: "Beads per second, opening 9.8 beads wide", tool: lammps, value: "r('silo')['9.83']['flow']", reference: "r('silo')['9.83']['measured']", source: "Mankoc and others 2007, figure 7, circles"}
@@ -17,6 +17,7 @@ checks:
   - {quantity: "Beads per second, opening 14.5 beads wide", tool: chrono, value: "r('silo')['14.50']['flow']", reference: "r('silo')['14.50']['measured']", source: "Mankoc and others 2007, figure 7, circles"}
   - {quantity: "Beads per second, opening 19.4 beads wide", tool: chrono, value: "r('silo')['19.35']['flow']", reference: "r('silo')['19.35']['measured']", source: "Mankoc and others 2007, figure 7, circles"}
 notes:
+  - "LAMMPS treats the beads as stiff springs, Chrono as rigid bodies that only push and rub. The two methods share no code, and their flow rates differ by 1 to 2 %. At the smallest opening Chrono counts 1200 beads instead of 2000, because it is slow."
   - "The paper also gives a formula through its points. For wide openings this formula lies up to 18 % above the measured points, because it follows the calculations of the authors as well. We compare with the points themselves."
   - "The points are read from the vector graphic of the version on arXiv. There is an erratum (doi 10.1007/s10035-008-0114-2), which we could not read."
   - "The paper does not give the friction of the beads, and it matters: at the opening of 14.5 beads LAMMPS gives 10 % more than measured with 0.1, 6 % less with 0.3 and 21 % less with 0.5. So we determined it once, there: 0.22, for beads and walls. That number is not counted as a check. All the others are predictions, also all those of Chrono."

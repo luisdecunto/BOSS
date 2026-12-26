@@ -1,0 +1,16 @@
+{
+ "lammps": {
+  "wall": 1166.0,
+  "cores": 4,
+  "about": true,
+  "machine": "GitHub, 4 processors",
+  "date": "2026-12-25"
+ },
+ "chrono": {
+  "wall": 17344.0,
+  "cores": 4,
+  "about": true,
+  "machine": "GitHub, 4 processors",
+  "date": "2026-12-25"
+ }
+}
