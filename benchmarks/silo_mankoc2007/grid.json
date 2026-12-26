@@ -1,0 +1,24 @@
+{
+ "lammps": {
+  "finer": {
+   "grid": "four times stiffer beads and half the time step",
+   "checks": {
+    "Beads per second, opening 6.9 beads wide": {
+     "stored": 1176.825217550881,
+     "other": 1173.4368749664177,
+     "moves": 0.0028792232983542595
+    },
+    "Beads per second, opening 9.8 beads wide": {
+     "stored": 2251.604347679111,
+     "other": 2263.281544987937,
+     "moves": 0.005186167508009433
+    },
+    "Beads per second, opening 19.4 beads wide": {
+     "stored": 7033.6679834947945,
+     "other": 7030.840997643629,
+     "moves": 0.00040192199259327826
+    }
+   }
+  }
+ }
+}

@@ -63,13 +63,13 @@
     },
     "Force on a very thin layer, shear-thinning (power 0.5) / exact": {
      "stored": 0.0008973978155344767,
-     "other": 0.0008973536009775034,
-     "moves": 4.926973991687876e-05
+     "other": 0.0008973536009775023,
+     "moves": 4.926973991808692e-05
     },
     "Glycerol, 2.9 N: radius after 1 s / exact": {
      "stored": 0.018187094591933142,
-     "other": 0.018187216463718365,
-     "moves": 6.701003538887876e-06
+     "other": 0.018187216463718382,
+     "moves": 6.701003539841697e-06
     },
     "glycerol, 2.9 N: radius at 21 or 22 times, largest difference": {
      "stored": 0.09094613844307409,
@@ -78,13 +78,13 @@
     },
     "glycerol, 5.8 N: radius at 21 or 22 times, largest difference": {
      "stored": 0.08454137845593257,
-     "other": 0.08454669874874354,
-     "moves": 5.320292810973015e-06
+     "other": 0.0845466987487431,
+     "moves": 5.320292810528926e-06
     },
     "glycerol, 8.6 N: radius at 21 or 22 times, largest difference": {
      "stored": 0.07093056722920243,
-     "other": 0.07093823006309163,
-     "moves": 7.662833889199305e-06
+     "other": 0.0709382300630983,
+     "moves": 7.662833895860643e-06
     },
     "PVP, much, 2.9 N: radius at 21 or 22 times, largest difference": {
      "stored": 0.03666792998952628,
@@ -161,6 +161,61 @@
     "stored": 0.05061996444102124,
     "other": 0.05059782311093408,
     "moves": 2.2141330087155353e-05
+   }
+  },
+  "finer": {
+   "grid": "1.6 times smaller cells",
+   "checks": {
+    "Force on a very thin layer, constant viscosity / exact": {
+     "stored": 0.058729772946116636,
+     "other": 0.058725631513462315,
+     "moves": 7.05167489430096e-05
+    },
+    "Force on a very thin layer, shear-thinning (power 0.5) / exact": {
+     "stored": 0.000897432350929257,
+     "other": 0.0008973732162688081,
+     "moves": 6.589316775536036e-05
+    },
+    "Glycerol, 2.9 N: radius after 1 s / exact": {
+     "stored": 0.01818698428291595,
+     "other": 0.01818715448530099,
+     "moves": 9.358472102485329e-06
+    },
+    "glycerol, 2.9 N: radius at 21 or 22 times, largest difference": {
+     "stored": 0.09093458468244875,
+     "other": 0.09094253749324799,
+     "moves": 7.952810799238819e-06
+    },
+    "glycerol, 5.8 N: radius at 21 or 22 times, largest difference": {
+     "stored": 0.0845324398313656,
+     "other": 0.08453805580777796,
+     "moves": 5.615976412354229e-06
+    },
+    "glycerol, 8.6 N: radius at 21 or 22 times, largest difference": {
+     "stored": 0.07092278152428566,
+     "other": 0.07093360769838264,
+     "moves": 1.0826174096978392e-05
+    },
+    "PVP, much, 2.9 N: radius at 21 or 22 times, largest difference": {
+     "stored": 0.03665768889332721,
+     "other": 0.036673873540665314,
+     "moves": 1.618464733810221e-05
+    },
+    "PVP, much, 8.6 N: radius at 21 or 22 times, largest difference": {
+     "stored": 0.052347928886096406,
+     "other": 0.05235793535504785,
+     "moves": 1.0006468951440084e-05
+    },
+    "PVP, little, 2.9 N: radius at 21 or 22 times, largest difference": {
+     "stored": 0.05189403891687849,
+     "other": 0.05190418856306955,
+     "moves": 1.0149646191059958e-05
+    },
+    "PVP, little, 8.6 N: radius at 21 or 22 times, largest difference": {
+     "stored": 0.05061996444102124,
+     "other": 0.05063005340898541,
+     "moves": 1.0088967964172468e-05
+    }
    }
   }
  }
