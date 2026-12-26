@@ -1,0 +1,20 @@
+filling 5 energy 9.83e+00 218 s
+filling 10 energy 9.66e+00 576 s
+filling 15 energy 8.98e-04 1089 s
+filling 20 energy 1.56e-04 1613 s
+filling 25 energy 8.42e-05 2145 s
+filling 30 energy 5.70e-05 2676 s
+filling 35 energy 2.44e-04 3209 s
+filling 40 energy 3.57e-05 3744 s
+filling 45 energy 5.39e-05 4277 s
+level 92.5, 0.849 of the area
+t 9.9 out 358 5343 s
+t 19.9 out 793 6382 s
+t 29.9 out 1214 7380 s
+t 39.9 out 1658 8325 s
+t 49.9 out 2107 9221 s
+t 59.9 out 2555 9977 s
+t 69.9 out 2998 10693 s
+t 79.9 out 3433 11372 s
+t 89.9 out 3875 11868 s
+RESULT {'opening': 14.5, 'flow': 4377.918529664171, 'spread': 0.009213765612856703, 'measured': 4436.645932914047, 'wall': 12040.576009511948, 'mu': 0.22, 'beads': 10000, 'level': 92.47967721532605, 'step': 0.005}
