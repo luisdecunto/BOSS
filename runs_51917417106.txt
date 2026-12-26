@@ -1,0 +1,25 @@
+[peristalsis/fenicsx] fenicsx: python wave_fx.py 144 24
+  done in 775 s
+  settled  peristalsis/fenicsx                  Long waves, amplitude 0.4: flow                       moves 0.011 % (limit 1 %), 1.5 times smaller cells
+  settled  peristalsis/fenicsx                  Long waves: amplitude from which fluid travels along  moves 0.0027 % (limit 1 %), 1.5 times smaller cells
+  settled  peristalsis/fenicsx                  Slow flow: flow for 8 waves, largest difference       moves 0.02 % (limit 5 %), 1.5 times smaller cells
+  settled  peristalsis/fenicsx                  Slow flow: size of the bolus for 12 waves, largest d  moves 0.6 % (limit 5 %), 1.5 times smaller cells
+  settled  peristalsis/fenicsx                  Reynolds number 100: flow for 8 waves, largest diffe  moves 0.038 % (limit 5 %), 1.5 times smaller cells
+  settled  peristalsis/fenicsx                  Reynolds number 100, amplitude 0.8: size of the bolu  moves 0.48 % (limit 5 %), 1.5 times smaller cells
+  settled  peristalsis/fenicsx                  Reynolds number 100, amplitude 0.6: size of the bolu  moves 0.31 % (limit 5 %), 1.5 times smaller cells
+  moves    peristalsis/fenicsx                  Reynolds number 100, amplitude 0.4, wavelength 2: si  moves 10 % (limit 5 %), 1.5 times smaller cells
+
+7 settled, 1 moves, 0 failed, 0 rejected   (settled: moves by less than its limit)
+
+[peristalsis/getfem] getfem: python wave_gf.py 144 24
+  done in 603 s
+  settled  peristalsis/getfem                   Long waves, amplitude 0.4: flow                       moves 0.0031 % (limit 1 %), 1.5 times smaller cells
+  settled  peristalsis/getfem                   Long waves: amplitude from which fluid travels along  moves 0.0027 % (limit 1 %), 1.5 times smaller cells
+  settled  peristalsis/getfem                   Slow flow: flow for 8 waves, largest difference       moves 0.069 % (limit 5 %), 1.5 times smaller cells
+  settled  peristalsis/getfem                   Slow flow: size of the bolus for 12 waves, largest d  moves 0.48 % (limit 5 %), 1.5 times smaller cells
+  settled  peristalsis/getfem                   Reynolds number 100: flow for 8 waves, largest diffe  moves 0.017 % (limit 5 %), 1.5 times smaller cells
+  settled  peristalsis/getfem                   Reynolds number 100, amplitude 0.8: size of the bolu  moves 0.54 % (limit 5 %), 1.5 times smaller cells
+  settled  peristalsis/getfem                   Reynolds number 100, amplitude 0.6: size of the bolu  moves 0.29 % (limit 5 %), 1.5 times smaller cells
+  moves    peristalsis/getfem                   Reynolds number 100, amplitude 0.4, wavelength 2: si  moves 9.5 % (limit 5 %), 1.5 times smaller cells
+
+7 settled, 1 moves, 0 failed, 0 rejected   (settled: moves by less than its limit)

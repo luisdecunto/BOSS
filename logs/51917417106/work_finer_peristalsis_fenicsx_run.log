@@ -1,0 +1,31 @@
+289906215142} long waves (np.float64(2.8714972851902547), np.float64(0.7922077922077921)) 578 s
+100 6 0.8 {'flow': 3.9088963494387183, 'bolus': 0.9373463835206188, 'volume': 23.32250325771171, 'centre': 1.4714185890947706} long waves (np.float64(3.939172502786876), np.float64(0.9591836734693877)) 612 s
+0_1_0.2 {'flow': 1.34387, 'bolus': 0.0, 'volume': 0.0, 'centre': -0.45412, 'flow_paper': 1.36}
+0_1_0.4 {'flow': 2.46972, 'bolus': 0.56064, 'volume': 1.90222, 'centre': 0.25459, 'flow_paper': 2.463, 'bolus_paper': 1.869}
+0_1_0.6 {'flow': 3.25781, 'bolus': 0.83722, 'volume': 3.10363, 'centre': 1.32243, 'flow_paper': 3.247, 'bolus_paper': 3.088}
+0_1_0.8 {'flow': 3.98688, 'bolus': 0.96068, 'volume': 3.98384, 'centre': 3.09024, 'flow_paper': 3.974, 'bolus_paper': 3.939}
+0_2_0.2 {'flow': 0.77662, 'bolus': 0.0, 'volume': 0.0, 'centre': -0.31899, 'flow_paper': 0.773}
+0_2_0.4 {'flow': 1.94471, 'bolus': 0.39881, 'volume': 2.70629, 'centre': 0.48154, 'flow_paper': 1.935, 'bolus_paper': 2.689}
+0_2_0.6 {'flow': 2.99486, 'bolus': 0.76763, 'volume': 5.69132, 'centre': 1.39864, 'flow_paper': 2.984, 'bolus_paper': 5.67}
+0_2_0.8 {'flow': 3.94186, 'bolus': 0.95218, 'volume': 7.89719, 'centre': 2.40463, 'flow_paper': 3.932, 'bolus_paper': 7.827}
+0_4_0.2 {'flow': 0.55076, 'bolus': 0.0, 'volume': 0.0, 'centre': -0.21683}
+0_4_0.4 {'flow': 1.707, 'bolus': 0.34189, 'volume': 4.64008, 'centre': 0.50504, 'bolus_paper': 4.619}
+0_4_0.6 {'flow': 2.90104, 'bolus': 0.7437, 'volume': 11.02786, 'centre': 1.09732, 'bolus_paper': 10.951}
+0_4_0.8 {'flow': 3.9351, 'bolus': 0.95081, 'volume': 15.77159, 'centre': 1.58683, 'bolus_paper': 15.612}
+0_6_0.2 {'flow': 0.50711, 'bolus': 0.0, 'volume': 0.0, 'centre': -0.20681}
+0_6_0.4 {'flow': 1.65265, 'bolus': 0.3288, 'volume': 6.69349, 'centre': 0.46995, 'bolus_paper': 6.659}
+0_6_0.6 {'flow': 2.88438, 'bolus': 0.73857, 'volume': 16.42765, 'centre': 0.94379, 'bolus_paper': 16.345}
+0_6_0.8 {'flow': 3.9364, 'bolus': 0.95115, 'volume': 23.66605, 'centre': 1.26167, 'bolus_paper': 23.515}
+100_2_0.2 {'flow': 0.60059, 'bolus': 0.0, 'volume': 0.0, 'centre': -0.7943, 'flow_paper': 0.602}
+100_2_0.4 {'flow': 1.56686, 'bolus': 0.02946, 'volume': 0.1999, 'centre': -0.78078, 'flow_paper': 1.587, 'bolus_paper': 2.257}
+100_2_0.6 {'flow': 2.62956, 'bolus': 0.40477, 'volume': 3.00104, 'centre': -1.34128, 'flow_paper': 2.656, 'bolus_paper': 3.358}
+100_2_0.8 {'flow': 3.7889, 'bolus': 0.85411, 'volume': 7.08382, 'centre': 1.31025, 'flow_paper': 3.784, 'bolus_paper': 7.03}
+100_4_0.2 {'flow': 0.47048, 'bolus': 0.0, 'volume': 0.0, 'centre': -0.65905, 'flow_paper': 0.466}
+100_4_0.4 {'flow': 1.54565, 'bolus': 0.0, 'volume': 0.0, 'centre': -0.51369, 'flow_paper': 1.557}
+100_4_0.6 {'flow': 2.75347, 'bolus': 0.2418, 'volume': 3.58555, 'centre': -0.92252, 'flow_paper': 2.768, 'bolus_paper': 3.743}
+100_4_0.8 {'flow': 3.88292, 'bolus': 0.9226, 'volume': 15.30377, 'centre': 1.66218, 'flow_paper': 3.883, 'bolus_paper': 15.154}
+100_6_0.2 {'flow': 0.44284, 'bolus': 0.0, 'volume': 0.0, 'centre': -0.6224}
+100_6_0.4 {'flow': 1.52593, 'bolus': 0.0, 'volume': 0.0, 'centre': -0.48831}
+100_6_0.6 {'flow': 2.7527, 'bolus': 0.39893, 'volume': 8.87313, 'centre': -0.02178, 'bolus_paper': 7.9}
+100_6_0.8 {'flow': 3.9089, 'bolus': 0.93735, 'volume': 23.3225, 'centre': 1.47142, 'bolus_paper': 23.154}
+RESULT {'far': {'flow0': 0.011858623912451183, 'flow100': 0.012693545732170297, 'bolus0': 0.017774648745392918, 'bolus100_0.8': 0.009882964373554959, 'bolus100_0.4': 0.9114324640733918, 'bolus100_0.6': 0.12318088447019604}, 'unknowns': 31824, 'wall': 774.093023777008, 'long': {'0.2': {'flow': 0.4737096356559496, 'exact': np.float64(0.4730171580310669)}, '0.4': {'flow': 1.6062321727500561, 'exact': np.float64(1.6052525042858823)}, '0.6': {'flow': 2.871693247836445, 'exact': np.float64(2.8714972851902547)}}, 'trap': {'1': 0.24079074595748443, '2': 0.28177821520668955, '4': 0.25616875737816336, '6': 0.25528688683744977, '40.0': 0.25821729386012315}, 'trap_exact': 0.2583426132260586}

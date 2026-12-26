@@ -1,0 +1,31 @@
+ome/conda/feedstock_root/build_artifacts/getfem_1796565991004/work/src/getfem_models.cc, line 3318:  (source term): generic source term assembly
+Trace 2 in /home/conda/feedstock_root/build_artifacts/getfem_1796565991004/work/src/getfem_models.cc, line 3475: Generic linear assembly brick: generic matrix assembly
+0_1_0.2 {'flow': 1.34409, 'bolus': 0.0, 'volume': 0.0, 'centre': -0.454, 'flow_paper': 1.36}
+0_1_0.4 {'flow': 2.47002, 'bolus': 0.56134, 'volume': 1.90457, 'centre': 0.25485, 'flow_paper': 2.463, 'bolus_paper': 1.869}
+0_1_0.6 {'flow': 3.25793, 'bolus': 0.83752, 'volume': 3.10475, 'centre': 1.32269, 'flow_paper': 3.247, 'bolus_paper': 3.088}
+0_1_0.8 {'flow': 3.98691, 'bolus': 0.96023, 'volume': 3.98199, 'centre': 3.09045, 'flow_paper': 3.974, 'bolus_paper': 3.939}
+0_2_0.2 {'flow': 0.77662, 'bolus': 0.0, 'volume': 0.0, 'centre': -0.31898, 'flow_paper': 0.773}
+0_2_0.4 {'flow': 1.94473, 'bolus': 0.399, 'volume': 2.70756, 'centre': 0.48156, 'flow_paper': 1.935, 'bolus_paper': 2.689}
+0_2_0.6 {'flow': 2.99487, 'bolus': 0.76721, 'volume': 5.68819, 'centre': 1.39866, 'flow_paper': 2.984, 'bolus_paper': 5.67}
+0_2_0.8 {'flow': 3.94187, 'bolus': 0.9522, 'volume': 7.89737, 'centre': 2.40462, 'flow_paper': 3.932, 'bolus_paper': 7.827}
+0_4_0.2 {'flow': 0.55076, 'bolus': 0.0, 'volume': 0.0, 'centre': -0.21682}
+0_4_0.4 {'flow': 1.70701, 'bolus': 0.34193, 'volume': 4.64051, 'centre': 0.50504, 'bolus_paper': 4.619}
+0_4_0.6 {'flow': 2.90104, 'bolus': 0.74358, 'volume': 11.02602, 'centre': 1.09732, 'bolus_paper': 10.951}
+0_4_0.8 {'flow': 3.93511, 'bolus': 0.9514, 'volume': 15.78148, 'centre': 1.58683, 'bolus_paper': 15.612}
+0_6_0.2 {'flow': 0.50711, 'bolus': 0.0, 'volume': 0.0, 'centre': -0.20681}
+0_6_0.4 {'flow': 1.65266, 'bolus': 0.329, 'volume': 6.69767, 'centre': 0.46995, 'bolus_paper': 6.659}
+0_6_0.6 {'flow': 2.88439, 'bolus': 0.73852, 'volume': 16.42655, 'centre': 0.94379, 'bolus_paper': 16.345}
+0_6_0.8 {'flow': 3.93641, 'bolus': 0.95173, 'volume': 23.68042, 'centre': 1.26167, 'bolus_paper': 23.515}
+100_2_0.2 {'flow': 0.60064, 'bolus': 0.0, 'volume': 0.0, 'centre': -0.79428, 'flow_paper': 0.602}
+100_2_0.4 {'flow': 1.56695, 'bolus': 0.02969, 'volume': 0.20149, 'centre': -0.78078, 'flow_paper': 1.587, 'bolus_paper': 2.257}
+100_2_0.6 {'flow': 2.6296, 'bolus': 0.40475, 'volume': 3.0009, 'centre': -1.34126, 'flow_paper': 2.656, 'bolus_paper': 3.358}
+100_2_0.8 {'flow': 3.78887, 'bolus': 0.85412, 'volume': 7.0839, 'centre': 1.31145, 'flow_paper': 3.784, 'bolus_paper': 7.03}
+100_4_0.2 {'flow': 0.47049, 'bolus': 0.0, 'volume': 0.0, 'centre': -0.65905, 'flow_paper': 0.466}
+100_4_0.4 {'flow': 1.54567, 'bolus': 0.0, 'volume': 0.0, 'centre': -0.5137, 'flow_paper': 1.557}
+100_4_0.6 {'flow': 2.75349, 'bolus': 0.24171, 'volume': 3.5842, 'centre': -0.92254, 'flow_paper': 2.768, 'bolus_paper': 3.743}
+100_4_0.8 {'flow': 3.88291, 'bolus': 0.92229, 'volume': 15.29857, 'centre': 1.6622, 'flow_paper': 3.883, 'bolus_paper': 15.154}
+100_6_0.2 {'flow': 0.44285, 'bolus': 0.0, 'volume': 0.0, 'centre': -0.6224}
+100_6_0.4 {'flow': 1.52594, 'bolus': 0.0, 'volume': 0.0, 'centre': -0.48831}
+100_6_0.6 {'flow': 2.75272, 'bolus': 0.39903, 'volume': 8.87545, 'centre': -0.02172, 'bolus_paper': 7.9}
+100_6_0.8 {'flow': 3.9089, 'bolus': 0.9377, 'volume': 23.33128, 'centre': 1.47142, 'bolus_paper': 23.154}
+RESULT {'far': {'flow0': 0.01169718170730305, 'flow100': 0.01263529476276204, 'bolus0': 0.019031216378347926, 'bolus100_0.8': 0.009540309489236787, 'bolus100_0.4': 0.9107280196437775, 'bolus100_0.6': 0.12347473541803589}, 'unknowns': 31824, 'wall': 602.1813142299652, 'long': {'0.2': {'flow': 0.4737294692119769, 'exact': np.float64(0.4730171580310669)}, '0.4': {'flow': 1.6063081706771993, 'exact': np.float64(1.6052525042858823)}, '0.6': {'flow': 2.87180784802422, 'exact': np.float64(2.8714972851902547)}}, 'trap': {'1': 0.2407709910324673, '2': 0.28177653168968597, '4': 0.256168500186775, '6': 0.2552867763709415, '40.0': 0.2582172877218041}, 'trap_exact': 0.2583426132260586}
