@@ -1,4 +1,6 @@
 # Pushing a change of this file runs these benchmarks on GitHub, one machine per line (see workflows/rerun.yml).
-dented_ball/fenicsx
-dented_ball/getfem
-# 25 December: the ball
+lid_cavity peristalsis soap_film
+squeeze_flow
+stretched_sheet
+silo_mankoc2007/lammps
+# 26 December: the newest benchmarks, again on a fresh machine

@@ -1,4 +1,5 @@
 # Pushing a change of this file runs these grid checks on GitHub, one machine per line, at most 10 at once, 5.4 hours each (see workflows/grids.yml).
-finer peristalsis/fenicsx
-finer peristalsis/getfem
-# 26 December: waves that push food through the gut
+coarser stretched_sheet
+finer stretched_sheet/fenicsx
+finer stretched_sheet/getfem
+# 26 December: the rubber sheet that wrinkles

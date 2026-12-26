@@ -1,0 +1,33 @@
+title: Rubber sheet that wrinkles when you pull it
+area: Structures
+fields: [solids]
+topics: [shells, buckling, large deformation, rubber]
+about: Pull a thin sheet, and you expect it to get flat. It does the opposite. Long wrinkles appear along the pull, because the clamps keep the ends wide while the middle gets narrow. Pull harder, and the wrinkles vanish again. Here the sheet is latex, 28 x 14 cm and 0.14 mm thick.
+compared_with: experiment
+references: [panaitescu2019]
+runs:
+  fenicsx: {steps: [python sheet_fx.py 30 60], results: [sheet.json], cost: "22k unknowns, 25 to 28 steps of the pull"}
+  getfem: {steps: [python sheet_gf.py 24 44], results: [sheet.json], cost: "15k unknowns, 25 to 28 steps of the pull"}
+checks:
+  - {quantity: "Largest height of the wrinkles / thickness, against the experiment", tool: fenicsx, value: "r('sheet')['top']", reference: "r('sheet')['measured']['top']", source: "Panaitescu and others 2019, figure 5"}
+  - {quantity: "Largest height of the wrinkles / thickness, against their calculation", tool: fenicsx, value: "r('sheet')['top']", reference: "r('sheet')['calculated']['top']", source: "Panaitescu and others 2019, figure 5, Abaqus", compared_with: published calculation}
+  - {quantity: "Pull at which the wrinkles are gone (lower than half the thickness), against the experiment", tool: fenicsx, value: "r('sheet')['gone']", reference: "r('sheet')['measured']['gone']", source: "Panaitescu and others 2019, figure 5"}
+  - {quantity: "Pull at which the wrinkles are gone (lower than half the thickness), against their calculation", tool: fenicsx, value: "r('sheet')['gone']", reference: "r('sheet')['calculated']['gone']", source: "Panaitescu and others 2019, figure 5, Abaqus", compared_with: published calculation}
+  - {quantity: "Wavelength / width at 20 % stretch, against the experiment", tool: fenicsx, value: "r('sheet')['length02']", reference: "r('sheet')['measured']['at02']", source: "Panaitescu and others 2019, figure 5"}
+  - {quantity: "Wavelength / width at 20 % stretch, against their calculation", tool: fenicsx, value: "r('sheet')['length02']", reference: "r('sheet')['calculated']['at02']", source: "Panaitescu and others 2019, figure 5, Abaqus", compared_with: published calculation}
+  - {quantity: "Height over the whole stretch: largest difference from the experiment, share of the largest height", tool: fenicsx, value: "r('sheet')['measured']['height']", error: true, source: "Panaitescu and others 2019, figure 5a"}
+  - {quantity: "Height over the whole stretch: largest difference from their calculation, share of the largest height", tool: fenicsx, value: "r('sheet')['calculated']['height']", error: true, source: "Panaitescu and others 2019, figure 5a, Abaqus", compared_with: published calculation}
+  - {quantity: "Largest height of the wrinkles / thickness, against the experiment", tool: getfem, value: "r('sheet')['top']", reference: "r('sheet')['measured']['top']", source: "Panaitescu and others 2019, figure 5"}
+  - {quantity: "Largest height of the wrinkles / thickness, against their calculation", tool: getfem, value: "r('sheet')['top']", reference: "r('sheet')['calculated']['top']", source: "Panaitescu and others 2019, figure 5, Abaqus", compared_with: published calculation}
+  - {quantity: "Pull at which the wrinkles are gone (lower than half the thickness), against the experiment", tool: getfem, value: "r('sheet')['gone']", reference: "r('sheet')['measured']['gone']", source: "Panaitescu and others 2019, figure 5"}
+  - {quantity: "Pull at which the wrinkles are gone (lower than half the thickness), against their calculation", tool: getfem, value: "r('sheet')['gone']", reference: "r('sheet')['calculated']['gone']", source: "Panaitescu and others 2019, figure 5, Abaqus", compared_with: published calculation}
+  - {quantity: "Wavelength / width at 20 % stretch, against the experiment", tool: getfem, value: "r('sheet')['length02']", reference: "r('sheet')['measured']['at02']", source: "Panaitescu and others 2019, figure 5"}
+  - {quantity: "Wavelength / width at 20 % stretch, against their calculation", tool: getfem, value: "r('sheet')['length02']", reference: "r('sheet')['calculated']['at02']", source: "Panaitescu and others 2019, figure 5, Abaqus", compared_with: published calculation}
+  - {quantity: "Height over the whole stretch: largest difference from the experiment, share of the largest height", tool: getfem, value: "r('sheet')['measured']['height']", error: true, source: "Panaitescu and others 2019, figure 5a"}
+  - {quantity: "Height over the whole stretch: largest difference from their calculation, share of the largest height", tool: getfem, value: "r('sheet')['calculated']['height']", error: true, source: "Panaitescu and others 2019, figure 5a, Abaqus", compared_with: published calculation}
+notes:
+  - "Where it does not fit: at 25 to 35 % stretch the real wrinkles are lower than ours, by up to a fifth of the largest height. The calculation of the authors is just as far from their experiment. From that calculation we differ by about 0.1 thicknesses, except where the wrinkles begin and end. Theirs begin and end gradually, which happens when a sheet is not quite flat at the start. Ours is perfectly flat."
+  - "Nothing is fitted. The two constants of the rubber (Mooney-Rivlin law) and the sizes are those of the paper. The largest wrinkles are about three times as high as the sheet is thick, 0.4 mm."
+  - "A quarter of the sheet is calculated. As in the experiment, the wrinkles are turned over on the other side of the middle line."
+  - "The rubber law is used in full for the pull in the plane. For the bending it is used for small curvatures of the stretched sheet. The sheet gets thinner as it is pulled, and so it bends more easily."
+  - "FEniCSx has no elements with smooth slopes. It uses common ones and punishes kinks. GetFEM has smooth ones (HCT triangles)."

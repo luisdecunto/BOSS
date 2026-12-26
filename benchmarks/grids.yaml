@@ -192,3 +192,5 @@ squeeze_flow/fenicsx: {grid: 1.7 times larger cells, swap: {squeeze_fx.py 10: sq
 squeeze_flow/getfem: {grid: 1.7 times larger cells, swap: {squeeze_gf.py 10: squeeze_gf.py 6}}
 peristalsis/fenicsx: {grid: twice as large cells, swap: {wave_fx.py 96 16: wave_fx.py 48 8}}
 peristalsis/getfem: {grid: twice as large cells, swap: {wave_gf.py 96 16: wave_gf.py 48 8}}
+stretched_sheet/fenicsx: {grid: 1.5 times larger cells, swap: {sheet_fx.py 30 60: sheet_fx.py 20 40}}
+stretched_sheet/getfem: {grid: 1.5 times larger cells, swap: {sheet_gf.py 24 44: sheet_gf.py 16 30}}
