@@ -1,0 +1,262 @@
+[
+ {
+  "silo_mankoc2007": {
+   "lammps": {
+    "finer": {
+     "grid": "four times stiffer beads and half the time step",
+     "checks": {
+      "Beads per second, opening 6.9 beads wide": {
+       "stored": 1176.825217550881,
+       "other": 1173.4368749664177,
+       "moves": 0.0028792232983542595
+      },
+      "Beads per second, opening 9.8 beads wide": {
+       "stored": 2251.604347679111,
+       "other": 2263.281544987937,
+       "moves": 0.005186167508009433
+      },
+      "Beads per second, opening 19.4 beads wide": {
+       "stored": 7033.6679834947945,
+       "other": 7030.840997643629,
+       "moves": 0.00040192199259327826
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "squeeze_flow": {
+   "getfem": {
+    "finer": {
+     "grid": "1.6 times smaller cells",
+     "checks": {
+      "Force on a very thin layer, constant viscosity / exact": {
+       "stored": 0.058729772946116636,
+       "other": 0.058725631513462315,
+       "moves": 7.05167489430096e-05
+      },
+      "Force on a very thin layer, shear-thinning (power 0.5) / exact": {
+       "stored": 0.000897432350929257,
+       "other": 0.0008973732162688081,
+       "moves": 6.589316775536036e-05
+      },
+      "Glycerol, 2.9 N: radius after 1 s / exact": {
+       "stored": 0.01818698428291595,
+       "other": 0.01818715448530099,
+       "moves": 9.358472102485329e-06
+      },
+      "glycerol, 2.9 N: radius at 21 or 22 times, largest difference": {
+       "stored": 0.09093458468244875,
+       "other": 0.09094253749324799,
+       "moves": 7.952810799238819e-06
+      },
+      "glycerol, 5.8 N: radius at 21 or 22 times, largest difference": {
+       "stored": 0.0845324398313656,
+       "other": 0.08453805580777796,
+       "moves": 5.615976412354229e-06
+      },
+      "glycerol, 8.6 N: radius at 21 or 22 times, largest difference": {
+       "stored": 0.07092278152428566,
+       "other": 0.07093360769838264,
+       "moves": 1.0826174096978392e-05
+      },
+      "PVP, much, 2.9 N: radius at 21 or 22 times, largest difference": {
+       "stored": 0.03665768889332721,
+       "other": 0.036673873540665314,
+       "moves": 1.618464733810221e-05
+      },
+      "PVP, much, 8.6 N: radius at 21 or 22 times, largest difference": {
+       "stored": 0.052347928886096406,
+       "other": 0.05235793535504785,
+       "moves": 1.0006468951440084e-05
+      },
+      "PVP, little, 2.9 N: radius at 21 or 22 times, largest difference": {
+       "stored": 0.05189403891687849,
+       "other": 0.05190418856306955,
+       "moves": 1.0149646191059958e-05
+      },
+      "PVP, little, 8.6 N: radius at 21 or 22 times, largest difference": {
+       "stored": 0.05061996444102124,
+       "other": 0.05063005340898541,
+       "moves": 1.0088967964172468e-05
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "squeeze_flow": {
+   "fenicsx": {
+    "finer": {
+     "grid": "1.6 times smaller cells",
+     "checks": {
+      "Force on a very thin layer, constant viscosity / exact": {
+       "stored": 0.05872694601097281,
+       "other": 0.058723962442317215,
+       "moves": 5.0804083274404255e-05
+      },
+      "Force on a very thin layer, shear-thinning (power 0.5) / exact": {
+       "stored": 0.0008973978155344767,
+       "other": 0.0008973536009775023,
+       "moves": 4.926973991808692e-05
+      },
+      "Glycerol, 2.9 N: radius after 1 s / exact": {
+       "stored": 0.018187094591933142,
+       "other": 0.018187216463718382,
+       "moves": 6.701003539841697e-06
+      },
+      "glycerol, 2.9 N: radius at 21 or 22 times, largest difference": {
+       "stored": 0.09094613844307409,
+       "other": 0.09095245951630093,
+       "moves": 6.321073226844831e-06
+      },
+      "glycerol, 5.8 N: radius at 21 or 22 times, largest difference": {
+       "stored": 0.08454137845593257,
+       "other": 0.0845466987487431,
+       "moves": 5.320292810528926e-06
+      },
+      "glycerol, 8.6 N: radius at 21 or 22 times, largest difference": {
+       "stored": 0.07093056722920243,
+       "other": 0.0709382300630983,
+       "moves": 7.662833895860643e-06
+      },
+      "PVP, much, 2.9 N: radius at 21 or 22 times, largest difference": {
+       "stored": 0.03666792998952628,
+       "other": 0.036680212061113604,
+       "moves": 1.2282071587321752e-05
+      },
+      "PVP, much, 8.6 N: radius at 21 or 22 times, largest difference": {
+       "stored": 0.05235450855105839,
+       "other": 0.05236178710261452,
+       "moves": 7.27855155613355e-06
+      },
+      "PVP, little, 2.9 N: radius at 21 or 22 times, largest difference": {
+       "stored": 0.05190076727855675,
+       "other": 0.0519081216095123,
+       "moves": 7.35433095555571e-06
+      },
+      "PVP, little, 8.6 N: radius at 21 or 22 times, largest difference": {
+       "stored": 0.05062697948576078,
+       "other": 0.05063364112566204,
+       "moves": 6.6616399012620064e-06
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "lid_cavity": {
+   "fenicsx": {
+    "finer": {
+     "grid": "1.25 times smaller cells",
+     "checks": {
+      "Reynolds number 1000: strength of the big vortex / exact": {
+       "stored": -0.11893674929412917,
+       "other": -0.11893667336344693,
+       "moves": 6.384122879799685e-07
+      },
+      "Reynolds number 1000: vortex in the lower right corner": {
+       "stored": 0.0017297114105285045,
+       "other": 0.0017297111099546223,
+       "moves": 1.7377111601417218e-07
+      },
+      "Reynolds number 1000: speeds at 46 places, largest difference, share of the lid's speed": {
+       "stored": 0.000925908607163517,
+       "other": 0.0009227319066194561,
+       "moves": 3.1767005440608287e-06
+      },
+      "Reynolds number 5000: strength of the big vortex": {
+       "stored": -0.12222797336451045,
+       "other": -0.12222695058227123,
+       "moves": 8.367824574583948e-06
+      },
+      "Reynolds number 5000: vortex in the lower right corner": {
+       "stored": 0.0030736109122995567,
+       "other": 0.0030736632325534642,
+       "moves": 1.7022406348890087e-05
+      },
+      "Reynolds number 5000: speeds at 46 places, largest difference, share of the lid's speed": {
+       "stored": 0.005764303722076036,
+       "other": 0.005735603959680313,
+       "moves": 2.8699762395723027e-05
+      },
+      "Reynolds number 10000: strength of the big vortex": {
+       "stored": -0.12240712370414197,
+       "other": -0.12240306513984142,
+       "moves": 3.315627536810283e-05
+      },
+      "Reynolds number 10000: vortex in the lower right corner": {
+       "stored": 0.003191066768138913,
+       "other": 0.003191264807564568,
+       "moves": 6.206057097651394e-05
+      },
+      "Reynolds number 10000: speeds at 46 places, largest difference, share of the lid's speed": {
+       "stored": 0.010187198556325883,
+       "other": 0.010144601386964491,
+       "moves": 4.259716936139135e-05
+      },
+      "Reynolds number 20000: strength of the big vortex": {
+       "stored": -0.12223595112094637,
+       "other": -0.12221094487056527,
+       "moves": 0.00020457361481448605
+      },
+      "Reynolds number 20000: vortex in the lower right corner": {
+       "stored": 0.0028074692767923923,
+       "other": 0.0028073658128003895,
+       "moves": 3.6853116384237426e-05
+      },
+      "Reynolds number 20000: speeds at 46 places, largest difference, share of the lid's speed": {
+       "stored": 0.025057376831448097,
+       "other": 0.024765155914158676,
+       "moves": 0.0002922209172894208
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "lid_cavity": {
+   "openfoam": {
+    "finer": {
+     "grid": "1.3 times smaller cells",
+     "checks": {
+      "Reynolds number 1000: strength of the big vortex / exact": {
+       "stored": -0.11886167328859018,
+       "other": -0.11889063878387594,
+       "moves": 0.00024369079186219996
+      },
+      "Reynolds number 1000: vortex in the lower right corner": {
+       "stored": 0.0017327515453464538,
+       "other": 0.0017314353424564013,
+       "moves": 0.0007596027795141101
+      },
+      "Reynolds number 1000: speeds at 46 places, largest difference, share of the lid's speed": {
+       "stored": 0.0005235910033483671,
+       "other": 0.0006768230458559787,
+       "moves": 0.0001532320425076117
+      },
+      "Reynolds number 5000: strength of the big vortex": {
+       "stored": -0.12196727200196403,
+       "other": -0.12206287206330177,
+       "moves": 0.0007838173287683457
+      },
+      "Reynolds number 5000: vortex in the lower right corner": {
+       "stored": 0.0031076510912648645,
+       "other": 0.0030918836124817052,
+       "moves": 0.005073760959677629
+      },
+      "Reynolds number 5000: speeds at 46 places, largest difference, share of the lid's speed": {
+       "stored": 0.0037377803414698763,
+       "other": 0.004129957640570003,
+       "moves": 0.0003921772991001271
+      }
+     }
+    }
+   }
+  }
+ }
+]

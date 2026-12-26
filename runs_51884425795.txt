@@ -1,0 +1,62 @@
+[silo_mankoc2007/lammps] lammps: export OMP_NUM_THREADS=1 K=2e5; python -u silo_lmp.py 6.86 > run_6.86.log 2>&1 & python -u silo_lmp.py 9.83 > run_9.83.log 2>&1 & python -u silo_lmp.py 14.50 > run_14.50.log 2>&1 & python -u silo_lmp.py 19.35 > run_19.35.log 2>&1 & wait
+[silo_mankoc2007/lammps] lammps: python silo.py
+  done in 1802 s
+  settled  silo_mankoc2007/lammps               Beads per second, opening 6.9 beads wide              moves 0.29 % (limit 10 %), four times stiffer beads and half the time step
+  settled  silo_mankoc2007/lammps               Beads per second, opening 9.8 beads wide              moves 0.52 % (limit 10 %), four times stiffer beads and half the time step
+  settled  silo_mankoc2007/lammps               Beads per second, opening 19.4 beads wide             moves 0.04 % (limit 10 %), four times stiffer beads and half the time step
+
+3 settled, 0 moves, 0 failed, 0 rejected   (settled: moves by less than its limit)
+
+[squeeze_flow/getfem] getfem: python squeeze_gf.py 16
+  done in 1156 s
+  settled  squeeze_flow/getfem                  Force on a very thin layer, constant viscosity        moves 0.0071 % (limit 1 %), 1.6 times smaller cells
+  settled  squeeze_flow/getfem                  Force on a very thin layer, shear-thinning (power 0.  moves 0.0066 % (limit 1 %), 1.6 times smaller cells
+  settled  squeeze_flow/getfem                  Glycerol, 2.9 N: radius after 1 s                     moves 0.00094 % (limit 1 %), 1.6 times smaller cells
+  settled  squeeze_flow/getfem                  glycerol, 2.9 N: radius at 21 or 22 times, largest d  moves 0.0008 % (limit 10 %), 1.6 times smaller cells
+  settled  squeeze_flow/getfem                  glycerol, 5.8 N: radius at 21 or 22 times, largest d  moves 0.00056 % (limit 10 %), 1.6 times smaller cells
+  settled  squeeze_flow/getfem                  glycerol, 8.6 N: radius at 21 or 22 times, largest d  moves 0.0011 % (limit 10 %), 1.6 times smaller cells
+  settled  squeeze_flow/getfem                  PVP, much, 2.9 N: radius at 21 or 22 times, largest   moves 0.0016 % (limit 10 %), 1.6 times smaller cells
+  settled  squeeze_flow/getfem                  PVP, much, 8.6 N: radius at 21 or 22 times, largest   moves 0.001 % (limit 10 %), 1.6 times smaller cells
+  settled  squeeze_flow/getfem                  PVP, little, 2.9 N: radius at 21 or 22 times, larges  moves 0.001 % (limit 10 %), 1.6 times smaller cells
+  settled  squeeze_flow/getfem                  PVP, little, 8.6 N: radius at 21 or 22 times, larges  moves 0.001 % (limit 10 %), 1.6 times smaller cells
+
+10 settled, 0 moves, 0 failed, 0 rejected   (settled: moves by less than its limit)
+
+[squeeze_flow/fenicsx] fenicsx: python squeeze_fx.py 16
+  done in 45 s
+  settled  squeeze_flow/fenicsx                 Force on a very thin layer, constant viscosity        moves 0.0051 % (limit 1 %), 1.6 times smaller cells
+  settled  squeeze_flow/fenicsx                 Force on a very thin layer, shear-thinning (power 0.  moves 0.0049 % (limit 1 %), 1.6 times smaller cells
+  settled  squeeze_flow/fenicsx                 Glycerol, 2.9 N: radius after 1 s                     moves 0.00067 % (limit 1 %), 1.6 times smaller cells
+  settled  squeeze_flow/fenicsx                 glycerol, 2.9 N: radius at 21 or 22 times, largest d  moves 0.00063 % (limit 10 %), 1.6 times smaller cells
+  settled  squeeze_flow/fenicsx                 glycerol, 5.8 N: radius at 21 or 22 times, largest d  moves 0.00053 % (limit 10 %), 1.6 times smaller cells
+  settled  squeeze_flow/fenicsx                 glycerol, 8.6 N: radius at 21 or 22 times, largest d  moves 0.00077 % (limit 10 %), 1.6 times smaller cells
+  settled  squeeze_flow/fenicsx                 PVP, much, 2.9 N: radius at 21 or 22 times, largest   moves 0.0012 % (limit 10 %), 1.6 times smaller cells
+  settled  squeeze_flow/fenicsx                 PVP, much, 8.6 N: radius at 21 or 22 times, largest   moves 0.00073 % (limit 10 %), 1.6 times smaller cells
+  settled  squeeze_flow/fenicsx                 PVP, little, 2.9 N: radius at 21 or 22 times, larges  moves 0.00074 % (limit 10 %), 1.6 times smaller cells
+  settled  squeeze_flow/fenicsx                 PVP, little, 8.6 N: radius at 21 or 22 times, larges  moves 0.00067 % (limit 10 %), 1.6 times smaller cells
+[lid_cavity/fenicsx] fenicsx: python cavity_fx.py 160
+  done in 109 s
+  settled  lid_cavity/fenicsx                   Reynolds number 1000: strength of the big vortex      moves 6.4e-05 % (limit 1 %), 1.25 times smaller cells
+  settled  lid_cavity/fenicsx                   Reynolds number 1000: vortex in the lower right corn  moves 1.7e-05 % (limit 5 %), 1.25 times smaller cells
+  settled  lid_cavity/fenicsx                   Reynolds number 1000: speeds at 46 places, largest d  moves 0.00032 % (limit 5 %), 1.25 times smaller cells
+  settled  lid_cavity/fenicsx                   Reynolds number 5000: strength of the big vortex      moves 0.00084 % (limit 5 %), 1.25 times smaller cells
+  settled  lid_cavity/fenicsx                   Reynolds number 5000: vortex in the lower right corn  moves 0.0017 % (limit 5 %), 1.25 times smaller cells
+  settled  lid_cavity/fenicsx                   Reynolds number 5000: speeds at 46 places, largest d  moves 0.0029 % (limit 5 %), 1.25 times smaller cells
+  settled  lid_cavity/fenicsx                   Reynolds number 10000: strength of the big vortex     moves 0.0033 % (limit 5 %), 1.25 times smaller cells
+  settled  lid_cavity/fenicsx                   Reynolds number 10000: vortex in the lower right cor  moves 0.0062 % (limit 5 %), 1.25 times smaller cells
+  settled  lid_cavity/fenicsx                   Reynolds number 10000: speeds at 46 places, largest   moves 0.0043 % (limit 5 %), 1.25 times smaller cells
+  settled  lid_cavity/fenicsx                   Reynolds number 20000: strength of the big vortex     moves 0.02 % (limit 5 %), 1.25 times smaller cells
+  settled  lid_cavity/fenicsx                   Reynolds number 20000: vortex in the lower right cor  moves 0.0037 % (limit 5 %), 1.25 times smaller cells
+  settled  lid_cavity/fenicsx                   Reynolds number 20000: speeds at 46 places, largest   moves 0.029 % (limit 5 %), 1.25 times smaller cells
+[lid_cavity/openfoam] fenicsx: python cavity_of.py make 256
+[lid_cavity/openfoam] openfoam: for d in re1000 re5000; do (cd $d; blockMesh > mesh.log; simpleFoam > run.log) & done; wait
+[lid_cavity/openfoam] fenicsx: python cavity_of.py read
+  done in 416 s
+  settled  lid_cavity/openfoam                  Reynolds number 1000: strength of the big vortex      moves 0.024 % (limit 1 %), 1.3 times smaller cells
+  settled  lid_cavity/openfoam                  Reynolds number 1000: vortex in the lower right corn  moves 0.076 % (limit 5 %), 1.3 times smaller cells
+  settled  lid_cavity/openfoam                  Reynolds number 1000: speeds at 46 places, largest d  moves 0.015 % (limit 5 %), 1.3 times smaller cells
+  settled  lid_cavity/openfoam                  Reynolds number 5000: strength of the big vortex      moves 0.078 % (limit 5 %), 1.3 times smaller cells
+  settled  lid_cavity/openfoam                  Reynolds number 5000: vortex in the lower right corn  moves 0.51 % (limit 5 %), 1.3 times smaller cells
+  settled  lid_cavity/openfoam                  Reynolds number 5000: speeds at 46 places, largest d  moves 0.039 % (limit 5 %), 1.3 times smaller cells
+
+28 settled, 0 moves, 0 failed, 0 rejected   (settled: moves by less than its limit)

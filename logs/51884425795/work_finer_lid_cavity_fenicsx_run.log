@@ -1,0 +1,16 @@
+unknowns 232003
+Re 100 steps 4 reason 3 8 s
+Re 400 steps 5 reason 2 8 s
+Re 1000 steps 7 reason 2 11 s
+RESULT {'Re': 1000, 'psi': -0.11893667336344693, 'psi_ref': -0.118942, 'x': 0.5307900296555159, 'y': 0.5652406183341608, 'centre_off': 0.0008258595760351253, 'corner': 0.0017297111099546223, 'corner_ref': 0.0017281, 'profile': 0.0009227319066194561, 'wall': 32.80627250671387, 'cells': 25600, 'unknowns': 232003}
+Re 2500 steps 7 reason 2 11 s
+Re 5000 steps 6 reason 2 10 s
+RESULT {'Re': 5000, 'psi': -0.12222695058227123, 'psi_ref': -0.122233, 'x': 0.5150935026698811, 'y': 0.5352620218753859, 'centre_off': 0.00027820534224847203, 'corner': 0.0030736632325534642, 'corner_ref': 0.0030604, 'profile': 0.005735603959680313, 'wall': 56.29915499687195, 'cells': 25600, 'unknowns': 232003}
+Re 7500 steps 5 reason 2 8 s
+Re 10000 steps 4 reason 2 7 s
+RESULT {'Re': 10000, 'psi': -0.12240306513984142, 'psi_ref': -0.12239, 'x': 0.5119024051431953, 'y': 0.5300249416138053, 'centre_off': 0.00020393608334745878, 'corner': 0.003191264807564568, 'corner_ref': 0.0031758, 'profile': 0.010144601386964491, 'wall': 73.36193799972534, 'cells': 25600, 'unknowns': 232003}
+Re 12500 steps 5 reason 2 8 s
+Re 15000 steps 5 reason 2 8 s
+Re 17500 steps 5 reason 2 8 s
+Re 20000 steps 5 reason 2 8 s
+RESULT {'Re': 20000, 'psi': -0.12221094487056527, 'psi_ref': -0.122084, 'x': 0.5095334972919474, 'y': 0.5267394119439823, 'centre_off': 0.0004681645842530982, 'corner': 0.0028073658128003895, 'corner_ref': 0.0027967, 'profile': 0.024765155914158676, 'wall': 108.29605889320374, 'cells': 25600, 'unknowns': 232003}
