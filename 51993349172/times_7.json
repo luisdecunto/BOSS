@@ -1,0 +1,9 @@
+{
+ "crack_kalthoff2000/fenicsx": {
+  "wall": 2230.0,
+  "cpu": 3250.0,
+  "memory": 0.59,
+  "machine": "AMD EPYC 9V74 80-Core Processor, 4 cores",
+  "date": "2026-12-26"
+ }
+}

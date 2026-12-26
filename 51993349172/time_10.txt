@@ -1,0 +1,23 @@
+[crack_wet_gel/fenicsx] fenicsx: python gel_fx.py 20
+  done in 103 s
+  crack_wet_gel/fenicsx                         78,398 unknowns         103.0 s   processor    103.0 s   1.07 GB
+[crack_wet_gel/getfem] getfem: python gel_gf.py 20
+  done in 88 s
+  crack_wet_gel/getfem                          78,398 unknowns          87.6 s   processor     87.6 s   0.91 GB
+[paste_pipe/fenicsx] fenicsx: python paste_fx.py 12 5
+  done in 215 s
+  paste_pipe/fenicsx                            22,973 unknowns         215.0 s   processor    215.0 s   0.24 GB
+[paste_pipe/openfoam] fenicsx: bash make_all.sh 64
+[paste_pipe/openfoam] openfoam: bash run.sh
+[paste_pipe/openfoam] fenicsx: python read.py
+  done in 128 s
+  paste_pipe/openfoam                           3,072 cells             128.0 s   processor    249.0 s   0.11 GB
+[copper_bar_impact/calculix] calculix: python bar.py 6
+  done in 154 s
+  copper_bar_impact/calculix                    1,946 unknowns          154.0 s   processor    155.0 s   0.09 GB
+[falling_slinky/lammps] lammps: python slinky_lmp.py
+  done in 98 s
+  falling_slinky/lammps                         400 beads                98.1 s   processor     98.1 s   0.13 GB
+[cylinder_3d/fenicsx] fenicsx: for n in 3 4 6 8 10; do python flow3d_fx.py $n; done
+  done in 266 s
+  cylinder_3d/fenicsx                           203,662 unknowns        266.0 s   processor    266.0 s   5.56 GB

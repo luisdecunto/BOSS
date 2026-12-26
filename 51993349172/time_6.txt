@@ -1,0 +1,9 @@
+[flag_flapping/getfem] getfem: python flag.py .005 .005 15
+  done in 4612 s
+  flag_flapping/getfem                          52,224 unknowns        4610.0 s   processor   4610.0 s   0.95 GB
+[melting_wax/openfoam] fenicsx: python make.py exact 320 .01 exact; python make.py flow 56 .002 flow
+[melting_wax/openfoam] openfoam: bash run.sh exact
+[melting_wax/openfoam] openfoam: bash run.sh flow
+[melting_wax/openfoam] fenicsx: python read.py exact exact && python read.py flow flow
+  done in 350 s
+  melting_wax/openfoam                          3,136 cells             350.0 s   processor    361.0 s   0.14 GB

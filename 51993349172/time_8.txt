@@ -1,0 +1,15 @@
+[swirl_decay/fenicsx] fenicsx: mpirun -n ${CORES:-4} python swirl_fx.py 36
+  done in 2121 s
+  swirl_decay/fenicsx                           1,217,704 unknowns     2120.0 s   processor   8230.0 s   1.66 GB
+  this machine is busy, waiting
+[swirl_decay/openfoam] fenicsx: python swirl_of.py make 128
+[swirl_decay/openfoam] openfoam: cd box && blockMesh > mesh.log && decomposePar > dec.log && mpirun -np 4 -genv LD_PRELOAD $CONDA_PREFIX/lib/mpich-3.3/libPstream.so icoFoam -parallel > run.log && reconstructPar -fields '(U)' > rec.log
+[swirl_decay/openfoam] fenicsx: python swirl_of.py read
+  done in 2315 s
+  swirl_decay/openfoam                          2,097,152 cells        2310.0 s   processor   8760.0 s   1.72 GB
+[bubble_bhaga1981/openfoam] openfoam: cp -r $CONDA_PREFIX/tutorials/multiphase/interFoam/laminar/damBreak/damBreak base
+[bubble_bhaga1981/openfoam] fenicsx: for c in a b c d e f; do python foam_cases.py bubble $c 24 tank_${c}_24; done
+[bubble_bhaga1981/openfoam] openfoam: echo a b c d e f | xargs -n 1 -P ${JOBS:-3} bash -c 'source $BLOSS_LIB/openfoam_repair/build.sh; cd tank_${0}_24 && blockMesh > mesh.log && LD_PRELOAD=$REPAIR interFoam > run.log'
+[bubble_bhaga1981/openfoam] fenicsx: python foam_read.py tank_a_24 tank_b_24 tank_c_24 tank_d_24 tank_e_24 tank_f_24
+  done in 534 s
+  bubble_bhaga1981/openfoam                     9,504 cells             534.0 s   processor   1540.0 s   0.71 GB

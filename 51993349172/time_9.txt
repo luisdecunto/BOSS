@@ -1,0 +1,39 @@
+  this machine is busy, waiting
+[silo_mankoc2007/lammps] lammps: export OMP_NUM_THREADS=1; python -u silo_lmp.py 6.86 > run_6.86.log 2>&1 & python -u silo_lmp.py 9.83 > run_9.83.log 2>&1 & python -u silo_lmp.py 14.50 > run_14.50.log 2>&1 & python -u silo_lmp.py 19.35 > run_19.35.log 2>&1 & wait
+[silo_mankoc2007/lammps] lammps: python silo.py
+  done in 1183 s
+  silo_mankoc2007/lammps                        ?                      1180.0 s   processor   3290.0 s   0.15 GB
+[lid_cavity/fenicsx] fenicsx: python cavity_fx.py 128
+  done in 74 s
+  lid_cavity/fenicsx                            148,739 unknowns         74.3 s   processor     74.1 s   0.83 GB
+[lid_cavity/openfoam] fenicsx: python cavity_of.py make 200
+[lid_cavity/openfoam] openfoam: for d in re1000 re5000; do (cd $d; blockMesh > mesh.log; simpleFoam > run.log) & done; wait
+[lid_cavity/openfoam] fenicsx: python cavity_of.py read
+  done in 245 s
+  lid_cavity/openfoam                           40,000 cells            245.0 s   processor    343.0 s   0.12 GB
+[peristalsis/fenicsx] fenicsx: python wave_fx.py 96 16
+  done in 274 s
+  peristalsis/fenicsx                           14,304 unknowns         274.0 s   processor    274.0 s   0.30 GB
+[peristalsis/getfem] getfem: python wave_gf.py 96 16
+  done in 153 s
+  peristalsis/getfem                            14,304 unknowns         153.0 s   processor    153.0 s   0.19 GB
+[squeeze_flow/fenicsx] fenicsx: python squeeze_fx.py 10
+  done in 18 s
+[squeeze_flow/fenicsx] fenicsx: python squeeze_fx.py 10
+  done in 17 s
+  squeeze_flow/fenicsx                          3,853 unknowns           17.3 s   processor     17.2 s   0.18 GB
+[squeeze_flow/getfem] getfem: python squeeze_gf.py 10
+  done in 516 s
+  squeeze_flow/getfem                           3,853 unknowns          516.0 s   processor    516.0 s   0.34 GB
+[stretched_sheet/fenicsx] fenicsx: python sheet_fx.py 30 60
+  done in 405 s
+  stretched_sheet/fenicsx                       22,143 unknowns         405.0 s   processor    405.0 s   0.66 GB
+[stretched_sheet/getfem] getfem: python sheet_gf.py 24 44
+  done in 824 s
+  stretched_sheet/getfem                        15,333 unknowns         824.0 s   processor    824.0 s   0.77 GB
+[thread_anna2001/fenicsx] fenicsx: DT_FACTOR=.25 python thread.py anna_oil 100 5 oil 900
+[thread_anna2001/fenicsx] fenicsx: LMAX=88 GMOD=.771 GRADE=1.5 python thread.py anna_sm1 240 5 sm1 14000
+[thread_anna2001/fenicsx] fenicsx: LMAX=164 GRADE=1.5 python thread.py anna_sm2 240 5 sm2 14000
+[thread_anna2001/fenicsx] fenicsx: python thread_read.py oil:oil sm1:SM-1 sm2:SM-2
+  done in 2639 s
+  thread_anna2001/fenicsx                       24,000 unknowns        2640.0 s   processor   3390.0 s   0.30 GB

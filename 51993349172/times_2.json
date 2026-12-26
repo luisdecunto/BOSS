@@ -1,0 +1,9 @@
+{
+ "grain_column/chrono": {
+  "wall": 7300.0,
+  "cpu": 20600.0,
+  "memory": 0.152,
+  "machine": "AMD EPYC 9V74 80-Core Processor, 4 cores",
+  "date": "2026-12-26"
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "grain_column/lammps": {
+  "wall": 5990.0,
+  "cpu": 16700.0,
+  "memory": 0.142,
+  "machine": "Intel(R) Xeon(R) 6973P-C, 4 cores",
+  "date": "2026-12-26"
+ }
+}

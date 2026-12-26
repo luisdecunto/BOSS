@@ -1,0 +1,12 @@
+[flag_heat/getfem] getfem: python flag_heat.py flag .005 .018 .005 15
+[flag_heat/getfem] getfem: python flag_heat.py cylinder .005 .018 .01 15
+[flag_heat/getfem] getfem: python flag_heat.py plate .005 .018 .01 15
+[flag_heat/getfem] getfem: python flag_heat.py channel .005 .018 .02 12 1
+  done in 7337 s
+  flag_heat/getfem                              95,728 unknowns        7340.0 s   processor  10200.0 s   4.50 GB
+[flag_heat/fenicsx] fenicsx: python flag_heat.py flag .005 .018 .005 15
+[flag_heat/fenicsx] fenicsx: python flag_heat.py cylinder .005 .018 .01 15
+[flag_heat/fenicsx] fenicsx: python flag_heat.py plate .005 .018 .01 15
+[flag_heat/fenicsx] fenicsx: python flag_heat.py channel .005 .018 .02 12 1
+  done in 2159 s
+  flag_heat/fenicsx                             101,307 unknowns       2160.0 s   processor   2890.0 s   0.72 GB

@@ -1,0 +1,8 @@
+  this machine is busy, waiting
+[crack_kalthoff2000/fenicsx] fenicsx: python plate.py 32.5 256
+[crack_kalthoff2000/fenicsx] fenicsx: python plate.py 12.8 256
+[crack_kalthoff2000/fenicsx] fenicsx: python plate.py 22.4 256
+[crack_kalthoff2000/fenicsx] fenicsx: python plate.py 71.8 256
+[crack_kalthoff2000/fenicsx] fenicsx: python plate.py 32.5 512
+  done in 2234 s
+  crack_kalthoff2000/fenicsx                    262,000 cells          2230.0 s   processor   3250.0 s   0.59 GB

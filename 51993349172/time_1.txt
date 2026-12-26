@@ -1,0 +1,6 @@
+[grain_column/lammps] lammps: bash all.sh 8000 "1 2 3"
+[grain_column/lammps] lammps: python average.py 8000
+[grain_column/lammps] lammps: bash all.sh 4000 "1 2"
+[grain_column/lammps] lammps: python average.py 4000
+  done in 5993 s
+  grain_column/lammps                           8,000 grains           5990.0 s   processor  16700.0 s   0.14 GB

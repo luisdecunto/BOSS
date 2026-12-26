@@ -1,0 +1,4 @@
+[grain_column/chrono] chrono: bash all.sh
+[grain_column/chrono] chrono: python average.py
+  done in 7302 s
+  grain_column/chrono                           4,000 grains           7300.0 s   processor  20600.0 s   0.15 GB

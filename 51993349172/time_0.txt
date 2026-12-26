@@ -1,0 +1,5 @@
+[channel_moser1999/openfoam] openfoam: for m in kOmegaSST SpalartAllmaras LaunderSharmaKE; do python3 channel.py $m && (cd $m && blockMesh > mesh.log && simpleFoam > run.log); done
+[channel_moser1999/openfoam] openfoam: bash les.sh WALE
+[channel_moser1999/openfoam] fenicsx: TUTORIAL=${TUTORIAL:?folder of the OpenFOAM tutorial periodicPlaneChannel} python dns.py 64 96 64 12 dns; STEP=.33333 python dns.py 64 96 64 12 dns_best
+  stopped with code [127], see /home/runner/work/BOSS/BOSS/work/time/channel_moser1999/openfoam/run.log
+  NOT USED channel_moser1999/openfoam: it stopped

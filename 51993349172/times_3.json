@@ -1,0 +1,9 @@
+{
+ "silo_mankoc2007/chrono": {
+  "wall": 15000.0,
+  "cpu": 47800.0,
+  "memory": 0.244,
+  "machine": "Intel(R) Xeon(R) 6975P-C, 4 cores",
+  "date": "2026-12-26"
+ }
+}

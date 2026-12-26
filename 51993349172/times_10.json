@@ -1,0 +1,51 @@
+{
+ "crack_wet_gel/fenicsx": {
+  "wall": 103.0,
+  "cpu": 103.0,
+  "memory": 1.07,
+  "machine": "AMD EPYC 9V74 80-Core Processor, 4 cores",
+  "date": "2026-12-26"
+ },
+ "crack_wet_gel/getfem": {
+  "wall": 87.6,
+  "cpu": 87.6,
+  "memory": 0.909,
+  "machine": "AMD EPYC 9V74 80-Core Processor, 4 cores",
+  "date": "2026-12-26"
+ },
+ "paste_pipe/fenicsx": {
+  "wall": 215.0,
+  "cpu": 215.0,
+  "memory": 0.236,
+  "machine": "AMD EPYC 9V74 80-Core Processor, 4 cores",
+  "date": "2026-12-26"
+ },
+ "paste_pipe/openfoam": {
+  "wall": 128.0,
+  "cpu": 249.0,
+  "memory": 0.111,
+  "machine": "AMD EPYC 9V74 80-Core Processor, 4 cores",
+  "date": "2026-12-26"
+ },
+ "copper_bar_impact/calculix": {
+  "wall": 154.0,
+  "cpu": 155.0,
+  "memory": 0.0891,
+  "machine": "AMD EPYC 9V74 80-Core Processor, 4 cores",
+  "date": "2026-12-26"
+ },
+ "falling_slinky/lammps": {
+  "wall": 98.1,
+  "cpu": 98.1,
+  "memory": 0.127,
+  "machine": "AMD EPYC 9V74 80-Core Processor, 4 cores",
+  "date": "2026-12-26"
+ },
+ "cylinder_3d/fenicsx": {
+  "wall": 266.0,
+  "cpu": 266.0,
+  "memory": 5.56,
+  "machine": "AMD EPYC 9V74 80-Core Processor, 4 cores",
+  "date": "2026-12-26"
+ }
+}

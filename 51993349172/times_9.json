@@ -1,0 +1,72 @@
+{
+ "silo_mankoc2007/lammps": {
+  "wall": 1180.0,
+  "cpu": 3290.0,
+  "memory": 0.147,
+  "machine": "AMD EPYC 9V74 80-Core Processor, 4 cores",
+  "date": "2026-12-26"
+ },
+ "lid_cavity/fenicsx": {
+  "wall": 74.3,
+  "cpu": 74.1,
+  "memory": 0.83,
+  "machine": "AMD EPYC 9V74 80-Core Processor, 4 cores",
+  "date": "2026-12-26"
+ },
+ "lid_cavity/openfoam": {
+  "wall": 245.0,
+  "cpu": 343.0,
+  "memory": 0.117,
+  "machine": "AMD EPYC 9V74 80-Core Processor, 4 cores",
+  "date": "2026-12-26"
+ },
+ "peristalsis/fenicsx": {
+  "wall": 274.0,
+  "cpu": 274.0,
+  "memory": 0.298,
+  "machine": "AMD EPYC 9V74 80-Core Processor, 4 cores",
+  "date": "2026-12-26"
+ },
+ "peristalsis/getfem": {
+  "wall": 153.0,
+  "cpu": 153.0,
+  "memory": 0.186,
+  "machine": "AMD EPYC 9V74 80-Core Processor, 4 cores",
+  "date": "2026-12-26"
+ },
+ "squeeze_flow/fenicsx": {
+  "wall": 17.3,
+  "cpu": 17.2,
+  "memory": 0.176,
+  "machine": "AMD EPYC 9V74 80-Core Processor, 4 cores",
+  "date": "2026-12-26"
+ },
+ "squeeze_flow/getfem": {
+  "wall": 516.0,
+  "cpu": 516.0,
+  "memory": 0.343,
+  "machine": "AMD EPYC 9V74 80-Core Processor, 4 cores",
+  "date": "2026-12-26"
+ },
+ "stretched_sheet/fenicsx": {
+  "wall": 405.0,
+  "cpu": 405.0,
+  "memory": 0.663,
+  "machine": "AMD EPYC 9V74 80-Core Processor, 4 cores",
+  "date": "2026-12-26"
+ },
+ "stretched_sheet/getfem": {
+  "wall": 824.0,
+  "cpu": 824.0,
+  "memory": 0.766,
+  "machine": "AMD EPYC 9V74 80-Core Processor, 4 cores",
+  "date": "2026-12-26"
+ },
+ "thread_anna2001/fenicsx": {
+  "wall": 2640.0,
+  "cpu": 3390.0,
+  "memory": 0.304,
+  "machine": "AMD EPYC 9V74 80-Core Processor, 4 cores",
+  "date": "2026-12-26"
+ }
+}

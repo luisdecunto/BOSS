@@ -1,0 +1,23 @@
+{
+ "swirl_decay/fenicsx": {
+  "wall": 2120.0,
+  "cpu": 8230.0,
+  "memory": 1.66,
+  "machine": "AMD EPYC 9V45 96-Core Processor, 4 cores",
+  "date": "2026-12-26"
+ },
+ "swirl_decay/openfoam": {
+  "wall": 2310.0,
+  "cpu": 8760.0,
+  "memory": 1.72,
+  "machine": "AMD EPYC 9V45 96-Core Processor, 4 cores",
+  "date": "2026-12-26"
+ },
+ "bubble_bhaga1981/openfoam": {
+  "wall": 534.0,
+  "cpu": 1540.0,
+  "memory": 0.71,
+  "machine": "AMD EPYC 9V45 96-Core Processor, 4 cores",
+  "date": "2026-12-26"
+ }
+}

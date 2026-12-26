@@ -1,0 +1,12 @@
+[convection_magnetic/openfoam] openfoam: bash run.sh x 48 .006 60 1
+[convection_magnetic/openfoam] openfoam: bash run.sh z 48 .006 60 1
+[convection_magnetic/openfoam] openfoam: GRADE=40 bash run.sh y 64 .0045 60 4
+[convection_magnetic/openfoam] fenicsx: python read.py
+  done in 6763 s
+  convection_magnetic/openfoam                  262,144 cells          6760.0 s   processor  22100.0 s   0.72 GB
+  this machine is busy, waiting
+[convection_magnetic/fenicsx] fenicsx: python cube_fx.py x 14 .014 40
+[convection_magnetic/fenicsx] fenicsx: python cube_fx.py z 14 .014 60
+[convection_magnetic/fenicsx] fenicsx: python cube_fx.py y 14 .014 40
+  done in 2295 s
+  convection_magnetic/fenicsx                   125,320 unknowns       2300.0 s   processor   6400.0 s   0.61 GB
