@@ -467,6 +467,19 @@ def convection_magnetic():
 
 
 
+def peristalsis():                                           # seen from the wave: the wall stands still, the fluid streams past or goes round
+    from scipy.interpolate import RegularGridInterpolator as RGI
+    w_ = W+"peristalsis/"; d = np.load(w_+"fenicsx/fields.npz"); f, g = (J(f"{w_}{t}/wave.json") for t in ("fenicsx", "getfem")); D = {(a, int(b), int(c), float(e)): float(v) for a, b, c, e, v in (l.strip().split(",") for l in open(B+"peristalsis/data/josipovic2026.csv") if l[0] not in "#k")}; xv, xs = d["xv"], d["xs"]; ax, ay = np.unique(np.round(xv[:, 0], 9)), np.unique(np.round(xv[:, 1], 9)); srt = lambda x: np.lexsort((np.round(x[:, 1], 9), np.round(x[:, 0], 9))); L, wd, hg = 4., 520, 235; X, Y = 8., 3.6; vs = []; X4 = (.2, .4, .6, .8)
+    def on(gx, gy, F, c): z = (gx+L/2) % L-L/2; h = 1+c*np.cos(2*np.pi*z/L); e = np.abs(gy)/h; return F(np.stack([z/L, np.minimum(e, 1)], -1)), e <= 1
+    gx, gy = np.meshgrid((np.arange(wd)+.5)/wd*X-X/2, (np.arange(hg)+.5)/hg*Y-Y/2); fx, fy = np.meshgrid((np.arange(128)+.5)/128*X-X/2, (np.arange(58)+.5)/58*Y-Y/2)
+    c1 = chart("Flow / (speed of the wave x radius²)", "Amplitude of the wave / radius", [0, 1], [0, 5], [0, .25, .5, .75, 1], [0, 2, 4], [s("Wave as long as the radius, FEniCSx", "line", X4, [f["cases"][f"0_1_{c}"]["flow"] for c in X4], "acc"), s("Twice as long", "line", X4, [f["cases"][f"0_2_{c}"]["flow"] for c in X4], "main"), s("GetFEM", "ring", X4*2, [g["cases"][f"0_{l_}_{c}"]["flow"] for l_ in (1, 2) for c in X4], "ink"), s("Josipovic et al. 2026", "dots", X4*2, [D["flow", 0, l_, c] for l_ in (1, 2) for c in X4], "ink")], m=None)
+    for n, re, c, say in (("Weak wave", 0, .2, "The fluid slips back past the wave."), ("Strong wave", 0, .6, "Three quarters of the fluid go round in a bolus and travel along."), ("Strong and fast", 100, .6, "With inertia the bolus shrinks to a ring.")):
+        k = f"{re}_4_{c}"; q_ = f["cases"][k]; ps = d[k][srt(xs)].reshape(len(ax), len(ay)).astype(float); ps *= np.sign(ps[0, -1]); u = d["u"+k][srt(xv)].reshape(len(ax), len(ay), 2).astype(float); sys.path.insert(0, B+"peristalsis"); from wave import closed; ps = closed(xs[:, 0], xs[:, 1], d[k].astype(float))[srt(xs)].reshape(len(ax), len(ay)).astype(float); ps[:, 0] = ps[:, 1]; P, i = on(gx, gy, RGI((ax, ay), ps), c); V, j = on(fx, fy, RGI((ax, ay), u), c); V[..., 1] *= np.sign(fy); V[~j] = 0
+        F = np.where(i, np.where(P > .5, .78, .3), np.nan); t_ = np.linspace(-X/2, X/2, 161); h = 1+c*np.cos(2*np.pi*t_/L); ov = [path(list(zip(t_, sg*h)), c="ink", w=3) for sg in (-1, 1)]
+        vs.append(view(n, sheet([F], k.replace(".", ""), X, Y, "both", x0=-X/2, y0=-Y/2, mask=True, flow=dict(flowgrid(V[..., 0], V[..., 1]), speed=.5), ov=ov), [c1], [num("speed of the fluid / speed of the wave, "+FX, f"{100*q_['flow']/np.pi/(1+c*c/2):.0f} %"), num(GE, f"{100*g['cases'][k]['flow']/np.pi/(1+c*c/2):.0f} %", 1)], say=say))
+    return make("peach", "How does the gut push food along?", "The wall squeezes, and the squeezed place travels along the tube. Here you ride on the wave, so the wall stands still. Weak waves let most of the fluid slip back. Strong ones trap a bolus, and it travels with them.", vs, sm="Orange: fluid that stays with the wave. The published flow comes from another method, lattice Boltzmann, and agrees to 1.3 %. For small rings of trapped fluid the paper finds much more than we do.")
+
+
 def squeeze_flow():
     f, g = (J(W+f"squeeze_flow/{q_}/squeeze.json")["cases"] for q_ in ("fenicsx", "getfem")); vs = []; na = 64; an = np.linspace(0, 2*np.pi, na+1); tt = np.geomspace(.07, 230, 30)
     def disc(r, z0, z1): return np.r_[[[0, z1, 0]], [[r*np.cos(a), z1, r*np.sin(a)] for a in an], [[r*np.cos(a), z0, r*np.sin(a)] for a in an]]

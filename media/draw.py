@@ -815,6 +815,30 @@ def convection_magnetic():
     film.close(fig)
 
 
+def peristalsis():
+    from scipy.interpolate import RegularGridInterpolator as RGI; w_ = W+"peristalsis/"; d = np.load(w_+"fenicsx/fields.npz"); f, g = (J(f"{w_}{t}/wave.json") for t in ("fenicsx", "getfem")); xv = d["xv"]; ax, ay = np.unique(np.round(xv[:, 0], 9)), np.unique(np.round(xv[:, 1], 9)); o = np.lexsort((np.round(xv[:, 1], 9), np.round(xv[:, 0], 9))); L = 4.; film = Film("peristalsis", "wave", fps=20); fig = plt.figure(figsize=(12, 6.4)); fig.text(.02, .94, "Waves of the wall push fluid along. Only strong waves carry it with them", fontsize=15); A = [fig.add_axes([.01, y, .61, .36]) for y in (.5, .06)]; b = fig.add_axes([.7, .13, .27, .68]); rng = np.random.default_rng(2); N = 1500; T = [fig.text(.02, y, "", fontsize=11) for y in (.875, .435)]
+    S = []
+    for c in (.2, .6):
+        U = d[f"u0_4_{c}"][o].reshape(len(ax), len(ay), 2).astype(float); F = RGI((ax, ay), U, bounds_error=False, fill_value=None); X = rng.uniform(-6, 12, N); h = 1+c*np.cos(2*np.pi*X/L); S.append([c, F, X, rng.uniform(-1, 1, N)*h, np.floor(X/1.5).astype(int) % 4])
+    C4 = np.array(["#0B6E7F", "#FF7A3D", "#0C2730", "#8FD0D8"]); dt = .02; q = np.linspace(0, 1, 80); s = lambda t: t
+    for k in range(200):
+        t = k*.06
+        for a, st, tx in zip(A, S, T):
+            c, F, X, Y, col = st
+            def v(X, Y, t): z = (X-t+L/2) % L-L/2; h = 1+c*np.cos(2*np.pi*z/L); u = F(np.c_[z/L, np.minimum(abs(Y)/h, 1)]); return u[:, 0]+1, u[:, 1]*np.sign(Y)
+            if k:
+                for _ in range(3): u, w = v(X, Y, t-.06+_*dt); u, w = v(X+dt/2*u, Y+dt/2*w, t-.06+(_+.5)*dt); X = X+dt*u; Y = Y+dt*w
+                h = 1+c*np.cos(2*np.pi*(X-t)/L); Y = np.clip(Y, -h*.999, h*.999); st[2], st[3] = X, Y
+            a.clear(); x = np.linspace(0, 12, 400); h = 1+c*np.cos(2*np.pi*(x-t)/L); a.fill_between(x, -h, h, color="#EEF5F6", lw=0); a.scatter(X, Y, s=11, c=C4[col], lw=0); [a.fill_between(x, sg*h, sg*1.85, color="#F2C4AE", lw=0) for sg in (-1, 1)]; [a.plot(x, sg*h, color="#C9603A", lw=2.5) for sg in (-1, 1)]; a.set_xlim(0, 12); a.set_ylim(-1.7, 1.7); a.set_aspect("equal"); a.axis("off"); tx.set_text(f"Amplitude {c} of the radius: the fluid goes {f['cases'][f'0_4_{c}']['flow']/np.pi/(1+c*c/2)*100:.0f} % as fast as the wave")
+        if k == 0:
+            z = np.linspace(0, .999, 100); lw = []
+            for c in z: h = 1+c*np.cos(2*np.pi*(np.arange(2000)+.5)/2000); lw.append(-np.pi*np.mean(h**-2)/np.mean(h**-4)+np.pi*(1+c*c/2))
+            b.plot(z, lw, color="#B9CDD1", lw=6, label="Exact, very long waves"); X4 = (.2, .4, .6, .8); D = {(a_, int(b_), int(c_), float(e_)): float(v_) for a_, b_, c_, e_, v_ in (l.strip().split(",") for l in open(R+"/benchmarks/peristalsis/data/josipovic2026.csv") if l[0] not in "#k")}
+            for l_, col, n in ((1, ACC, "Wave as long as the radius"), (2, MAIN, "Twice as long")): b.plot(X4, [f["cases"][f"0_{l_}_{c}"]["flow"] for c in X4], color=col, lw=2.2, label=n+", FEniCSx"); b.plot(X4, [g["cases"][f"0_{l_}_{c}"]["flow"] for c in X4], "o", mfc="none", color=col, ms=9, label="GetFEM"); b.plot(X4, [D["flow", 0, l_, c] for c in X4], "o", color=INK, ms=4, label="Josipovic and others 2026" if l_ == 2 else None)
+            b.set_xlim(0, 1); b.set_ylim(0, 5); b.set_xlabel("Amplitude of the wave / radius"); b.set_title("Flow / (speed of the wave x radius²)", fontsize=10.5); b.legend(frameon=False, fontsize=8.5, loc="upper left"); [b.spines[z].set_visible(False) for z in ("top", "right")]
+        film.add(fig)
+    film.close(fig)
+
 def squeeze_flow():
     f, g = (J(W+f"squeeze_flow/{t}/squeeze.json")["cases"] for t in ("fenicsx", "getfem")); VOL = dict(I=.204e-6, VI=.575e-6); film = Film("squeeze_flow", "squeeze", fps=20); fig = plt.figure(figsize=(12, 6.6)); fig.text(.02, .94, "Press a drop between two plates: fast at first, then ever more slowly", fontsize=15); S = {"I": (fig.add_axes([.02, .3, .25, .52]), fig.add_axes([.02, .1, .25, .16]), "Glycerol, 2.9 N", MAIN), "VI": (fig.add_axes([.28, .3, .25, .52]), fig.add_axes([.28, .1, .25, .16]), "PVP solution, 8.6 N", ACC)}; b = fig.add_axes([.61, .13, .36, .7]); tt = np.geomspace(.07, 230, 170)
     for t in np.r_[np.full(8, tt[0]), tt, np.full(20, tt[-1])]:
@@ -1122,7 +1146,7 @@ def flag_heat():
     film.close(fig)
 
 
-ALL = {f.__name__: f for f in (squeeze_flow, lid_cavity, silo_mankoc2007, soap_film, swirl_decay, dented_ball, yoshimura_core, falling_slinky, bridge_snaps, ketchup_bostwick, sinking_sphere, taylor_couette, flipping_handle, steel_team13, honey_spreading, capillary_wave, spaghetti, perfect_egg, organ_pipe, self_heating, chladni_plate, paste_box, crease_soft_block, plate_eddy_team7, glass_wavy_crack, crack_holes, wave_bar, flag_heat, convection_magnetic, ringing_beam, benard_marangoni, mhd_duct, piezo_bimorph, microwave_food, drop_electric_field, grain_column, duct_flow, cylinder_3d, fatigue_virkler1979, rubber_balloon, drying_banana, crack_wet_gel, reaction_front, radiation_fin, magnet_wire, drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
+ALL = {f.__name__: f for f in (peristalsis, squeeze_flow, lid_cavity, silo_mankoc2007, soap_film, swirl_decay, dented_ball, yoshimura_core, falling_slinky, bridge_snaps, ketchup_bostwick, sinking_sphere, taylor_couette, flipping_handle, steel_team13, honey_spreading, capillary_wave, spaghetti, perfect_egg, organ_pipe, self_heating, chladni_plate, paste_box, crease_soft_block, plate_eddy_team7, glass_wavy_crack, crack_holes, wave_bar, flag_heat, convection_magnetic, ringing_beam, benard_marangoni, mhd_duct, piezo_bimorph, microwave_food, drop_electric_field, grain_column, duct_flow, cylinder_3d, fatigue_virkler1979, rubber_balloon, drying_banana, crack_wet_gel, reaction_front, radiation_fin, magnet_wire, drying_slice, dambreak_martin1952, bubble_bhaga1981, sloshing_tank, copper_bar_impact, roof_scordelis, plate_vibration_buckling, strip_elastica, tube_plastic_thermal, crack_centre, impact_wilkins1973, cavity_resonance, eddy_current_bar, pores_sangani1982, viscoelastic_cylinder, flag_steady, coupled_heat, beam_bending, soft_contact_friction, melting_wax, foam_drainage, foam_rising_yazhgur2016, crack_kalthoff2000, bubble_raft, step_driver1985, channel_moser1999, creep_tube, contact_hertz, blast_sedov, rubber_rivlin, porous_mandel, channel_dns, bree_ratchet, paste_pipe, crack_injected, sound_cylinder, crack_porous, bubble_two_tools, thread_anna2001)}
 ALL.update(crack_kalthoff2000=lambda f=crack_kalthoff2000: (f(), crack_two_tools()))
 ALL.update(melting_wax=lambda f=melting_wax: (f(), melting_two_tools()))
 ALL.update(viscoelastic_cylinder=lambda f=viscoelastic_cylinder: (f(), viscoelastic_drag()))

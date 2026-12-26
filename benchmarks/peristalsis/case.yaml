@@ -1,0 +1,33 @@
+title: Waves that push food through the gut
+area: Flow and heat
+fields: [flow]
+topics: [laminar flow]
+about: The gut does not pump like a heart. Its wall squeezes, and the squeezed place travels along the tube. Weak waves let most of the fluid slip back. Strong ones trap some of it in a bolus, and that travels with the wave.
+compared_with: published calculation
+references: [shapiro1969, josipovic2026]
+runs:
+  fenicsx: {steps: [python wave_fx.py 96 16], results: [wave.json], cost: "14k unknowns, 28 waves"}
+  getfem: {steps: [python wave_gf.py 96 16], results: [wave.json], cost: "14k unknowns, 28 waves"}
+checks:
+  - {quantity: "Long waves, amplitude 0.4: flow", tool: fenicsx, value: "r('wave')['long']['0.4']['flow']", reference: "r('wave')['long']['0.4']['exact']", source: "Exact for very long waves, as in Shapiro, Jaffrin and Weinberg 1969", compared_with: exact}
+  - {quantity: "Long waves: amplitude from which fluid travels along", tool: fenicsx, value: "r('wave')['trap']['40.0']", reference: "r('wave')['trap_exact']", source: "Exact for very long waves, as in Shapiro, Jaffrin and Weinberg 1969", compared_with: exact}
+  - {quantity: "Slow flow: flow for 8 waves, largest difference", tool: fenicsx, value: "r('wave')['far']['flow0']", error: true, source: "Josipovic and others 2026, figure 6a"}
+  - {quantity: "Slow flow: size of the bolus for 12 waves, largest difference", tool: fenicsx, value: "r('wave')['far']['bolus0']", error: true, source: "Josipovic and others 2026, figure 5a"}
+  - {quantity: "Reynolds number 100: flow for 8 waves, largest difference", tool: fenicsx, value: "r('wave')['far']['flow100']", error: true, source: "Josipovic and others 2026, figure 16"}
+  - {quantity: "Reynolds number 100, amplitude 0.8: size of the bolus for 3 waves, largest difference", tool: fenicsx, value: "r('wave')['far']['bolus100_0.8']", error: true, source: "Josipovic and others 2026, figure 15a"}
+  - {quantity: "Reynolds number 100, amplitude 0.6: size of the bolus for 3 waves, largest difference", tool: fenicsx, value: "r('wave')['far']['bolus100_0.6']", error: true, source: "Josipovic and others 2026, figure 15a"}
+  - {quantity: "Reynolds number 100, amplitude 0.4, wavelength 2: size of the bolus", tool: fenicsx, value: "r('wave')['cases']['100_2_0.4']['volume']", reference: "r('wave')['cases']['100_2_0.4']['bolus_paper']", source: "Josipovic and others 2026, figure 15a"}
+  - {quantity: "Long waves, amplitude 0.4: flow", tool: getfem, value: "r('wave')['long']['0.4']['flow']", reference: "r('wave')['long']['0.4']['exact']", source: "Exact for very long waves, as in Shapiro, Jaffrin and Weinberg 1969", compared_with: exact}
+  - {quantity: "Long waves: amplitude from which fluid travels along", tool: getfem, value: "r('wave')['trap']['40.0']", reference: "r('wave')['trap_exact']", source: "Exact for very long waves, as in Shapiro, Jaffrin and Weinberg 1969", compared_with: exact}
+  - {quantity: "Slow flow: flow for 8 waves, largest difference", tool: getfem, value: "r('wave')['far']['flow0']", error: true, source: "Josipovic and others 2026, figure 6a"}
+  - {quantity: "Slow flow: size of the bolus for 12 waves, largest difference", tool: getfem, value: "r('wave')['far']['bolus0']", error: true, source: "Josipovic and others 2026, figure 5a"}
+  - {quantity: "Reynolds number 100: flow for 8 waves, largest difference", tool: getfem, value: "r('wave')['far']['flow100']", error: true, source: "Josipovic and others 2026, figure 16"}
+  - {quantity: "Reynolds number 100, amplitude 0.8: size of the bolus for 3 waves, largest difference", tool: getfem, value: "r('wave')['far']['bolus100_0.8']", error: true, source: "Josipovic and others 2026, figure 15a"}
+  - {quantity: "Reynolds number 100, amplitude 0.6: size of the bolus for 3 waves, largest difference", tool: getfem, value: "r('wave')['far']['bolus100_0.6']", error: true, source: "Josipovic and others 2026, figure 15a"}
+  - {quantity: "Reynolds number 100, amplitude 0.4, wavelength 2: size of the bolus", tool: getfem, value: "r('wave')['cases']['100_2_0.4']['volume']", reference: "r('wave')['cases']['100_2_0.4']['bolus_paper']", source: "Josipovic and others 2026, figure 15a"}
+notes:
+  - "The paper uses a lattice Boltzmann method in 3D, with 30 to 80 points across the radius. We use finite elements in a round section, seen from the moving wave. The two methods have nothing in common."
+  - "The paper gives no tables. Its numbers are read from pictures, with an error of about 0.02 for the flow and 0.1 for the size of the bolus."
+  - "The wall only moves in and out, not along the tube. There is no pressure difference from one wave to the next. The Reynolds number is speed of the wave x mean radius / viscosity."
+  - "From an amplitude of 0.24 to 0.28 of the radius on, some fluid travels with the wave, for all wavelengths from 1 to 6 radii (paper: between 0.25 and 0.30). With a wavelength of one radius this fluid first forms a ring around the axis, and not a drop on it, even in slow flow."
+  - "Where we disagree: at a Reynolds number of 100 the bolus is a ring for amplitudes of 0.4 to 0.6. For a wavelength of 2 and an amplitude of 0.4 the paper finds 33 % of the fluid in it, we find 3 %, in both tools and also on a finer grid. At 0.6 we differ by 3 to 13 %. The pictures of the streamlines look alike and the flow agrees to 1.3 %. We count the fluid on closed streamlines around the vortex that the paper marks. We do not know how the paper measures a ring."

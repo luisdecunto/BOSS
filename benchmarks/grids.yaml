@@ -190,3 +190,5 @@ lid_cavity/fenicsx: {grid: 1.6 times larger cells, swap: {cavity_fx.py 128: cavi
 lid_cavity/openfoam: {grid: 1.6 times larger cells, swap: {make 200: make 128}}
 squeeze_flow/fenicsx: {grid: 1.7 times larger cells, swap: {squeeze_fx.py 10: squeeze_fx.py 6}}
 squeeze_flow/getfem: {grid: 1.7 times larger cells, swap: {squeeze_gf.py 10: squeeze_gf.py 6}}
+peristalsis/fenicsx: {grid: twice as large cells, swap: {wave_fx.py 96 16: wave_fx.py 48 8}}
+peristalsis/getfem: {grid: twice as large cells, swap: {wave_gf.py 96 16: wave_gf.py 48 8}}

@@ -1,6 +1,6 @@
 # Status
 
-Draft, 26 December 2026: 86 benchmarks, all but the two turbulence cases in two or more tools.
+Draft, 26 December 2026: 87 benchmarks, all but the two turbulence cases in two or more tools.
 
 ## Repeated elsewhere
 - **Clean copy, same machine:** all environments created from `envs/`, every benchmark of 22 December run again, all numbers the same. Tested on Linux only (x86-64).
@@ -33,6 +33,7 @@ OpenFOAM 2412 from conda-forge (build h946d6a9_1) gets one part of the friction 
 - `capillary_wave`: with oil and water the wave of OpenFOAM fades 14 % too slowly on 64 cells, and 27 % on 32. It is the grid. Aphros does not get this wave to swing at all; we may be using it wrongly.
 - `steel_team13`: the scalar potential (GetFEM) gives 4 to 10 % too much magnetism on 315,000 unknowns and comes down only slowly with finer cells. The vector potential (FEniCSx) is within 1 % with half as many.
 - On finer grids these numbers still move by more than their limit: `capillary_wave` with OpenFOAM (fading, 7 to 8 %), `falling_slinky` with Chrono (plastic Slinky, 3 %), `yoshimura_core` with GetFEM (forces after the snap with the core, 2 %). `paste_box` does not converge on the finer grid at the thickest paste, in both tools.
+- `peristalsis`: at a Reynolds number of 100 the paper finds much more fluid in small, ring-shaped boluses than we do (33 % against 3 % at one point), while the flow agrees to 1.3 %. Both our tools agree, also on a finer grid. We do not know how the paper measures a ring.
 - `yoshimura_core`: we found no numbers from an experiment with a core, only pictures. Seffen and Stott (2014) treat exactly this problem, but we could not read their paper.
 
 ## Mesh and time
