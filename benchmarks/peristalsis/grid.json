@@ -42,6 +42,51 @@
     "other": 0.24503149192073465,
     "moves": 0.10168437197446469
    }
+  },
+  "finer": {
+   "grid": "1.5 times smaller cells",
+   "checks": {
+    "Long waves, amplitude 0.4: flow / exact": {
+     "stored": 1.6060570762462827,
+     "other": 1.6062321727500561,
+     "moves": 0.00010902259101693514
+    },
+    "Long waves: amplitude from which fluid travels along / exact": {
+     "stored": 0.25821030131235906,
+     "other": 0.25821729386012315,
+     "moves": 2.7080824152078896e-05
+    },
+    "Slow flow: flow for 8 waves, largest difference": {
+     "stored": 0.011656755132546825,
+     "other": 0.011858623912451183,
+     "moves": 0.00020186877990435725
+    },
+    "Slow flow: size of the bolus for 12 waves, largest difference": {
+     "stored": 0.023805829342543827,
+     "other": 0.017774648745392918,
+     "moves": 0.006031180597150909
+    },
+    "Reynolds number 100: flow for 8 waves, largest difference": {
+     "stored": 0.01307591007984188,
+     "other": 0.012693545732170297,
+     "moves": 0.0003823643476715821
+    },
+    "Reynolds number 100, amplitude 0.8: size of the bolus for 3 waves, largest difference": {
+     "stored": 0.014664813821726241,
+     "other": 0.009882964373554959,
+     "moves": 0.0047818494481712825
+    },
+    "Reynolds number 100, amplitude 0.6: size of the bolus for 3 waves, largest difference": {
+     "stored": 0.12630731068012602,
+     "other": 0.12318088447019604,
+     "moves": 0.0031264262099299778
+    },
+    "Reynolds number 100, amplitude 0.4, wavelength 2: size of the bolus": {
+     "stored": 0.22241532888551685,
+     "other": 0.19989692858635455,
+     "moves": 0.10124482162267298
+    }
+   }
   }
  },
  "getfem": {
@@ -86,6 +131,51 @@
     "stored": 0.2227413630818644,
     "other": 0.23990830386019732,
     "moves": 0.07707118489718288
+   }
+  },
+  "finer": {
+   "grid": "1.5 times smaller cells",
+   "checks": {
+    "Long waves, amplitude 0.4: flow / exact": {
+     "stored": 1.6062589086098908,
+     "other": 1.6063081706771993,
+     "moves": 3.066882122454311e-05
+    },
+    "Long waves: amplitude from which fluid travels along / exact": {
+     "stored": 0.2582102848348724,
+     "other": 0.2582172877218041,
+     "moves": 2.7120867536904467e-05
+    },
+    "Slow flow: flow for 8 waves, largest difference": {
+     "stored": 0.011006991898834362,
+     "other": 0.01169718170730305,
+     "moves": 0.0006901898084686886
+    },
+    "Slow flow: size of the bolus for 12 waves, largest difference": {
+     "stored": 0.023852563775905056,
+     "other": 0.019031216378347926,
+     "moves": 0.00482134739755713
+    },
+    "Reynolds number 100: flow for 8 waves, largest difference": {
+     "stored": 0.012808889024621517,
+     "other": 0.01263529476276204,
+     "moves": 0.00017359426185947768
+    },
+    "Reynolds number 100, amplitude 0.8: size of the bolus for 3 waves, largest difference": {
+     "stored": 0.014911646759328656,
+     "other": 0.009540309489236787,
+     "moves": 0.005371337270091869
+    },
+    "Reynolds number 100, amplitude 0.6: size of the bolus for 3 waves, largest difference": {
+     "stored": 0.12636590344516185,
+     "other": 0.12347473541803589,
+     "moves": 0.0028911680271259677
+    },
+    "Reynolds number 100, amplitude 0.4, wavelength 2: size of the bolus": {
+     "stored": 0.2227413630818644,
+     "other": 0.20148685966399427,
+     "moves": 0.09542234600610952
+    }
    }
   }
  }
