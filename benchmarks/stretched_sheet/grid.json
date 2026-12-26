@@ -1,0 +1,137 @@
+{
+ "fenicsx": {
+  "grid": "1.5 times larger cells",
+  "checks": {
+   "Largest height of the wrinkles / thickness, against the experiment": {
+    "stored": 3.138599628402834,
+    "other": 3.095429348345301,
+    "moves": 0.01375463109944403
+   },
+   "Largest height of the wrinkles / thickness, against their calculation / published calculation": {
+    "stored": 3.138599628402834,
+    "other": 3.095429348345301,
+    "moves": 0.01375463109944403
+   },
+   "Pull at which the wrinkles are gone (lower than half the thickness), against the experiment": {
+    "stored": 0.38809375,
+    "other": 0.38359375,
+    "moves": 0.011595136484419045
+   },
+   "Pull at which the wrinkles are gone (lower than half the thickness), against their calculation / published calculation": {
+    "stored": 0.38809375,
+    "other": 0.38359375,
+    "moves": 0.011595136484419045
+   },
+   "Wavelength / width at 20 % stretch, against the experiment": {
+    "stored": 0.11314748391864884,
+    "other": 0.11460432790541628,
+    "moves": 0.012875619822133009
+   },
+   "Wavelength / width at 20 % stretch, against their calculation / published calculation": {
+    "stored": 0.11314748391864884,
+    "other": 0.11460432790541628,
+    "moves": 0.012875619822133009
+   },
+   "Height over the whole stretch: largest difference from the experiment, share of the largest height": {
+    "stored": 0.21126535711558256,
+    "other": 0.18891879642344997,
+    "moves": 0.02234656069213259
+   },
+   "Height over the whole stretch: largest difference from their calculation, share of the largest height / published calculation": {
+    "stored": 0.18555979818421192,
+    "other": 0.188861519257739,
+    "moves": 0.0033017210735270808
+   }
+  },
+  "finer": {
+   "grid": "1.4 times smaller cells",
+   "checks": {
+    "Largest height of the wrinkles / thickness, against the experiment": {
+     "stored": 3.138599628402834,
+     "other": 3.151646164010713,
+     "moves": 0.004156801488732143
+    },
+    "Largest height of the wrinkles / thickness, against their calculation / published calculation": {
+     "stored": 3.138599628402834,
+     "other": 3.151646164010713,
+     "moves": 0.004156801488732143
+    },
+    "Pull at which the wrinkles are gone (lower than half the thickness), against the experiment": {
+     "stored": 0.38809375,
+     "other": 0.38936000000000004,
+     "moves": 0.003262742571865752
+    },
+    "Pull at which the wrinkles are gone (lower than half the thickness), against their calculation / published calculation": {
+     "stored": 0.38809375,
+     "other": 0.38936000000000004,
+     "moves": 0.003262742571865752
+    },
+    "Wavelength / width at 20 % stretch, against the experiment": {
+     "stored": 0.11314748391864884,
+     "other": 0.11241973364600301,
+     "moves": 0.006431873228123004
+    },
+    "Wavelength / width at 20 % stretch, against their calculation / published calculation": {
+     "stored": 0.11314748391864884,
+     "other": 0.11241973364600301,
+     "moves": 0.006431873228123004
+    },
+    "Height over the whole stretch: largest difference from the experiment, share of the largest height": {
+     "stored": 0.21126535711558256,
+     "other": 0.21920595504766674,
+     "moves": 0.007940597932084181
+    },
+    "Height over the whole stretch: largest difference from their calculation, share of the largest height / published calculation": {
+     "stored": 0.18555979818421192,
+     "other": 0.1311542331936177,
+     "moves": 0.054405564990594235
+    }
+   }
+  }
+ },
+ "getfem": {
+  "grid": "1.5 times larger cells",
+  "checks": {
+   "Largest height of the wrinkles / thickness, against the experiment": {
+    "stored": 3.1267821569441594,
+    "other": 3.077984567332009,
+    "moves": 0.015606328539318724
+   },
+   "Largest height of the wrinkles / thickness, against their calculation / published calculation": {
+    "stored": 3.1267821569441594,
+    "other": 3.077984567332009,
+    "moves": 0.015606328539318724
+   },
+   "Pull at which the wrinkles are gone (lower than half the thickness), against the experiment": {
+    "stored": 0.38936000000000004,
+    "other": 0.38762500000000005,
+    "moves": 0.004456030408876069
+   },
+   "Pull at which the wrinkles are gone (lower than half the thickness), against their calculation / published calculation": {
+    "stored": 0.38936000000000004,
+    "other": 0.38762500000000005,
+    "moves": 0.004456030408876069
+   },
+   "Wavelength / width at 20 % stretch, against the experiment": {
+    "stored": 0.11260164286144339,
+    "other": 0.11460315411006439,
+    "moves": 0.017775151389965608
+   },
+   "Wavelength / width at 20 % stretch, against their calculation / published calculation": {
+    "stored": 0.11260164286144339,
+    "other": 0.11460315411006439,
+    "moves": 0.017775151389965608
+   },
+   "Height over the whole stretch: largest difference from the experiment, share of the largest height": {
+    "stored": 0.21264274917877324,
+    "other": 0.1887501653065287,
+    "moves": 0.02389258387224455
+   },
+   "Height over the whole stretch: largest difference from their calculation, share of the largest height / published calculation": {
+    "stored": 0.13249864417382723,
+    "other": 0.18655766129347806,
+    "moves": 0.05405901711965083
+   }
+  }
+ }
+}

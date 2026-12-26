@@ -30,4 +30,5 @@ notes:
   - "Nothing is fitted. The two constants of the rubber (Mooney-Rivlin law) and the sizes are those of the paper. The largest wrinkles are about three times as high as the sheet is thick, 0.4 mm."
   - "A quarter of the sheet is calculated. As in the experiment, the wrinkles are turned over on the other side of the middle line."
   - "The rubber law is used in full for the pull in the plane. For the bending it is used for small curvatures of the stretched sheet. The sheet gets thinner as it is pulled, and so it bends more easily."
+  - "No finer grid for GetFEM: with 1.4 times smaller cells our equation solver (SuperLU) needs 18 minutes for one step of the pull. At the first step the height is then 3.15 instead of 3.13."
   - "FEniCSx has no elements with smooth slopes. It uses common ones and punishes kinks. GetFEM has smooth ones (HCT triangles)."

@@ -4,7 +4,7 @@ Draft, 26 December 2026: 88 benchmarks, all but the two turbulence cases in two 
 
 ## Repeated elsewhere
 - **Clean copy, same machine:** all environments created from `envs/`, every benchmark of 22 December run again, all numbers the same. Tested on Linux only (x86-64).
-- **Fresh GitHub machines** (`.github/workflows/rerun.yml`): all benchmarks give the stored numbers, apart from tiny differences in a few flow cases (below a tenth of the limit) and one number in `glass_wavy_crack` (the swing of the wave just above its threshold, 0.8 % with GetFEM and 0.9 % with FEniCSx, limit 5 %; there it reacts to the smallest rounding). `swirl_decay` and `silo_mankoc2007` were calculated there, once. Not run there, because they take hours: `channel_moser1999`, and the GetFEM versions of `crack_kalthoff2000` and `flag_flapping`.
+- **Fresh GitHub machines** (`.github/workflows/rerun.yml`): all benchmarks give the stored numbers, apart from tiny differences in a few flow cases (below a tenth of the limit) and one number in `glass_wavy_crack` (the swing of the wave just above its threshold, 0.8 % with GetFEM and 0.9 % with FEniCSx, limit 5 %; there it reacts to the smallest rounding). The newest ones (`dented_ball`, `soap_film`, `lid_cavity`, `squeeze_flow`, `peristalsis`, `stretched_sheet`, `silo_mankoc2007` with LAMMPS) give exactly the stored numbers there. `swirl_decay`, and the silo with Chrono, were calculated there only once. Not run there, because they take hours: `channel_moser1999`, and the GetFEM versions of `crack_kalthoff2000` and `flag_flapping`.
 - **By another person:** not yet.
 
 ## A defect in our OpenFOAM installation, found on 23 December
