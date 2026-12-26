@@ -1,0 +1,26 @@
+home/conda/feedstock_root/build_artifacts/getfem_1796565991004/work/src/getfem_models.cc, line 2651: Global generic assembly RHS
+Trace 2 in /home/conda/feedstock_root/build_artifacts/getfem_1796565991004/work/src/getfem_models.cc, line 2653: Global generic assembly tangent term
+Trace 2 in /home/conda/feedstock_root/build_artifacts/getfem_1796565991004/work/src/getfem_models.cc, line 2651: Global generic assembly RHS
+Trace 2 in /home/conda/feedstock_root/build_artifacts/getfem_1796565991004/work/src/getfem_models.cc, line 2653: Global generic assembly tangent term
+Trace 2 in /home/conda/feedstock_root/build_artifacts/getfem_1796565991004/work/src/getfem_models.cc, line 2651: Global generic assembly RHS
+Trace 2 in /home/conda/feedstock_root/build_artifacts/getfem_1796565991004/work/src/getfem_models.cc, line 2653: Global generic assembly tangent term
+Trace 2 in /home/conda/feedstock_root/build_artifacts/getfem_1796565991004/work/src/getfem_models.cc, line 2651: Global generic assembly RHS
+Trace 2 in /home/conda/feedstock_root/build_artifacts/getfem_1796565991004/work/src/getfem_models.cc, line 2653: Global generic assembly tangent term
+Trace 2 in /home/conda/feedstock_root/build_artifacts/getfem_1796565991004/work/src/getfem_models.cc, line 2651: Global generic assembly RHS
+Trace 2 in /home/conda/feedstock_root/build_artifacts/getfem_1796565991004/work/src/getfem_models.cc, line 2653: Global generic assembly tangent term
+Trace 2 in /home/conda/feedstock_root/build_artifacts/getfem_1796565991004/work/src/getfem_models.cc, line 2651: Global generic assembly RHS
+Trace 2 in /home/conda/feedstock_root/build_artifacts/getfem_1796565991004/work/src/getfem_models.cc, line 2653: Global generic assembly tangent term
+Trace 2 in /home/conda/feedstock_root/build_artifacts/getfem_1796565991004/work/src/getfem_models.cc, line 2651: Global generic assembly RHS
+Trace 2 in /home/conda/feedstock_root/build_artifacts/getfem_1796565991004/work/src/getfem_models.cc, line 2653: Global generic assembly tangent term
+Trace 2 in /home/conda/feedstock_root/build_artifacts/getfem_1796565991004/work/src/getfem_models.cc, line 2651: Global generic assembly RHS
+Trace 2 in /home/conda/feedstock_root/build_artifacts/getfem_1796565991004/work/src/getfem_models.cc, line 2653: Global generic assembly tangent term
+Trace 2 in /home/conda/feedstock_root/build_artifacts/getfem_1796565991004/work/src/getfem_models.cc, line 2651: Global generic assembly RHS
+Trace 2 in /home/conda/feedstock_root/build_artifacts/getfem_1796565991004/work/src/getfem_models.cc, line 2653: Global generic assembly tangent term
+Trace 2 in /home/conda/feedstock_root/build_artifacts/getfem_1796565991004/work/src/getfem_models.cc, line 2651: Global generic assembly RHS
+Trace 2 in /home/conda/feedstock_root/build_artifacts/getfem_1796565991004/work/src/getfem_models.cc, line 2653: Global generic assembly tangent term
+Trace 2 in /home/conda/feedstock_root/build_artifacts/getfem_1796565991004/work/src/getfem_models.cc, line 2651: Global generic assembly RHS
+Trace 2 in /home/conda/feedstock_root/build_artifacts/getfem_1796565991004/work/src/getfem_models.cc, line 2653: Global generic assembly tangent term
+Trace 2 in /home/conda/feedstock_root/build_artifacts/getfem_1796565991004/work/src/getfem_models.cc, line 2651: Global generic assembly RHS
+Trace 2 in /home/conda/feedstock_root/build_artifacts/getfem_1796565991004/work/src/getfem_models.cc, line 2653: Global generic assembly tangent term
+strain 0.025 height 0.000 lengths (None,) steps 21 333 s
+RESULT {'top': 3.077984567332009, 'at': 0.12006250000000002, 'gone': 0.38762500000000005, 'unknowns': 7093, 'wall': 333.49243330955505, 'measured': {'top': 3.185, 'at': 0.1251, 'gone': 0.373860625, 'height': 0.1887501653065287, 'length': 0.10142604511992959, 'at02': 0.1207508379888268}, 'calculated': {'top': 3.168, 'at': 0.126, 'gone': 0.3959853, 'height': 0.18655766129347806, 'length': 0.05420115063361941, 'at02': 0.116996}, 'length02': 0.11460315411006439}
