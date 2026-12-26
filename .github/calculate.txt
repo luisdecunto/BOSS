@@ -1,3 +1,4 @@
 # Pushing a change of this file calculates these benchmarks on GitHub and keeps the results, one machine per line, 5.5 hours each (see workflows/calculate.yml).
-silo_mankoc2007/chrono
-# 25 December: a silo that runs empty, second try with a shorter measurement at the smallest opening
+yoshimura_core/fenicsx --only=tall
+yoshimura_core/getfem --only=tall
+# 26 December: the cylinder over a core, now 6.3 radii long as in the experiment

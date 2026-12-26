@@ -25,7 +25,7 @@ jobs:
         run: |
           import json, os, re
           lines = [os.environ["WHAT"].strip()] if os.environ["WHAT"].strip() else [l.strip() for l in open(".github/calculate.txt") if l.strip() and l[0] != "#"]
-          assert lines and all(re.fullmatch(r"[\w/]+( [\w/]+)*", l) for l in lines), "only names of benchmarks, please"
+          assert lines and all(re.fullmatch(r"[\w/]+( [\w/]+)*( --only=\w+)?", l) for l in lines), "only names of benchmarks, please, and --only=TEXT for the steps that contain this text"
           open(os.environ["GITHUB_OUTPUT"], "a").write("lines="+json.dumps(lines)+"\n")
 
   run:

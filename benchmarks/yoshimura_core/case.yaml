@@ -6,8 +6,8 @@ about: A cylinder with a wall 200 times thinner than its radius is pushed togeth
 compared_with: published calculation
 references: [lu2025, seffen2014]
 runs:
-  fenicsx: {steps: [python shell_fx.py, PARTS=free FINE=1 python shell_fx.py], results: [critical.json, push.json, free.json], cost: "63k and 112k unknowns, 2 critical loads and two pushes, 1.7 h"}
-  getfem: {steps: [python shell_gf.py], results: [critical.json, push.json], cost: "21k and 40k unknowns, 2 critical loads and one push, 35 min"}
+  fenicsx: {steps: [PARTS=critical python shell_fx.py, PARTS=free FINE=1 python shell_fx.py, "export HOURS=5; GAP=.024 python -u tall_fx.py > tall_2.4.log 2>&1 & GAP=.036 python -u tall_fx.py > tall_3.6.log 2>&1 & GAP=.051 python -u tall_fx.py > tall_5.1.log 2>&1 & GAP=.066 python -u tall_fx.py > tall_6.6.log 2>&1 & GAP=.099 python -u tall_fx.py > tall_9.9.log 2>&1 & wait; python tall.py"], results: [critical.json, free.json, tall.json], cost: "FXTALL"}
+  getfem: {steps: [PARTS=critical python shell_gf.py, "export HOURS=5; GAP=.024 python -u tall_gf.py > tall_2.4.log 2>&1 & GAP=.051 python -u tall_gf.py > tall_5.1.log 2>&1 & GAP=.099 python -u tall_gf.py > tall_9.9.log 2>&1 & wait; python tall.py"], results: [critical.json, tall.json], cost: "GFTALL"}
 checks:
   - {quantity: "Radius / thickness = 200: critical load k", tool: fenicsx, value: "r('critical')['200']['k']", reference: 12.3927, source: "Lu et al. 2025, table 1, finite elements (Abaqus)"}
   - {quantity: "Radius / thickness = 200: waves around at the critical load", tool: fenicsx, value: "r('critical')['200']['waves']", reference: 12, source: "Lu et al. 2025, table 1, finite elements (Abaqus)"}

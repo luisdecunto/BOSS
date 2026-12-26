@@ -192,8 +192,8 @@ def tradeoff(case):
     return out
 
 
-def run(case, only=None, keep=False, grid=None, to="work", cost=None):
-    """cost: a dictionary that gets the time, processor time and memory of all steps"""
+def run(case, only=None, keep=False, grid=None, to="work", cost=None, part=None):
+    """part: only the steps that contain this text. cost: a dictionary that gets the time, processor time and memory of all steps"""
     c, T, ok = load(case), tools(), True
     for tool, q in c["runs"].items():
         if only and tool != only: continue
@@ -218,7 +218,7 @@ def run(case, only=None, keep=False, grid=None, to="work", cost=None):
                     time.sleep(.05)
             except BaseException: [os.killpg(p.pid, signal.SIGTERM) for p in ps if p.poll() is None]; raise
             return [p.wait() for p in ps]
-        for step in q["steps"]:
+        for step in [s for s in q["steps"] if not part or part in str(s)]:
             ps = [go(s) for s in step["together"]] if isinstance(step, dict) and "together" in step else [go(step)]; codes = wait(ps)
             if any(codes) and not q.get("may_fail"): print(f"  stopped with code {codes}, see {w}/run.log"); ok = False; break
         else:
@@ -265,7 +265,7 @@ if __name__ == "__main__":
         for x in cases(): c = load(x); print(f"{x:<28} {c['title']:<58} {', '.join(c['runs'])}")
     elif cmd == "install": sys.exit(0 if install(a[1:]) else 1)
     elif cmd == "run" and len(a) > 1:
-        todo = [f"{a[1]}/{a[2]}"] if len(a) == 3 and a[2] not in cases() and "/" not in a[2] else a[1:]; ok = [run(c, t, "--keep" in o) for c, t in pairs(todo)]; sys.exit(0 if all(ok) else 1)
+        todo = [f"{a[1]}/{a[2]}"] if len(a) == 3 and a[2] not in cases() and "/" not in a[2] else a[1:]; ok = [run(c, t, "--keep" in o, part=next((x[7:] for x in o if x.startswith("--only=")), None)) for c, t in pairs(todo)]; sys.exit(0 if all(ok) else 1)
     elif cmd == "check": n = check(a[1:] or cases(), "--work" in o); sys.exit(0)
     elif cmd == "same": n = same(a[1:] or cases()); sys.exit(1 if n["CHANGED"] else 0)
     elif cmd == "refine": n = refine(a[1:], "--show" in o, "--again" in o, "--finer" in o); sys.exit(1 if n["failed"] else 0)
