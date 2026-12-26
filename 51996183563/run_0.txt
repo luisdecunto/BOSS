@@ -1,0 +1,2 @@
+[yoshimura_core/fenicsx] fenicsx: export HOURS=5; GAP=.024 python -u tall_fx.py > tall_2.4.log 2>&1 & GAP=.036 python -u tall_fx.py > tall_3.6.log 2>&1 & GAP=.051 python -u tall_fx.py > tall_5.1.log 2>&1 & GAP=.066 python -u tall_fx.py > tall_6.6.log 2>&1 & GAP=.099 python -u tall_fx.py > tall_9.9.log 2>&1 & wait; python tall.py
+  done in 10595 s

@@ -1,0 +1,2 @@
+[yoshimura_core/getfem] getfem: export HOURS=5; GAP=.024 python -u tall_gf.py > tall_2.4.log 2>&1 & GAP=.051 python -u tall_gf.py > tall_5.1.log 2>&1 & GAP=.099 python -u tall_gf.py > tall_9.9.log 2>&1 & wait; python tall.py
+  done in 14864 s
