@@ -1,0 +1,4 @@
+tall_2.4_fine.json around 8.069433639076959 paper 9.7 heights [(0.0124, 0.82, 0.77), (0.0186, 0.79, 0.59)]
+tall_2.4_wall400.json around None paper 9.7 heights []
+tall_5.1_wall400.json around 6.981790010468242 paper 6.7 heights [(0.0121, 1.05, 1.28)]
+tall_9.9_wall400.json around 5.162913155321416 paper 5.0 heights [(0.0134, 1.34, 1.98), (0.0174, 1.33, 1.74)]
