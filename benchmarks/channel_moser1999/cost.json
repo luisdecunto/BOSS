@@ -1,7 +1,9 @@
 {
  "openfoam": {
-  "wall": 15120,
+  "wall": 11500.0,
   "cores": 2,
-  "about": true
+  "about": true,
+  "machine": "GitHub, 4 processors",
+  "date": "2026-12-27"
  }
 }
