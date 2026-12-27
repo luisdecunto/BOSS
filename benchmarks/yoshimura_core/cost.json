@@ -1,0 +1,16 @@
+{
+ "fenicsx": {
+  "wall": 10900.0,
+  "cores": 4,
+  "about": true,
+  "machine": "GitHub, 4 processors",
+  "date": "2026-12-26"
+ },
+ "getfem": {
+  "wall": 15000.0,
+  "cores": 3,
+  "about": true,
+  "machine": "GitHub, 4 processors",
+  "date": "2026-12-26"
+ }
+}

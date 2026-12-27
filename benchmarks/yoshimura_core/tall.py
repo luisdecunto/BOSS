@@ -30,7 +30,7 @@ def push(s, drag=float(os.environ.get("DRAG", 1e-2)), small=1e-5):
         if not pic or e-pic[-1][0] > END/250: pic.append((e, w.astype("f4")))
         if len(out) % 5 == 0: print(f"{100*e:.4f} % shorter, force {out[-1][1]:.4f}, {out[-1][3]:.1f} around, dented {100*out[-1][4]:.0f} %, {it} steps, {out[-1][5]:.0f} s", flush=True)
         if len(out) % 25 == 0: save()
-    save(); O = np.array(out); W = np.array([p[1] for p in pic]); np.savez_compressed(f"fields_{NAME}.npz", e=[p[0] for p in pic], w=W, x=np.linspace(0, LONG, W.shape[1]), y=np.linspace(0, np.pi, W.shape[2])); M = measured(100*GAP); far = O[:, 0] > .012; at = lambda x: float(np.interp(x, O[:, 0], O[:, 3])); r = dict(gap=100*GAP, wall_=THIN, end=float(e), around1=at(.01), around4=at(.04) if e > .039 else None, around=float(O[far, 3].mean()) if far.any() else None, e=O[:, 0].tolist(), force=O[:, 1].tolist(), around_all=O[:, 3].tolist(), dented=O[:, 4].tolist(), he=[p[0] for p in pic], h=[high(p[1]) for p in pic], unknowns=s.n, wall=float(O[-1, 5]))
+    save(); O = np.array(out); W = np.array([p[1] for p in pic]); np.savez_compressed(f"fields_{NAME}.npz", e=[p[0] for p in pic], w=W, x=np.linspace(0, LONG, W.shape[1]), y=np.linspace(0, np.pi, W.shape[2])); M = measured(100*GAP); far = O[:, 0] > .012; r = dict(gap=100*GAP, radius_to_wall=THIN, end=float(e), around=float(O[far, 3].mean()) if far.any() else None, e=O[:, 0].tolist(), force=O[:, 1].tolist(), around_all=O[:, 3].tolist(), dented=O[:, 4].tolist(), he=[p[0] for p in pic], h=[high(p[1]) for p in pic], unknowns=s.n, wall=float(O[-1, 5]))
     r["around_paper"] = float(M["around"][0][1]); H_ = np.array([(a, b, np.interp(a, r["he"], r["h"])) for a, b in M["height"] if a <= e]); r["heights"] = H_.tolist(); json.dump(r, open(f"tall_{NAME}.json", "w")); print("RESULT", {k: v for k, v in r.items() if not isinstance(v, list) or k == "heights"}, flush=True)
 def measured(gap):
     import csv
@@ -50,6 +50,6 @@ def look(w):
 if __name__ == "__main__":          # python tall.py: put the gaps together
     import glob
     d = {}
-    for f in sorted(glob.glob("tall_*.json")): r = json.load(open(f)); d[f[5:-5]] = r; print(f, "around", r["around"], "paper", r["around_paper"], "heights", [(round(a, 4), round(b, 2), round(c, 2)) for a, b, c in r["heights"]])
-    for r in d.values(): q = [abs(c/b-1) for a, b, c in r["heights"]]; r["height_off"] = float(np.mean(q)) if q else None
+    for f in sorted(glob.glob("tall_*.json")): r = json.load(open(f)); d[f[5:-5]] = r; print(f, "to", round(100*r["end"], 2), "%, around", r["around"], "paper", r["around_paper"], "heights", [(round(a, 4), round(b, 2), round(c, 2)) for a, b, c in r["heights"]])
+    for r in d.values(): r["around1"] = float(np.interp(.01, r["e"], r["around_all"])) if r["end"] > .0099 else None; r["dented1"] = float(np.interp(.01, r["e"], r["dented"])); q = [abs(c/b-1) for a, b, c in r["heights"]]; r["height_off"] = float(np.mean(q)) if q else None
     json.dump(d, open("tall.json", "w"))

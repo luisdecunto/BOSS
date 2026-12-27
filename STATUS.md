@@ -1,6 +1,6 @@
 # Status
 
-Draft, 26 December 2026: 88 benchmarks, all but the two turbulence cases in two or more tools.
+Draft, 27 December 2026: 88 benchmarks, all but the two turbulence cases in two or more tools.
 
 ## Repeated elsewhere
 - **Clean copy, same machine:** all environments created from `envs/`, every benchmark of 22 December run again, all numbers the same. Tested on Linux only (x86-64).
@@ -35,10 +35,10 @@ OpenFOAM 2412 from conda-forge (build h946d6a9_1) gets one part of the friction 
 - On finer grids these numbers still move by more than their limit: `capillary_wave` with OpenFOAM (fading, 7 to 8 %), `falling_slinky` with Chrono (plastic Slinky, 3 %), `yoshimura_core` with GetFEM (forces after the snap with the core, 2 %). `paste_box` does not converge on the finer grid at the thickest paste, in both tools.
 - `peristalsis`: at a Reynolds number of 100 the paper finds much more fluid in small, ring-shaped boluses than we do (33 % against 3 % at one point), while the flow agrees to 1.3 %. Both our tools agree, also on a finer grid. We do not know how the paper measures a ring.
 - `stretched_sheet`: at 25 to 35 % stretch the measured wrinkles are lower than ours, by up to a fifth of the largest height. The calculation in the paper has the same gap.
-- `yoshimura_core`: we found no numbers from an experiment with a core, only pictures. Seffen and Stott (2014) treat exactly this problem, but we could not read their paper.
+- `yoshimura_core`: over a narrow core the diamonds merge when the cylinder is pushed far together (8.9 to 7 around at a gap of 2.4 %). In the experiment of Seffen and Stott (2014) their number stays the same, perhaps because of friction, which we leave out.
 
 ## Mesh and time
-`python bloss.py time` measures time and memory of every run on one machine, one after the other, and `time --coarser` and `--finer` do the same on the other grids. The results are in `benchmarks/CASE/cost.json`. Each page and each report section shows them next to the accuracy, and draws error against time where a tool was timed on two grids. Times are good to about 20 %. Nine runs of many hours have a time noted by hand.
+`python bloss.py time` measures time and memory of every run on one machine, one after the other, and `time --coarser` and `--finer` do the same on the other grids. The results are in `benchmarks/CASE/cost.json`. Each page and each report section shows them next to the accuracy, and draws error against time where a tool was timed on two grids. Times are good to about 20 %. `yoshimura_core` has times noted by hand. The longest runs were measured on GitHub's machines (`.github/workflows/times.yml`), each one alone. Ten known runs show that those need 0.64 to 0.99 times as long as ours, in the middle 0.7. `cost.json` names the machine.
 
 ## Do the numbers depend on the grid?
 Every benchmark, and nearly every number, was calculated on a second, coarser or finer grid. More than nine out of ten move by less than their limit. These do not:
