@@ -1,16 +1,16 @@
 {
  "fenicsx": {
-  "wall": 3580.0,
-  "cores": 4,
-  "about": true,
-  "machine": "GitHub, 4 processors",
-  "date": "2026-12-25"
+  "wall": 2120.0,
+  "cpu": 8230.0,
+  "memory": 1.66,
+  "machine": "GitHub: AMD EPYC 9V45 96-Core Processor, 4 cores",
+  "date": "2026-12-26"
  },
  "openfoam": {
-  "wall": 3120.0,
-  "cores": 4,
-  "about": true,
-  "machine": "GitHub, 4 processors",
-  "date": "2026-12-25"
+  "wall": 2310.0,
+  "cpu": 8760.0,
+  "memory": 1.72,
+  "machine": "GitHub: AMD EPYC 9V45 96-Core Processor, 4 cores",
+  "date": "2026-12-26"
  }
 }

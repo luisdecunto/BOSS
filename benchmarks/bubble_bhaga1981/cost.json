@@ -21,7 +21,12 @@
     21708,
     "cells"
    ]
-  }
+  },
+  "wall": 534.0,
+  "cpu": 1540.0,
+  "memory": 0.71,
+  "machine": "GitHub: AMD EPYC 9V45 96-Core Processor, 4 cores",
+  "date": "2026-12-26"
  },
  "fenicsx": {
   "coarser": {

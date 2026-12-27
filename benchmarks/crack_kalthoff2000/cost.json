@@ -12,5 +12,12 @@
   "memory": 0.354,
   "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
   "date": "2026-12-25"
+ },
+ "fenicsx": {
+  "wall": 2230.0,
+  "cpu": 3250.0,
+  "memory": 0.59,
+  "machine": "GitHub: AMD EPYC 9V74 80-Core Processor, 4 cores",
+  "date": "2026-12-26"
  }
 }

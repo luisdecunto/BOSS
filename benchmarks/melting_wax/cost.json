@@ -28,6 +28,11 @@
     1600,
     "cells"
    ]
-  }
+  },
+  "wall": 350.0,
+  "cpu": 361.0,
+  "memory": 0.143,
+  "machine": "GitHub: AMD EPYC 7763 64-Core Processor, 4 cores",
+  "date": "2026-12-26"
  }
 }

@@ -140,7 +140,6 @@ steel_team13/getfem: {grid: finer cells across and upwards, swap: {FINE=.8 pytho
 taylor_couette/fenicsx: {grid: twice the cells in each direction, swap: {python couette_fx.py: N=32 python couette_fx.py}}
 taylor_couette/getfem: {grid: twice the cells in each direction, swap: {python couette_gf.py: N=32 python couette_gf.py}}
 taylor_couette/openfoam: {grid: twice the cells in each direction, swap: {python couette_of.py: N=80 python couette_of.py}}
-yoshimura_core/getfem: {grid: 1.6 times smaller cells, swap: {python shell_gf.py: FINE=2 python shell_gf.py}}
 organ_pipe/fenicsx: {grid: cells 1.5 times smaller, swap: {FIELDS=1 python: CELL=.67 python}}
 organ_pipe/getfem: {grid: cells 1.5 times smaller, swap: {python pipe_gf.py: CELL=.67 python pipe_gf.py}}
 crease_soft_block/fenicsx: {grid: cells at the crease 1.4 times smaller, swap: {FIELDS=1 python: CELL=.035 python}}

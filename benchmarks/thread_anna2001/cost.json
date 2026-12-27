@@ -1,8 +1,10 @@
 {
  "fenicsx": {
-  "wall": 3000,
-  "cores": 1,
-  "about": true
+  "wall": 2640.0,
+  "cpu": 3390.0,
+  "memory": 0.304,
+  "machine": "GitHub: AMD EPYC 9V74 80-Core Processor, 4 cores",
+  "date": "2026-12-26"
  },
  "getfem": {
   "wall": 28.7,

@@ -1,12 +1,16 @@
 {
  "fenicsx": {
-  "wall": 2400,
-  "cores": 4,
-  "about": true
+  "wall": 2160.0,
+  "cpu": 2890.0,
+  "memory": 0.724,
+  "machine": "GitHub: AMD EPYC 7763 64-Core Processor, 4 cores",
+  "date": "2026-12-26"
  },
  "getfem": {
-  "wall": 7920,
-  "cores": 4,
-  "about": true
+  "wall": 7340.0,
+  "cpu": 10200.0,
+  "memory": 4.5,
+  "machine": "GitHub: AMD EPYC 7763 64-Core Processor, 4 cores",
+  "date": "2026-12-26"
  }
 }

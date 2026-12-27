@@ -2,14 +2,14 @@
 Half the circumference is calculated, 0 < y < pi; the other half is its mirror image. So any whole number of diamonds around fits."""
 import json, os, sys, time
 import numpy as np, scipy.sparse as sp
-NU, THIN, LONG, GAP = .34, float(os.environ.get("THIN", 200)), float(os.environ.get("LONG", 322/51.2)), float(os.environ.get("GAP", .024)); H = 1/THIN; DEEP = GAP/(1+GAP)          # Mylar; radius / thickness; length; gap = radius of the shell / radius of the core - 1
+NU, THIN, LONG, GAP = .34, float(os.environ.get("THIN", 200)), float(os.environ.get("LONG", 322/51.2)), float(os.environ.get("GAP", .024)); H = 1/THIN; DEEP = GAP/(1+GAP); NAME = f"{100*GAP:.1f}"+(f"_wall{THIN:.0f}" if THIN != 200 else "")+os.environ.get("LABEL", "")          # Mylar; radius / thickness; length; gap = radius of the shell / radius of the core - 1
 END, AMP, HOURS = float(os.environ.get("END", .04)), float(os.environ.get("AMP", .3)), float(os.environ.get("HOURS", 1e9)); CLASSIC = H/np.sqrt(3*(1-NU**2)); STEP = float(os.environ.get("STEP", .06))*CLASSIC
 def dents(x, y, seed=3):
     """what a wrapped sheet is not: perfectly round. Random waves of all lengths down to the buckles, largest value AMP x thickness, zero at the ends"""
     g = np.random.default_rng(seed); X, Y = np.meshgrid(np.linspace(0, LONG, 400), np.linspace(0, np.pi, 200), indexing="ij"); M = int(round(8*LONG)); m, n = np.meshgrid(np.arange(1, M+1), np.arange(25), indexing="ij"); a = g.normal(size=m.shape)/(1+(n/14)**2+(m/6/LONG)**2); f = lambda x, y: np.einsum("mi,mn,ni->i", np.sin(np.pi*np.outer(np.arange(1, M+1), x)/LONG), a, np.cos(np.outer(np.arange(25), y))); big = np.abs(np.sin(np.pi*np.outer(X[:, 0], np.arange(1, M+1))/LONG)@a@np.cos(np.outer(np.arange(25), Y[0]))).max(); return AMP*H*f(np.ravel(x), np.ravel(y))/big
 def push(s, drag=float(os.environ.get("DRAG", 1e-2)), small=1e-5):
     """Pushes the ends together step by step. A little drag, as in thick air, carries the shell through the snaps. Goes on where an earlier run stopped."""
-    keep = f"state_{100*GAP:.1f}.npz"
+    keep = f"state_{NAME}.npz"
     t0 = time.time(); q, last, e, st, out, pic = np.zeros(s.n), np.zeros(s.n), 0., STEP, [], []; f = s.free; D = drag*H*s.mass
     if os.path.exists(keep): z = np.load(keep); q, last, e, st, out, pic = z["q"], z["last"], float(z["e"]), float(z["st"]), z["out"].tolist(), [(a, b) for a, b in zip(z["pe"], z["pw"])]; print("goes on at", e, flush=True)
     def save(): np.savez("tmp_"+keep, q=q, last=last, e=e, st=st, out=np.array(out), pe=[p[0] for p in pic], pw=np.array([p[1] for p in pic])); os.replace("tmp_"+keep, keep)
@@ -30,8 +30,8 @@ def push(s, drag=float(os.environ.get("DRAG", 1e-2)), small=1e-5):
         if not pic or e-pic[-1][0] > END/250: pic.append((e, w.astype("f4")))
         if len(out) % 5 == 0: print(f"{100*e:.4f} % shorter, force {out[-1][1]:.4f}, {out[-1][3]:.1f} around, dented {100*out[-1][4]:.0f} %, {it} steps, {out[-1][5]:.0f} s", flush=True)
         if len(out) % 25 == 0: save()
-    save(); O = np.array(out); W = np.array([p[1] for p in pic]); np.savez_compressed(f"fields_{100*GAP:.1f}.npz", e=[p[0] for p in pic], w=W, x=np.linspace(0, LONG, W.shape[1]), y=np.linspace(0, np.pi, W.shape[2])); M = measured(100*GAP); far = O[:, 0] > .012; r = dict(gap=100*GAP, end=float(e), around=float(O[far, 3].mean()) if far.any() else None, e=O[:, 0].tolist(), force=O[:, 1].tolist(), around_all=O[:, 3].tolist(), dented=O[:, 4].tolist(), he=[p[0] for p in pic], h=[high(p[1]) for p in pic], unknowns=s.n, wall=float(O[-1, 5]))
-    r["around_paper"] = float(M["around"][0][1]); H_ = np.array([(a, b, np.interp(a, r["he"], r["h"])) for a, b in M["height"] if a <= e]); r["heights"] = H_.tolist(); json.dump(r, open(f"tall_{100*GAP:.1f}.json", "w")); print("RESULT", {k: v for k, v in r.items() if not isinstance(v, list) or k == "heights"}, flush=True)
+    save(); O = np.array(out); W = np.array([p[1] for p in pic]); np.savez_compressed(f"fields_{NAME}.npz", e=[p[0] for p in pic], w=W, x=np.linspace(0, LONG, W.shape[1]), y=np.linspace(0, np.pi, W.shape[2])); M = measured(100*GAP); far = O[:, 0] > .012; at = lambda x: float(np.interp(x, O[:, 0], O[:, 3])); r = dict(gap=100*GAP, wall_=THIN, end=float(e), around1=at(.01), around4=at(.04) if e > .039 else None, around=float(O[far, 3].mean()) if far.any() else None, e=O[:, 0].tolist(), force=O[:, 1].tolist(), around_all=O[:, 3].tolist(), dented=O[:, 4].tolist(), he=[p[0] for p in pic], h=[high(p[1]) for p in pic], unknowns=s.n, wall=float(O[-1, 5]))
+    r["around_paper"] = float(M["around"][0][1]); H_ = np.array([(a, b, np.interp(a, r["he"], r["h"])) for a, b in M["height"] if a <= e]); r["heights"] = H_.tolist(); json.dump(r, open(f"tall_{NAME}.json", "w")); print("RESULT", {k: v for k, v in r.items() if not isinstance(v, list) or k == "heights"}, flush=True)
 def measured(gap):
     import csv
     d = {"around": [], "height": []}
@@ -50,6 +50,6 @@ def look(w):
 if __name__ == "__main__":          # python tall.py: put the gaps together
     import glob
     d = {}
-    for f in sorted(glob.glob("tall_*.json")): r = json.load(open(f)); d[f"{r['gap']:.1f}"] = r; print(f, "around", r["around"], "paper", r["around_paper"], "heights", [(round(a, 4), round(b, 2), round(c, 2)) for a, b, c in r["heights"]])
+    for f in sorted(glob.glob("tall_*.json")): r = json.load(open(f)); d[f[5:-5]] = r; print(f, "around", r["around"], "paper", r["around_paper"], "heights", [(round(a, 4), round(b, 2), round(c, 2)) for a, b, c in r["heights"]])
     for r in d.values(): q = [abs(c/b-1) for a, b, c in r["heights"]]; r["height_off"] = float(np.mean(q)) if q else None
     json.dump(d, open("tall.json", "w"))

@@ -1,16 +1,16 @@
 {
  "lammps": {
-  "wall": 1166.0,
-  "cores": 4,
-  "about": true,
-  "machine": "GitHub, 4 processors",
-  "date": "2026-12-25"
+  "wall": 1180.0,
+  "cpu": 3290.0,
+  "memory": 0.147,
+  "machine": "GitHub: AMD EPYC 9V74 80-Core Processor, 4 cores",
+  "date": "2026-12-26"
  },
  "chrono": {
-  "wall": 17344.0,
-  "cores": 4,
-  "about": true,
-  "machine": "GitHub, 4 processors",
-  "date": "2026-12-25"
+  "wall": 15000.0,
+  "cpu": 47800.0,
+  "memory": 0.244,
+  "machine": "GitHub: Intel(R) Xeon(R) 6975P-C, 4 cores",
+  "date": "2026-12-26"
  }
 }
