@@ -1,6 +1,6 @@
 # Status
 
-Draft, 27 December 2026: 88 benchmarks, all but the two turbulence cases in two or more tools.
+Draft, 31 December 2026: 88 benchmarks, all but the two turbulence cases in two or more tools.
 
 ## Repeated elsewhere
 - **Clean copy, same machine:** all environments created from `envs/`, every benchmark of 22 December run again, all numbers the same. Tested on Linux only (x86-64).
@@ -35,7 +35,7 @@ OpenFOAM 2412 from conda-forge (build h946d6a9_1) gets one part of the friction 
 - On finer grids these numbers still move by more than their limit: `capillary_wave` with OpenFOAM (fading, 7 to 8 %), `falling_slinky` with Chrono (plastic Slinky, 3 %), `yoshimura_core` with GetFEM (forces after the snap with the core, 2 %). `paste_box` does not converge on the finer grid at the thickest paste, in both tools.
 - `peristalsis`: at a Reynolds number of 100 the paper finds much more fluid in small, ring-shaped boluses than we do (33 % against 3 % at one point), while the flow agrees to 1.3 %. Both our tools agree, also on a finer grid. We do not know how the paper measures a ring.
 - `stretched_sheet`: at 25 to 35 % stretch the measured wrinkles are lower than ours, by up to a fifth of the largest height. The calculation in the paper has the same gap.
-- `yoshimura_core`: over a narrow core the diamonds merge when the cylinder is pushed far together (8.9 to 7 around at a gap of 2.4 %). In the experiment of Seffen and Stott (2014) their number stays the same, perhaps because of friction, which we leave out.
+- `yoshimura_core`: with GetFEM and the widest gap the height of a diamond moves by 28 % on a coarser mesh (limit 10 %); the finer run did not get far enough. For the narrowest gap the count at 1 % lies on the edge of the limit (8.4 % off, 10.0 % with finer cells). Also, over a narrow core the diamonds merge when the cylinder is pushed far together (8.9 to 7 around at a gap of 2.4 %). In the experiment of Seffen and Stott (2014) their number stays the same, perhaps because of friction, which we leave out.
 
 ## Mesh and time
 `python bloss.py time` measures time and memory of every run on one machine, one after the other, and `time --coarser` and `--finer` do the same on the other grids. The results are in `benchmarks/CASE/cost.json`. Each page and each report section shows them next to the accuracy, and draws error against time where a tool was timed on two grids. Times are good to about 20 %. `yoshimura_core` and `channel_moser1999` have times noted by hand. The longest runs were measured on GitHub's machines (`.github/workflows/times.yml`), each one alone. Ten known runs show that those need 0.64 to 0.99 times as long as ours, in the middle 0.7. `cost.json` names the machine.
@@ -46,6 +46,8 @@ Every benchmark, and nearly every number, was calculated on a second, coarser or
 - `grain_column`: how far the grains run (7 to 12 % between 4000 and 8000 grains, another 9 to 10 % with 16000, mean of three runs, limit 5 %). It is measured to the last grain, so it depends on chance and keeps growing with the number of grains. The distance that holds 95 % of the grains is settled (3 to 4 %), but the paper does not give it.
 - `channel_moser1999`: the peak energy of the fluctuations in our direct simulation (12 %, limit 5 %, only a coarser grid tried; it also varies by chance from run to run). The LES moves by just under the limit with every grid, always towards the published values.
 - `thread_anna2001`: breaking of the polymer threads (polymer 1: 15 %, limit 10 %; the finer the grid, the later it breaks, so closer to the measurement). A grid finer still gives no answer: the calculation breaks down soon after the plates stop.
+
+Count on 31 December: of 907 numbers, 890 have a second grid (710 a finer one, 180 only a coarser one), 876 of them move by less than their limit and 14 by more. 17 have no second grid: `grain_column` and `silo_mankoc2007` with Chrono, `yoshimura_core` with the thinner wall, and a few in `duct_flow`, `soft_contact_friction` and `dambreak_martin1952`.
 
 A run on another grid that changes a number by more than half counts as broken and is not used (`bloss.py refine` says REJECTED). This caught two runs that had become unstable or had stopped early.
 
