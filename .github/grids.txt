@@ -1,5 +1,6 @@
 # Pushing a change of this file runs these grid checks on GitHub, one machine per line, at most 10 at once, 5.4 hours each (see workflows/grids.yml).
-coarser stretched_sheet
-finer stretched_sheet/fenicsx
-finer stretched_sheet/getfem
-# 26 December: the rubber sheet that wrinkles
+coarser yoshimura_core/fenicsx
+coarser yoshimura_core/getfem
+finer yoshimura_core/fenicsx
+finer yoshimura_core/getfem
+# 31 December: the long cylinder over a core on two other meshes

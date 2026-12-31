@@ -88,7 +88,7 @@ def refine(names, show=False, again=False, finer=False):
         if not g: continue
         c = load(case); sw = {str(k): str(v) for k, v in g["swap"].items()}; K = [k for k in c["checks"] if k["tool"] == tool]; value = lambda k, work=False: evaluate(c, dict(k, reference=None, error=True), work)["value"]
         if not show:
-            if not g.get("stored") and not again and not run(case, tool, grid=sw, to=W): print(f"  FAILED   {case}/{tool} on the other grid"); N["failed"] += 1; continue
+            if not g.get("stored") and not again and not run(case, tool, grid=sw, to=W, part=g.get("only")): print(f"  FAILED   {case}/{tool} on the other grid"); N["failed"] += 1; continue
             if not K: continue                                       # only a reference for another tool
             q = {}
             for k in K:
@@ -167,7 +167,11 @@ def check_name(k): return k["quantity"]+(" / "+k["compared_with"] if "compared_w
 def merge(new):
     for case, T in new.items():
         f = f"{B}/{case}/grid.json"; J = json.load(open(f)) if os.path.exists(f) else {}
-        for t, e in T.items(): J[t] = {**J.get(t, {}), **e}
+        for t, e in T.items():                                       # numbers that the new run did not repeat are kept
+            old = J.get(t, {}); new_ = {**old, **e}
+            if "checks" in e: new_["checks"] = {**old.get("checks", {}), **e["checks"]}
+            if "finer" in e: new_["finer"] = {**e["finer"], "checks": {**old.get("finer", {}).get("checks", {}), **e["finer"]["checks"]}}
+            J[t] = new_
         json.dump(J, open(f, "w"), indent=1)
 
 

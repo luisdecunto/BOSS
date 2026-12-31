@@ -1,6 +1,7 @@
 # A coarser grid for each benchmark: how much do the numbers move? python bloss.py refine [CASE/TOOL ...]      The finer grids are in grids_finer.yaml.
 # swap: text to replace in the steps and in the names of the result files. grid: what the second grid is, compared with the stored one.
 # stored: true = the benchmark already has results on the second grid, nothing has to run.
+# only: repeat only the steps that contain this text; the other numbers keep the grid check that they have.
 beam_bending/getfem: {grid: cells 1.4 times larger, stored: true, swap: {beam_0.09: beam_0.125}}
 beam_bending/code_aster: {grid: cells 1.4 times larger, stored: true, swap: {beam_0.09: beam_0.125}}
 beam_bending/mfem: {grid: cells 1.4 times larger, stored: true, swap: {beam_0.09: beam_0.125}}
@@ -192,3 +193,5 @@ peristalsis/fenicsx: {grid: twice as large cells, swap: {wave_fx.py 96 16: wave_
 peristalsis/getfem: {grid: twice as large cells, swap: {wave_gf.py 96 16: wave_gf.py 48 8}}
 stretched_sheet/fenicsx: {grid: 1.5 times larger cells, swap: {sheet_fx.py 30 60: sheet_fx.py 20 40}}
 stretched_sheet/getfem: {grid: 1.5 times larger cells, swap: {sheet_gf.py 24 44: sheet_gf.py 16 30}}
+yoshimura_core/fenicsx: {grid: "1.4 times larger cells (critical loads: 1.5 times)", only: tall_2.4.log, swap: {"tall_fx.py >": "tall_fx.py 14 10 >"}}
+yoshimura_core/getfem: {grid: "1.4 times larger cells (critical loads: 1.25 times)", only: tall_2.4.log, swap: {"tall_gf.py >": "tall_gf.py 11 8 >"}}

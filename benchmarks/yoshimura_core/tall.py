@@ -51,5 +51,5 @@ if __name__ == "__main__":          # python tall.py: put the gaps together
     import glob
     d = {}
     for f in sorted(glob.glob("tall_*.json")): r = json.load(open(f)); d[f[5:-5]] = r; print(f, "to", round(100*r["end"], 2), "%, around", r["around"], "paper", r["around_paper"], "heights", [(round(a, 4), round(b, 2), round(c, 2)) for a, b, c in r["heights"]])
-    for r in d.values(): r["around1"] = float(np.interp(.01, r["e"], r["around_all"])) if r["end"] > .0099 else None; r["dented1"] = float(np.interp(.01, r["e"], r["dented"])); q = [abs(c/b-1) for a, b, c in r["heights"]]; r["height_off"] = float(np.mean(q)) if q else None
+    for r in d.values(): r["around1"] = float(np.interp(.01, r["e"], r["around_all"])) if r["end"] > .0099 else None; r["dented1"] = float(np.interp(.01, r["e"], r["dented"])); q = [abs(c/b-1) for a, b, c in r["heights"]]; r["height_off"] = float(np.mean(q)) if q and r["end"] > .039 else None; r["around"] = r["around"] if r["end"] > .039 else None          # means only from runs that got to 4 %
     json.dump(d, open("tall.json", "w"))
