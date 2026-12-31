@@ -1,0 +1,212 @@
+[
+ {
+  "yoshimura_core": {
+   "fenicsx": {
+    "grid": "1.4 times larger cells (critical loads: 1.5 times)",
+    "checks": {
+     "Gap 2.4 %: diamonds around, once the pattern stands (pushed together by 1 %)": {
+      "stored": 8.884783555703395,
+      "other": 8.386929713300903,
+      "moves": 0.056034436773972435
+     },
+     "Gap 2.4 %: diamonds around, mean from 1.2 to 4 % pushed together": {
+      "stored": 7.668427151439719,
+      "other": 7.206252311025526,
+      "moves": 0.06026983516788328
+     },
+     "Gap 2.4 %: height of a diamond at the measured points, mean difference": {
+      "stored": 0.1096329724404858,
+      "other": 0.12142081210611151,
+      "moves": 0.011787839665625716
+     },
+     "Gap 3.6 %: diamonds around, once the pattern stands (pushed together by 1 %)": {
+      "stored": 7.79655515792176,
+      "other": 7.75826502861936,
+      "moves": 0.004911159932408713
+     },
+     "Gap 3.6 %: diamonds around, mean from 1.2 to 4 % pushed together": {
+      "stored": 7.191078596808779,
+      "other": 7.0111396631600025,
+      "moves": 0.025022523565328473
+     },
+     "Gap 3.6 %: height of a diamond at the measured points, mean difference": {
+      "stored": 0.13175245395829688,
+      "other": 0.10794188367661775,
+      "moves": 0.023810570281679128
+     },
+     "Gap 5.1 %: diamonds around, once the pattern stands (pushed together by 1 %)": {
+      "stored": 7.0005454394411535,
+      "other": 7.13524064059487,
+      "moves": 0.01924067236173374
+     },
+     "Gap 5.1 %: diamonds around, mean from 1.2 to 4 % pushed together": {
+      "stored": 7.000507623845336,
+      "other": 6.851646270828455,
+      "moves": 0.021264365531125887
+     },
+     "Gap 5.1 %: height of a diamond at the measured points, mean difference": {
+      "stored": 0.15081888828721451,
+      "other": 0.1405469190380841,
+      "moves": 0.010271969249130403
+     },
+     "Gap 6.6 %: diamonds around, once the pattern stands (pushed together by 1 %)": {
+      "stored": 6.588701871534579,
+      "other": 6.555545202908324,
+      "moves": 0.005032352240659544
+     },
+     "Gap 6.6 %: diamonds around, mean from 1.2 to 4 % pushed together": {
+      "stored": 6.175930005449091,
+      "other": 6.18515984896286,
+      "moves": 0.0014944864183410354
+     },
+     "Gap 6.6 %: height of a diamond at the measured points, mean difference": {
+      "stored": 0.16406552474811098,
+      "other": 0.14208025167178925,
+      "moves": 0.021985273076321726
+     },
+     "Gap 9.9 %: diamonds around, once the pattern stands (pushed together by 1 %)": {
+      "stored": 5.670358948373695,
+      "other": 5.378900087078645,
+      "moves": 0.051400425255026
+     },
+     "Gap 9.9 %: diamonds around, mean from 1.2 to 4 % pushed together": {
+      "stored": 5.198993928273479,
+      "other": 5.105176622619923,
+      "moves": 0.018045280865467722
+     },
+     "Gap 9.9 %: height of a diamond at the measured points, mean difference": {
+      "stored": 0.037802644402906614,
+      "other": 0.0843377095480871,
+      "moves": 0.046535065145180486
+     }
+    }
+   }
+  }
+ },
+ {
+  "yoshimura_core": {
+   "getfem": {
+    "grid": "1.4 times larger cells (critical loads: 1.25 times)",
+    "checks": {
+     "Gap 2.4 %: diamonds around, once the pattern stands (pushed together by 1 %)": {
+      "stored": 8.7520115966167,
+      "other": 8.477613540872362,
+      "moves": 0.03135256994522422
+     },
+     "Gap 2.4 %: diamonds around, mean from 1.2 to 4 % pushed together": {
+      "stored": 6.992124185789103,
+      "other": 6.723205886995269,
+      "moves": 0.03846017199471185
+     },
+     "Gap 2.4 %: height of a diamond at the measured points, mean difference": {
+      "stored": 0.14477549864885267,
+      "other": 0.10158136062765188,
+      "moves": 0.043194138021200784
+     },
+     "Gap 5.1 %: diamonds around, once the pattern stands (pushed together by 1 %)": {
+      "stored": 6.987632220588903,
+      "other": 7.145676124649572,
+      "moves": 0.02261766204509108
+     },
+     "Gap 5.1 %: diamonds around, mean from 1.2 to 4 % pushed together": {
+      "stored": 6.9696154815974785,
+      "other": 6.481552758561821,
+      "moves": 0.07002720943850269
+     },
+     "Gap 5.1 %: height of a diamond at the measured points, mean difference": {
+      "stored": 0.08867633730782003,
+      "other": 0.07360411406363683,
+      "moves": 0.015072223244183197
+     },
+     "Gap 9.9 %: diamonds around, once the pattern stands (pushed together by 1 %)": {
+      "stored": 5.717949503107505,
+      "other": 5.2893367834541385,
+      "moves": 0.07495916489301462
+     },
+     "Gap 9.9 %: diamonds around, mean from 1.2 to 4 % pushed together": {
+      "stored": 5.6892521321871445,
+      "other": 5.321326176877058,
+      "moves": 0.06467035504166402
+     },
+     "Gap 9.9 %: height of a diamond at the measured points, mean difference": {
+      "stored": 0.07130708258342053,
+      "other": 0.3470793554421626,
+      "moves": 0.27577227285874206
+     }
+    }
+   }
+  }
+ },
+ {
+  "yoshimura_core": {
+   "fenicsx": {
+    "finer": {
+     "grid": "1.2 times smaller cells",
+     "checks": {
+      "Gap 2.4 %: diamonds around, once the pattern stands (pushed together by 1 %)": {
+       "stored": 8.884783555703395,
+       "other": 8.726976723289265,
+       "moves": 0.017761471782036697
+      },
+      "Gap 3.6 %: diamonds around, once the pattern stands (pushed together by 1 %)": {
+       "stored": 7.79655515792176,
+       "other": 7.981708479685714,
+       "moves": 0.023748093614886716
+      },
+      "Gap 5.1 %: diamonds around, once the pattern stands (pushed together by 1 %)": {
+       "stored": 7.0005454394411535,
+       "other": 7.0,
+       "moves": 7.79138491238799e-05
+      },
+      "Gap 5.1 %: diamonds around, mean from 1.2 to 4 % pushed together": {
+       "stored": 7.000507623845336,
+       "other": 7.003869448396666,
+       "moves": 0.0004802258253214562
+      },
+      "Gap 5.1 %: height of a diamond at the measured points, mean difference": {
+       "stored": 0.15081888828721451,
+       "other": 0.14588744287242034,
+       "moves": 0.004931445414794178
+      },
+      "Gap 6.6 %: diamonds around, once the pattern stands (pushed together by 1 %)": {
+       "stored": 6.588701871534579,
+       "other": 6.640527250076882,
+       "moves": 0.007865795046245218
+      },
+      "Gap 9.9 %: diamonds around, once the pattern stands (pushed together by 1 %)": {
+       "stored": 5.670358948373695,
+       "other": 5.556132012882475,
+       "moves": 0.02014456871799645
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "yoshimura_core": {
+   "getfem": {
+    "finer": {
+     "grid": "1.2 times smaller cells (critical loads: 1.6 times)",
+     "checks": {
+      "Gap 2.4 %: diamonds around, once the pattern stands (pushed together by 1 %)": {
+       "stored": 8.7520115966167,
+       "other": 8.819446109522833,
+       "moves": 0.007705030113557053
+      },
+      "Gap 5.1 %: diamonds around, once the pattern stands (pushed together by 1 %)": {
+       "stored": 6.987632220588903,
+       "other": 6.955546629922491,
+       "moves": 0.004591768664050844
+      },
+      "Gap 9.9 %: diamonds around, once the pattern stands (pushed together by 1 %)": {
+       "stored": 5.717949503107505,
+       "other": 5.609950247792074,
+       "moves": 0.018887759546798503
+      }
+     }
+    }
+   }
+  }
+ }
+]

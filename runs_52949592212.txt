@@ -1,0 +1,65 @@
+[yoshimura_core/fenicsx] fenicsx: export HOURS=5; GAP=.024 python -u tall_fx.py 14 10 > tall_2.4.log 2>&1 & GAP=.036 python -u tall_fx.py 14 10 > tall_3.6.log 2>&1 & GAP=.051 python -u tall_fx.py 14 10 > tall_5.1.log 2>&1 & GAP=.066 python -u tall_fx.py 14 10 > tall_6.6.log 2>&1 & GAP=.099 python -u tall_fx.py 14 10 > tall_9.9.log 2>&1 & wait; python tall.py
+  done in 11403 s
+  settled  yoshimura_core/fenicsx               Gap 2.4 %: diamonds around, once the pattern stands   moves 5.6 % (limit 10 %), 1.4 times larger cells (critical loads: 1.5 times)
+  settled  yoshimura_core/fenicsx               Gap 2.4 %: diamonds around, mean from 1.2 to 4 % pus  moves 6 % (limit 10 %), 1.4 times larger cells (critical loads: 1.5 times)
+  settled  yoshimura_core/fenicsx               Gap 2.4 %: height of a diamond at the measured point  moves 1.2 % (limit 10 %), 1.4 times larger cells (critical loads: 1.5 times)
+  settled  yoshimura_core/fenicsx               Gap 3.6 %: diamonds around, once the pattern stands   moves 0.49 % (limit 10 %), 1.4 times larger cells (critical loads: 1.5 times)
+  settled  yoshimura_core/fenicsx               Gap 3.6 %: diamonds around, mean from 1.2 to 4 % pus  moves 2.5 % (limit 10 %), 1.4 times larger cells (critical loads: 1.5 times)
+  settled  yoshimura_core/fenicsx               Gap 3.6 %: height of a diamond at the measured point  moves 2.4 % (limit 10 %), 1.4 times larger cells (critical loads: 1.5 times)
+  settled  yoshimura_core/fenicsx               Gap 5.1 %: diamonds around, once the pattern stands   moves 1.9 % (limit 10 %), 1.4 times larger cells (critical loads: 1.5 times)
+  settled  yoshimura_core/fenicsx               Gap 5.1 %: diamonds around, mean from 1.2 to 4 % pus  moves 2.1 % (limit 10 %), 1.4 times larger cells (critical loads: 1.5 times)
+  settled  yoshimura_core/fenicsx               Gap 5.1 %: height of a diamond at the measured point  moves 1 % (limit 10 %), 1.4 times larger cells (critical loads: 1.5 times)
+  settled  yoshimura_core/fenicsx               Gap 6.6 %: diamonds around, once the pattern stands   moves 0.5 % (limit 10 %), 1.4 times larger cells (critical loads: 1.5 times)
+  settled  yoshimura_core/fenicsx               Gap 6.6 %: diamonds around, mean from 1.2 to 4 % pus  moves 0.15 % (limit 10 %), 1.4 times larger cells (critical loads: 1.5 times)
+  settled  yoshimura_core/fenicsx               Gap 6.6 %: height of a diamond at the measured point  moves 2.2 % (limit 10 %), 1.4 times larger cells (critical loads: 1.5 times)
+  settled  yoshimura_core/fenicsx               Gap 9.9 %: diamonds around, once the pattern stands   moves 5.1 % (limit 10 %), 1.4 times larger cells (critical loads: 1.5 times)
+  settled  yoshimura_core/fenicsx               Gap 9.9 %: diamonds around, mean from 1.2 to 4 % pus  moves 1.8 % (limit 10 %), 1.4 times larger cells (critical loads: 1.5 times)
+  settled  yoshimura_core/fenicsx               Gap 9.9 %: height of a diamond at the measured point  moves 4.7 % (limit 10 %), 1.4 times larger cells (critical loads: 1.5 times)
+  settled  yoshimura_core/fenicsx               Without a core, length = radius, radius / thickness   moves 0.67 % (limit 5 %), 1.4 times larger cells (critical loads: 1.5 times)
+  settled  yoshimura_core/fenicsx               Without a core, length = radius, radius / thickness   moves 0 % (limit 5 %), 1.4 times larger cells (critical loads: 1.5 times)
+  settled  yoshimura_core/fenicsx               Without a core, length = radius, radius / thickness   moves 0.8 % (limit 5 %), 1.4 times larger cells (critical loads: 1.5 times)
+  settled  yoshimura_core/fenicsx               Without a core, length = radius, radius / thickness   moves 0 % (limit 5 %), 1.4 times larger cells (critical loads: 1.5 times)
+
+19 settled, 0 moves, 0 failed, 0 rejected   (settled: moves by less than its limit)
+
+[yoshimura_core/getfem] getfem: export HOURS=5; GAP=.024 python -u tall_gf.py 11 8 > tall_2.4.log 2>&1 & GAP=.051 python -u tall_gf.py 11 8 > tall_5.1.log 2>&1 & GAP=.099 python -u tall_gf.py 11 8 > tall_9.9.log 2>&1 & wait; python tall.py
+  done in 13452 s
+  settled  yoshimura_core/getfem                Gap 2.4 %: diamonds around, once the pattern stands   moves 3.1 % (limit 10 %), 1.4 times larger cells (critical loads: 1.25 times)
+  settled  yoshimura_core/getfem                Gap 2.4 %: diamonds around, mean from 1.2 to 4 % pus  moves 3.8 % (limit 10 %), 1.4 times larger cells (critical loads: 1.25 times)
+  settled  yoshimura_core/getfem                Gap 2.4 %: height of a diamond at the measured point  moves 4.3 % (limit 10 %), 1.4 times larger cells (critical loads: 1.25 times)
+  settled  yoshimura_core/getfem                Gap 5.1 %: diamonds around, once the pattern stands   moves 2.3 % (limit 10 %), 1.4 times larger cells (critical loads: 1.25 times)
+  settled  yoshimura_core/getfem                Gap 5.1 %: diamonds around, mean from 1.2 to 4 % pus  moves 7 % (limit 10 %), 1.4 times larger cells (critical loads: 1.25 times)
+  settled  yoshimura_core/getfem                Gap 5.1 %: height of a diamond at the measured point  moves 1.5 % (limit 10 %), 1.4 times larger cells (critical loads: 1.25 times)
+  settled  yoshimura_core/getfem                Gap 9.9 %: diamonds around, once the pattern stands   moves 7.5 % (limit 10 %), 1.4 times larger cells (critical loads: 1.25 times)
+  settled  yoshimura_core/getfem                Gap 9.9 %: diamonds around, mean from 1.2 to 4 % pus  moves 6.5 % (limit 10 %), 1.4 times larger cells (critical loads: 1.25 times)
+  moves    yoshimura_core/getfem                Gap 9.9 %: height of a diamond at the measured point  moves 28 % (limit 10 %), 1.4 times larger cells (critical loads: 1.25 times)
+  settled  yoshimura_core/getfem                Without a core, length = radius, radius / thickness   moves 0.23 % (limit 5 %), 1.4 times larger cells (critical loads: 1.25 times)
+  settled  yoshimura_core/getfem                Without a core, length = radius, radius / thickness   moves 0 % (limit 5 %), 1.4 times larger cells (critical loads: 1.25 times)
+  settled  yoshimura_core/getfem                Without a core, length = radius, radius / thickness   moves 0.32 % (limit 5 %), 1.4 times larger cells (critical loads: 1.25 times)
+  moves    yoshimura_core/getfem                Without a core, length = radius, radius / thickness   moves 5.6 % (limit 5 %), 1.4 times larger cells (critical loads: 1.25 times)
+
+11 settled, 2 moves, 0 failed, 0 rejected   (settled: moves by less than its limit)
+
+[yoshimura_core/fenicsx] fenicsx: export HOURS=5; GAP=.024 python -u tall_fx.py 24 17 > tall_2.4.log 2>&1 & GAP=.036 python -u tall_fx.py 24 17 > tall_3.6.log 2>&1 & GAP=.051 python -u tall_fx.py 24 17 > tall_5.1.log 2>&1 & GAP=.066 python -u tall_fx.py 24 17 > tall_6.6.log 2>&1 & GAP=.099 python -u tall_fx.py 24 17 > tall_9.9.log 2>&1 & wait; python tall.py
+  done in 18032 s
+  settled  yoshimura_core/fenicsx               Gap 2.4 %: diamonds around, once the pattern stands   moves 1.8 % (limit 10 %), 1.2 times smaller cells
+  settled  yoshimura_core/fenicsx               Gap 3.6 %: diamonds around, once the pattern stands   moves 2.4 % (limit 10 %), 1.2 times smaller cells
+  settled  yoshimura_core/fenicsx               Gap 5.1 %: diamonds around, once the pattern stands   moves 0.0078 % (limit 10 %), 1.2 times smaller cells
+  settled  yoshimura_core/fenicsx               Gap 5.1 %: diamonds around, mean from 1.2 to 4 % pus  moves 0.048 % (limit 10 %), 1.2 times smaller cells
+  settled  yoshimura_core/fenicsx               Gap 5.1 %: height of a diamond at the measured point  moves 0.49 % (limit 10 %), 1.2 times smaller cells
+  settled  yoshimura_core/fenicsx               Gap 6.6 %: diamonds around, once the pattern stands   moves 0.79 % (limit 10 %), 1.2 times smaller cells
+  settled  yoshimura_core/fenicsx               Gap 9.9 %: diamonds around, once the pattern stands   moves 2 % (limit 10 %), 1.2 times smaller cells
+
+7 settled, 0 moves, 0 failed, 0 rejected   (settled: moves by less than its limit)
+
+[yoshimura_core/getfem] getfem: export HOURS=5; GAP=.024 python -u tall_gf.py 18 13 > tall_2.4.log 2>&1 & GAP=.051 python -u tall_gf.py 18 13 > tall_5.1.log 2>&1 & GAP=.099 python -u tall_gf.py 18 13 > tall_9.9.log 2>&1 & wait; python tall.py
+  done in 18036 s
+  settled  yoshimura_core/getfem                Gap 2.4 %: diamonds around, once the pattern stands   moves 0.77 % (limit 10 %), 1.2 times smaller cells (critical loads: 1.6 times)
+  settled  yoshimura_core/getfem                Gap 5.1 %: diamonds around, once the pattern stands   moves 0.46 % (limit 10 %), 1.2 times smaller cells (critical loads: 1.6 times)
+  settled  yoshimura_core/getfem                Gap 9.9 %: diamonds around, once the pattern stands   moves 1.9 % (limit 10 %), 1.2 times smaller cells (critical loads: 1.6 times)
+  settled  yoshimura_core/getfem                Without a core, length = radius, radius / thickness   moves 0.15 % (limit 5 %), 1.2 times smaller cells (critical loads: 1.6 times)
+  settled  yoshimura_core/getfem                Without a core, length = radius, radius / thickness   moves 0 % (limit 5 %), 1.2 times smaller cells (critical loads: 1.6 times)
+  settled  yoshimura_core/getfem                Without a core, length = radius, radius / thickness   moves 0.23 % (limit 5 %), 1.2 times smaller cells (critical loads: 1.6 times)
+  settled  yoshimura_core/getfem                Without a core, length = radius, radius / thickness   moves 0 % (limit 5 %), 1.2 times smaller cells (critical loads: 1.6 times)
+
+7 settled, 0 moves, 0 failed, 0 rejected   (settled: moves by less than its limit)
